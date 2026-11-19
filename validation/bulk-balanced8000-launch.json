@@ -1,0 +1,27 @@
+{
+  "launched_at_utc": "2026-11-19T18:12:35.469983+00:00",
+  "source_commit": "a58ab5efc6b5e994e0598cd53aa9700e6341146a",
+  "tracked_worktree_clean_before_training": true,
+  "dataset_manifest_sha256": "bf653a0ff265941c103049308e795a360148204f4f9cbf3739869f39f854abb5",
+  "source_selection_sha256": "6203d6e0342379c6e5a70e9951409ce7512fa5e888758ba7bd215defc0cfe534",
+  "active_pointer_sha256": "e4ff2d579ce7009c69b11c8ab1c8635098b0ff34e7189690d0921cf0bea39177",
+  "candidate": "browser-bulk-v1-balanced8000",
+  "public_hosting": false,
+  "activation_requested": false,
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-u",
+    "-m",
+    "deadlock_live.bulk.training",
+    "--dataset-version",
+    "bulk-development-balanced8000-v1",
+    "--candidate-version",
+    "browser-bulk-v1-balanced8000",
+    "--final-not-before",
+    "2026-10-24T00:00:00+00:00",
+    "--final-before",
+    "2026-11-14T00:00:00+00:00",
+    "--final-selection-manifest",
+    "experiments/browser-bulk/final-source-selection-v1.json"
+  ]
+}

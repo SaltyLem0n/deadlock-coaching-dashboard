@@ -1,0 +1,11 @@
+{
+  "candidate": "browser-bulk-v1-balanced8000",
+  "frozen_at_utc": "2026-11-19T18:15:41.241345+00:00",
+  "candidate_sha256": "d0333e049f0a77cbc3e6c1eacd3b3aefb722d773446afde82e6b8d5e02dd1508",
+  "source_commit_with_exact_frozen_bytes": "8360f7cf5422edb5490cb0b8cd8b91d540a569e3",
+  "verified_source_files": 14,
+  "known_excluded_match_ids": 98684,
+  "new_final_files_acquired": 0,
+  "active_pointer_sha256": "e4ff2d579ce7009c69b11c8ab1c8635098b0ff34e7189690d0921cf0bea39177",
+  "source_packaging_note": "Git line-ending normalization for requirements-bulk.txt was disabled so the committed blob reproduces the already-frozen on-disk bytes. Actual dependency/code bytes and fitted parameters were not changed."
+}

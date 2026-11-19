@@ -19,7 +19,7 @@ def render(candidate):
     all_times=result['bands']['all'];metrics=all_times['metrics']
     names=['p_class_prior','p_soul_lead',*[f'p_{s}_cal' for s in
            ['base','death','objectives','additive','products','transactions']]]
-    labels=['Prior','Soul lead','Base','+Death','+Objectives','Both','+Products','+Transactions']
+    labels=['Prior','Soul lead','Base','+Death','+Objectives','Both','+Products','+Raw item events']
     fig,axes=plt.subplots(1,2,figsize=(12,4.6))
     values=[metrics[n]['brier'] for n in names]
     bars=axes[0].bar(labels,values,color=['#999999','#9b7854']+['#3c7a89']*6)
@@ -79,6 +79,8 @@ Primary additive-minus-soul-lead difference: **{primary['delta']:+.6f}**, match-
 - Actual metadata stat snapshots with source-dependent cadence, snapshot death-count changes, transaction and objective history. No future interpolation or fabricated five-second rows. Very early games without a complete snapshot remain uncovered.
 - Incomplete death_details histories and completed death durations are excluded from death predictors. Death-count changes use the actual previous shared snapshot, with its interval retained. Actual current timers/alive availability are not established by this source, so this experiment does not independently establish the original long-respawn interaction hypothesis.
 - Transaction counts are not verified owned slots, component-adjusted item value or a power-spike effect. Desired builds/manual roles are excluded.
+- The provider schema can include ability records in `items.*`; the frozen transactions arm is unclassified item/ability event activity, not verified shop-only purchases. Its historical completeness/as-of availability remains unverified. The primary additive pipeline excludes this arm.
+- Purging is verified against maximum provider-record `created_at` timestamps. Exact historical public API visibility and an additional publication-latency bound were not verified. See `INTERPRETATION_ADDENDUM.md` and `availability-marker-review.json`; retrospective results do not establish historically deployable real-time availability.
 - Full historical client/patch versions and disconnect-state parity remain unverified. Selected provider data and dated windows need not represent all ranked matches.
 - Exact cutoff/lookback availability varies by source. A20-minute observation does not imply an observed17-minute lookback. Earlier checkpoint experiments remain separate; no fake exact-cutoff comparison is reported.
 - Snapshot death-increase/defense states are summarized within predeclared time/economy/enemy-death-increase bins, with known intervals of at most300 seconds. Cells below30 games are marked sparse. These are descriptive associations, with residual confounding and unknown actual enemy availability.

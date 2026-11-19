@@ -20,8 +20,9 @@ test_complete_lookbacks_and_lag_bound_are_checked (tests.test_bulk_timing_covera
 test_twenty_minute_state_does_not_supply_missing_seventeen_minute_lookback (tests.test_bulk_timing_coverage.TimingCoverageTests.test_twenty_minute_state_does_not_supply_missing_seventeen_minute_lookback) ... ok
 test_synthetic_final_import_scoring_recount_and_reports (tests.test_bulk_evaluation_pipeline.FrozenEvaluationPipelineTests.test_synthetic_final_import_scoring_recount_and_reports) ... ok
 test_reuse_inventory_and_full_final_exclusions_have_distinct_scopes (tests.test_bulk_exclusions.PriorInventoryTests.test_reuse_inventory_and_full_final_exclusions_have_distinct_scopes) ... ok
+test_repeated_snapshots_keep_baseline_and_attempt_charges (tests.test_bulk_external_workspace.ExternalWorkspaceTests.test_repeated_snapshots_keep_baseline_and_attempt_charges) ... ok
 
 ----------------------------------------------------------------------
-Ran 22 tests in 8.779s
+Ran 23 tests in 8.228s
 
 OK

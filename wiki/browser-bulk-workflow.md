@@ -1,6 +1,6 @@
 # Browser data and the offline candidate
 
-**Current status: implementation/pilot stage; no larger-data candidate has been trained or evaluated.** The dashboard stays local and keeps its existing active model. Code and small evidence are tracked in ICT336; raw downloads, derived data and model binaries stay in `D:\SCHOOL DOCs\Deadlock Shared`.
+**Current status: the8,000-game candidate is trained/calibrated/frozen; fresh final evaluation is pending.** Development Brier is0.187236 versus0.190583 for the same-cohort soul-lead reference on4,000forward-validation games, but only two validation dates are represented. The dashboard stays local and keeps its original active model. Code and small evidence are tracked in ICT336; raw downloads, derived data and model binaries stay in `D:\SCHOOL DOCs\Deadlock Shared`. See the [final download sheet](final-test-downloads-browser-bulk-v1.md).
 
 ## What has actually run
 
@@ -47,6 +47,8 @@ The selected pre-fit manifest is now `experiments/browser-bulk/final-source-sele
 The trainer saves source/data hashes, feature order, grids, main partitions, outer folds, nested partitions, calibration policy, final sampling rules and descriptive strata before fitting. Initial fit/tune/calibrate fractions are60/20/20, then availability purges apply. This was chosen before fitting because the earlier75/12.5/12.5 sketch left some nested tuning partitions with fewer than30eligible games in the received development data. Every earlier-stage outcome must be available before the next decision boundary. `created_at` is a conservative provider-availability upper bound, including reprocessing; it can remove many otherwise eligible older games. Fit-only preprocessing and separate calibration are checked explicitly. A candidate is frozen only after selection/calibration and immutable binary export finish. No active pointer is written.
 
 Python and numerical-library versions are recorded and checked before final import. The optional bulk requirements include the plotting dependency. A synthetic end-to-end test exercises final import/scoring, independent numerical code, report generation and refusal to rescore, using generated data and dummy estimators in a temporary directory. It is code verification, not real-model performance evidence.
+
+The [interpretation addendum](../experiments/browser-bulk/browser-bulk-v1-balanced8000/INTERPRETATION_ADDENDUM.md) clarifies two source limits: the purge marker is a database record time rather than verified public API visibility, and unfiltered raw item events can include abilities. The primary additive pipeline excludes the raw-item arm. These clarifications do not alter the frozen model or its source hashes.
 
 Only after `candidate-freeze.json` exists may the selected final transfers be reserved and started through the browser. The final guard checks the candidate/source/protocol hashes, source-pool order, all previously acquired match IDs, filesystem timestamps and post-freeze browser receipts. These are auditable acquisition records, not cryptographic proof that a person has never seen an outcome. Mixed-window raw labels are treated as acquired even if their rows are not sampled.
 

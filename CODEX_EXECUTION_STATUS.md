@@ -1,39 +1,50 @@
 # Codex execution status
 
-Goal: organize the two course repositories, share versioned local artifacts under SCHOOL DOCs, download selected official data parts through the browser within 20 GB, and evaluate a corrected larger-data candidate. **The user assigned the entire GOAL to Codex.** No Agy delegation or unperformed external review is implied.
+Goal: two clear course repositories, shared local artifacts under SCHOOL DOCs, browser bulk acquisition within 20 GB, and a corrected larger-data experiment. **Codex owns implementation and separate numerical verification.** No independent human reviewer or Agy participation in this GOAL is implied.
 
-## Requirements being pursued
+## Current state
 
-- [x] Two canonical first-party repositories with preserved ICT324 history/URLs and no bulky uploads.
-- [x] Shared versioned exports/configuration and legacy-data inventory.
-- [x] Browser acquisition pilot with transfer/disk receipts and explicitly limited supported features.
-- [x] Development cohort target:8,000 eligible unique ranked games on four dates spanning nearly22days, within budget. Fresh final data remains a separate gate.
-- [ ] Purged development partitions/folds, frozen candidate before final-outcome acquisition, multi-day fresh final test.
-- [ ] Full-precision predictions, model card, controlled ablations and uncertainty/confounding analysis.
-- [ ] Separately implemented numerical/provenance review, notebook execution and figure inspection.
-- [x] Original 600 prediction parity, protected hashes and local recorded-dashboard verification; active model unchanged.
+**The8,000-game development candidate is trained, calibrated and frozen. Fresh final evaluation is pending eight browser downloads.** The dashboard stays local and uses its original experimental live-v2 model. No public app deployment or model activation occurred.
 
-No public ICT336 hosting or automatic model promotion. Temporary constraints/partial milestones do not redefine the overall goal as complete.
+- [x] Two canonical repositories, preserved ICT324 history/website URLs, and no bulky Git uploads.
+- [x] Three immutable shared model exports, tested configuration/restore helpers, and legacy-data registrations.
+- [x] Browser pilot and8,000eligible ranked development games spanning21.96days, within budget.
+- [x] Provider-record-marker-purged main/nested forward partitions (historical public API visibility unverified), fit-only preprocessing, separate calibration and frozen candidate before final acquisition.
+- [x] Full-precision development predictions, development model card, separate numerical/source recount and executed notebook evidence.
+- [ ] Fresh final sample of at least1,000games on at least7UTCstart dates, following the frozen source pool/window/exclusions.
+- [ ] Final calibrated/raw/fixed-family comparisons, paired game/day uncertainty, supported context strata, separate numerical review and final notebook/figure inspection.
+- [x] Original600predictions exact,22protected artifacts unchanged, recorded runtime and read-only observation of an advancing existing live session.
 
-## Verified milestones
+## Canonical repositories and shared store
 
-- ICT324 root is now its project folder, retaining the original Git history and remote. Commit `5e9f5d1f9fbef166a2dbc8202bd9be1e282a29df` is pushed to its existing main branch.284static files retain their exact bytes/URLs, including after a root-site rebuild; README/Git control files intentionally changed.
-- ICT336 repository: https://github.com/SaltyLem0n/deadlock-coaching-dashboard , **private**. Initial source and small evidence are pushed; ongoing experiment work may be in later local commits. No hosting/deployment was enabled.
-- Shared checkpoint/comeback exports are byte-identical copies, with zero refits. Both course helpers resolve the shared ICT324 export. A separate batched recount recomputed all600reference probabilities/decisions with maximum difference0.0: `validation/shared-migration-verification.json`.
-- All22previously protected artifacts and the active continuous-model pointer remain unchanged. The existing206-test suite passed after path changes;22additional importer/feature/purge/training/acquisition/weighting/timing/evaluation/exclusion checks pass separately. The local recorded demo reached39:20 with12players, an available original live-v2 estimate and no errors; `validation/migration-recorded-runtime.json`. The temporary QA server was stopped.
-- Browser pilots are verified. The old part0 has no Ranked games; newer part138 has3complete Ranked games with180-second stats. Part116contains3,068Ranked/Normal IDs, of which3,053havecomplete12-player rosters; deterministic per-day sampling imported1,000games/8,549frames. All are from13October2026, so this is not yet a multi-week training cohort.
-- Development parts108 and112 are received, checked and settled; their UTC start dates are27 September and6 October. Part120 remains requested/reserved. The ledger remains below20GB; final-test parts have not been requested. Transaction history remains separate from verified ownership.
-- Combined immutable dataset `bulk-development-threeparts-v1` contains3,000sampled games/26,000rows across27September,6October and13October UTC, from10,414complete Ranked/Normal rosters before the1,000/daycap. It is below the4,000development-game training minimum. The initial split sketch was revised to60/20/20before any fitting because availability purges left inadequate nested tuning support under75/12.5/12.5; all five current nested plans now retain at least74tuning games.
-- A separate raw-source recount on20part116development games checked4,524feature values with maximum difference0.0. It also found death_details undercounts in134/2,088player snapshots, so v3features exclude that incomplete event history and use actual snapshot death-count changes/intervals. The source has mixed180/300-second intervals;19/20checked games have a20m observation,0/20have17m. Previous uniform-cadence assumptions are superseded. Saved live-v2/LDO history IDs have no overlap with this part, so live parity is not claimed.
-- The evidence notebook's Section21 executed with30code cells and zero errors; it records migration/browser-pilot evidence, not a completed larger-data experiment. Three immutable shared model exports are verified, including a restore helper for missing continuous-runtime artifacts.
-- Final acquisition requires the frozen source pool/date window, hashes, known-ID exclusions and post-freeze browser receipts. Final row-window/ID filters run before deterministic sampling. Main/outer/inner purge rules, full-precision export, paired game/day uncertainty and descriptive context checks are implemented. These evaluation/report/recount modules have no real larger-data final result yet.
-- A synthetic end-to-end test imported1,000generated games over8dates, exercised final scoring, separate numerical recount, plots/model card and refusal to score again. It used constant dummy estimators in a temporary directory, touched no real shared models and provides implementation evidence only. Frozen library/Python versions are now checked before final import.
-- Full3,000-game timing coverage:9m2,995eligible;12m2,992;15m2,986. At20m2,964have an observation but0have the actual17m lookback, leaving0matched four-cutoff games. This is a concrete secondary-timing capability limit, not a claim about20m prediction accuracy. `validation/bulk-development-threeparts-timing-coverage.json` records IDs and the5-second lag bound.
-- Read-only observation of the user's already-running local match140248287 verified an advancing clock,12players, changing available original live-v2 outputs and zero errors across two reads. `validation/migration-current-live-observation.json`. No connect/stop action, new bulk-candidate activation, public deployment or latency/reconnect/objective-parity claim was made.
-- Part120 is now received/settled and contains19October UTC games. The active development dataset is `bulk-development-balanced8000-v1`:8,000games/69,406actual rows,2,000perdate on27September,6October,13October and19October (21.96days). Earlier1,000/day versions remain immutable feasibility evidence. Raising the cap uniformly uses additional already-acquired complete rosters while retaining equal date representation; it was decided before any model fitting or final outcomes.
-- A separate recount across60games representing all four dates checked13,572input values exactly. Main purged fit/tune/calibrate support is3,626/981/1,319; all five nested plans have both classes and adequate support. Zero sampled games overlap the4,484IDs inventoried from existing non-browser sources. The trainer recounts that inventory before fitting. `validation/bulk-balanced8000-prefit-support.json`.
-- On the8,000-game dataset,7,871have20m observations but0have the actual17m lookback. The exact matched four-cutoff comparison remains unsupported. The pre-fit final source-selection manifest now declares24October–14November UTC (upper exclusive), with the ordered source pool and support-only fallbacks; no final files are acquired.
+- ICT324: `D:\SCHOOL DOCs\ICT 324\Deadlock Project`; https://github.com/SaltyLem0n/deadlock-early-game . Original Git history is preserved at the root, and284static files remain byte-identical after a site rebuild. The old website folder is an ignored compatibility snapshot without nested Git metadata. Migration commit5e9f5d1 is pushed.
+- ICT336: `D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard`; https://github.com/SaltyLem0n/deadlock-coaching-dashboard , private. The code/small-evidence source is synced through the pre-fit commits; subsequent experiment evidence is committed separately after review.
+- Shared: **`D:\SCHOOL DOCs\Deadlock Shared`**. Checkpoint/comeback/continuous exports are byte copies, not refits. Both courses resolve the checkpoint export; a separate batched recount reproduces all600probabilities/decisions with maximum difference0.0. `validation/shared-migration-verification.json`.
 
-## Current next steps
+## Current experiment
 
-Commit the reviewed pre-fit source/protocol setup, train/select/calibrate the isolated8,000-game candidate, and only then reserve/acquire fresh final files. A larger-data model has **not** yet been trained or activated. Final evidence/model card, later notebook result section and completion audit remain outstanding.
+Candidate: **`browser-bulk-v1-balanced8000`**. Source commit with exact frozen bytes: `8360f7cf5422edb5490cb0b8cd8b91d540a569e3`. Frozen at19November2026 18:15:41UTC. Candidate hash/protocol/source verification: `validation/bulk-balanced8000-freeze-verification.json`.
+
+The active dataset is `bulk-development-balanced8000-v1`:8,000games/69,406actual observations,2,000per UTC date on27September,6October,13October and19October. All four development transfers are settled. Earlier1,000/day and6,000-game versions remain immutable feasibility evidence. The uniform2,000/daycap was selected before fitting/final outcomes; four dates over nearly22days are still limited temporal coverage. Zero sampled games overlap4,484IDs inventoried from existing non-browser sources. Final exclusions cover all98,684known acquired IDs, including unsampled raw browser records.
+
+Main purged fit/tune/calibrate support: **3,626/981/1,319games**. All five nested plans retain both classes. The main selected family is HGB with15leaves for each of the six feature ladders. Separate code verified the12serialized LR/HGB family pipelines' preprocessing/calibration row contracts. `experiments/browser-bulk/browser-bulk-v1-balanced8000/` contains the protocol, fold/split IDs, selection, hashes and development review. Model binaries and prediction CSVs stay local in Shared.
+
+On4,000forward-validation games, calibrated additive Brier is **0.187236**, versus **0.190583** for the same-cohort soul-lead baseline. This is development evidence on only two validation dates; it is not final accuracy or broad patch/day validation. Objective-containing pipelines account for most of the difference. Calibration policy/settings remain frozen even though raw development Brier is slightly lower. See the development model card and plot.
+
+## Evidence and capability limits
+
+- 22 new importer/feature/purge/training/acquisition/timing/end-to-end/exclusion tests pass, plus the external-workspace accounting test. The end-to-end test uses1,000synthetic games and dummy estimators in a temporary directory; it is implementation evidence only. The existing206-test suite passed after shared-path changes.
+- A separate raw-source recount on60games representing all four dates checked13,572input values exactly. Death_details histories undercount some cumulative snapshot deaths, so the candidate uses changes between actual observed death-count snapshots, retaining their interval. Remaining timers/current alive state are unsupported. Transaction counts do not establish owned slots/component-adjusted power spikes.
+- Metadata cadence varies. At20m7,871games have observations but0have the actual17m lookback; the exact matched9/12/15/20comeback comparison is unsupported. No missing observation is fabricated. `validation/bulk-balanced8000-timing-coverage.json`.
+- The original22protected artifacts, active pointer, ICT324 notebook and LDO-v1 experiment are unchanged. The stopped QA recorded demo reached39:20 with12players. Read-only inspection of the user's existing match140248287 confirmed an advancing live clock and changing original-model predictions; no connect/stop action or latency/reconnect/objective-parity claim was made.
+- The evidence notebook currently includes Section21acquisition/preservation and Section22frozen development results. Run All stays offline, with no model refits or new final predictions. Final results require a later evidence section.
+
+The source interpretation addendum qualifies the frozen protocol: `created_at` is a database-record marker rather than proven public-visibility time. Boundary margins are quantified separately. The optional raw item-event arm may include abilities and is not a verified shop-inventory experiment. The primary additive model excludes it. No frozen setting or source hash changed.
+
+## Budget and next step
+
+Combined API usage plus conservative browser charges/reservations is **6.443819876GB of20GB**, including3.6GBreserved for the eight final files. Shared data, external browser copies, migration copies and separately inventoried external evidence/Git artifacts count toward disk limits. A64MBsmall-output allowance covers accounting/report growth; no allowance was increased.
+
+The fixed final window is24October2026UTC inclusive to14November2026UTC exclusive. Primary source parts124–131 are selected before acquisition; ordered parts132–134 are support-only fallbacks. Final files must be acquired after the candidate freeze, match the declared URLs/receipts and pass support/exclusion checks before scoring. The interactive download-status prompt returned no answer. **The files remain pending; the full GOAL is active and incomplete.**
+
+Open [the final download sheet](wiki/final-test-downloads-browser-bulk-v1.md). After all eight primary files arrive, receipt/settle them, run the frozen final evaluator once, separately recount probabilities, create final plots/model card, append/execute/inspect the notebook, and finish the requirement-by-requirement audit. No candidate promotion or public hosting is authorized by this GOAL.

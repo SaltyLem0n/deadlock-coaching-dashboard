@@ -10,7 +10,7 @@ The implemented system has passed recorded and separate current-broadcast demons
 
 Canonical checkout: `D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard`. ICT324 research has its own repository at `D:\SCHOOL DOCs\ICT 324\Deadlock Project`. See [shared artifact setup](SHARED_ARTIFACTS.md) and [migration evidence](REPOSITORY_MIGRATION.md). `shared-config.json` selects exact byte-identical frozen checkpoint/comeback exports under `D:\SCHOOL DOCs\Deadlock Shared`. Raw data, caches, model binaries and sessions stay local. New bulk-data experiments are separate from the active live-v2 model; [Codex execution status](CODEX_EXECUTION_STATUS.md) records actual progress.
 
-The [browser-data workflow](wiki/browser-bulk-workflow.md) covers receipt/import commands, the20GBledger and frozen-candidate evaluation safeguards. The first development part is imported; a larger multi-week candidate has not yet been trained.
+The [browser-data workflow](wiki/browser-bulk-workflow.md) covers receipt/import commands, the20GBledger and frozen-candidate evaluation safeguards. A separate8,000-game candidate is trained and frozen; its [development model card](experiments/browser-bulk/browser-bulk-v1-balanced8000/DEVELOPMENT_MODEL_CARD.md) reports promising forward-validation results on two dates. Fresh final evaluation awaits the [selected browser files](wiki/final-test-downloads-browser-bulk-v1.md). It has not replaced the local live-v2 model.
 
 ## Code and evidence notebook
 

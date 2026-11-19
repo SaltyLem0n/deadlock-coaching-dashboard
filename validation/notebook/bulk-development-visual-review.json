@@ -1,0 +1,10 @@
+{
+  "reviewed_at_utc": "2026-11-19T18:56:21.406425+00:00",
+  "notebook_sha256": "adc579173494636af01350b7ea01083580f013186156362f8ea42af4369d4d4b",
+  "html_sha256": "92efd3d9562242fdb6eef94b8f32082280a601c831eb84aa1665f1c65e41ac78",
+  "development_figure_sha256": "db03a7f53fe520a6198a0b954265a704a102eff61b4fd2e9ea9ed72dc05385ee",
+  "current_html_embeds_exact_inspected_figure": true,
+  "visual_scope": "development PNG inspected for readable labels/axes/uncertainty and no clipping; Section22lab-template layout was checked in IAB before the later interpretation paragraph was added",
+  "final_heldout_result_exists": false,
+  "notebook_final_result_visual_review": "pending actual final evaluation"
+}

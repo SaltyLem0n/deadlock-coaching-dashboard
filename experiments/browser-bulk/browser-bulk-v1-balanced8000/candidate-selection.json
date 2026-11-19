@@ -1,0 +1,272 @@
+{
+  "base": {
+    "selected_family": "hgb",
+    "candidates": [
+      {
+        "spec": {
+          "name": "lr_c_0.1",
+          "family": "lr",
+          "C": 0.1
+        },
+        "tune_brier_raw": 0.19085857164102563
+      },
+      {
+        "spec": {
+          "name": "lr_c_1.0",
+          "family": "lr",
+          "C": 1.0
+        },
+        "tune_brier_raw": 0.19075990671473317
+      },
+      {
+        "spec": {
+          "name": "lr_c_10.0",
+          "family": "lr",
+          "C": 10.0
+        },
+        "tune_brier_raw": 0.19076814979391432
+      },
+      {
+        "spec": {
+          "name": "hgb_leaves_15",
+          "family": "hgb",
+          "leaves": 15
+        },
+        "tune_brier_raw": 0.18905312987565576
+      },
+      {
+        "spec": {
+          "name": "hgb_leaves_31",
+          "family": "hgb",
+          "leaves": 31
+        },
+        "tune_brier_raw": 0.189787589221046
+      }
+    ]
+  },
+  "death": {
+    "selected_family": "hgb",
+    "candidates": [
+      {
+        "spec": {
+          "name": "lr_c_0.1",
+          "family": "lr",
+          "C": 0.1
+        },
+        "tune_brier_raw": 0.19063725314865154
+      },
+      {
+        "spec": {
+          "name": "lr_c_1.0",
+          "family": "lr",
+          "C": 1.0
+        },
+        "tune_brier_raw": 0.19062200020398015
+      },
+      {
+        "spec": {
+          "name": "lr_c_10.0",
+          "family": "lr",
+          "C": 10.0
+        },
+        "tune_brier_raw": 0.19071177485362117
+      },
+      {
+        "spec": {
+          "name": "hgb_leaves_15",
+          "family": "hgb",
+          "leaves": 15
+        },
+        "tune_brier_raw": 0.18880747767537498
+      },
+      {
+        "spec": {
+          "name": "hgb_leaves_31",
+          "family": "hgb",
+          "leaves": 31
+        },
+        "tune_brier_raw": 0.18980283847371893
+      }
+    ]
+  },
+  "objectives": {
+    "selected_family": "hgb",
+    "candidates": [
+      {
+        "spec": {
+          "name": "lr_c_0.1",
+          "family": "lr",
+          "C": 0.1
+        },
+        "tune_brier_raw": 0.1894771633865446
+      },
+      {
+        "spec": {
+          "name": "lr_c_1.0",
+          "family": "lr",
+          "C": 1.0
+        },
+        "tune_brier_raw": 0.189471352975061
+      },
+      {
+        "spec": {
+          "name": "lr_c_10.0",
+          "family": "lr",
+          "C": 10.0
+        },
+        "tune_brier_raw": 0.18953078384168698
+      },
+      {
+        "spec": {
+          "name": "hgb_leaves_15",
+          "family": "hgb",
+          "leaves": 15
+        },
+        "tune_brier_raw": 0.18736787414011594
+      },
+      {
+        "spec": {
+          "name": "hgb_leaves_31",
+          "family": "hgb",
+          "leaves": 31
+        },
+        "tune_brier_raw": 0.18841137871457375
+      }
+    ]
+  },
+  "additive": {
+    "selected_family": "hgb",
+    "candidates": [
+      {
+        "spec": {
+          "name": "lr_c_0.1",
+          "family": "lr",
+          "C": 0.1
+        },
+        "tune_brier_raw": 0.1887807137012194
+      },
+      {
+        "spec": {
+          "name": "lr_c_1.0",
+          "family": "lr",
+          "C": 1.0
+        },
+        "tune_brier_raw": 0.18880671144199515
+      },
+      {
+        "spec": {
+          "name": "lr_c_10.0",
+          "family": "lr",
+          "C": 10.0
+        },
+        "tune_brier_raw": 0.18888470502929916
+      },
+      {
+        "spec": {
+          "name": "hgb_leaves_15",
+          "family": "hgb",
+          "leaves": 15
+        },
+        "tune_brier_raw": 0.18703680107831572
+      },
+      {
+        "spec": {
+          "name": "hgb_leaves_31",
+          "family": "hgb",
+          "leaves": 31
+        },
+        "tune_brier_raw": 0.18773101418413593
+      }
+    ]
+  },
+  "products": {
+    "selected_family": "hgb",
+    "candidates": [
+      {
+        "spec": {
+          "name": "lr_c_0.1",
+          "family": "lr",
+          "C": 0.1
+        },
+        "tune_brier_raw": 0.1888043627856121
+      },
+      {
+        "spec": {
+          "name": "lr_c_1.0",
+          "family": "lr",
+          "C": 1.0
+        },
+        "tune_brier_raw": 0.188839058922446
+      },
+      {
+        "spec": {
+          "name": "lr_c_10.0",
+          "family": "lr",
+          "C": 10.0
+        },
+        "tune_brier_raw": 0.18894194955345006
+      },
+      {
+        "spec": {
+          "name": "hgb_leaves_15",
+          "family": "hgb",
+          "leaves": 15
+        },
+        "tune_brier_raw": 0.18719800917680043
+      },
+      {
+        "spec": {
+          "name": "hgb_leaves_31",
+          "family": "hgb",
+          "leaves": 31
+        },
+        "tune_brier_raw": 0.18783358884378154
+      }
+    ]
+  },
+  "transactions": {
+    "selected_family": "hgb",
+    "candidates": [
+      {
+        "spec": {
+          "name": "lr_c_0.1",
+          "family": "lr",
+          "C": 0.1
+        },
+        "tune_brier_raw": 0.18875720749290506
+      },
+      {
+        "spec": {
+          "name": "lr_c_1.0",
+          "family": "lr",
+          "C": 1.0
+        },
+        "tune_brier_raw": 0.18878046506838228
+      },
+      {
+        "spec": {
+          "name": "lr_c_10.0",
+          "family": "lr",
+          "C": 10.0
+        },
+        "tune_brier_raw": 0.18885693049053567
+      },
+      {
+        "spec": {
+          "name": "hgb_leaves_15",
+          "family": "hgb",
+          "leaves": 15
+        },
+        "tune_brier_raw": 0.18710746163488182
+      },
+      {
+        "spec": {
+          "name": "hgb_leaves_31",
+          "family": "hgb",
+          "leaves": 31
+        },
+        "tune_brier_raw": 0.1878353018204459
+      }
+    ]
+  }
+}

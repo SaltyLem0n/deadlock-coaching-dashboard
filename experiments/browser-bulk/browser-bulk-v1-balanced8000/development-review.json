@@ -1,0 +1,979 @@
+{
+  "reviewed_at_utc": "2026-11-19T18:50:36.363374+00:00",
+  "candidate": "browser-bulk-v1-balanced8000",
+  "scope": "saved forward development predictions and serialized fit/calibration contracts; no new predictions/refits/final outcomes",
+  "validation_games": 4000,
+  "validation_frames": 34548,
+  "validation_utc_start_dates": [
+    "2026-10-13",
+    "2026-10-19"
+  ],
+  "candidate_sha256": "d0333e049f0a77cbc3e6c1eacd3b3aefb722d773446afde82e6b8d5e02dd1508",
+  "predictions_sha256": "c018c7aafa29cc6e01acac57ab159db10055ffccb182daa39a76f775cc32c860",
+  "main_training_contract": {
+    "base": {
+      "selected_family": "hgb",
+      "selected_spec": {
+        "name": "hgb_leaves_15",
+        "family": "hgb",
+        "leaves": 15
+      },
+      "fit_rows": 31436,
+      "calibration_rows": 11524
+    },
+    "death": {
+      "selected_family": "hgb",
+      "selected_spec": {
+        "name": "hgb_leaves_15",
+        "family": "hgb",
+        "leaves": 15
+      },
+      "fit_rows": 31436,
+      "calibration_rows": 11524
+    },
+    "objectives": {
+      "selected_family": "hgb",
+      "selected_spec": {
+        "name": "hgb_leaves_15",
+        "family": "hgb",
+        "leaves": 15
+      },
+      "fit_rows": 31436,
+      "calibration_rows": 11524
+    },
+    "additive": {
+      "selected_family": "hgb",
+      "selected_spec": {
+        "name": "hgb_leaves_15",
+        "family": "hgb",
+        "leaves": 15
+      },
+      "fit_rows": 31436,
+      "calibration_rows": 11524
+    },
+    "products": {
+      "selected_family": "hgb",
+      "selected_spec": {
+        "name": "hgb_leaves_15",
+        "family": "hgb",
+        "leaves": 15
+      },
+      "fit_rows": 31436,
+      "calibration_rows": 11524
+    },
+    "transactions": {
+      "selected_family": "hgb",
+      "selected_spec": {
+        "name": "hgb_leaves_15",
+        "family": "hgb",
+        "leaves": 15
+      },
+      "fit_rows": 31436,
+      "calibration_rows": 11524
+    }
+  },
+  "bands": {
+    "all": {
+      "games": 4000,
+      "frames": 34548,
+      "metrics": {
+        "p_class_prior": {
+          "brier": 0.24985656050602598,
+          "log_loss": 0.692860269372456,
+          "auroc": 0.5051026993279439,
+          "accuracy": 0.5115
+        },
+        "p_soul_lead": {
+          "brier": 0.19058287934274892,
+          "log_loss": 0.5572168308307234,
+          "auroc": 0.7810080731731258,
+          "accuracy": 0.6997623102591852
+        },
+        "p_base_raw": {
+          "brier": 0.18924129261354586,
+          "log_loss": 0.5530753779853738,
+          "auroc": 0.7810589725509178,
+          "accuracy": 0.6983331408175159
+        },
+        "p_base_cal": {
+          "brier": 0.18966916476190498,
+          "log_loss": 0.5541472151860247,
+          "auroc": 0.7801286753244702,
+          "accuracy": 0.6973846386252635
+        },
+        "p_death_raw": {
+          "brier": 0.18984209997017712,
+          "log_loss": 0.5545196565906926,
+          "auroc": 0.7796385538432506,
+          "accuracy": 0.697385181138306
+        },
+        "p_death_cal": {
+          "brier": 0.19024032004486652,
+          "log_loss": 0.55548906792399,
+          "auroc": 0.7786500641182961,
+          "accuracy": 0.6965516015234765
+        },
+        "p_objectives_raw": {
+          "brier": 0.18690657707465425,
+          "log_loss": 0.546630678207807,
+          "auroc": 0.7864577612103031,
+          "accuracy": 0.7008749257686757
+        },
+        "p_objectives_cal": {
+          "brier": 0.187242886110145,
+          "log_loss": 0.5475750844169902,
+          "auroc": 0.7857350780922496,
+          "accuracy": 0.7011922986735487
+        },
+        "p_additive_raw": {
+          "brier": 0.18692269168814776,
+          "log_loss": 0.5461075879767291,
+          "auroc": 0.7863841340127811,
+          "accuracy": 0.7029420697358199
+        },
+        "p_additive_cal": {
+          "brier": 0.1872362214248141,
+          "log_loss": 0.5470429895702975,
+          "auroc": 0.7854629482764118,
+          "accuracy": 0.700330488955489
+        },
+        "p_products_raw": {
+          "brier": 0.18694255151156425,
+          "log_loss": 0.5462200152351276,
+          "auroc": 0.7863761511655596,
+          "accuracy": 0.7028979416416916
+        },
+        "p_products_cal": {
+          "brier": 0.18726007421680657,
+          "log_loss": 0.5471683103262621,
+          "auroc": 0.7854648259276316,
+          "accuracy": 0.7012248251748251
+        },
+        "p_transactions_raw": {
+          "brier": 0.18705826742480028,
+          "log_loss": 0.5464291223284017,
+          "auroc": 0.7860979112273117,
+          "accuracy": 0.7026158952158953
+        },
+        "p_transactions_cal": {
+          "brier": 0.187372371664396,
+          "log_loss": 0.5473740594161832,
+          "auroc": 0.7851991416155819,
+          "accuracy": 0.6999789474414474
+        }
+      },
+      "additive_minus_soul_lead": {
+        "games": 4000,
+        "days": 2,
+        "delta": -0.0033466579179348283,
+        "brier": 0.1872362214248141,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -0.004488010511035121,
+          -0.0018759298757672115
+        ],
+        "brier_ci95": [
+          0.1838716177540571,
+          0.1907458349145093
+        ],
+        "start_day_cluster_ci95": [
+          -0.003551286635311804,
+          -0.003142029200557853
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      },
+      "products_minus_additive": {
+        "games": 4000,
+        "days": 2,
+        "delta": 2.3852791992443952e-05,
+        "brier": 0.18726007421680657,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -6.976923140921648e-05,
+          0.00011532122589620425
+        ],
+        "brier_ci95": [
+          0.18384726616086478,
+          0.19072798002534613
+        ],
+        "start_day_cluster_ci95": [
+          -2.0124363417703627e-05,
+          6.782994740259152e-05
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      },
+      "transactions_minus_additive": {
+        "games": 4000,
+        "days": 2,
+        "delta": 0.0001361502395818497,
+        "brier": 0.187372371664396,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          6.891206545770486e-06,
+          0.0002676950546348278
+        ],
+        "brier_ci95": [
+          0.18402641428377173,
+          0.19083574785705784
+        ],
+        "start_day_cluster_ci95": [
+          -7.085774197036278e-05,
+          0.00034315822113406205
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      }
+    },
+    "0-20": {
+      "games": 4000,
+      "frames": 19943,
+      "metrics": {
+        "p_class_prior": {
+          "brier": 0.24985656050602603,
+          "log_loss": 0.6928602693724563,
+          "auroc": 0.5051026993279457,
+          "accuracy": 0.5115000000000001
+        },
+        "p_soul_lead": {
+          "brier": 0.22614553312078406,
+          "log_loss": 0.6425558337202346,
+          "auroc": 0.6802327240137854,
+          "accuracy": 0.6258083333333334
+        },
+        "p_base_raw": {
+          "brier": 0.22521261145595353,
+          "log_loss": 0.6404268042119259,
+          "auroc": 0.6780876787987558,
+          "accuracy": 0.6229625000000001
+        },
+        "p_base_cal": {
+          "brier": 0.22579180988405467,
+          "log_loss": 0.6417619587138188,
+          "auroc": 0.6765934370254132,
+          "accuracy": 0.6217875
+        },
+        "p_death_raw": {
+          "brier": 0.2259194494115129,
+          "log_loss": 0.6421220528957923,
+          "auroc": 0.6760942790819721,
+          "accuracy": 0.6224750000000001
+        },
+        "p_death_cal": {
+          "brier": 0.22642294509050076,
+          "log_loss": 0.643241693944921,
+          "auroc": 0.6744342958814146,
+          "accuracy": 0.6207625000000002
+        },
+        "p_objectives_raw": {
+          "brier": 0.22473879969914798,
+          "log_loss": 0.6393313842981465,
+          "auroc": 0.6790577098618549,
+          "accuracy": 0.6240041666666667
+        },
+        "p_objectives_cal": {
+          "brier": 0.22518274615375747,
+          "log_loss": 0.640423784251638,
+          "auroc": 0.677946091607465,
+          "accuracy": 0.6240541666666667
+        },
+        "p_additive_raw": {
+          "brier": 0.22551720935459665,
+          "log_loss": 0.6409815659112281,
+          "auroc": 0.6757088659623207,
+          "accuracy": 0.6240791666666667
+        },
+        "p_additive_cal": {
+          "brier": 0.22600326434277923,
+          "log_loss": 0.6421758232765841,
+          "auroc": 0.6740761992955429,
+          "accuracy": 0.6202708333333334
+        },
+        "p_products_raw": {
+          "brier": 0.22548600534950441,
+          "log_loss": 0.64094242736435,
+          "auroc": 0.6758716051763649,
+          "accuracy": 0.6241541666666668
+        },
+        "p_products_cal": {
+          "brier": 0.22597626563904696,
+          "log_loss": 0.6421588725835754,
+          "auroc": 0.6742577080219925,
+          "accuracy": 0.6210083333333334
+        },
+        "p_transactions_raw": {
+          "brier": 0.2256689755025045,
+          "log_loss": 0.6413223631094146,
+          "auroc": 0.6752713980834795,
+          "accuracy": 0.6230291666666669
+        },
+        "p_transactions_cal": {
+          "brier": 0.22615932363557714,
+          "log_loss": 0.642530514142438,
+          "auroc": 0.673655295526338,
+          "accuracy": 0.6194833333333334
+        }
+      },
+      "additive_minus_soul_lead": {
+        "games": 4000,
+        "days": 2,
+        "delta": -0.00014226877800480603,
+        "brier": 0.22600326434277918,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -0.0015358771882637541,
+          0.0014116719255514237
+        ],
+        "brier_ci95": [
+          0.22249843290468704,
+          0.229762285259673
+        ],
+        "start_day_cluster_ci95": [
+          -0.000594676527422469,
+          0.00031013897141285706
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      },
+      "products_minus_additive": {
+        "games": 4000,
+        "days": 2,
+        "delta": -2.6998703732285378e-05,
+        "brier": 0.22597626563904688,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -0.00012260788430159568,
+          6.870185531227522e-05
+        ],
+        "brier_ci95": [
+          0.22245709791113416,
+          0.2296945669271764
+        ],
+        "start_day_cluster_ci95": [
+          -6.471312280326693e-05,
+          1.0715715338696159e-05
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      },
+      "transactions_minus_additive": {
+        "games": 4000,
+        "days": 2,
+        "delta": 0.00015605929279792908,
+        "brier": 0.2261593236355771,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -2.4102572217657146e-05,
+          0.0003355917027088173
+        ],
+        "brier_ci95": [
+          0.22255997957981716,
+          0.22986810324903026
+        ],
+        "start_day_cluster_ci95": [
+          -1.3721041677277162e-05,
+          0.0003258396272731353
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      }
+    },
+    "20-30": {
+      "games": 3919,
+      "frames": 7693,
+      "metrics": {
+        "p_class_prior": {
+          "brier": 0.24986302297992474,
+          "log_loss": 0.6928731961676874,
+          "auroc": 0.5053491005662696,
+          "accuracy": 0.511099770349579
+        },
+        "p_soul_lead": {
+          "brier": 0.1651719899450832,
+          "log_loss": 0.4936116743376501,
+          "auroc": 0.8362654674043214,
+          "accuracy": 0.7451518244450115
+        },
+        "p_base_raw": {
+          "brier": 0.16723915112473958,
+          "log_loss": 0.5006983946079746,
+          "auroc": 0.8329851582229996,
+          "accuracy": 0.744322531257974
+        },
+        "p_base_cal": {
+          "brier": 0.16767310267702953,
+          "log_loss": 0.5019958385323099,
+          "auroc": 0.8323476098482756,
+          "accuracy": 0.7433018627200817
+        },
+        "p_death_raw": {
+          "brier": 0.16770819380318341,
+          "log_loss": 0.5021133798553931,
+          "auroc": 0.8320631005475085,
+          "accuracy": 0.7430466955856085
+        },
+        "p_death_cal": {
+          "brier": 0.16801294954428062,
+          "log_loss": 0.502926786875508,
+          "auroc": 0.8314106997124355,
+          "accuracy": 0.7424087777494258
+        },
+        "p_objectives_raw": {
+          "brier": 0.16550444769208808,
+          "log_loss": 0.49587607934606,
+          "auroc": 0.8362172620505568,
+          "accuracy": 0.7438121969890278
+        },
+        "p_objectives_cal": {
+          "brier": 0.16590680585023318,
+          "log_loss": 0.49712722699584294,
+          "auroc": 0.8357576826305427,
+          "accuracy": 0.745981117632049
+        },
+        "p_additive_raw": {
+          "brier": 0.1645531572076386,
+          "log_loss": 0.49246369247072963,
+          "auroc": 0.8378702822592833,
+          "accuracy": 0.7481500382750702
+        },
+        "p_additive_cal": {
+          "brier": 0.16512461913161827,
+          "log_loss": 0.49423299695988576,
+          "auroc": 0.8374331769569028,
+          "accuracy": 0.747384536871651
+        },
+        "p_products_raw": {
+          "brier": 0.16455963818974756,
+          "log_loss": 0.49260592486553234,
+          "auroc": 0.837910279674434,
+          "accuracy": 0.7482776218423067
+        },
+        "p_products_cal": {
+          "brier": 0.16515608670947268,
+          "log_loss": 0.49449453725689985,
+          "auroc": 0.837459038477774,
+          "accuracy": 0.749298290380199
+        },
+        "p_transactions_raw": {
+          "brier": 0.1647212348475925,
+          "log_loss": 0.4927562994057635,
+          "auroc": 0.8376249560940427,
+          "accuracy": 0.7485327889767798
+        },
+        "p_transactions_cal": {
+          "brier": 0.16527390704593545,
+          "log_loss": 0.4944702264552644,
+          "auroc": 0.8372491497617873,
+          "accuracy": 0.7472569533044144
+        }
+      },
+      "additive_minus_soul_lead": {
+        "games": 3919,
+        "days": 2,
+        "delta": -4.737081346488824e-05,
+        "brier": 0.16512461913161827,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -0.001621417960644539,
+          0.0016501655647441292
+        ],
+        "brier_ci95": [
+          0.15981147851438746,
+          0.1713536813016486
+        ],
+        "start_day_cluster_ci95": [
+          -0.00043735011996113936,
+          0.00033963457864527016
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      },
+      "products_minus_additive": {
+        "games": 3919,
+        "days": 2,
+        "delta": 3.146757785438995e-05,
+        "brier": 0.16515608670947268,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -0.0001547778094273109,
+          0.00021283159575453053
+        ],
+        "brier_ci95": [
+          0.15976906943770214,
+          0.17142542243736283
+        ],
+        "start_day_cluster_ci95": [
+          -5.304516137713002e-05,
+          0.0001166297489959882
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      },
+      "transactions_minus_additive": {
+        "games": 3919,
+        "days": 2,
+        "delta": 0.0001492879143171321,
+        "brier": 0.16527390704593545,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -0.0001151971444412088,
+          0.00039188347226677754
+        ],
+        "brier_ci95": [
+          0.16000946298994548,
+          0.17165413848986555
+        ],
+        "start_day_cluster_ci95": [
+          -9.291246708615114e-05,
+          0.00038964131772293225
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      }
+    },
+    "30-40": {
+      "games": 3222,
+      "frames": 5303,
+      "metrics": {
+        "p_class_prior": {
+          "brier": 0.24986827225614222,
+          "log_loss": 0.6928836873688302,
+          "auroc": 0.5110656674456459,
+          "accuracy": 0.5093109869646183
+        },
+        "p_soul_lead": {
+          "brier": 0.1128478102375392,
+          "log_loss": 0.35677680953003166,
+          "auroc": 0.9215550406044355,
+          "accuracy": 0.8373680943513345
+        },
+        "p_base_raw": {
+          "brier": 0.11429892904460322,
+          "log_loss": 0.36248019404269605,
+          "auroc": 0.9186846988210471,
+          "accuracy": 0.8387647423960273
+        },
+        "p_base_cal": {
+          "brier": 0.1143966876075485,
+          "log_loss": 0.36296063489352604,
+          "auroc": 0.9184788243696763,
+          "accuracy": 0.8384543761638734
+        },
+        "p_death_raw": {
+          "brier": 0.11506537610415175,
+          "log_loss": 0.3642130445836475,
+          "auroc": 0.9178497822828292,
+          "accuracy": 0.8359714463066419
+        },
+        "p_death_cal": {
+          "brier": 0.11512904760476363,
+          "log_loss": 0.36466983501103434,
+          "auroc": 0.9176893418608623,
+          "accuracy": 0.8373680943513345
+        },
+        "p_objectives_raw": {
+          "brier": 0.10794739154680237,
+          "log_loss": 0.34197796558145643,
+          "auroc": 0.9282978745546694,
+          "accuracy": 0.8445065176908753
+        },
+        "p_objectives_cal": {
+          "brier": 0.1081710789889115,
+          "log_loss": 0.34282364053740993,
+          "auroc": 0.927964081388487,
+          "accuracy": 0.8445065176908753
+        },
+        "p_additive_raw": {
+          "brier": 0.10617105746114187,
+          "log_loss": 0.33647030500458286,
+          "auroc": 0.9304653138407375,
+          "accuracy": 0.8488516449410304
+        },
+        "p_additive_cal": {
+          "brier": 0.10632260405298756,
+          "log_loss": 0.3371326366418329,
+          "auroc": 0.9302642092397494,
+          "accuracy": 0.8488516449410304
+        },
+        "p_products_raw": {
+          "brier": 0.1064216202417275,
+          "log_loss": 0.3371368400190593,
+          "auroc": 0.9301960822857972,
+          "accuracy": 0.8463687150837989
+        },
+        "p_products_cal": {
+          "brier": 0.10657300896699473,
+          "log_loss": 0.33769493769072206,
+          "auroc": 0.9299998920761126,
+          "accuracy": 0.8471446306641838
+        },
+        "p_transactions_raw": {
+          "brier": 0.1062024723627476,
+          "log_loss": 0.33658570080066036,
+          "auroc": 0.9303999813445851,
+          "accuracy": 0.8497827436374923
+        },
+        "p_transactions_cal": {
+          "brier": 0.10635539898836341,
+          "log_loss": 0.3372686381653667,
+          "auroc": 0.930196564088866,
+          "accuracy": 0.8499379267535692
+        }
+      },
+      "additive_minus_soul_lead": {
+        "games": 3222,
+        "days": 2,
+        "delta": -0.006525206184551625,
+        "brier": 0.10632260405298757,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -0.008932195283210709,
+          -0.004066903970645507
+        ],
+        "brier_ci95": [
+          0.10043486285097677,
+          0.1126975775398822
+        ],
+        "start_day_cluster_ci95": [
+          -0.006670580474797575,
+          -0.006387390654258006
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      },
+      "products_minus_additive": {
+        "games": 3222,
+        "days": 2,
+        "delta": 0.00025040491400716636,
+        "brier": 0.10657300896699473,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -7.105406257159686e-05,
+          0.0006037892140773135
+        ],
+        "brier_ci95": [
+          0.10065728630661444,
+          0.11300031683245108
+        ],
+        "start_day_cluster_ci95": [
+          2.0603957056548604e-05,
+          0.00046825733268828407
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      },
+      "transactions_minus_additive": {
+        "games": 3222,
+        "days": 2,
+        "delta": 3.2794935375841064e-05,
+        "brier": 0.10635539898836341,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -0.00023828321402420024,
+          0.0003105090933259381
+        ],
+        "brier_ci95": [
+          0.10049548042683076,
+          0.11274968665298844
+        ],
+        "start_day_cluster_ci95": [
+          -0.00010796715859187525,
+          0.0001662380812896132
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      }
+    },
+    "40+": {
+      "games": 997,
+      "frames": 1609,
+      "metrics": {
+        "p_class_prior": {
+          "brier": 0.24959217954641277,
+          "log_loss": 0.6923314875089136,
+          "auroc": 0.4888925260460867,
+          "accuracy": 0.5325977933801405
+        },
+        "p_soul_lead": {
+          "brier": 0.1491551174135315,
+          "log_loss": 0.47859616914241576,
+          "auroc": 0.8709518061917376,
+          "accuracy": 0.7887233127955294
+        },
+        "p_base_raw": {
+          "brier": 0.14768736967114088,
+          "log_loss": 0.4530283966139407,
+          "auroc": 0.8661702514795924,
+          "accuracy": 0.7827315279170846
+        },
+        "p_base_cal": {
+          "brier": 0.14780845540066764,
+          "log_loss": 0.4531418305548805,
+          "auroc": 0.8660702028751123,
+          "accuracy": 0.7825309261116683
+        },
+        "p_death_raw": {
+          "brier": 0.14705924726207095,
+          "log_loss": 0.4515667932242632,
+          "auroc": 0.8673208271896173,
+          "accuracy": 0.7882218082819887
+        },
+        "p_death_cal": {
+          "brier": 0.14698219046244865,
+          "log_loss": 0.45106487974829396,
+          "auroc": 0.8677503268630429,
+          "accuracy": 0.7882218082819888
+        },
+        "p_objectives_raw": {
+          "brier": 0.12464821010050067,
+          "log_loss": 0.39330343498202497,
+          "auroc": 0.903984488711278,
+          "accuracy": 0.8207121364092277
+        },
+        "p_objectives_cal": {
+          "brier": 0.1249260898402253,
+          "log_loss": 0.39471740302587044,
+          "auroc": 0.9033113099295421,
+          "accuracy": 0.8197425610163824
+        },
+        "p_additive_raw": {
+          "brier": 0.11940780517537244,
+          "log_loss": 0.3784630510070089,
+          "auroc": 0.911165949113926,
+          "accuracy": 0.8347876964226011
+        },
+        "p_additive_cal": {
+          "brier": 0.11945416166755365,
+          "log_loss": 0.3800156010650488,
+          "auroc": 0.9107919571421005,
+          "accuracy": 0.8345369441658308
+        },
+        "p_products_raw": {
+          "brier": 0.11968470546744216,
+          "log_loss": 0.37961160474269867,
+          "auroc": 0.9104751469584709,
+          "accuracy": 0.8385322634570378
+        },
+        "p_products_cal": {
+          "brier": 0.1197797323883513,
+          "log_loss": 0.38128949577583227,
+          "auroc": 0.9100365850224307,
+          "accuracy": 0.8400702106318957
+        },
+        "p_transactions_raw": {
+          "brier": 0.11903400214785355,
+          "log_loss": 0.37754233135704607,
+          "auroc": 0.9117126160859342,
+          "accuracy": 0.8356904045469742
+        },
+        "p_transactions_cal": {
+          "brier": 0.11911231464467403,
+          "log_loss": 0.3793038450327477,
+          "auroc": 0.9110349840317897,
+          "accuracy": 0.833884988298228
+        }
+      },
+      "additive_minus_soul_lead": {
+        "games": 997,
+        "days": 2,
+        "delta": -0.029700955745977833,
+        "brier": 0.11945416166755365,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -0.038803516406515914,
+          -0.02102418310225494
+        ],
+        "brier_ci95": [
+          0.10810802432198298,
+          0.13070261582259285
+        ],
+        "start_day_cluster_ci95": [
+          -0.03267321441588952,
+          -0.02592300509037254
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      },
+      "products_minus_additive": {
+        "games": 997,
+        "days": 2,
+        "delta": 0.0003255707207976513,
+        "brier": 0.1197797323883513,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -0.0006078472679945226,
+          0.0012022847262543048
+        ],
+        "brier_ci95": [
+          0.10830897977556847,
+          0.1314768640639059
+        ],
+        "start_day_cluster_ci95": [
+          -0.0004716872360627636,
+          0.0013389418823651035
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      },
+      "transactions_minus_additive": {
+        "games": 997,
+        "days": 2,
+        "delta": -0.0003418470228796048,
+        "brier": 0.11911231464467403,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -0.0011103695481308067,
+          0.00039762418338024536
+        ],
+        "brier_ci95": [
+          0.10784146667607407,
+          0.13043488302079698
+        ],
+        "start_day_cluster_ci95": [
+          -0.0006117124442609844,
+          1.1709842520804844e-06
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      }
+    },
+    "30+": {
+      "games": 3222,
+      "frames": 6912,
+      "metrics": {
+        "p_class_prior": {
+          "brier": 0.24986827225614222,
+          "log_loss": 0.6928836873688302,
+          "auroc": 0.5110656674456455,
+          "accuracy": 0.5093109869646183
+        },
+        "p_soul_lead": {
+          "brier": 0.10181165997890002,
+          "log_loss": 0.329320248095062,
+          "auroc": 0.9336476898295385,
+          "accuracy": 0.8567626585084687
+        },
+        "p_base_raw": {
+          "brier": 0.10332484289843148,
+          "log_loss": 0.3328139616763533,
+          "auroc": 0.9329772360740687,
+          "accuracy": 0.8570291793522706
+        },
+        "p_base_cal": {
+          "brier": 0.1033751896728357,
+          "log_loss": 0.3328781598846145,
+          "auroc": 0.9327670281926669,
+          "accuracy": 0.856607229069985
+        },
+        "p_death_raw": {
+          "brier": 0.10380265785532944,
+          "log_loss": 0.33364721801801944,
+          "auroc": 0.9324804552229561,
+          "accuracy": 0.8552078714788212
+        },
+        "p_death_cal": {
+          "brier": 0.1039069516564777,
+          "log_loss": 0.3341856680956701,
+          "auroc": 0.9323332191862126,
+          "accuracy": 0.856288980520824
+        },
+        "p_objectives_raw": {
+          "brier": 0.0940422094728355,
+          "log_loss": 0.30494177836906816,
+          "auroc": 0.9441935338499743,
+          "accuracy": 0.8668755480673543
+        },
+        "p_objectives_cal": {
+          "brier": 0.09416109039880378,
+          "log_loss": 0.30523770827832025,
+          "auroc": 0.943812804071217,
+          "accuracy": 0.8668116274028751
+        },
+        "p_additive_raw": {
+          "brier": 0.09195820488518865,
+          "log_loss": 0.2986542268581061,
+          "auroc": 0.9463902528376894,
+          "accuracy": 0.8732990206221117
+        },
+        "p_additive_cal": {
+          "brier": 0.09187518323314531,
+          "log_loss": 0.29827967714464576,
+          "auroc": 0.9461105711129336,
+          "accuracy": 0.8734128215739015
+        },
+        "p_products_raw": {
+          "brier": 0.09215336855337188,
+          "log_loss": 0.29935628027970257,
+          "auroc": 0.9461759195155065,
+          "accuracy": 0.8718487974540116
+        },
+        "p_products_cal": {
+          "brier": 0.0920587627216171,
+          "log_loss": 0.2988432519534604,
+          "auroc": 0.9458931784512433,
+          "accuracy": 0.8726638782970253
+        },
+        "p_transactions_raw": {
+          "brier": 0.09190930905968207,
+          "log_loss": 0.2986219131250179,
+          "auroc": 0.946414769941492,
+          "accuracy": 0.8741636122688264
+        },
+        "p_transactions_cal": {
+          "brier": 0.0918349672812127,
+          "log_loss": 0.29830644186921196,
+          "auroc": 0.9461112297497466,
+          "accuracy": 0.8741407042850246
+        }
+      },
+      "additive_minus_soul_lead": {
+        "games": 3222,
+        "days": 2,
+        "delta": -0.009936476745754711,
+        "brier": 0.09187518323314531,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -0.012460997438531265,
+          -0.007433243905091031
+        ],
+        "brier_ci95": [
+          0.0869072525943651,
+          0.09742751684322733
+        ],
+        "start_day_cluster_ci95": [
+          -0.010095234807541638,
+          -0.009769011290272838
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      },
+      "products_minus_additive": {
+        "games": 3222,
+        "days": 2,
+        "delta": 0.00018357948847179644,
+        "brier": 0.09205876272161709,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -0.00010475820314717527,
+          0.0004679153393643478
+        ],
+        "brier_ci95": [
+          0.08704110845129893,
+          0.09766192423567138
+        ],
+        "start_day_cluster_ci95": [
+          0.00015498530205731092,
+          0.00021068691549592781
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      },
+      "transactions_minus_additive": {
+        "games": 3222,
+        "days": 2,
+        "delta": -4.021595193259292e-05,
+        "brier": 0.09183496728121272,
+        "sparse_lt30_games": false,
+        "match_ci95": [
+          -0.00026893339501580344,
+          0.00019086553740335787
+        ],
+        "brier_ci95": [
+          0.08677729539240124,
+          0.09738464015748861
+        ],
+        "start_day_cluster_ci95": [
+          -0.00010752597072066077,
+          2.3594271440859483e-05
+        ],
+        "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+      }
+    }
+  },
+  "qualification": "Development diagnostics only. Primary calibrated policy and all frozen settings remain unchanged. Few validation dates limit cluster/generalization evidence; fresh final testing is outstanding.",
+  "reviewer": "Codex using different Brier arithmetic; not an independent human review"
+}

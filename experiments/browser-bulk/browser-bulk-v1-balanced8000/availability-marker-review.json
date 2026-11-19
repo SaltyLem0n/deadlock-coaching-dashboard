@@ -1,0 +1,298 @@
+{
+  "reviewed_at_utc": "2026-11-19T18:48:54.674682+00:00",
+  "candidate": "browser-bulk-v1-balanced8000",
+  "protocol_sha256": "f00640327b95aa8b30611db4fd818e884d98b9eebc74de29b0437c00474e9da5",
+  "marker": "maximum created_at across latest player records",
+  "verified_public_api_availability_timestamps": false,
+  "verified_publication_delay_bound_seconds": null,
+  "interpretation": "strict purging against the provider-record marker is verified; public visibility latency was not observed. Margin counts are sensitivity diagnostics, not measured publication delays or a new refit.",
+  "marker_minus_start_plus_duration_quantile_seconds": {
+    "min": 138.0,
+    "q25": 526.0,
+    "median": 5786.5,
+    "q75": 216341.0,
+    "q95": 2074999.75,
+    "max": 4233140.0
+  },
+  "partitions": {
+    "main_fit": {
+      "games": 3626,
+      "minimum_margin_seconds": 35.0,
+      "median_margin_seconds": 584808.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 7,
+        "300": 24,
+        "900": 72,
+        "3600": 190,
+        "86400": 217
+      }
+    },
+    "main_tune": {
+      "games": 981,
+      "minimum_margin_seconds": 6075.0,
+      "median_margin_seconds": 461237.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 0,
+        "300": 0,
+        "900": 0,
+        "3600": 0,
+        "86400": 20
+      }
+    },
+    "main_calibrate": {
+      "games": 1319,
+      "minimum_margin_seconds": 5393.0,
+      "median_margin_seconds": 419032.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 0,
+        "300": 0,
+        "900": 0,
+        "3600": 0,
+        "86400": 24
+      }
+    },
+    "outer0_train": {
+      "games": 3435,
+      "minimum_margin_seconds": 3359.0,
+      "median_margin_seconds": 974331.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 0,
+        "300": 0,
+        "900": 0,
+        "3600": 1,
+        "86400": 27
+      }
+    },
+    "inner0_fit": {
+      "games": 1784,
+      "minimum_margin_seconds": 13403.0,
+      "median_margin_seconds": 805804.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 0,
+        "300": 0,
+        "900": 0,
+        "3600": 0,
+        "86400": 10
+      }
+    },
+    "inner0_tune": {
+      "games": 188,
+      "minimum_margin_seconds": 9.0,
+      "median_margin_seconds": 995.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 9,
+        "300": 35,
+        "900": 82,
+        "3600": 188,
+        "86400": 188
+      }
+    },
+    "inner0_calibrate": {
+      "games": 687,
+      "minimum_margin_seconds": 3359.0,
+      "median_margin_seconds": 569973.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 0,
+        "300": 0,
+        "900": 0,
+        "3600": 1,
+        "86400": 9
+      }
+    },
+    "outer1_train": {
+      "games": 3626,
+      "minimum_margin_seconds": 35.0,
+      "median_margin_seconds": 584808.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 7,
+        "300": 24,
+        "900": 72,
+        "3600": 190,
+        "86400": 217
+      }
+    },
+    "inner1_fit": {
+      "games": 1784,
+      "minimum_margin_seconds": 13877.0,
+      "median_margin_seconds": 806278.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 0,
+        "300": 0,
+        "900": 0,
+        "3600": 0,
+        "86400": 10
+      }
+    },
+    "inner1_tune": {
+      "games": 181,
+      "minimum_margin_seconds": 53.0,
+      "median_margin_seconds": 883.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 3,
+        "300": 49,
+        "900": 92,
+        "3600": 181,
+        "86400": 181
+      }
+    },
+    "inner1_calibrate": {
+      "games": 726,
+      "minimum_margin_seconds": 35.0,
+      "median_margin_seconds": 518515.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 7,
+        "300": 24,
+        "900": 72,
+        "3600": 190,
+        "86400": 200
+      }
+    },
+    "outer2_train": {
+      "games": 3986,
+      "minimum_margin_seconds": 25.0,
+      "median_margin_seconds": 587739.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 4,
+        "300": 26,
+        "900": 75,
+        "3600": 293,
+        "86400": 576
+      }
+    },
+    "inner2_fit": {
+      "games": 1801,
+      "minimum_margin_seconds": 110.0,
+      "median_margin_seconds": 807153.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 0,
+        "300": 7,
+        "900": 16,
+        "3600": 17,
+        "86400": 27
+      }
+    },
+    "inner2_tune": {
+      "games": 176,
+      "minimum_margin_seconds": 37.0,
+      "median_margin_seconds": 1307.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 10,
+        "300": 24,
+        "900": 65,
+        "3600": 175,
+        "86400": 176
+      }
+    },
+    "inner2_calibrate": {
+      "games": 798,
+      "minimum_margin_seconds": 25.0,
+      "median_margin_seconds": 4946.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 4,
+        "300": 26,
+        "900": 74,
+        "3600": 292,
+        "86400": 556
+      }
+    },
+    "outer3_train": {
+      "games": 5212,
+      "minimum_margin_seconds": 2052.0,
+      "median_margin_seconds": 1046061.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 0,
+        "300": 0,
+        "900": 0,
+        "3600": 1,
+        "86400": 56
+      }
+    },
+    "inner3_fit": {
+      "games": 2205,
+      "minimum_margin_seconds": 22.0,
+      "median_margin_seconds": 806972.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 4,
+        "300": 15,
+        "900": 50,
+        "3600": 344,
+        "86400": 430
+      }
+    },
+    "inner3_tune": {
+      "games": 563,
+      "minimum_margin_seconds": 18.0,
+      "median_margin_seconds": 515703.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 13,
+        "300": 30,
+        "900": 64,
+        "3600": 156,
+        "86400": 164
+      }
+    },
+    "inner3_calibrate": {
+      "games": 1043,
+      "minimum_margin_seconds": 6075.0,
+      "median_margin_seconds": 461357.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 0,
+        "300": 0,
+        "900": 0,
+        "3600": 0,
+        "86400": 23
+      }
+    },
+    "outer4_train": {
+      "games": 5392,
+      "minimum_margin_seconds": 20.0,
+      "median_margin_seconds": 1045646.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 7,
+        "300": 42,
+        "900": 119,
+        "3600": 180,
+        "86400": 235
+      }
+    },
+    "inner4_fit": {
+      "games": 2252,
+      "minimum_margin_seconds": 22.0,
+      "median_margin_seconds": 806982.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 10,
+        "300": 27,
+        "900": 62,
+        "3600": 309,
+        "86400": 477
+      }
+    },
+    "inner4_tune": {
+      "games": 537,
+      "minimum_margin_seconds": 46.0,
+      "median_margin_seconds": 338232.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 1,
+        "300": 24,
+        "900": 71,
+        "3600": 224,
+        "86400": 242
+      }
+    },
+    "inner4_calibrate": {
+      "games": 1079,
+      "minimum_margin_seconds": 20.0,
+      "median_margin_seconds": 461411.0,
+      "games_with_marker_margin_at_most_seconds": {
+        "60": 7,
+        "300": 42,
+        "900": 119,
+        "3600": 180,
+        "86400": 198
+      }
+    }
+  },
+  "refits": 0,
+  "new_final_data_read": false,
+  "primary_source": "https://github.com/deadlock-api/deadlock-api/blob/98d457689b238a477956f20979924074024a2c74/db/clickhouse/default/match_player.sql"
+}

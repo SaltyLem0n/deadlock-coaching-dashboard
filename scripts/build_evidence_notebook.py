@@ -896,9 +896,9 @@ print('No new model was trained or activated for these preservation checks.')
 md('''
 ### 21.1 Actual browser parts and supported timing
 
-The first small part contains 2024 Unranked/CoopBot games, so it contributes zero games to the Ranked target. The newer pilot has only three complete Ranked/Normal games. The first larger development file contains 3,053 complete Ranked/Normal games; its initial feasibility dataset samples1,000. The active four-file development dataset uses a balanced2,000games per UTC start date,8,000total across four dates spanning nearly22days. These are independent games, not manufactured high-frequency rows.
+The first small part contains 2024 Unranked/CoopBot games, so it contributes zero games to the Ranked target. The newer pilot has only three complete Ranked/Normal games. The first larger development file contains 3,053 complete Ranked/Normal games; its initial feasibility dataset samples 1,000. The active four-file development dataset uses 2,000 games per UTC start date: 8,000 total across four dates spanning nearly 22 days.
 
-Actual cadence varies by source: the checked part116 games contain **180- and 300-second intervals**. Nineteen of twenty checked games have a20-minute observation, but none has the17-minute observation needed for an exact three-minute lookback. Timing availability must be checked rather than assumed. The importer does not invent five-second telemetry, remaining respawn or owned slots. Its revised death group uses **cumulative death-count changes between actual shared snapshots**, retaining the interval; incomplete death-event histories and completed death durations are excluded from predictors. Its item group contains transaction counts. Final-test downloads wait until selection/calibration and candidate hashes are frozen.
+Actual cadence varies by source: the checked part 116 games contain **180- and 300-second intervals**. Nineteen of twenty checked games have a 20-minute observation, but none has the 17-minute observation needed for an exact three-minute lookback. Timing availability must be checked rather than assumed. The revised death group uses **cumulative death-count changes between actual shared snapshots**, retaining the interval. Incomplete death-event histories and completed death durations are excluded from predictors; remaining respawn and owned slots remain unverified. The item group contains transaction counts. Final-test downloads wait until selection/calibration and candidate hashes are frozen.
 ''')
 code('''
 bulk_part_manifest_path = shared_root() / 'datasets/bulk-development-part116-v3/manifest.json'
@@ -931,16 +931,16 @@ print('This section records acquisition and source checks; new model results bel
 bulk_input_review = read_json('validation/bulk-balanced8000-independent-input-review.json')
 assert bulk_input_review['maximum_absolute_difference'] == 0
 print('Separate raw-source feature recount:', bulk_input_review['checked_feature_values'], 'values on',
-      bulk_input_review['checked_games'], 'development games; maximum difference0.0.')
+      bulk_input_review['checked_games'], 'development games; maximum difference 0.0.')
 print('Observed snapshot intervals:', bulk_input_review['actual_shared_snapshot_interval_counts'])
 print('Death-event minus cumulative-snapshot counts:', bulk_input_review['death_event_count_minus_snapshot_deaths'])
 print('This undercount is why death_details is excluded; no remaining-timer claim is made.')
 bulk_timing_review = read_json('validation/bulk-balanced8000-timing-coverage.json')
 display(pd.DataFrame(bulk_timing_review['per_cutoff']).T[
     ['observed_games_within_lag','actual_180second_lookback_games','eligible_untied_games']])
-print('Matched9/12/15/20games with the same actual180-second lookback:',
+print('Matched 9/12/15/20-minute games with an actual 180-second lookback:',
       bulk_timing_review['four_cutoff_matched_games'])
-print('20-minute observations exist, but these files cannot supply their missing17-minute lookback.')
+print('20-minute observations exist, but these files cannot supply their missing 17-minute lookback.')
 current_runtime_review = read_json('validation/migration-current-live-observation.json')
 display(pd.DataFrame([current_runtime_review['before'],current_runtime_review['after']])[
     ['read_at_utc','mode','match_id','observed_seconds','players','available_prediction','prob_team_a']])
@@ -959,6 +959,35 @@ display(budget_rows.round(4))
 print('Each limit:', bulk_budget['limit_bytes']/1e9, 'GB; alert at 80%; stop before exceeding.')
 print('Transfer allowance includes pending/failed attempts. It is not packet-exact network usage.')
 print('Actual browser parts and derived data stay local; no public app hosting is enabled.')
+''')
+
+md('''
+## 22. Frozen 8,000-game browser candidate — development evidence
+
+The separate candidate is now **trained, calibrated and frozen**. Its development cohort contains 8,000 games on four dates spanning 21.96 days. After outcome-availability purging, 3,626 games fit the main pipelines, 981 tune their settings and 1,319 fit separate calibration. Five nested forward folds produced 4,000 validation-game predictions on **only two dates**. These are development diagnostics; later final outcomes remain a separate evaluation.
+
+The calibrated additive pipeline has development Brier 0.1872 versus 0.1906 for the same-cohort soul-lead baseline. Brier measures probability error. Objective-containing pipelines account for most of the difference; death-count changes alone, explicit products and transaction counts do not establish an additional overall benefit. Whole-game intervals condition on saved fold models. The two-date sensitivity does not establish broad day/patch generalization. The primary calibrated policy and all settings remain frozen.
+
+The purge marker is the latest provider-record timestamp; its exact historical public API visibility is unverified. The raw item-event array can include ability records, so the frozen `transactions` arm is unclassified item/ability event activity. It does not establish shop-only purchases or owned slots, and the main additive pipeline excludes it. The [interpretation addendum](experiments/browser-bulk/browser-bulk-v1-balanced8000/INTERPRETATION_ADDENDUM.md) records the source evidence and availability-margin sensitivity without changing the frozen model.
+
+[Development model card](experiments/browser-bulk/browser-bulk-v1-balanced8000/DEVELOPMENT_MODEL_CARD.md) · [Separate numerical code](analysis/review_bulk_development.py) · [Final-test browser links](wiki/final-test-downloads-browser-bulk-v1.md).
+''')
+code('''
+bulk_candidate_name = 'browser-bulk-v1-balanced8000'
+bulk_candidate_root = ROOT / 'experiments/browser-bulk' / bulk_candidate_name
+bulk_freeze = json.loads((shared_root() / 'models' / bulk_candidate_name / 'candidate-freeze.json').read_text())
+bulk_development_review = json.loads((bulk_candidate_root / 'development-review.json').read_text())
+assert sha256(shared_root() / 'models' / bulk_candidate_name / 'candidate.joblib') == bulk_freeze['candidate_sha256']
+assert sha256(bulk_candidate_root / 'development-protocol.json') == bulk_freeze['development_protocol_sha256']
+assert all(sha256(ROOT / p) == expected for p, expected in bulk_freeze['source_hashes'].items())
+assert bulk_development_review['validation_games'] == 4000
+display(pd.DataFrame([{'pipeline': name, **values}
+                     for name, values in bulk_development_review['bands']['all']['metrics'].items()]).round(6))
+display(Image(filename=str(bulk_candidate_root / 'plots/development-brier-and-intervals.png'), width=1100))
+print('Frozen at:', bulk_freeze['frozen_at_utc'])
+print('Previously acquired IDs excluded from new final testing:', len(bulk_freeze['all_previously_acquired_match_ids']))
+print('Current dashboard active model remains:', manifest['model_version'])
+print('No bulk-model fitting, recalibration or new final predictions are performed by this notebook.')
 ''')
 
 code('''
