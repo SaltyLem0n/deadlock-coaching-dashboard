@@ -861,6 +861,95 @@ md('''
 Preserve this experiment and its final outcomes. A successor needs outcome-purged development partitions/folds, frozen source/data/calibration rules, full-precision prediction and fold exports, comparable-context analysis, and fresh final games spanning multiple later days. It may legitimately find no improvement. No new model is activated by this notebook.
 ''')
 
+md('''
+## 21. Repository organization, shared models and browser-data feasibility
+
+**Codex owns this implementation and its separately coded verification.** This is not a claim that another agent or an independent human reviewed it. The larger-data training GOAL is still active; the evidence below concerns repository/runtime preservation and import feasibility.
+
+| Project | Canonical checkout | GitHub / ownership |
+|---|---|---|
+| ICT324 | `D:/SCHOOL DOCs/ICT 324/Deadlock Project` | Existing `SaltyLem0n/deadlock-early-game` history; accepted research and static website |
+| ICT336 | `D:/SCHOOL DOCs/ICT 336/Final Projects/Deadlock Coaching Dashboard` | Private `SaltyLem0n/deadlock-coaching-dashboard`; local application and new experiments |
+
+Shared local root: **`D:/SCHOOL DOCs/Deadlock Shared`**. Code, small evidence and manifests go in Git; raw histories, Parquet parts, caches and model binaries remain local. The original ICT324 website URLs and source bytes are preserved. ICT336 remains local; creating a private repository does not deploy the app.
+
+[Migration map](REPOSITORY_MIGRATION.md) · [Shared configuration and backups](SHARED_ARTIFACTS.md) · [Active Codex status](CODEX_EXECUTION_STATUS.md).
+''')
+code('''
+from deadlock_live.shared import shared_root, verify_export, BrowserBudget
+shared_checkpoint_path, shared_checkpoint_manifest = verify_export('ict324-frozen-9-15-20-v1')
+shared_comeback_path, _ = verify_export('ict336-comeback-12m-v1')
+migration_receipt = read_json('validation/shared-migration-verification.json')
+runtime_receipt = read_json('validation/migration-recorded-runtime.json')
+assert migration_receipt['exact_predictions'] == 600
+assert all(r['max_absolute_probability_difference'] == 0 for r in migration_receipt['checkpoint_recount'])
+assert migration_receipt['protected_files_unchanged'] == 22
+assert runtime_receipt['mode'] == 'recorded' and runtime_receipt['available_prediction']
+assert runtime_receipt['actual_live_evidence'] is False
+display(pd.DataFrame(migration_receipt['checkpoint_recount']))
+print('Shared models:', shared_checkpoint_path, shared_comeback_path, sep='\\n')
+print('Static website files byte-identical:', migration_receipt['static_website_files_byte_identical'])
+print('Saved post-migration recorded demo:', runtime_receipt['observed_seconds'],
+      'seconds;', runtime_receipt['players'], 'players;', runtime_receipt['score_history_entries'], 'history entries')
+print('No new model was trained or activated for these preservation checks.')
+''')
+md('''
+### 21.1 Actual browser parts and supported timing
+
+The first small part contains 2024 Unranked/CoopBot games, so it contributes zero games to the Ranked target. The newer pilot has only three complete Ranked/Normal games. The first larger development file contains 3,053 complete Ranked/Normal games; we deterministically sample at most 1,000 per UTC start date to avoid letting one date dominate.
+
+Actual cadence varies by source: the checked part116 games contain **180- and 300-second intervals**. Nineteen of twenty checked games have a20-minute observation, but none has the17-minute observation needed for an exact three-minute lookback. Timing availability must be checked rather than assumed. The importer does not invent five-second telemetry, remaining respawn or owned slots. Its revised death group uses **cumulative death-count changes between actual shared snapshots**, retaining the interval; incomplete death-event histories and completed death durations are excluded from predictors. Its item group contains transaction counts. Final-test downloads wait until selection/calibration and candidate hashes are frozen.
+''')
+code('''
+bulk_part_manifest_path = shared_root() / 'datasets/bulk-development-part116-v3/manifest.json'
+bulk_part_manifest = json.loads(bulk_part_manifest_path.read_text(encoding='utf-8'))
+assert bulk_part_manifest['purpose'] == 'development_only'
+assert bulk_part_manifest['eligible_matches'] == 1000
+assert bulk_part_manifest['complete_roster_candidate_games'] == 3053
+bulk_part_dataset = bulk_part_manifest_path.parent
+assert sha256(bulk_part_dataset / 'features.parquet') == bulk_part_manifest['features_sha256']
+bulk_game_metadata = json.loads((bulk_part_dataset / 'matches.json').read_text())
+bulk_dates = sorted({r['start_time_utc'][:10] for r in bulk_game_metadata})
+display(pd.DataFrame([{'complete_ranked_candidates': bulk_part_manifest['complete_roster_candidate_games'],
+                      'sampled_games': bulk_part_manifest['eligible_matches'],
+                      'actual_snapshot_rows': bulk_part_manifest['frames'],
+                      'incomplete_roster_exclusions': bulk_part_manifest['roster_exclusions'],
+                      'start_dates': ', '.join(bulk_dates)}]))
+assert len(bulk_dates) == 1
+print('This file establishes import feasibility; one date is not multi-week validation.')
+combined_dataset = shared_root() / 'datasets/bulk-development-threeparts-v1'
+combined_manifest = json.loads((combined_dataset / 'manifest.json').read_text())
+combined_games = json.loads((combined_dataset / 'matches.json').read_text())
+assert sha256(combined_dataset / 'features.parquet') == combined_manifest['features_sha256']
+assert sha256(combined_dataset / 'matches.json') == combined_manifest['matches_sha256']
+display(pd.DataFrame(combined_games).assign(utc_date=lambda d:d.start_time_utc.str[:10])
+        .groupby('utc_date').agg(sampled_games=('match_id','size'),actual_frames=('frames','sum')))
+print('Combined development:', combined_manifest['eligible_matches'], 'games /', combined_manifest['frames'],
+      'rows; before per-day sampling:', combined_manifest['complete_roster_candidate_games'], 'complete ranked rosters.')
+print('Training minimum remains4000development games; part120 and final evaluation are still pending.')
+print('No candidate performance metrics exist yet for this larger-data GOAL.')
+bulk_input_review = read_json('validation/bulk-part116-v3-independent-input-review.json')
+assert bulk_input_review['maximum_absolute_difference'] == 0
+print('Separate raw-source feature recount:', bulk_input_review['checked_feature_values'], 'values on',
+      bulk_input_review['checked_games'], 'development games; maximum difference0.0.')
+print('Observed snapshot intervals:', bulk_input_review['actual_shared_snapshot_interval_counts'])
+print('Death-event minus cumulative-snapshot counts:', bulk_input_review['death_event_count_minus_snapshot_deaths'])
+print('This undercount is why death_details is excluded; no remaining-timer claim is made.')
+from deadlock_live.bulk.protocol import purged_partitions
+show_source(purged_partitions, lines=25)
+''')
+code('''
+bulk_budget = BrowserBudget().status()
+budget_rows = pd.DataFrame([
+    {'measure': 'API use + browser charged/reserved allowance', 'GB': bulk_budget['combined_incoming_bytes']/1e9},
+    {'measure': 'Additional data workspace and registered copies', 'GB': bulk_budget['additional_workspace_bytes']/1e9},
+])
+display(budget_rows.round(4))
+print('Each limit:', bulk_budget['limit_bytes']/1e9, 'GB; alert at 80%; stop before exceeding.')
+print('Transfer allowance includes pending/failed attempts. It is not packet-exact network usage.')
+print('Actual browser parts and derived data stay local; no public app hosting is enabled.')
+''')
+
 code('''
 assert manifest['production_approved'] is False
 assert sha256(VERSION / manifest['bundle_file']) == manifest['bundle_sha256']

@@ -3,7 +3,10 @@ from datetime import datetime
 
 
 def timestamp(value):
-    return datetime.fromisoformat(str(value)).timestamp()
+    parsed=datetime.fromisoformat(str(value))
+    if parsed.tzinfo is None:
+        raise ValueError('An explicit timezone is required for evaluation boundaries')
+    return parsed.timestamp()
 
 
 def available_before(games,boundary):
@@ -26,7 +29,9 @@ def purged_partitions(games,final_not_before):
         raise ValueError('Insufficient development games for three partitions')
     if timestamp(final_not_before)<=timestamp(ordered[-1]['start_time_utc']):
         raise ValueError('Final boundary must follow all development starts')
-    a=int(.75*len(ordered));b=a+int(.125*len(ordered))
+    # Wider tuning/calibration windows retain usable support after availability
+    # purges on dense, few-date browser parts. Fixed before any model fitting.
+    a=int(.60*len(ordered));b=a+int(.20*len(ordered))
     initial={'fit':ordered[:a],'tune':ordered[a:b],'calibrate':ordered[b:]}
     bounds={'fit':initial['tune'][0]['start_time_utc'],
             'tune':initial['calibrate'][0]['start_time_utc'],'calibrate':final_not_before}
@@ -37,6 +42,7 @@ def purged_partitions(games,final_not_before):
                    for g in result[stage])
     return {'splits':{k:[int(g['match_id']) for g in v] for k,v in result.items()},
             'purged_ids':purged,'boundaries':bounds,
+            'initial_fractions':{'fit':.60,'tune':.20,'calibrate':.20},
             'counts':{k:len(v) for k,v in result.items()},
             'availability_basis':'max observed latest-row created_at; conservative upper bound, not guessed pause time'}
 

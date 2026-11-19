@@ -12,6 +12,7 @@ MATCH_KEY=re.compile(rb'"match_id"\s*:\s*(\d+)')
 
 def prior_inventory():
     roots=[PROJECT/'data',PROJECT/'experiments',PROJECT/'live-v2',PROJECT/'models',
+           PROJECT/'sessions',PROJECT/'runtime',
            Path(r'D:\SCHOOL DOCs\ICT 324\Deadlock Project')/'data-study',
            Path(r'D:\SCHOOL DOCs\ICT 324\Deadlock Project')/'data-pilot']
     all_ids=set();counts={}

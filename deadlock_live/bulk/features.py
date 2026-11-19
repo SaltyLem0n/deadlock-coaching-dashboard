@@ -10,15 +10,15 @@ GROUPS = {
     'base': ('elapsed_seconds', 'previous_snapshot_available') + tuple(
         f'{stat}_{suffix}' for stat in STATS for suffix in ('a','b','diff')) +
         ('souls_std_a','souls_std_b','souls_std_diff','souls_growth_a','souls_growth_b','souls_growth_diff'),
-    'death': tuple(f'deaths_last{window}_{suffix}' for window in (60,180)
-                   for suffix in ('a','b','diff')),
+    'death': ('death_observation_interval_seconds',) + tuple(
+        f'death_increase_since_previous_{suffix}' for suffix in ('a','b','diff')),
     'objectives': tuple(f'{kind}_lost_{suffix}' for kind in
                         ('guardian','walker','base','shrine','patron') for suffix in ('a','b','diff')) +
                   ('base_exposed_a','base_exposed_b','base_exposed_diff'),
     'transactions': tuple(f'{kind}_last180_{suffix}' for kind in ('purchases','sales')
                          for suffix in ('a','b','diff')),
-    'interactions': ('recent_deaths_x_exposure_a','recent_deaths_x_exposure_b',
-                     'recent_deaths_x_exposure_diff'),
+    'interactions': ('snapshot_deaths_x_exposure_a','snapshot_deaths_x_exposure_b',
+                     'snapshot_deaths_x_exposure_diff'),
 }
 ALL_FEATURES = tuple(v for group in GROUPS.values() for v in group)
 
@@ -71,14 +71,19 @@ def feature_row(players,t):
     if any(t not in p['stats.time_stamp_s'] for p in players):
         raise ValueError('Requested time is not an actual complete snapshot')
     out = {'elapsed_seconds':float(t)}
-    now = {};previous = {};life_events = {};transactions = {}
+    now = {};previous = {};previous_deaths = {};transactions = {}
+    shared_times=set(players[0]['stats.time_stamp_s'])
+    for p in players[1:]:shared_times.intersection_update(p['stats.time_stamp_s'])
+    earlier=[stamp for stamp in shared_times if 0<stamp<t]
+    death_previous=max(earlier) if earlier else None
+    out['death_observation_interval_seconds']=None if death_previous is None else float(t-death_previous)
     previous_supported = True
     for side in SIDES:
         ps = [p for p in players if p['team']==side]
         if len(ps)!=6:
             raise ValueError('Missing side')
         now[side] = {s:[] for s in STATS};previous[side]=[]
-        life_events[side]=[];transactions[side]={'purchases':[],'sales':[]}
+        previous_deaths[side]=[];transactions[side]={'purchases':[],'sales':[]}
         for p in ps:
             i=p['stats.time_stamp_s'].index(t)
             for s in STATS:
@@ -89,11 +94,9 @@ def feature_row(players,t):
                 previous[side].append(float(p['stats.net_worth'][j]))
             else:
                 previous_supported=False
-            deaths=p.get('death_details.game_time_s')
-            if deaths is None:
-                life_events[side]=None
-            elif life_events[side] is not None:
-                life_events[side].extend(float(x) for x in deaths if 0<float(x)<=t)
+            if death_previous is not None:
+                j=p['stats.time_stamp_s'].index(death_previous)
+                previous_deaths[side].append(float(p['stats.deaths'][j]))
             purchases=p.get('items.game_time_s');sales=p.get('items.sold_time_s')
             if purchases is None or sales is None:
                 transactions[side]=None
@@ -110,9 +113,11 @@ def feature_row(players,t):
     paired(out,'souls_std',*std)
     paired(out,'souls_growth',*(sum(now[s]['net_worth'])-sum(previous[s])
                                if previous_supported else None for s in SIDES))
-    for window in (60,180):
-        paired(out,f'deaths_last{window}',*(None if life_events[s] is None else
-               float(sum(t-window<x<=t for x in life_events[s])) for s in SIDES))
+    # Real source checks found incomplete death_details histories. They do not
+    # establish a complete causal death-start stream. Use only changes between
+    # already observed cumulative snapshots, with the actual interval retained.
+    paired(out,'death_increase_since_previous',*(None if death_previous is None else
+           sum(now[s]['deaths'])-sum(previous_deaths[s]) for s in SIDES))
     for kind in ('purchases','sales'):
         paired(out,f'{kind}_last180',*(None if transactions[s] is None else
                float(sum(t-180<x<=t for x in transactions[s][kind])) for s in SIDES))
@@ -137,8 +142,8 @@ def feature_row(players,t):
            ('base','shrine','patron'))) for s in SIDES))
     inter=[]
     for suffix in ('a','b'):
-        death=out[f'deaths_last60_{suffix}'];exposed=out[f'base_exposed_{suffix}']
+        death=out[f'death_increase_since_previous_{suffix}'];exposed=out[f'base_exposed_{suffix}']
         inter.append(None if death is None or exposed is None else death*exposed)
-    paired(out,'recent_deaths_x_exposure',*inter)
+    paired(out,'snapshot_deaths_x_exposure',*inter)
     assert set(out)==set(ALL_FEATURES)
     return out

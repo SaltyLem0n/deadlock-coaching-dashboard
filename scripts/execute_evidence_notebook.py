@@ -56,7 +56,7 @@ for script in soup.find_all('script'):
 assert all(image.get('src', '').startswith('data:') for image in soup.find_all('img'))
 body = str(soup)
 # The offline HTML sits two directories below the notebook. Retarget local evidence links.
-body = re.sub(r'href="((?:README\.md|HANDOFF\.md|LIVE_V2_PLAN\.md|wiki/|live-v2/|validation/|experiments/|analysis/)[^"]*)"',
+body = re.sub(r'href="((?:README\.md|HANDOFF\.md|LIVE_V2_PLAN\.md|REPOSITORY_MIGRATION\.md|SHARED_ARTIFACTS\.md|CODEX_EXECUTION_STATUS\.md|wiki/|live-v2/|validation/|experiments/|analysis/|scripts/)[^"]*)"',
               lambda m: 'href="../../'+m.group(1)+'"', body)
 html_path = OUT/'ICT336 Deadlock Code and Evidence.html'
 html_path.write_text(body, encoding='utf-8')
@@ -82,6 +82,7 @@ receipt = {
     'ldo_v1_saved_prediction_recount': True,
     'ldo_v1_review': 'experiments/late-game-death-objectives/ldo-v1/codex-review/REVIEW.md',
     'ldo_v1_status': 'exploratory_offline_only; paired intervals include zero; protocol gaps disclosed',
+    'repository_and_browser_import_evidence': 'Section21; larger-data model training remains pending',
     'checks': ['frozen artifact/source hashes','grouped chronological split','saved metrics and match bootstrap',
                'frozen recorded inference','stale/unknown gates','roles/item targets/team readiness',
                'saved actual-live and stream-stop evidence',

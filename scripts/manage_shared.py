@@ -10,8 +10,8 @@ sys.path.insert(0, str(ROOT))
 from deadlock_live.shared import atomic_json, shared_root, sha256, verify_export
 
 
-def export(source, version, course, provenance):
-    files = [p for p in source.iterdir() if p.is_file()]
+def export(source, version, course, provenance,skip=()):
+    files = [p for p in source.iterdir() if p.is_file() and p.name not in skip]
     target = shared_root()/'models'/version
     expected = {p.name: sha256(p) for p in files}
     if target.exists():
@@ -26,9 +26,12 @@ def export(source, version, course, provenance):
         original = json.loads((source/'manifest.json').read_text())
         features = {str(a['minute']): {'columns': a['columns'], 'threshold': a['threshold'],
                     'model': a['model']} for a in original['artifacts']}
-    else:
+    elif (source/'model_info.json').exists():
         original = json.loads((source/'model_info.json').read_text())
         features = original
+    else:
+        original=json.loads((source/'model_manifest.json').read_text())
+        features=original.get('feature_order',original.get('full_feature_order',original))
     atomic_json(target/'shared-manifest.json', {
         'schema_version': 1, 'version': version, 'course': course,
         'exported_at_utc': datetime.now(timezone.utc).isoformat(),
@@ -46,6 +49,11 @@ def main():
             'original_manifest_sha256':sha256(ROOT/'models/manifest.json')})
     export(ROOT/'model','ict336-comeback-12m-v1','ICT336',
            {'source_model_info_sha256':sha256(ROOT/'model/model_info.json')})
+    export(ROOT/'live-v2/models/live-v2-20261119-ranked500',
+           'ict336-live-v2-ranked500-v1','ICT336',
+           {'model_version':'live-v2-20261119-ranked500','active_pointer_unchanged':True,
+            'large_evaluation_receipt':'kept at its original local path and referenced by provenance'},
+           skip=('final_test_receipt.json',))
     registry = []
     for version, folder, manifest in [
         ('legacy-live-v2-ranked500',ROOT/'live-v2/cohort-500/matches',ROOT/'live-v2/cohort-500/cohort_manifest.json'),
@@ -63,9 +71,9 @@ def main():
             atomic_json(target,data)
         registry.append(data)
     atomic_json(ROOT/'validation/shared-exports.json',{
-        'shared_root':str(shared_root()),'exports':['ict324-frozen-9-15-20-v1','ict336-comeback-12m-v1'],
+        'shared_root':str(shared_root()),'exports':['ict324-frozen-9-15-20-v1','ict336-comeback-12m-v1','ict336-live-v2-ranked500-v1'],
         'legacy_datasets_registered':registry,'refits':0})
-    print(json.dumps({'shared_root':str(shared_root()),'models_exported':2,'legacy_datasets':len(registry),'refits':0}))
+    print(json.dumps({'shared_root':str(shared_root()),'models_exported':3,'legacy_datasets':len(registry),'refits':0}))
 
 
 if __name__=='__main__':

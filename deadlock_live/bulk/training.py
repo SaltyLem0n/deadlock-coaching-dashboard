@@ -15,9 +15,11 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from threadpoolctl import threadpool_limits
 
-from deadlock_live.bulk.features import GROUPS
+from deadlock_live.bulk.features import GROUPS,ALL_FEATURES
 from deadlock_live.bulk.protocol import purged_partitions,expanding_folds,timestamp
 from deadlock_live.bulk.exclusions import prior_inventory
+from deadlock_live.bulk.selection import final_selection
+from deadlock_live.bulk.strata import SPEC as STRATA_SPEC
 from deadlock_live.shared import PROJECT,atomic_json,sha256,shared_root
 from deadlock_live.v2.model import (FitOnlyPreprocessor,SigmoidCalibrator,extract_positive_class_proba,
                                     PREPROCESSOR_MODE_LR,PREPROCESSOR_MODE_HGB)
@@ -101,13 +103,17 @@ def fit_ladder(frame,splits):
     return models,{'class_prior':cp,'soul_lead':soul}
 
 
-def prepare(dataset_version,candidate_version,final_not_before):
+def prepare(dataset_version,candidate_version,final_not_before,final_before,selection_file):
     for name in (dataset_version,candidate_version):
         if Path(name).name!=name:raise ValueError('Expected a single version name')
     data=shared_root()/'datasets'/dataset_version
     manifest=json.loads((data/'manifest.json').read_text())
     if manifest['purpose']!='development_only':raise ValueError('Expected development data')
     if manifest['eligible_matches']<4000:raise ValueError('Need at least4000 eligible development games')
+    if manifest['feature_order']!=list(ALL_FEATURES):raise ValueError('Dataset uses a superseded feature specification')
+    for name in ('features.py','importer.py'):
+        if manifest.get('input_code_sha256',{}).get(name)!=sha256(Path(__file__).parent/name):
+            raise ValueError('Reimport with the frozen current feature/importer source before training')
     assert sha256(data/'features.parquet')==manifest['features_sha256']
     assert sha256(data/'matches.json')==manifest['matches_sha256']
     games=json.loads((data/'matches.json').read_text())
@@ -115,6 +121,19 @@ def prepare(dataset_version,candidate_version,final_not_before):
     if span<14:raise ValueError('Development data must span at least14days')
     plan=purged_partitions(games,final_not_before)
     folds=expanding_folds(games)
+    source_plan=final_selection(json.loads(Path(selection_file).read_text()),final_not_before,final_before)
+    acquired_names={p.name for p in (shared_root()/'downloads').glob('*.parquet')}
+    if acquired_names.intersection(p['file'] for p in source_plan['parts']):
+        raise ValueError('Planned final files are already acquired; select genuinely unopened sources before fitting')
+    lookup={g['match_id']:g for g in games}
+    inner_plans={f['fold']:purged_partitions([lookup[mid] for mid in f['train_ids']],f['decision_boundary'])
+                 for f in folds}
+    # Fail before fitting any model if an availability-purged stage lacks support.
+    for label,partition in [('main',plan),*[(f'fold{key}',value) for key,value in inner_plans.items()]]:
+        for stage,minimum in [('fit',100),('tune',30),('calibrate',30)]:
+            labels={lookup[mid]['team_a_win'] for mid in partition['splits'][stage]}
+            if partition['counts'][stage]<minimum or len(labels)!=2:
+                raise ValueError(f'Insufficient purged support in {label}/{stage}: {partition["counts"][stage]} games')
     output=shared_root()/'models'/candidate_version
     if output.exists():raise ValueError('Candidate version already exists')
     output.mkdir(parents=True)
@@ -122,29 +141,36 @@ def prepare(dataset_version,candidate_version,final_not_before):
     source_names=['deadlock_live/bulk/features.py','deadlock_live/bulk/importer.py',
                   'deadlock_live/bulk/protocol.py','deadlock_live/bulk/training.py',
                   'deadlock_live/bulk/exclusions.py',
+                  'deadlock_live/bulk/evaluation.py','deadlock_live/shared.py',
+                  'deadlock_live/bulk/selection.py',
+                  'deadlock_live/bulk/strata.py',
                   'deadlock_live/v2/model.py','deadlock_live/v2/training.py']
     protocol={'schema':1,'created_at_utc':datetime.now(timezone.utc).isoformat(),
         'dataset_version':dataset_version,'dataset_manifest_sha256':sha256(data/'manifest.json'),
         'candidate_version':candidate_version,'final_not_before_utc':final_not_before,
+        'final_before_exclusive_utc':final_before,'final_source_selection':source_plan,
+        'selection_manifest_sha256':sha256(selection_file),
         'primary_metric':'match-balanced calibrated Brier','raw_probabilities':'secondary only',
         'calibration':'separate sigmoid partition; never switch based on final results',
         'grid':GRID,'ladder':LADDER,'main_partitions':plan,'expanding_folds':folds,
+        'inner_partitions':inner_plans,
         'source_hashes':{name:sha256(PROJECT/name) for name in source_names},
         'environment':{p:package_version(p) for p in ['scikit-learn','numpy','pandas','duckdb','joblib']},
         'final_requirements':{'minimum_games':1000,'minimum_utc_start_dates':7,
+            'sample_cap_per_start_day':150,'maximum_final_games':1200,
             'exclude_all_previously_acquired_ids':True,'acquire_only_after_candidate_freeze':True},
         'bands_seconds':[[0,1200],[1200,1800],[1800,2400],[2400,None],[1800,None]],
         'bootstrap':{'replicates':1000,'seed':42,'unit':'whole game; start-day cluster sensitivity'},
-        'coarse_timing':'actual stat snapshots; no invented exact20m/17m observations',
+        'descriptive_context_analysis':STRATA_SPEC,
+        'coarse_timing':'actual mixed-cadence stat snapshots; require observed cutoff/lookback instead of inventing exact times',
+        'death_timing':'cumulative snapshot changes over the actual previous shared interval; incomplete death-event histories excluded',
         'unsupported':['remaining respawn timer','verified owned slots/upgrade consumption','actual live parity']}
     atomic_json(evidence/'development-protocol.json',protocol)
     con=duckdb.connect();frame=con.read_parquet(str(data/'features.parquet')).df();con.close()
-    all_ids=set(g['match_id'] for g in games);lookup={g['match_id']:g for g in games}
     cv_predictions=[];cv_receipts=[]
     # Model selection/calibration is nested inside every outer forward fold.
     for fold in folds:
-        train_games=[lookup[mid] for mid in fold['train_ids']]
-        inner=purged_partitions(train_games,fold['decision_boundary'])
+        inner=inner_plans[fold['fold']]
         fit,baselines=fit_ladder(frame,inner['splits'])
         validation=subset(frame,fold['validation_ids'])
         record=validation[['match_id','start_time_utc','observed_seconds','team_a_win']].copy()
@@ -172,10 +198,18 @@ def prepare(dataset_version,candidate_version,final_not_before):
     for path in (shared_root()/'downloads').glob('*.parquet'):
         downloaded.append({'name':path.name,'bytes':path.stat().st_size,'sha256':sha256(path)})
     exclusions=prior_inventory()
+    if any(sha256(PROJECT/name)!=h for name,h in protocol['source_hashes'].items()):
+        raise ValueError('Source changed while training; this run cannot be frozen')
+    if (sha256(data/'features.parquet')!=manifest['features_sha256'] or
+            sha256(data/'matches.json')!=manifest['matches_sha256']):
+        raise ValueError('Dataset changed while training; this run cannot be frozen')
     atomic_json(evidence/'prior-observed-ids.json',exclusions)
     freeze={'candidate_version':candidate_version,'frozen_at_utc':datetime.now(timezone.utc).isoformat(),
         'candidate_sha256':sha256(bundle),'development_protocol_sha256':sha256(evidence/'development-protocol.json'),
+        'development_predictions_sha256':sha256(data/(candidate_version+'-development-predictions.csv.gz')),
+        'fold_receipts_sha256':sha256(evidence/'forward-validation-folds.json'),
         'source_hashes':protocol['source_hashes'],'already_acquired_files':downloaded,
+        'final_source_selection':source_plan,
         'development_acquired_match_ids':manifest['acquired_match_ids'],
         'all_previously_acquired_match_ids':exclusions['match_ids'],
         'next_action':'Acquire a separate later final cohort now; preserve all previous final exclusions.',
@@ -191,5 +225,7 @@ if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--dataset-version',required=True);p.add_argument('--candidate-version',required=True)
-    p.add_argument('--final-not-before',required=True);args=p.parse_args()
-    prepare(args.dataset_version,args.candidate_version,args.final_not_before)
+    p.add_argument('--final-not-before',required=True);p.add_argument('--final-before',required=True)
+    p.add_argument('--final-selection-manifest',required=True);args=p.parse_args()
+    prepare(args.dataset_version,args.candidate_version,args.final_not_before,args.final_before,
+            args.final_selection_manifest)

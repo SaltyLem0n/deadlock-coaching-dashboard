@@ -38,14 +38,15 @@ class BulkFeatureTests(unittest.TestCase):
             p['stats.net_worth'][2]=999999  # future snapshot
         self.assertEqual(base,feature_row(altered,360))
         self.assertEqual(base['walker_lost_a'],0)
-        self.assertEqual(base['deaths_last60_a'],0)
+        self.assertEqual(base['death_increase_since_previous_a'],0)
 
     def test_snapshot_and_event_boundaries_are_exact(self):
         rows=game();self.assertEqual(common_snapshots(rows),[180,360,540])
         with self.assertRaises(ValueError):feature_row(rows,500)
         row=feature_row(rows,540)
         self.assertEqual(row['walker_lost_a'],1)
-        self.assertEqual(row['deaths_last180_a'],6)
+        self.assertEqual(row['death_increase_since_previous_a'],6)
+        self.assertEqual(row['death_observation_interval_seconds'],180)
         self.assertEqual(row['sales_last180_a'],6)
         self.assertIsNone(feature_row(rows,180)['souls_growth_a'])
 
@@ -60,9 +61,17 @@ class BulkFeatureTests(unittest.TestCase):
             p['death_details.game_time_s']=None
             p['objectives.destroyed_time_s']=None
         row=feature_row(rows,360)
-        self.assertIsNone(row['deaths_last60_a'])
+        self.assertEqual(row['death_increase_since_previous_a'],0)
         self.assertIsNone(row['base_exposed_a'])
-        self.assertIsNone(row['recent_deaths_x_exposure_a'])
+        self.assertIsNone(row['snapshot_deaths_x_exposure_a'])
+
+    def test_incomplete_death_events_do_not_change_snapshot_death_features(self):
+        rows=game();base=feature_row(rows,540)
+        for p in rows:
+            p['death_details.game_time_s']=[]
+            p['death_details.death_duration_s']=[]
+        self.assertEqual(base,feature_row(rows,540))
+        self.assertIsNone(feature_row(rows,180)['death_increase_since_previous_a'])
 
 
 class SharedArtifactTests(unittest.TestCase):
@@ -80,7 +89,7 @@ class SharedArtifactTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);api=root/'api.json'
             atomic_json(api,{'total_downloaded_bytes':100,'active_reserved_bytes':0})
-            b=BrowserBudget(root,api,limit=1000)
+            b=BrowserBudget(root,api,limit=1000,download_directory=root/'external')
             args={'name':'one','url':'https://data.deadlock-api.com/file.parquet',
                   'allowance_bytes':800,'expected_file_bytes':100,'processing_headroom_bytes':0}
             b.reserve(**args);b.settle('one',error='network failed')
@@ -98,14 +107,14 @@ class AvailabilityPurgingTests(unittest.TestCase):
                 for i in range(40)]
 
     def test_every_main_boundary_purges_delayed_outcomes(self):
-        rows=self.records();rows[29]['outcome_available_at_utc']=rows[31]['start_time_utc']
-        rows[34]['outcome_available_at_utc']=rows[36]['start_time_utc']
+        rows=self.records();rows[23]['outcome_available_at_utc']=rows[25]['start_time_utc']
+        rows[31]['outcome_available_at_utc']=rows[33]['start_time_utc']
         rows[39]['outcome_available_at_utc']='2026-01-04T00:00:00+00:00'
         result=purged_partitions(rows,'2026-01-03T00:00:00+00:00')
-        self.assertIn(29,result['purged_ids']['fit'])
-        self.assertIn(34,result['purged_ids']['tune'])
+        self.assertIn(23,result['purged_ids']['fit'])
+        self.assertIn(31,result['purged_ids']['tune'])
         self.assertIn(39,result['purged_ids']['calibrate'])
-        self.assertNotIn(29,result['splits']['fit'])
+        self.assertNotIn(23,result['splits']['fit'])
 
     def test_all_forward_training_outcomes_precede_validation(self):
         rows=self.records();rows[19]['outcome_available_at_utc']=rows[25]['start_time_utc']

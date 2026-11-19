@@ -10,6 +10,8 @@ The implemented system has passed recorded and separate current-broadcast demons
 
 Canonical checkout: `D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard`. ICT324 research has its own repository at `D:\SCHOOL DOCs\ICT 324\Deadlock Project`. See [shared artifact setup](SHARED_ARTIFACTS.md) and [migration evidence](REPOSITORY_MIGRATION.md). `shared-config.json` selects exact byte-identical frozen checkpoint/comeback exports under `D:\SCHOOL DOCs\Deadlock Shared`. Raw data, caches, model binaries and sessions stay local. New bulk-data experiments are separate from the active live-v2 model; [Codex execution status](CODEX_EXECUTION_STATUS.md) records actual progress.
 
+The [browser-data workflow](wiki/browser-bulk-workflow.md) covers receipt/import commands, the20GBledger and frozen-candidate evaluation safeguards. The first development part is imported; a larger multi-week candidate has not yet been trained.
+
 ## Code and evidence notebook
 
 Open [ICT336 Deadlock Code and Evidence.ipynb](ICT336%20Deadlock%20Code%20and%20Evidence.ipynb) in VS Code and select the project's `.venv` Python kernel. It contains explanations, imported application code, assertions, saved tables and charts, recorded inference and separately labelled saved live evidence. Run All works offline and does not refit models or repeat final-test evaluation. Optional notebook tools are pinned in `requirements-notebook.txt`.

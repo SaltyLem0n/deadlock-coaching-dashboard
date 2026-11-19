@@ -2,7 +2,8 @@
   "shared_root": "D:\\SCHOOL DOCs\\Deadlock Shared",
   "exports": [
     "ict324-frozen-9-15-20-v1",
-    "ict336-comeback-12m-v1"
+    "ict336-comeback-12m-v1",
+    "ict336-live-v2-ranked500-v1"
   ],
   "legacy_datasets_registered": [
     {

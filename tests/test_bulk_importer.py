@@ -15,6 +15,7 @@ except ImportError:
 import pandas as pd
 
 from tests.test_shared_bulk import game
+from deadlock_live.shared import sha256
 
 
 @unittest.skipIf(duckdb is None,'Install optional requirements-bulk.txt for Parquet integration tests')
@@ -25,7 +26,7 @@ class ParquetImportTests(unittest.TestCase):
             p.update(start_time=start,created_at=start+timedelta(hours=1),not_scored=False,game_mode_version=2)
         return rows
 
-    def run_import(self,root,rows):
+    def run_import(self,root,rows,**kwargs):
         from deadlock_live.bulk.importer import import_development
         folder=root/'downloads';folder.mkdir(exist_ok=True);path=folder/'fixture.parquet'
         con=duckdb.connect();con.register('input',pd.DataFrame(rows))
@@ -34,7 +35,10 @@ class ParquetImportTests(unittest.TestCase):
              patch('deadlock_live.bulk.importer.BrowserBudget') as budget,\
              contextlib.redirect_stdout(io.StringIO()):
             budget.return_value.status.return_value={'disk_remaining_bytes':10_000_000_000}
-            return import_development([path],'fixture-v1')
+            budget.return_value.read.return_value={'attempts':[{'name':'synthetic-receipt','status':'complete',
+                'file':'downloads/fixture.parquet','sha256':sha256(path),
+                'url':'https://data.deadlock-api.com/fixture.parquet'}]}
+            return import_development([path],'fixture-v1',**kwargs)
 
     def test_newest_player_version_is_used_without_duplicate_games(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -51,6 +55,22 @@ class ParquetImportTests(unittest.TestCase):
             rows=self.records();conflict=copy.deepcopy(rows[0]);conflict['stats.kills'][1]=99
             with self.assertRaisesRegex(ValueError,'Conflicting equal-version'):
                 self.run_import(Path(temp),[*rows,conflict])
+
+    def test_start_window_and_known_ids_filter_before_sampling(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);rows=self.records()
+            for n in range(2,5):
+                extra=copy.deepcopy(self.records())
+                for p in extra:
+                    p['match_id']=n;p['start_time']+=timedelta(days=n-1)
+                    p['created_at']+=timedelta(days=n-1)
+                rows.extend(extra)
+            result=self.run_import(root,rows,excluded_match_ids=[2],
+                minimum_start_utc='2026-01-02T00:00:00+00:00',
+                maximum_start_utc='2026-01-04T00:00:00+00:00')
+            self.assertEqual(result['eligible_matches'],1)
+            self.assertEqual(result['inspected_ranked_match_ids'],[3])
+            self.assertEqual(result['acquired_match_ids'],[1,2,3,4])
 
 
 if __name__=='__main__':unittest.main()

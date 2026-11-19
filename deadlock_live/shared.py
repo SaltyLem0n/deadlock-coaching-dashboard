@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+from urllib.parse import urlparse
 
 PROJECT = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = Path(r'D:\SCHOOL DOCs\Deadlock Shared')
@@ -44,11 +45,12 @@ class BrowserBudget:
     Charged bytes are the full reserved allowance, even on failure. Browser-internal
     retries are not independently observable here; receipts disclose this limitation.
     """
-    def __init__(self, root=None, api_ledger=None, *, limit=LIMIT):
+    def __init__(self, root=None, api_ledger=None, *, limit=LIMIT, download_directory=None):
         self.root = Path(root or shared_root()).resolve()
         self.file = self.root/'manifests/browser-acquisition-budget.json'
         self.api_ledger = Path(api_ledger or PROJECT/'live-v2/budget/ledger.json')
         self.limit = limit
+        self.download_directory = Path(download_directory or Path.home()/'Downloads')
 
     @contextmanager
     def locked(self):
@@ -76,9 +78,19 @@ class BrowserBudget:
         api = json.loads(self.api_ledger.read_text(encoding='utf-8'))
         charged = sum(a['allowance_bytes'] for a in state['attempts'])
         incoming = int(api['total_downloaded_bytes']) + int(api.get('active_reserved_bytes', 0)) + charged
-        disk = root_bytes(self.root) + state['migration_extra_bytes']
+        external={}
+        if self.download_directory.exists() and not self.download_directory.resolve().is_relative_to(self.root):
+            names={Path(urlparse(a['url']).path).name for a in state['attempts']}
+            for name in names:
+                p=Path(name)
+                for pattern in [name,name+'.crdownload',p.stem+' (*)'+p.suffix,p.stem+' (*)'+p.suffix+'.crdownload']:
+                    for file in self.download_directory.glob(pattern):
+                        if file.is_file():external[str(file)]=file.stat().st_size
+        external_bytes=sum(external.values())
+        disk = root_bytes(self.root) + state['migration_extra_bytes'] + external_bytes
         return {'browser_charged_or_reserved_bytes': charged, 'combined_incoming_bytes': incoming,
                 'additional_workspace_bytes': disk, 'incoming_remaining_bytes': self.limit-incoming,
+                'external_browser_download_copy_bytes':external_bytes,
                 'disk_remaining_bytes': self.limit-disk, 'limit_bytes': self.limit,
                 'warning_80_percent': max(incoming,disk) >= .8*self.limit,
                 'free_disk_bytes': shutil.disk_usage(self.root).free}

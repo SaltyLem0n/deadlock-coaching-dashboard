@@ -17,6 +17,14 @@ The bulk candidate must therefore use actual snapshot times with declared lag; i
 
 Death starts and timestamped completed respawn transitions can reconstruct historical availability after verifying duration semantics. A completed death's duration is not the timer known at the start: **do not use it to compute earlier remaining respawn**. Current ownership also requires verifying sales/upgrade/component flags; until then, transaction-history counts must not be named verified owned-slot/power-spike measures.
 
-## Next acquisition
+## Subsequent development-file checks (19 November UTC)
 
-The old smallest files are unsuitable for the target. Select a development-only current-era base part, validate its actual date/mode/completeness yield, and then select more development parts within the20GBbudget. A visible catalogue candidate is part116/`20261117T121300Z-6a819b0846b3-0.parquet` (displayed371MB,267.2Krows). Its build time is **not** its match-date range; read that only after import. Later final-data files must remain unacquired until model/calibration choices are fixed. No model has been trained from this pilot, and the active model remains unchanged.
+Part116 contains3,053 complete Ranked/Normal games from13 October UTC. The revised immutable dataset `bulk-development-part116-v3` samples1,000 games/8,549actual rows. A separately coded20-game raw-source recount matched4,524 retained input values exactly. It found death-event counts below cumulative snapshot deaths in134/2,088 checked player observations (125byone,8bytwo,1bythree). The cause and complete causal availability of that event history are unverified. **Death_details and completed durations are therefore excluded from the revised death predictors.** Those predictors use changes in cumulative snapshot deaths over the actual previous shared observation interval, retaining its length.
+
+Cadence differs from the small newer pilot: the20checked part116games contain80shared180-second intervals and74shared300-second intervals. Nineteen contain a1,200-second observation; none contains1,020seconds. A20-minute state can exist while its exact17-minute lookback does not. Do not infer uniform cadence or fabricate the missing observation. The old v2feature-policy dataset and initial recount remain local historical evidence; no candidate was trained from them.
+
+Parts108/112 are received with settled receipts. Their actual UTC match starts are27 September and6 October respectively. The files retain generic Windows internet marks rather than their origin URLs; filename/selected URL/hash/schema are recorded, and direct origin verification is not claimed. Part120 is pending. No fresh final outcomes have been acquired. The part116IDs do not overlap the saved live-v2/LDO history cohorts, so this is same-source consistency evidence, not live-feed parity.
+
+## Remaining acquisition
+
+Receive part120 and import the validated development files together. Verify actual eligible/date support and every availability-purged partition before fitting. Later final-data files must remain unacquired until model/calibration choices are fixed. No model has been trained from this pilot, and the active model remains unchanged.
