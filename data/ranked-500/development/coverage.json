@@ -1,0 +1,201 @@
+{
+  "source": "https://api.deadlock-api.com/v1/matches/metadata",
+  "timezone": "Asia/Bangkok",
+  "selected_matches": 400,
+  "selected_matches_with_rank_badge": 400,
+  "rows": 1200,
+  "source_frames_seconds": [
+    360,
+    540,
+    720,
+    900
+  ],
+  "by_checkpoint_seconds": {
+    "540": {
+      "matches": 400,
+      "comebacks": 128,
+      "losses": 272
+    },
+    "720": {
+      "matches": 400,
+      "comebacks": 134,
+      "losses": 266
+    },
+    "900": {
+      "matches": 400,
+      "comebacks": 123,
+      "losses": 277
+    }
+  },
+  "windows": [
+    {
+      "start_bangkok": "2026-10-28T00:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    },
+    {
+      "start_bangkok": "2026-10-28T12:00:00+07:00",
+      "candidates": 25,
+      "eligible": 24,
+      "selected": 20,
+      "eligible_reserves": 4,
+      "exclusions": {
+        "ended_at_or_before_15m": 1
+      }
+    },
+    {
+      "start_bangkok": "2026-10-29T00:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    },
+    {
+      "start_bangkok": "2026-10-29T12:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    },
+    {
+      "start_bangkok": "2026-10-30T00:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    },
+    {
+      "start_bangkok": "2026-10-30T12:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    },
+    {
+      "start_bangkok": "2026-10-31T00:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    },
+    {
+      "start_bangkok": "2026-10-31T12:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    },
+    {
+      "start_bangkok": "2026-11-01T00:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    },
+    {
+      "start_bangkok": "2026-11-01T12:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    },
+    {
+      "start_bangkok": "2026-11-02T00:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    },
+    {
+      "start_bangkok": "2026-11-02T12:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    },
+    {
+      "start_bangkok": "2026-11-03T00:00:00+07:00",
+      "candidates": 25,
+      "eligible": 23,
+      "selected": 20,
+      "eligible_reserves": 3,
+      "exclusions": {
+        "ended_at_or_before_15m": 2
+      }
+    },
+    {
+      "start_bangkok": "2026-11-03T12:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    },
+    {
+      "start_bangkok": "2026-11-04T00:00:00+07:00",
+      "candidates": 25,
+      "eligible": 24,
+      "selected": 20,
+      "eligible_reserves": 4,
+      "exclusions": {
+        "ended_at_or_before_15m": 1
+      }
+    },
+    {
+      "start_bangkok": "2026-11-04T12:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    },
+    {
+      "start_bangkok": "2026-11-05T00:00:00+07:00",
+      "candidates": 25,
+      "eligible": 24,
+      "selected": 20,
+      "eligible_reserves": 4,
+      "exclusions": {
+        "ended_at_or_before_15m": 1
+      }
+    },
+    {
+      "start_bangkok": "2026-11-05T12:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    },
+    {
+      "start_bangkok": "2026-11-06T00:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    },
+    {
+      "start_bangkok": "2026-11-06T12:00:00+07:00",
+      "candidates": 25,
+      "eligible": 25,
+      "selected": 20,
+      "eligible_reserves": 5,
+      "exclusions": {}
+    }
+  ],
+  "csv_sha256": "c31244c3947d2777934962826fb40b992c729085def79e63d19619e9b679a849"
+}

@@ -1,0 +1,144 @@
+{
+  "completed_at_utc": "2026-11-19T06:21:01.951923+00:00",
+  "claim_scope": "Exploratory forward validation on a new development cohort; not a final-test result",
+  "matched_development_matches": 365,
+  "unique_out_of_fold_matches": 183,
+  "scores": [
+    {
+      "checkpoint_seconds": 540,
+      "model": "dummy_prior",
+      "validation_matches": 183,
+      "comebacks": 72,
+      "comeback_rate": 0.39344262295081966,
+      "brier": 0.24877019429523758,
+      "auroc": 0.5192067067067067,
+      "brier_skill_vs_dummy": 0.0
+    },
+    {
+      "checkpoint_seconds": 540,
+      "model": "logistic_deficit",
+      "validation_matches": 183,
+      "comebacks": 72,
+      "comeback_rate": 0.39344262295081966,
+      "brier": 0.2483933766155033,
+      "auroc": 0.5556806806806807,
+      "brier_skill_vs_dummy": 0.0015147219738353979
+    },
+    {
+      "checkpoint_seconds": 540,
+      "model": "logistic_deficit_and_trend",
+      "validation_matches": 183,
+      "comebacks": 72,
+      "comeback_rate": 0.39344262295081966,
+      "brier": 0.24704869303055418,
+      "auroc": 0.5768268268268268,
+      "brier_skill_vs_dummy": 0.006920046308443006
+    },
+    {
+      "checkpoint_seconds": 720,
+      "model": "dummy_prior",
+      "validation_matches": 183,
+      "comebacks": 60,
+      "comeback_rate": 0.32786885245901637,
+      "brier": 0.2216927767033216,
+      "auroc": 0.4607723577235773,
+      "brier_skill_vs_dummy": 0.0
+    },
+    {
+      "checkpoint_seconds": 720,
+      "model": "logistic_deficit",
+      "validation_matches": 183,
+      "comebacks": 60,
+      "comeback_rate": 0.32786885245901637,
+      "brier": 0.21646917857353218,
+      "auroc": 0.5772357723577235,
+      "brier_skill_vs_dummy": 0.023562328946692968
+    },
+    {
+      "checkpoint_seconds": 720,
+      "model": "logistic_deficit_and_trend",
+      "validation_matches": 183,
+      "comebacks": 60,
+      "comeback_rate": 0.32786885245901637,
+      "brier": 0.23326313782442035,
+      "auroc": 0.539159891598916,
+      "brier_skill_vs_dummy": -0.052190970283992
+    },
+    {
+      "checkpoint_seconds": 900,
+      "model": "dummy_prior",
+      "validation_matches": 183,
+      "comebacks": 53,
+      "comeback_rate": 0.2896174863387978,
+      "brier": 0.20844811440467123,
+      "auroc": 0.5068214804063861,
+      "brier_skill_vs_dummy": 0.0
+    },
+    {
+      "checkpoint_seconds": 900,
+      "model": "logistic_deficit",
+      "validation_matches": 183,
+      "comebacks": 53,
+      "comeback_rate": 0.2896174863387978,
+      "brier": 0.197412933770864,
+      "auroc": 0.6387518142235122,
+      "brier_skill_vs_dummy": 0.05293969995998171
+    },
+    {
+      "checkpoint_seconds": 900,
+      "model": "logistic_deficit_and_trend",
+      "validation_matches": 183,
+      "comebacks": 53,
+      "comeback_rate": 0.2896174863387978,
+      "brier": 0.19867582909272177,
+      "auroc": 0.6319303338171263,
+      "brier_skill_vs_dummy": 0.046881140373272956
+    },
+    {
+      "checkpoint_seconds": 1200,
+      "model": "dummy_prior",
+      "validation_matches": 183,
+      "comebacks": 51,
+      "comeback_rate": 0.2786885245901639,
+      "brier": 0.20174853753963481,
+      "auroc": 0.5368389780154486,
+      "brier_skill_vs_dummy": 0.0
+    },
+    {
+      "checkpoint_seconds": 1200,
+      "model": "logistic_deficit",
+      "validation_matches": 183,
+      "comebacks": 51,
+      "comeback_rate": 0.2786885245901639,
+      "brier": 0.18214019249890984,
+      "auroc": 0.7030600118835413,
+      "brier_skill_vs_dummy": 0.09719200584972165
+    },
+    {
+      "checkpoint_seconds": 1200,
+      "model": "logistic_deficit_and_trend",
+      "validation_matches": 183,
+      "comebacks": 51,
+      "comeback_rate": 0.2786885245901639,
+      "brier": 0.18127757298257552,
+      "auroc": 0.7128639334521688,
+      "brier_skill_vs_dummy": 0.10146772217884181
+    }
+  ],
+  "paired20minus12_brier": -0.05198556484184484,
+  "paired_game_bootstrap95ci": [
+    -0.08156451054352644,
+    -0.021841202559221774
+  ],
+  "trailing_side_changed_12_to20_matches": 49,
+  "original_models_unchanged": true,
+  "reserved_final_test_used": false,
+  "caveats": [
+    "One narrow source time window on one day; historical game versions unknown.",
+    "Conditional on matches continuing beyond20minutes and having all required fresh frames; short games excluded.",
+    "Comeback target and prevalence can change by cutoff; lower raw Brier alone does not establish better timing.",
+    "Finish-time purging uses conservative metadata/clock bounds, not exact outcome publication times.",
+    "Bootstrap is conditional on fitted folds and does not measure all future-patch/training uncertainty.",
+    "Only economy/deficit and trend compared; this is separate from80feature continuous winner model."
+  ]
+}

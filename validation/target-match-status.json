@@ -1,0 +1,8 @@
+{
+  "endpoint": "https://api.deadlock-api.com/v1/matches/metadata?match_ids=139556099&include_info=true&include_player_info=false&include_player_stats=false&limit=1",
+  "status": 404,
+  "data": {
+    "status": 404,
+    "error": "No matches found"
+  }
+}

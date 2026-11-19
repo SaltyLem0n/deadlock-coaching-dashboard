@@ -1,0 +1,61 @@
+{
+  "verified_at_utc": "2026-11-18T13:16:40.901193+00:00",
+  "antigravity_cli_conversation": "306d77af-ae12-4010-9a4d-e013afda2ac6",
+  "cli_status": "SUCCESS",
+  "cli_changed_files": [
+    "ANTIGRAVITY_DONE.md",
+    "HANDOFF.md",
+    "README.md",
+    "Setup.ps1",
+    "Start.ps1",
+    "deadlock_live\\__main__.py",
+    "deadlock_live\\coaching.py",
+    "deadlock_live\\runner.py",
+    "deadlock_live\\server.py",
+    "deadlock_live\\state.py",
+    "tests\\test_pipeline.py",
+    "web\\app.js",
+    "web\\index.html",
+    "web\\style.css",
+    "wiki\\development-log.md",
+    "wiki\\live-coaching-integration.md"
+  ],
+  "protected_artifacts_unchanged": 15,
+  "tests_passed": 50,
+  "saved_prediction_parity": {
+    "protected_files_unchanged": 15,
+    "feature_rows": 3000,
+    "feature_values": 150000,
+    "fresh_saved_prediction_parity": [
+      {
+        "minute": 9,
+        "predictions_checked": 200,
+        "max_score_error": 0.0
+      },
+      {
+        "minute": 15,
+        "predictions_checked": 200,
+        "max_score_error": 0.0
+      },
+      {
+        "minute": 20,
+        "predictions_checked": 200,
+        "max_score_error": 0.0
+      }
+    ]
+  },
+  "app_url": "http://127.0.0.1:8765/",
+  "current_mode": "recorded research playback, not live",
+  "temporary_test_servers_closed": true,
+  "fresh_live_broadcast_verified": false,
+  "browser_cases": [
+    "desktop 1440x960",
+    "mobile 390x844, no overflow",
+    "keyboard focus retained",
+    "nonexclusive/cleared/rapid role updates",
+    "failed role-save rollback",
+    "late checkpoint unavailable",
+    "tie not applicable",
+    "synthetic stale feed suppresses advice"
+  ]
+}

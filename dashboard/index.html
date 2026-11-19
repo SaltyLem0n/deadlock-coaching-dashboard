@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="brown" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deadlock Coaching Dashboard</title>
+  <link rel="stylesheet" href="theme/design-tokens.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="snapshots.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <p class="eyebrow">Deadlock · Replay review</p>
+      <h1>Coaching Dashboard</h1>
+      <p class="masthead-detail">Review the soul gap and discuss the next call.</p>
+    </header>
+
+    <section class="timing" aria-labelledby="timing-title">
+      <h2 id="timing-title">Snapshot timing</h2>
+      <div id="snapshots" class="snapshots" role="group" aria-label="Match snapshot"></div>
+    </section>
+
+    <div class="columns">
+      <section class="panel telemetry" aria-labelledby="telemetry-title">
+        <div class="section-heading">
+          <h2 id="telemetry-title">Soul gap</h2>
+          <span id="replay-id" class="secondary"></span>
+        </div>
+        <div class="metrics" aria-live="polite">
+          <div><span class="secondary">Team A</span><strong id="team-a">—</strong></div>
+          <div><span class="secondary">Team B</span><strong id="team-b">—</strong></div>
+          <div><span class="secondary">Team A gap</span><strong id="gap">—</strong></div>
+        </div>
+        <svg id="soul-chart" role="img" aria-label="Team A soul gap at observed replay snapshots"></svg>
+        <p id="frame-note" class="secondary"></p>
+      </section>
+
+      <aside class="panel" aria-labelledby="forecast-title">
+        <h2 id="forecast-title">Comeback estimate</h2>
+        <strong class="pending">Pending model training</strong>
+        <div class="benchmark" aria-live="polite">
+          <p class="secondary">Soul leader went on to win</p>
+          <strong id="leader-rate">—</strong>
+          <p id="leader-count" class="secondary"></p>
+        </div>
+        <p class="secondary">The 3:00–15:00 comparison uses the same 45 matches. Later snapshots include matches still running at each time.</p>
+      </aside>
+    </div>
+
+    <section class="playbook" aria-labelledby="playbook-title">
+      <div class="section-heading">
+        <h2 id="playbook-title">Comeback playbook</h2>
+        <span class="secondary">Coach review</span>
+      </div>
+      <div class="plays">
+        <article class="panel">
+          <p class="eyebrow">Recover economy</p>
+          <h3>Farm to the next item</h3>
+          <p>Give the carry safe waves while support covers the exit.</p>
+          <p class="secondary">Abort if the team must defend immediately.</p>
+        </article>
+        <article class="panel">
+          <p class="eyebrow">Trade map pressure</p>
+          <h3>Pressure the opposite lane</h3>
+          <p>Send the split pusher with cover when the opponent commits elsewhere and a wave is in range.</p>
+          <p class="secondary">Abort if the enemy rotates or the wave dies.</p>
+        </article>
+        <article class="panel">
+          <p class="eyebrow">Fight with an advantage</p>
+          <h3>Pick an isolated enemy</h3>
+          <p>Initiator starts when the carry or spirit damage player is close enough to follow.</p>
+          <p class="secondary">Abort if reinforcements arrive or engage is unavailable.</p>
+        </article>
+      </div>
+    </section>
+    <footer>Theme adapted from the <a href="https://deadlock.wiki/">Deadlock Wiki</a> extraction. Match data from the <a href="https://api.deadlock-api.com/docs">community Deadlock API</a>.</footer>
+  </main>
+</body>
+</html>

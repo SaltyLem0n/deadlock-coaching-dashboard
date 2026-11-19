@@ -1,0 +1,35 @@
+{
+  "checked_at_utc": "2026-11-19T14:33:54.657858+00:00",
+  "scope": "documentation audit and ICT324 manuscript-impact handoff; no training or network data collection",
+  "pages": {
+    "wiki/Home.md": "13fe24e8dd348e43521acdea86e33c05686dc64f223f7c58d9d5c4f3540cfb58",
+    "wiki/development-log.md": "1a2c55c407baae5bdc834e0dbfa8d1cff94c6c986944bae9337604acd1322c77",
+    "wiki/research-and-model-status.md": "4e83c848f7c3f417c69340064c4dc7d283aa455c58b94e3abaf8aca1a19a3fdd",
+    "wiki/ict324-paper-review-handoff.md": "574f3b56a8f3e7c2da82916b71f4cf29a9ae86bd924c1779ed8fd81c9c7fa67a",
+    "wiki/items-respawn-and-timing.md": "bf094b84f2bf48c2b16a9adc707fa5302384dac664989d51eb45d016db4e3e4b",
+    "wiki/live-coaching-integration.md": "cda8490b150df5f1ba880a5273265e7b3f5ae7d31fae1a86394d3e1455594584"
+  },
+  "checked_local_markdown_links": 69,
+  "broken_local_links": [],
+  "protected_baseline": "validation/notebook/protected-before.json",
+  "protected_files_checked": 22,
+  "protected_files_changed": [],
+  "ldo_protocol_unique_ids": 1018,
+  "ldo_protocol_split_counts": {
+    "fit": 612,
+    "tune": 102,
+    "calibrate": 102,
+    "final_test": 202
+  },
+  "ldo_split_overlap_count": 0,
+  "ldo_previous500_in_new_final_count": 0,
+  "ldo_completed_results_present": false,
+  "paper_review_requested_in_existing_thread": "01a1baa6-b1a9-7800-b3b6-80c9f97336d5",
+  "new_model_evaluation_performed": false,
+  "paper_edited": false,
+  "paper_review_report": "D:\\SCHOOL DOCs\\ICT 324\\Deadlock Project\\ICT336 Evidence Paper Review.md",
+  "paper_review_report_sha256": "3109a479c710b4984e8362f88fdae811270424320c32a366fd7cd1e0443acfc8",
+  "paper_review_status": "written; recommends small Discussion/Limitations addition; no paper edits",
+  "paper_review_local_links_checked": 27,
+  "paper_review_broken_links": []
+}

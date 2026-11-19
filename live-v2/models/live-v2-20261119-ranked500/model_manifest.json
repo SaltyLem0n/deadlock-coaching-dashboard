@@ -1,0 +1,1174 @@
+{
+  "schema_version": "live-v2-model-1",
+  "generated_at_utc": "2026-11-18T21:15:13.756277+00:00",
+  "model_version": "live-v2-20261119-ranked500",
+  "release_status": "evaluated_experimental",
+  "production_approved": false,
+  "protocol_hash": "4b8b1793bceef6e0533e5dde4e688b41753d5f38b25ef01751268b4df1e3110c",
+  "dataset_files_hash": "f7a7160ff083630512f2dedd9f5c8ebe8ae0c4e00fd3967013433e58ca616bba",
+  "split_manifest_hash": "06289f534ab66fecccb084e784ffb9c056f8c5b2ef4a051337b6cf6397b70d44",
+  "feature_schema_hash": "378167430765d5ae82784552e1e3ea4be4c4fe767c83b9d0f8260239ddf2ba2c",
+  "semantics_manifest_hash": "748fb75cc60f64c59fa58af663d48ccee81aa460780f3cfb26bb3ac74060d0e9",
+  "code_source_hashes": {
+    "deadlock_live/v2/model.py": "946df2df771b2e84566f23c95bbba4c7a630dbe2cd6dec4a6d7f70bef4a8e99c",
+    "deadlock_live/v2/training.py": "ea78eb859ce2ba7496771ccd518fada421275959f5e3f79041a5da57760fb8d8",
+    "deadlock_live/v2/historical.py": "b270f89e779385778df26003099e5ac2b3380c6654a01aa9d1be08d28f541814",
+    "deadlock_live/v2/decoding.py": "06ec3770a267962522b070d531bbbb8b38511daaeb2be7a72d9b1db63f94fe57"
+  },
+  "bundle_file": "model_bundle.joblib",
+  "bundle_sha256": "69304d36a5615d3340e07c1e08b64f13421db07b868a18db23f146b516e443da",
+  "model_family": "logistic_regression",
+  "candidate_id": "lr_c_0.1",
+  "hyperparameters": {
+    "C": 0.1,
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "seed": 42
+  },
+  "feature_order": [
+    "elapsed_seconds",
+    "team_a_souls",
+    "team_b_souls",
+    "souls_difference",
+    "team_a_kills",
+    "team_b_kills",
+    "kills_difference",
+    "team_a_deaths",
+    "team_b_deaths",
+    "deaths_difference",
+    "team_a_assists",
+    "team_b_assists",
+    "assists_difference",
+    "team_a_soul_spread",
+    "team_b_soul_spread",
+    "team_a_rank_1_souls",
+    "team_a_rank_1_soul_share",
+    "team_a_rank_1_soul_growth_per_minute",
+    "team_a_rank_2_souls",
+    "team_a_rank_2_soul_share",
+    "team_a_rank_2_soul_growth_per_minute",
+    "team_a_rank_3_souls",
+    "team_a_rank_3_soul_share",
+    "team_a_rank_3_soul_growth_per_minute",
+    "team_a_rank_4_souls",
+    "team_a_rank_4_soul_share",
+    "team_a_rank_4_soul_growth_per_minute",
+    "team_a_rank_5_souls",
+    "team_a_rank_5_soul_share",
+    "team_a_rank_5_soul_growth_per_minute",
+    "team_a_rank_6_souls",
+    "team_a_rank_6_soul_share",
+    "team_a_rank_6_soul_growth_per_minute",
+    "team_b_rank_1_souls",
+    "team_b_rank_1_soul_share",
+    "team_b_rank_1_soul_growth_per_minute",
+    "team_b_rank_2_souls",
+    "team_b_rank_2_soul_share",
+    "team_b_rank_2_soul_growth_per_minute",
+    "team_b_rank_3_souls",
+    "team_b_rank_3_soul_share",
+    "team_b_rank_3_soul_growth_per_minute",
+    "team_b_rank_4_souls",
+    "team_b_rank_4_soul_share",
+    "team_b_rank_4_soul_growth_per_minute",
+    "team_b_rank_5_souls",
+    "team_b_rank_5_soul_share",
+    "team_b_rank_5_soul_growth_per_minute",
+    "team_b_rank_6_souls",
+    "team_b_rank_6_soul_share",
+    "team_b_rank_6_soul_growth_per_minute",
+    "team_a_alive_count",
+    "team_b_alive_count",
+    "alive_count_difference",
+    "team_a_dead_count",
+    "team_b_dead_count",
+    "team_a_respawn_total_s",
+    "team_b_respawn_total_s",
+    "respawn_total_s_difference",
+    "team_a_dead_unavailable_souls",
+    "team_b_dead_unavailable_souls",
+    "dead_unavailable_souls_difference",
+    "team_a_owned_item_count",
+    "team_b_owned_item_count",
+    "owned_item_count_difference",
+    "team_a_owned_item_value",
+    "team_b_owned_item_value",
+    "owned_item_value_difference",
+    "team_a_owned_tier_1_count",
+    "team_a_owned_tier_2_count",
+    "team_a_owned_tier_3_count",
+    "team_a_owned_tier_4_count",
+    "team_b_owned_tier_1_count",
+    "team_b_owned_tier_2_count",
+    "team_b_owned_tier_3_count",
+    "team_b_owned_tier_4_count",
+    "owned_tier_3_plus_difference",
+    "team_a_unspent_souls",
+    "team_b_unspent_souls",
+    "unspent_souls_difference"
+  ],
+  "active_groups": [
+    "time",
+    "economy_kda_core",
+    "death_respawn",
+    "inventory_unspent"
+  ],
+  "preprocessor": {
+    "mode": "lr_median_indicator_scale",
+    "is_fitted": true,
+    "fit_row_count": 272891,
+    "input_feature_count": 80,
+    "output_feature_count": 160,
+    "output_feature_names": [
+      "elapsed_seconds",
+      "team_a_souls",
+      "team_b_souls",
+      "souls_difference",
+      "team_a_kills",
+      "team_b_kills",
+      "kills_difference",
+      "team_a_deaths",
+      "team_b_deaths",
+      "deaths_difference",
+      "team_a_assists",
+      "team_b_assists",
+      "assists_difference",
+      "team_a_soul_spread",
+      "team_b_soul_spread",
+      "team_a_rank_1_souls",
+      "team_a_rank_1_soul_share",
+      "team_a_rank_1_soul_growth_per_minute",
+      "team_a_rank_2_souls",
+      "team_a_rank_2_soul_share",
+      "team_a_rank_2_soul_growth_per_minute",
+      "team_a_rank_3_souls",
+      "team_a_rank_3_soul_share",
+      "team_a_rank_3_soul_growth_per_minute",
+      "team_a_rank_4_souls",
+      "team_a_rank_4_soul_share",
+      "team_a_rank_4_soul_growth_per_minute",
+      "team_a_rank_5_souls",
+      "team_a_rank_5_soul_share",
+      "team_a_rank_5_soul_growth_per_minute",
+      "team_a_rank_6_souls",
+      "team_a_rank_6_soul_share",
+      "team_a_rank_6_soul_growth_per_minute",
+      "team_b_rank_1_souls",
+      "team_b_rank_1_soul_share",
+      "team_b_rank_1_soul_growth_per_minute",
+      "team_b_rank_2_souls",
+      "team_b_rank_2_soul_share",
+      "team_b_rank_2_soul_growth_per_minute",
+      "team_b_rank_3_souls",
+      "team_b_rank_3_soul_share",
+      "team_b_rank_3_soul_growth_per_minute",
+      "team_b_rank_4_souls",
+      "team_b_rank_4_soul_share",
+      "team_b_rank_4_soul_growth_per_minute",
+      "team_b_rank_5_souls",
+      "team_b_rank_5_soul_share",
+      "team_b_rank_5_soul_growth_per_minute",
+      "team_b_rank_6_souls",
+      "team_b_rank_6_soul_share",
+      "team_b_rank_6_soul_growth_per_minute",
+      "team_a_alive_count",
+      "team_b_alive_count",
+      "alive_count_difference",
+      "team_a_dead_count",
+      "team_b_dead_count",
+      "team_a_respawn_total_s",
+      "team_b_respawn_total_s",
+      "respawn_total_s_difference",
+      "team_a_dead_unavailable_souls",
+      "team_b_dead_unavailable_souls",
+      "dead_unavailable_souls_difference",
+      "team_a_owned_item_count",
+      "team_b_owned_item_count",
+      "owned_item_count_difference",
+      "team_a_owned_item_value",
+      "team_b_owned_item_value",
+      "owned_item_value_difference",
+      "team_a_owned_tier_1_count",
+      "team_a_owned_tier_2_count",
+      "team_a_owned_tier_3_count",
+      "team_a_owned_tier_4_count",
+      "team_b_owned_tier_1_count",
+      "team_b_owned_tier_2_count",
+      "team_b_owned_tier_3_count",
+      "team_b_owned_tier_4_count",
+      "owned_tier_3_plus_difference",
+      "team_a_unspent_souls",
+      "team_b_unspent_souls",
+      "unspent_souls_difference",
+      "elapsed_seconds__is_missing",
+      "team_a_souls__is_missing",
+      "team_b_souls__is_missing",
+      "souls_difference__is_missing",
+      "team_a_kills__is_missing",
+      "team_b_kills__is_missing",
+      "kills_difference__is_missing",
+      "team_a_deaths__is_missing",
+      "team_b_deaths__is_missing",
+      "deaths_difference__is_missing",
+      "team_a_assists__is_missing",
+      "team_b_assists__is_missing",
+      "assists_difference__is_missing",
+      "team_a_soul_spread__is_missing",
+      "team_b_soul_spread__is_missing",
+      "team_a_rank_1_souls__is_missing",
+      "team_a_rank_1_soul_share__is_missing",
+      "team_a_rank_1_soul_growth_per_minute__is_missing",
+      "team_a_rank_2_souls__is_missing",
+      "team_a_rank_2_soul_share__is_missing",
+      "team_a_rank_2_soul_growth_per_minute__is_missing",
+      "team_a_rank_3_souls__is_missing",
+      "team_a_rank_3_soul_share__is_missing",
+      "team_a_rank_3_soul_growth_per_minute__is_missing",
+      "team_a_rank_4_souls__is_missing",
+      "team_a_rank_4_soul_share__is_missing",
+      "team_a_rank_4_soul_growth_per_minute__is_missing",
+      "team_a_rank_5_souls__is_missing",
+      "team_a_rank_5_soul_share__is_missing",
+      "team_a_rank_5_soul_growth_per_minute__is_missing",
+      "team_a_rank_6_souls__is_missing",
+      "team_a_rank_6_soul_share__is_missing",
+      "team_a_rank_6_soul_growth_per_minute__is_missing",
+      "team_b_rank_1_souls__is_missing",
+      "team_b_rank_1_soul_share__is_missing",
+      "team_b_rank_1_soul_growth_per_minute__is_missing",
+      "team_b_rank_2_souls__is_missing",
+      "team_b_rank_2_soul_share__is_missing",
+      "team_b_rank_2_soul_growth_per_minute__is_missing",
+      "team_b_rank_3_souls__is_missing",
+      "team_b_rank_3_soul_share__is_missing",
+      "team_b_rank_3_soul_growth_per_minute__is_missing",
+      "team_b_rank_4_souls__is_missing",
+      "team_b_rank_4_soul_share__is_missing",
+      "team_b_rank_4_soul_growth_per_minute__is_missing",
+      "team_b_rank_5_souls__is_missing",
+      "team_b_rank_5_soul_share__is_missing",
+      "team_b_rank_5_soul_growth_per_minute__is_missing",
+      "team_b_rank_6_souls__is_missing",
+      "team_b_rank_6_soul_share__is_missing",
+      "team_b_rank_6_soul_growth_per_minute__is_missing",
+      "team_a_alive_count__is_missing",
+      "team_b_alive_count__is_missing",
+      "alive_count_difference__is_missing",
+      "team_a_dead_count__is_missing",
+      "team_b_dead_count__is_missing",
+      "team_a_respawn_total_s__is_missing",
+      "team_b_respawn_total_s__is_missing",
+      "respawn_total_s_difference__is_missing",
+      "team_a_dead_unavailable_souls__is_missing",
+      "team_b_dead_unavailable_souls__is_missing",
+      "dead_unavailable_souls_difference__is_missing",
+      "team_a_owned_item_count__is_missing",
+      "team_b_owned_item_count__is_missing",
+      "owned_item_count_difference__is_missing",
+      "team_a_owned_item_value__is_missing",
+      "team_b_owned_item_value__is_missing",
+      "owned_item_value_difference__is_missing",
+      "team_a_owned_tier_1_count__is_missing",
+      "team_a_owned_tier_2_count__is_missing",
+      "team_a_owned_tier_3_count__is_missing",
+      "team_a_owned_tier_4_count__is_missing",
+      "team_b_owned_tier_1_count__is_missing",
+      "team_b_owned_tier_2_count__is_missing",
+      "team_b_owned_tier_3_count__is_missing",
+      "team_b_owned_tier_4_count__is_missing",
+      "owned_tier_3_plus_difference__is_missing",
+      "team_a_unspent_souls__is_missing",
+      "team_b_unspent_souls__is_missing",
+      "unspent_souls_difference__is_missing"
+    ],
+    "zero_imputation_forbidden": true,
+    "per_feature_fit_stats": {
+      "elapsed_seconds": {
+        "fit_median": 994.984375,
+        "fit_mean": 1052.9921217824683,
+        "fit_std": 644.4527352766349,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 111267
+      },
+      "team_a_souls": {
+        "fit_median": 88238.0,
+        "fit_mean": 104199.3905072293,
+        "fit_std": 79828.04891435582,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 115473
+      },
+      "team_b_souls": {
+        "fit_median": 88749.0,
+        "fit_mean": 105197.71167608666,
+        "fit_std": 80635.98571028751,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 115241
+      },
+      "souls_difference": {
+        "fit_median": -284.0,
+        "fit_mean": -998.3211688573529,
+        "fit_std": 16691.719725191153,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 62543
+      },
+      "team_a_kills": {
+        "fit_median": 15.0,
+        "fit_mean": 17.334944705088578,
+        "fit_std": 13.22553371456489,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 71
+      },
+      "team_b_kills": {
+        "fit_median": 16.0,
+        "fit_mean": 17.99688194601959,
+        "fit_std": 13.32002616917258,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 78
+      },
+      "kills_difference": {
+        "fit_median": 0.0,
+        "fit_mean": -0.6619372409310134,
+        "fit_std": 9.727590574923667,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 86
+      },
+      "team_a_deaths": {
+        "fit_median": 16.0,
+        "fit_mean": 18.17888361009849,
+        "fit_std": 13.357154287098927,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 78
+      },
+      "team_b_deaths": {
+        "fit_median": 16.0,
+        "fit_mean": 17.49545149474144,
+        "fit_std": 13.255803352441205,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 72
+      },
+      "deaths_difference": {
+        "fit_median": 0.0,
+        "fit_mean": 0.6834321153570477,
+        "fit_std": 9.746881864350694,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 87
+      },
+      "team_a_assists": {
+        "fit_median": 20.0,
+        "fit_mean": 27.34290421778159,
+        "fit_std": 25.612142134197626,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 143
+      },
+      "team_b_assists": {
+        "fit_median": 21.0,
+        "fit_mean": 28.13197335957084,
+        "fit_std": 25.540205973873345,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 149
+      },
+      "assists_difference": {
+        "fit_median": 0.0,
+        "fit_mean": -0.7890691417892485,
+        "fit_std": 19.46284270912014,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 187
+      },
+      "team_a_soul_spread": {
+        "fit_median": 4298.0,
+        "fit_mean": 5391.276780826766,
+        "fit_std": 4573.217152421878,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 19050
+      },
+      "team_b_soul_spread": {
+        "fit_median": 4425.0,
+        "fit_mean": 5594.730589797685,
+        "fit_std": 4805.806959015395,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 19835
+      },
+      "team_a_rank_1_souls": {
+        "fit_median": 17474.0,
+        "fit_mean": 20524.935164078826,
+        "fit_std": 15601.947490430579,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 39768
+      },
+      "team_a_rank_1_soul_share": {
+        "fit_median": 0.19429715,
+        "fit_mean": 0.1970799240276104,
+        "fit_std": 0.015861545397437234,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 151404
+      },
+      "team_a_rank_1_soul_growth_per_minute": {
+        "fit_median": 1367.0,
+        "fit_mean": 1440.965288662713,
+        "fit_std": 622.8099520175675,
+        "fit_missing_rate": 0.06844491023888659,
+        "fit_non_null_count": 254213,
+        "fit_distinct_count": 153081
+      },
+      "team_a_rank_2_souls": {
+        "fit_median": 15756.0,
+        "fit_mean": 18545.012317926597,
+        "fit_std": 14151.476010258475,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 37927
+      },
+      "team_a_rank_2_soul_share": {
+        "fit_median": 0.17755361,
+        "fit_mean": 0.17855180935468054,
+        "fit_std": 0.00839166576564991,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 149396
+      },
+      "team_a_rank_2_soul_growth_per_minute": {
+        "fit_median": 1182.508861,
+        "fit_mean": 1261.1971217529224,
+        "fit_std": 552.2293564118745,
+        "fit_missing_rate": 0.06844491023888659,
+        "fit_non_null_count": 254213,
+        "fit_distinct_count": 151275
+      },
+      "team_a_rank_3_souls": {
+        "fit_median": 14730.0,
+        "fit_mean": 17448.69095961435,
+        "fit_std": 13377.771005482236,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 36700
+      },
+      "team_a_rank_3_soul_share": {
+        "fit_median": 0.16779187,
+        "fit_mean": 0.16786388573564784,
+        "fit_std": 0.006539182212583464,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 148226
+      },
+      "team_a_rank_3_soul_growth_per_minute": {
+        "fit_median": 1065.794584,
+        "fit_mean": 1149.6905229759598,
+        "fit_std": 509.5286586509527,
+        "fit_missing_rate": 0.06844491023888659,
+        "fit_non_null_count": 254213,
+        "fit_distinct_count": 149894
+      },
+      "team_a_rank_4_souls": {
+        "fit_median": 13971.0,
+        "fit_mean": 16611.804618320366,
+        "fit_std": 12800.445054100906,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 36365
+      },
+      "team_a_rank_4_soul_share": {
+        "fit_median": 0.16019672,
+        "fit_mean": 0.15977139192281828,
+        "fit_std": 0.00649407476199512,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 148302
+      },
+      "team_a_rank_4_soul_growth_per_minute": {
+        "fit_median": 978.477261,
+        "fit_mean": 1062.352697491271,
+        "fit_std": 481.52509895032114,
+        "fit_missing_rate": 0.06844491023888659,
+        "fit_non_null_count": 254213,
+        "fit_distinct_count": 149102
+      },
+      "team_a_rank_5_souls": {
+        "fit_median": 13359.0,
+        "fit_mean": 15935.289064037092,
+        "fit_std": 12350.231502171753,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 41285
+      },
+      "team_a_rank_5_soul_share": {
+        "fit_median": 0.15324441,
+        "fit_mean": 0.15257977853847376,
+        "fit_std": 0.007187652275620097,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 148713
+      },
+      "team_a_rank_5_soul_growth_per_minute": {
+        "fit_median": 911.0,
+        "fit_mean": 987.0118071176465,
+        "fit_std": 442.84892044054834,
+        "fit_missing_rate": 0.06844491023888659,
+        "fit_non_null_count": 254213,
+        "fit_distinct_count": 148377
+      },
+      "team_a_rank_6_souls": {
+        "fit_median": 12610.0,
+        "fit_mean": 15133.658383252063,
+        "fit_std": 11834.294997802777,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 39953
+      },
+      "team_a_rank_6_soul_share": {
+        "fit_median": 0.14518639,
+        "fit_mean": 0.14415321058447744,
+        "fit_std": 0.00971480494056829,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 149824
+      },
+      "team_a_rank_6_soul_growth_per_minute": {
+        "fit_median": 827.666667,
+        "fit_mean": 899.9321000450803,
+        "fit_std": 412.43164706117875,
+        "fit_missing_rate": 0.06844491023888659,
+        "fit_non_null_count": 254213,
+        "fit_distinct_count": 147394
+      },
+      "team_b_rank_1_souls": {
+        "fit_median": 17719.0,
+        "fit_mean": 20811.02694071841,
+        "fit_std": 15881.34156648851,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 40116
+      },
+      "team_b_rank_1_soul_share": {
+        "fit_median": 0.19498959,
+        "fit_mean": 0.19793643170956765,
+        "fit_std": 0.0164116786707945,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 150908
+      },
+      "team_b_rank_1_soul_growth_per_minute": {
+        "fit_median": 1376.058167,
+        "fit_mean": 1469.8860488701298,
+        "fit_std": 648.5799346967158,
+        "fit_missing_rate": 0.06844491023888659,
+        "fit_non_null_count": 254213,
+        "fit_distinct_count": 153233
+      },
+      "team_b_rank_2_souls": {
+        "fit_median": 15810.0,
+        "fit_mean": 18734.364209736206,
+        "fit_std": 14307.196817733256,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 38681
+      },
+      "team_b_rank_2_soul_share": {
+        "fit_median": 0.1779373,
+        "fit_mean": 0.17890177494696693,
+        "fit_std": 0.00874302994878611,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 149092
+      },
+      "team_b_rank_2_soul_growth_per_minute": {
+        "fit_median": 1185.476582,
+        "fit_mean": 1277.7935597179737,
+        "fit_std": 559.4660092277365,
+        "fit_missing_rate": 0.06844491023888659,
+        "fit_non_null_count": 254213,
+        "fit_distinct_count": 151331
+      },
+      "team_b_rank_3_souls": {
+        "fit_median": 14813.0,
+        "fit_mean": 17623.0331597799,
+        "fit_std": 13525.477702104065,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 37222
+      },
+      "team_b_rank_3_soul_share": {
+        "fit_median": 0.16788125,
+        "fit_mean": 0.1678892892834922,
+        "fit_std": 0.006771840855902698,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 147928
+      },
+      "team_b_rank_3_soul_growth_per_minute": {
+        "fit_median": 1071.666667,
+        "fit_mean": 1161.2285201957022,
+        "fit_std": 512.5397501106847,
+        "fit_missing_rate": 0.06844491023888659,
+        "fit_non_null_count": 254213,
+        "fit_distinct_count": 150211
+      },
+      "team_b_rank_4_souls": {
+        "fit_median": 14042.0,
+        "fit_mean": 16750.493135877387,
+        "fit_std": 12903.863838054991,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 36410
+      },
+      "team_b_rank_4_soul_share": {
+        "fit_median": 0.16006522,
+        "fit_mean": 0.15944001504307884,
+        "fit_std": 0.0067312867132345985,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 148040
+      },
+      "team_b_rank_4_soul_growth_per_minute": {
+        "fit_median": 996.3366,
+        "fit_mean": 1075.9910981271005,
+        "fit_std": 478.2790725218294,
+        "fit_missing_rate": 0.06844491023888659,
+        "fit_non_null_count": 254213,
+        "fit_distinct_count": 148810
+      },
+      "team_b_rank_5_souls": {
+        "fit_median": 13372.0,
+        "fit_mean": 16062.497879054019,
+        "fit_std": 12444.39405654612,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 41523
+      },
+      "team_b_rank_5_soul_share": {
+        "fit_median": 0.15303909,
+        "fit_mean": 0.1522349739282255,
+        "fit_std": 0.007549082802670031,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 148432
+      },
+      "team_b_rank_5_soul_growth_per_minute": {
+        "fit_median": 919.558011,
+        "fit_mean": 1004.3142767002826,
+        "fit_std": 456.3063192558986,
+        "fit_missing_rate": 0.06844491023888659,
+        "fit_non_null_count": 254213,
+        "fit_distinct_count": 148950
+      },
+      "team_b_rank_6_souls": {
+        "fit_median": 12608.0,
+        "fit_mean": 15216.296350920727,
+        "fit_std": 11893.712457809446,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 40084
+      },
+      "team_b_rank_6_soul_share": {
+        "fit_median": 0.14447414,
+        "fit_mean": 0.14359751519387087,
+        "fit_std": 0.009650541724571212,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 149470
+      },
+      "team_b_rank_6_soul_growth_per_minute": {
+        "fit_median": 833.0,
+        "fit_mean": 915.7708496218951,
+        "fit_std": 426.67713535277653,
+        "fit_missing_rate": 0.06844491023888659,
+        "fit_non_null_count": 254213,
+        "fit_distinct_count": 147573
+      },
+      "team_a_alive_count": {
+        "fit_median": 6.0,
+        "fit_mean": 5.215499713980531,
+        "fit_std": 1.096394673457636,
+        "fit_missing_rate": 0.0003957624106328168,
+        "fit_non_null_count": 272783,
+        "fit_distinct_count": 7
+      },
+      "team_b_alive_count": {
+        "fit_median": 6.0,
+        "fit_mean": 5.255330184119208,
+        "fit_std": 1.048035186987596,
+        "fit_missing_rate": 0.00040309134416305413,
+        "fit_non_null_count": 272781,
+        "fit_distinct_count": 7
+      },
+      "alive_count_difference": {
+        "fit_median": 0.0,
+        "fit_mean": -0.03983047013867634,
+        "fit_std": 1.4016084873538148,
+        "fit_missing_rate": 0.0006192948833050559,
+        "fit_non_null_count": 272722,
+        "fit_distinct_count": 13
+      },
+      "team_a_dead_count": {
+        "fit_median": 0.0,
+        "fit_mean": 0.7845002860194688,
+        "fit_std": 1.096394673457636,
+        "fit_missing_rate": 0.0003957624106328168,
+        "fit_non_null_count": 272783,
+        "fit_distinct_count": 7
+      },
+      "team_b_dead_count": {
+        "fit_median": 0.0,
+        "fit_mean": 0.7446698158807925,
+        "fit_std": 1.048035186987596,
+        "fit_missing_rate": 0.00040309134416305413,
+        "fit_non_null_count": 272781,
+        "fit_distinct_count": 7
+      },
+      "team_a_respawn_total_s": {
+        "fit_median": 0.0,
+        "fit_mean": 21.844478964150298,
+        "fit_std": 43.04394893422754,
+        "fit_missing_rate": 0.0003957624106328168,
+        "fit_non_null_count": 272783,
+        "fit_distinct_count": 74397
+      },
+      "team_b_respawn_total_s": {
+        "fit_median": 0.0,
+        "fit_mean": 20.651635581563173,
+        "fit_std": 40.699805357955725,
+        "fit_missing_rate": 0.00040309134416305413,
+        "fit_non_null_count": 272781,
+        "fit_distinct_count": 72693
+      },
+      "respawn_total_s_difference": {
+        "fit_median": 0.0,
+        "fit_mean": 1.1928433825871225,
+        "fit_std": 51.1521625892951,
+        "fit_missing_rate": 0.0006192948833050559,
+        "fit_non_null_count": 272722,
+        "fit_distinct_count": 125029
+      },
+      "team_a_dead_unavailable_souls": {
+        "fit_median": 0.0,
+        "fit_mean": 18640.963735949736,
+        "fit_std": 35130.60333224916,
+        "fit_missing_rate": 0.0003957624106328168,
+        "fit_non_null_count": 272783,
+        "fit_distinct_count": 45672
+      },
+      "team_b_dead_unavailable_souls": {
+        "fit_median": 0.0,
+        "fit_mean": 17617.9479874718,
+        "fit_std": 32950.536638268044,
+        "fit_missing_rate": 0.00040309134416305413,
+        "fit_non_null_count": 272781,
+        "fit_distinct_count": 44163
+      },
+      "dead_unavailable_souls_difference": {
+        "fit_median": 0.0,
+        "fit_mean": 1023.0157484779355,
+        "fit_std": 39551.742641161654,
+        "fit_missing_rate": 0.0006192948833050559,
+        "fit_non_null_count": 272722,
+        "fit_distinct_count": 75667
+      },
+      "team_a_owned_item_count": {
+        "fit_median": 42.0,
+        "fit_mean": 39.30450159972456,
+        "fit_std": 19.480601844169403,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 73
+      },
+      "team_b_owned_item_count": {
+        "fit_median": 43.0,
+        "fit_mean": 39.598913933374874,
+        "fit_std": 19.492628974852007,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 73
+      },
+      "owned_item_count_difference": {
+        "fit_median": 0.0,
+        "fit_mean": -0.2944123336503182,
+        "fit_std": 4.345986859073758,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 36
+      },
+      "team_a_owned_item_value": {
+        "fit_median": 74400.0,
+        "fit_mean": 89969.50612820672,
+        "fit_std": 72581.96134631819,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 444
+      },
+      "team_b_owned_item_value": {
+        "fit_median": 74400.0,
+        "fit_mean": 90784.65814245418,
+        "fit_std": 73045.91157066869,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 435
+      },
+      "owned_item_value_difference": {
+        "fit_median": 0.0,
+        "fit_mean": -815.1520142474575,
+        "fit_std": 14744.168455898332,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 189
+      },
+      "team_a_owned_tier_1_count": {
+        "fit_median": 9.0,
+        "fit_mean": 9.288722700631588,
+        "fit_std": 4.745556938614975,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 28
+      },
+      "team_a_owned_tier_2_count": {
+        "fit_median": 18.0,
+        "fit_mean": 15.815841372344293,
+        "fit_std": 9.206972358036522,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 39
+      },
+      "team_a_owned_tier_3_count": {
+        "fit_median": 8.0,
+        "fit_mean": 10.5145057497628,
+        "fit_std": 9.70143694402823,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 39
+      },
+      "team_a_owned_tier_4_count": {
+        "fit_median": 0.0,
+        "fit_mean": 3.685431776985878,
+        "fit_std": 6.271910437574521,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 51
+      },
+      "team_b_owned_tier_1_count": {
+        "fit_median": 9.0,
+        "fit_mean": 9.433092416739498,
+        "fit_std": 4.842001163516814,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 27
+      },
+      "team_b_owned_tier_2_count": {
+        "fit_median": 18.0,
+        "fit_mean": 15.733799464219755,
+        "fit_std": 9.068653100404742,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 39
+      },
+      "team_b_owned_tier_3_count": {
+        "fit_median": 9.0,
+        "fit_mean": 10.719011271609066,
+        "fit_std": 9.9100520551026,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 39
+      },
+      "team_b_owned_tier_4_count": {
+        "fit_median": 0.0,
+        "fit_mean": 3.7130107808065547,
+        "fit_std": 6.29189028195922,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 51
+      },
+      "owned_tier_3_plus_difference": {
+        "fit_median": 0.0,
+        "fit_mean": -0.23208452566694465,
+        "fit_std": 3.683488055181835,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 33
+      },
+      "team_a_unspent_souls": {
+        "fit_median": 12300.0,
+        "fit_mean": 13530.439051287482,
+        "fit_std": 8196.455697991812,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 32957
+      },
+      "team_b_unspent_souls": {
+        "fit_median": 12383.0,
+        "fit_mean": 13741.724520033104,
+        "fit_std": 8494.806467261014,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 33919
+      },
+      "unspent_souls_difference": {
+        "fit_median": -62.0,
+        "fit_mean": -211.2854687456208,
+        "fit_std": 7865.529407233123,
+        "fit_missing_rate": 0.0,
+        "fit_non_null_count": 272891,
+        "fit_distinct_count": 39399
+      }
+    }
+  },
+  "calibrator": {
+    "method": "sigmoid_platt_logit_l2",
+    "is_fitted": true,
+    "slope": 1.0045604319199006,
+    "intercept": 0.8908982620891536,
+    "l2_reg": 0.0001,
+    "clip_eps": 1e-06,
+    "fit_row_count": 46354,
+    "fit_weight_sum": 50.0,
+    "converged": true
+  },
+  "coverage_policy": {
+    "min_observed_seconds": 0.0,
+    "max_trained_observed_seconds": 3806.765625,
+    "p99_trained_observed_seconds": 2693.5484374999996,
+    "trained_time_band_matches": {
+      "0-9": 300,
+      "9-15": 297,
+      "15-20": 294,
+      "20-30": 287,
+      "30+": 237
+    },
+    "required_groups": [
+      "time",
+      "economy_kda_core",
+      "death_respawn",
+      "inventory_unspent"
+    ],
+    "allow_time_extrapolation_with_warning": true
+  },
+  "baselines": {
+    "class_prior": {
+      "name": "class_prior",
+      "fit_match_balanced_prior": 0.47
+    },
+    "soul_lead_logistic": {
+      "name": "soul_lead_logistic_zero_intercept",
+      "tie_probability": 0.5,
+      "scale": 16721.547552201144,
+      "slope": 1.8197273096390072,
+      "l2_reg": 0.0001,
+      "clip_eps": 1e-06
+    },
+    "soul_lead_sign": {
+      "name": "soul_lead_sign",
+      "tie_probability": 0.5
+    }
+  },
+  "ablations": {
+    "without_death_respawn": {
+      "bundle_file": "ablation_without_death_respawn.joblib",
+      "bundle_sha256": "f938c4178e28703073373310b2b35d4140d43515fa989a155e4b1d5141fd3add",
+      "active_groups": [
+        "time",
+        "economy_kda_core",
+        "inventory_unspent"
+      ]
+    },
+    "without_inventory": {
+      "bundle_file": "ablation_without_inventory.joblib",
+      "bundle_sha256": "6dccd18ad6f358dfecbe4a2f0b6e41b024c2ff39607c4d3aecf3800459cd3a70",
+      "active_groups": [
+        "time",
+        "economy_kda_core",
+        "death_respawn"
+      ]
+    }
+  },
+  "final_test_evaluated": true,
+  "final_test_receipt_sha256": "19eb26bc7d3e559704aa1dc08570b2b7517cdbf5039a823b0984446a14f3ca16",
+  "validity_assessment": {
+    "release_status": "evaluated_experimental",
+    "count_alone_sufficient": false,
+    "measured_test_beats_class_prior": true,
+    "measured_test_beats_soul_lead_logistic": false,
+    "test_time_band_unique_matches": {
+      "0-9": 100,
+      "9-15": 99,
+      "15-20": 98,
+      "20-30": 98,
+      "30+": 84
+    },
+    "blocking_reasons": [
+      "Calibrated full model match-balanced test Brier (0.200223516722519) did not improve over soul_lead_logistic (0.17328469519816386)."
+    ],
+    "negative_results_and_caveats": [
+      "Sigmoid calibration slightly worsened match-balanced test Brier (0.200224 vs uncalibrated 0.182462).",
+      "Negative ablation result: without_inventory matched or beat full model on match-balanced test Brier (0.199796 vs full 0.200224)."
+    ]
+  },
+  "final_test_evaluated_at_utc": "2026-11-18T21:31:42.939925+00:00",
+  "final_test_receipt_file": "final_test_receipt.json",
+  "measured_test_summary": {
+    "unique_match_count": 100,
+    "row_count": 91984,
+    "full_calibrated_overall": {
+      "row_count": 91984,
+      "unique_match_count": 100,
+      "match_balanced": {
+        "brier": 0.200223516722519,
+        "log_loss": 0.5740610336307006,
+        "auroc": 0.7935759502706854,
+        "accuracy": 0.6739771187886194
+      },
+      "row_weighted": {
+        "brier": 0.20269769691940628,
+        "log_loss": 0.5822410031450734,
+        "auroc": 0.779715534675145,
+        "accuracy": 0.6734105931466342
+      },
+      "paired_delta_vs_ref": {
+        "brier_delta_match_balanced": 0.02693882,
+        "brier_delta_row_weighted": 0.02569051
+      },
+      "uncertainty": {
+        "method": "match_cluster_bootstrap",
+        "seed": 42,
+        "n_bootstrap": 1000,
+        "n_unique_matches": 100,
+        "match_balanced": {
+          "brier": {
+            "point_estimate": 0.200223516722519,
+            "bootstrap_mean": 0.20003505,
+            "bootstrap_std": 0.01569856,
+            "ci95_low": 0.17086958,
+            "ci95_high": 0.23112025,
+            "n_unique_matches": 100,
+            "n_bootstrap": 1000,
+            "valid_replicates": 1000,
+            "seed": 42
+          },
+          "log_loss": {
+            "point_estimate": 0.5740610336307006,
+            "bootstrap_mean": 0.57356183,
+            "bootstrap_std": 0.03887316,
+            "ci95_low": 0.50171111,
+            "ci95_high": 0.65258061,
+            "n_unique_matches": 100,
+            "n_bootstrap": 1000,
+            "valid_replicates": 1000,
+            "seed": 42
+          },
+          "auroc": {
+            "point_estimate": 0.7935759502706854,
+            "bootstrap_mean": 0.79322132,
+            "bootstrap_std": 0.02666662,
+            "ci95_low": 0.73678532,
+            "ci95_high": 0.84359787,
+            "n_unique_matches": 100,
+            "n_bootstrap": 1000,
+            "valid_replicates": 1000,
+            "seed": 42
+          },
+          "accuracy": {
+            "point_estimate": 0.6739771187886194,
+            "bootstrap_mean": 0.67441502,
+            "bootstrap_std": 0.03061492,
+            "ci95_low": 0.6130901,
+            "ci95_high": 0.73519848,
+            "n_unique_matches": 100,
+            "n_bootstrap": 1000,
+            "valid_replicates": 1000,
+            "seed": 42
+          }
+        },
+        "row_weighted": {
+          "brier": {
+            "point_estimate": 0.20269769691940628,
+            "bootstrap_mean": 0.20270048,
+            "bootstrap_std": 0.01658342,
+            "ci95_low": 0.17214504,
+            "ci95_high": 0.23609449,
+            "n_unique_matches": 100,
+            "n_bootstrap": 1000,
+            "valid_replicates": 1000,
+            "seed": 42
+          },
+          "log_loss": {
+            "point_estimate": 0.5822410031450734,
+            "bootstrap_mean": 0.58212725,
+            "bootstrap_std": 0.04154586,
+            "ci95_low": 0.50804906,
+            "ci95_high": 0.66670715,
+            "n_unique_matches": 100,
+            "n_bootstrap": 1000,
+            "valid_replicates": 1000,
+            "seed": 42
+          },
+          "auroc": {
+            "point_estimate": 0.779715534675145,
+            "bootstrap_mean": 0.7793418,
+            "bootstrap_std": 0.02848434,
+            "ci95_low": 0.72190142,
+            "ci95_high": 0.8347609,
+            "n_unique_matches": 100,
+            "n_bootstrap": 1000,
+            "valid_replicates": 1000,
+            "seed": 42
+          },
+          "accuracy": {
+            "point_estimate": 0.6734105931466342,
+            "bootstrap_mean": 0.67333728,
+            "bootstrap_std": 0.0313801,
+            "ci95_low": 0.6097969,
+            "ci95_high": 0.7326721,
+            "n_unique_matches": 100,
+            "n_bootstrap": 1000,
+            "valid_replicates": 1000,
+            "seed": 42
+          }
+        },
+        "paired_brier_delta_vs_ref": {
+          "interpretation": "negative_means_model_lower_brier_than_reference",
+          "match_balanced": {
+            "point_estimate": 0.02693882,
+            "bootstrap_mean": 0.0265988,
+            "bootstrap_std": 0.01319617,
+            "ci95_low": 0.00277227,
+            "ci95_high": 0.05412042,
+            "n_unique_matches": 100,
+            "n_bootstrap": 1000,
+            "valid_replicates": 1000,
+            "seed": 42
+          },
+          "row_weighted": {
+            "point_estimate": 0.02569051,
+            "bootstrap_mean": 0.02549997,
+            "bootstrap_std": 0.0138028,
+            "ci95_low": -0.00074551,
+            "ci95_high": 0.05410614,
+            "n_unique_matches": 100,
+            "n_bootstrap": 1000,
+            "valid_replicates": 1000,
+            "seed": 42
+          }
+        }
+      }
+    },
+    "test_time_band_unique_matches": {
+      "0-9": 100,
+      "9-15": 99,
+      "15-20": 98,
+      "20-30": 98,
+      "30+": 84
+    }
+  }
+}

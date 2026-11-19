@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "shared_root_environment": "DEADLOCK_SHARED_ROOT",
+  "default_shared_root": "D:\\SCHOOL DOCs\\Deadlock Shared",
+  "model_versions": {
+    "ict324": "ict324-frozen-9-15-20-v1",
+    "comeback": "ict336-comeback-12m-v1"
+  },
+  "continuous_model": "live-v2/active-model.json (unchanged; candidate experiments are offline)",
+  "bulk_dataset_version": null
+}

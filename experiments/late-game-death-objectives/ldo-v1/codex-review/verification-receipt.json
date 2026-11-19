@@ -1,0 +1,14 @@
+{
+  "notebook_cells": 54,
+  "executed_code_cells": 27,
+  "errors": 0,
+  "embedded_images": 14,
+  "html_self_contained": true,
+  "protected_files_unchanged": 22,
+  "ldo_frozen_inputs_sources_pointer_ledger_unchanged": true,
+  "ldo_tests_passed": 6,
+  "original_checkpoint_predictions_exact": 600,
+  "audit_script_sha256": "8a035870bdda2972b47699dd6b68094d4352d8da3d116622d115a1fbf343fb11",
+  "notebook_sha256": "50fd00efb48dadd7753d0524be2a48172cba51a908cfea2fc19e96c3f5fa05f0",
+  "review_status": "exploratory; protocol gaps disclosed; offline only"
+}

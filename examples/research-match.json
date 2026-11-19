@@ -1,0 +1,685 @@
+{
+  "match_id": 139032895,
+  "source": "Completed ICT 324 held-out research match",
+  "source_receipt_sha256": "bb453195f3b7a69bf90ec1eb7981e68e01e1d451d81e9c7329de47fd0f865d8a",
+  "snapshots": [
+    {
+      "observed_seconds": 180,
+      "players": [
+        {
+          "slot": 6,
+          "hero_id": 35,
+          "team": 2,
+          "souls": 1548,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 4,
+          "hero_id": 2,
+          "team": 2,
+          "souls": 1496,
+          "kills": 0,
+          "deaths": 1,
+          "assists": 0
+        },
+        {
+          "slot": 5,
+          "hero_id": 84,
+          "team": 2,
+          "souls": 1303,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 7,
+          "hero_id": 16,
+          "team": 3,
+          "souls": 2247,
+          "kills": 1,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 10,
+          "hero_id": 13,
+          "team": 3,
+          "souls": 1725,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 9,
+          "hero_id": 64,
+          "team": 3,
+          "souls": 1652,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 1
+        },
+        {
+          "slot": 12,
+          "hero_id": 67,
+          "team": 3,
+          "souls": 1644,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 1,
+          "hero_id": 63,
+          "team": 2,
+          "souls": 1611,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 3,
+          "hero_id": 31,
+          "team": 2,
+          "souls": 1760,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 11,
+          "hero_id": 77,
+          "team": 3,
+          "souls": 1652,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 2,
+          "hero_id": 4,
+          "team": 2,
+          "souls": 1574,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 8,
+          "hero_id": 72,
+          "team": 3,
+          "souls": 1694,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        }
+      ]
+    },
+    {
+      "observed_seconds": 360,
+      "players": [
+        {
+          "slot": 6,
+          "hero_id": 35,
+          "team": 2,
+          "souls": 3038,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 4,
+          "hero_id": 2,
+          "team": 2,
+          "souls": 3235,
+          "kills": 0,
+          "deaths": 1,
+          "assists": 0
+        },
+        {
+          "slot": 5,
+          "hero_id": 84,
+          "team": 2,
+          "souls": 2440,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 7,
+          "hero_id": 16,
+          "team": 3,
+          "souls": 3621,
+          "kills": 1,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 10,
+          "hero_id": 13,
+          "team": 3,
+          "souls": 4329,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 1
+        },
+        {
+          "slot": 9,
+          "hero_id": 64,
+          "team": 3,
+          "souls": 3132,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 1
+        },
+        {
+          "slot": 12,
+          "hero_id": 67,
+          "team": 3,
+          "souls": 3737,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 1,
+          "hero_id": 63,
+          "team": 2,
+          "souls": 3563,
+          "kills": 0,
+          "deaths": 1,
+          "assists": 0
+        },
+        {
+          "slot": 3,
+          "hero_id": 31,
+          "team": 2,
+          "souls": 3590,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 11,
+          "hero_id": 77,
+          "team": 3,
+          "souls": 3841,
+          "kills": 1,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 2,
+          "hero_id": 4,
+          "team": 2,
+          "souls": 3015,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 8,
+          "hero_id": 72,
+          "team": 3,
+          "souls": 3690,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        }
+      ]
+    },
+    {
+      "observed_seconds": 540,
+      "players": [
+        {
+          "slot": 6,
+          "hero_id": 35,
+          "team": 2,
+          "souls": 5391,
+          "kills": 1,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 4,
+          "hero_id": 2,
+          "team": 2,
+          "souls": 4972,
+          "kills": 0,
+          "deaths": 2,
+          "assists": 1
+        },
+        {
+          "slot": 5,
+          "hero_id": 84,
+          "team": 2,
+          "souls": 3838,
+          "kills": 0,
+          "deaths": 1,
+          "assists": 0
+        },
+        {
+          "slot": 7,
+          "hero_id": 16,
+          "team": 3,
+          "souls": 5653,
+          "kills": 2,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 10,
+          "hero_id": 13,
+          "team": 3,
+          "souls": 7521,
+          "kills": 1,
+          "deaths": 0,
+          "assists": 1
+        },
+        {
+          "slot": 9,
+          "hero_id": 64,
+          "team": 3,
+          "souls": 5071,
+          "kills": 0,
+          "deaths": 1,
+          "assists": 1
+        },
+        {
+          "slot": 12,
+          "hero_id": 67,
+          "team": 3,
+          "souls": 5524,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 1,
+          "hero_id": 63,
+          "team": 2,
+          "souls": 5528,
+          "kills": 0,
+          "deaths": 1,
+          "assists": 0
+        },
+        {
+          "slot": 3,
+          "hero_id": 31,
+          "team": 2,
+          "souls": 5969,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 11,
+          "hero_id": 77,
+          "team": 3,
+          "souls": 6154,
+          "kills": 1,
+          "deaths": 0,
+          "assists": 1
+        },
+        {
+          "slot": 2,
+          "hero_id": 4,
+          "team": 2,
+          "souls": 4425,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 8,
+          "hero_id": 72,
+          "team": 3,
+          "souls": 5636,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        }
+      ]
+    },
+    {
+      "observed_seconds": 720,
+      "players": [
+        {
+          "slot": 6,
+          "hero_id": 35,
+          "team": 2,
+          "souls": 7859,
+          "kills": 1,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 4,
+          "hero_id": 2,
+          "team": 2,
+          "souls": 7058,
+          "kills": 0,
+          "deaths": 2,
+          "assists": 1
+        },
+        {
+          "slot": 5,
+          "hero_id": 84,
+          "team": 2,
+          "souls": 6456,
+          "kills": 1,
+          "deaths": 1,
+          "assists": 0
+        },
+        {
+          "slot": 7,
+          "hero_id": 16,
+          "team": 3,
+          "souls": 7792,
+          "kills": 2,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 10,
+          "hero_id": 13,
+          "team": 3,
+          "souls": 10179,
+          "kills": 1,
+          "deaths": 0,
+          "assists": 1
+        },
+        {
+          "slot": 9,
+          "hero_id": 64,
+          "team": 3,
+          "souls": 6909,
+          "kills": 0,
+          "deaths": 1,
+          "assists": 1
+        },
+        {
+          "slot": 12,
+          "hero_id": 67,
+          "team": 3,
+          "souls": 7234,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 1,
+          "hero_id": 63,
+          "team": 2,
+          "souls": 7833,
+          "kills": 0,
+          "deaths": 1,
+          "assists": 1
+        },
+        {
+          "slot": 3,
+          "hero_id": 31,
+          "team": 2,
+          "souls": 8249,
+          "kills": 0,
+          "deaths": 1,
+          "assists": 0
+        },
+        {
+          "slot": 11,
+          "hero_id": 77,
+          "team": 3,
+          "souls": 8787,
+          "kills": 1,
+          "deaths": 1,
+          "assists": 2
+        },
+        {
+          "slot": 2,
+          "hero_id": 4,
+          "team": 2,
+          "souls": 6322,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        {
+          "slot": 8,
+          "hero_id": 72,
+          "team": 3,
+          "souls": 9065,
+          "kills": 1,
+          "deaths": 0,
+          "assists": 0
+        }
+      ]
+    },
+    {
+      "observed_seconds": 900,
+      "players": [
+        {
+          "slot": 6,
+          "hero_id": 35,
+          "team": 2,
+          "souls": 11225,
+          "kills": 1,
+          "deaths": 1,
+          "assists": 0
+        },
+        {
+          "slot": 4,
+          "hero_id": 2,
+          "team": 2,
+          "souls": 9414,
+          "kills": 0,
+          "deaths": 2,
+          "assists": 1
+        },
+        {
+          "slot": 5,
+          "hero_id": 84,
+          "team": 2,
+          "souls": 10587,
+          "kills": 3,
+          "deaths": 1,
+          "assists": 1
+        },
+        {
+          "slot": 7,
+          "hero_id": 16,
+          "team": 3,
+          "souls": 10239,
+          "kills": 2,
+          "deaths": 0,
+          "assists": 1
+        },
+        {
+          "slot": 10,
+          "hero_id": 13,
+          "team": 3,
+          "souls": 14650,
+          "kills": 2,
+          "deaths": 0,
+          "assists": 1
+        },
+        {
+          "slot": 9,
+          "hero_id": 64,
+          "team": 3,
+          "souls": 9019,
+          "kills": 0,
+          "deaths": 2,
+          "assists": 1
+        },
+        {
+          "slot": 12,
+          "hero_id": 67,
+          "team": 3,
+          "souls": 10800,
+          "kills": 1,
+          "deaths": 1,
+          "assists": 0
+        },
+        {
+          "slot": 1,
+          "hero_id": 63,
+          "team": 2,
+          "souls": 10347,
+          "kills": 0,
+          "deaths": 2,
+          "assists": 1
+        },
+        {
+          "slot": 3,
+          "hero_id": 31,
+          "team": 2,
+          "souls": 11927,
+          "kills": 1,
+          "deaths": 1,
+          "assists": 1
+        },
+        {
+          "slot": 11,
+          "hero_id": 77,
+          "team": 3,
+          "souls": 11059,
+          "kills": 1,
+          "deaths": 2,
+          "assists": 2
+        },
+        {
+          "slot": 2,
+          "hero_id": 4,
+          "team": 2,
+          "souls": 8861,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 1
+        },
+        {
+          "slot": 8,
+          "hero_id": 72,
+          "team": 3,
+          "souls": 10564,
+          "kills": 1,
+          "deaths": 1,
+          "assists": 0
+        }
+      ]
+    },
+    {
+      "observed_seconds": 1200,
+      "players": [
+        {
+          "slot": 6,
+          "hero_id": 35,
+          "team": 2,
+          "souls": 14552,
+          "kills": 2,
+          "deaths": 1,
+          "assists": 1
+        },
+        {
+          "slot": 4,
+          "hero_id": 2,
+          "team": 2,
+          "souls": 14649,
+          "kills": 1,
+          "deaths": 3,
+          "assists": 2
+        },
+        {
+          "slot": 5,
+          "hero_id": 84,
+          "team": 2,
+          "souls": 14346,
+          "kills": 4,
+          "deaths": 1,
+          "assists": 3
+        },
+        {
+          "slot": 7,
+          "hero_id": 16,
+          "team": 3,
+          "souls": 14361,
+          "kills": 2,
+          "deaths": 1,
+          "assists": 1
+        },
+        {
+          "slot": 10,
+          "hero_id": 13,
+          "team": 3,
+          "souls": 20577,
+          "kills": 3,
+          "deaths": 0,
+          "assists": 1
+        },
+        {
+          "slot": 9,
+          "hero_id": 64,
+          "team": 3,
+          "souls": 12158,
+          "kills": 1,
+          "deaths": 4,
+          "assists": 1
+        },
+        {
+          "slot": 12,
+          "hero_id": 67,
+          "team": 3,
+          "souls": 15800,
+          "kills": 1,
+          "deaths": 2,
+          "assists": 1
+        },
+        {
+          "slot": 1,
+          "hero_id": 63,
+          "team": 2,
+          "souls": 16359,
+          "kills": 1,
+          "deaths": 2,
+          "assists": 3
+        },
+        {
+          "slot": 3,
+          "hero_id": 31,
+          "team": 2,
+          "souls": 19167,
+          "kills": 3,
+          "deaths": 1,
+          "assists": 1
+        },
+        {
+          "slot": 11,
+          "hero_id": 77,
+          "team": 3,
+          "souls": 15434,
+          "kills": 1,
+          "deaths": 3,
+          "assists": 2
+        },
+        {
+          "slot": 2,
+          "hero_id": 4,
+          "team": 2,
+          "souls": 14729,
+          "kills": 0,
+          "deaths": 1,
+          "assists": 5
+        },
+        {
+          "slot": 8,
+          "hero_id": 72,
+          "team": 3,
+          "souls": 15323,
+          "kills": 1,
+          "deaths": 2,
+          "assists": 2
+        }
+      ]
+    }
+  ]
+}

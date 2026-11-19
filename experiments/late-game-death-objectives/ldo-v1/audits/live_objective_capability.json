@@ -1,0 +1,347 @@
+{
+  "generated_at_utc": "2026-11-19T08:46:06.637177+00:00",
+  "match_id": 140094168,
+  "http_status": 200,
+  "bytes_read": 40630,
+  "stop_reason": "max_events_reached",
+  "events_received": 250,
+  "entity_counts": {
+    "barrack:create:team2": 6,
+    "barrack:create:team3": 6,
+    "t2:create:team2": 3,
+    "t2:create:team3": 2,
+    "t2:update:team2": 87,
+    "t3:create:team2": 1,
+    "t3:create:team3": 1,
+    "t3:update:team2": 72,
+    "t3:update:team3": 72
+  },
+  "live_capable_for_full_ldo_model": false,
+  "verified_live_entities": [
+    "CNPC_TrooperBoss",
+    "CNPC_Boss_Tier2",
+    "CNPC_BarrackBoss",
+    "CNPC_Boss_Tier3",
+    "CNPC_Boss_Tier3Core"
+  ],
+  "missing_live_capabilities": [
+    "Shrines (TitanShieldGenerator1/2) are not exposed by the 5 CNPC_* boss entity tables.",
+    "BossKilledEvent and ObjectiveMaskEvent emit 0 initial rows on mid-game SSE join (tested on match 140094168).",
+    "Therefore, the full LDO-v1 feature set (which includes Shrine loss features) is reported as offline-only."
+  ],
+  "budget": {
+    "snapshot": {
+      "start_total_downloaded_bytes": 583558266,
+      "start_active_reserved_bytes": 0,
+      "subcap_bytes": 2000000000,
+      "global_hard_cap_bytes": 20000000000,
+      "recorded_at_utc": "2026-11-19T08:04:34.783198+00:00",
+      "note": "Experiment subcap measured from this snapshot of the durable live-v2 ledger. The ledger itself is never reset; this file must never be rewritten."
+    },
+    "experiment_used_bytes": 30424836,
+    "experiment_remaining_bytes": 1969575164,
+    "global": {
+      "schema_version": 2,
+      "accounting_basis": "decoded_payload_bytes_conservative",
+      "accounting_notes": "Counts decoded HTTP response payload bytes yielded by streaming reads. Conservative vs compressed wire bytes. Cache hits count as 0 bytes. Failed, retried, and aborted partial downloads are charged.",
+      "hard_cap_bytes": 20000000000,
+      "configured_cap_bytes": 20000000000,
+      "total_downloaded_bytes": 613917566,
+      "active_reserved_bytes": 65536,
+      "active_reservations": {
+        "35a65138ed58438e8013e4a025e00a0b": {
+          "reservation_id": "35a65138ed58438e8013e4a025e00a0b",
+          "pid": 22552,
+          "category": "replay_availability",
+          "url": "https://api.deadlock-api.com/v1/matches/136696038/salts",
+          "reserved_bytes": 65536,
+          "created_at_utc": "2026-11-19T08:46:06.483422+00:00"
+        }
+      },
+      "total_on_disk_bytes": 149235021,
+      "failed_or_partial_bytes": 24001161,
+      "cache_hits": 10,
+      "requests_succeeded": 6612,
+      "requests_failed": 52,
+      "requests_blocked_budget": 0,
+      "requests_blocked_oversize": 2,
+      "events_count": 13315,
+      "by_category": {
+        "bootstrap_metadata_probe": {
+          "downloaded_bytes": 461121,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 2,
+          "failed_or_partial_bytes": 41
+        },
+        "capability_audit": {
+          "downloaded_bytes": 5762374,
+          "on_disk_bytes": 5763381,
+          "cache_hits": 0,
+          "events": 2,
+          "failed_or_partial_bytes": 0
+        },
+        "ranked_pilot_metadata": {
+          "downloaded_bytes": 8019607,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "historical_wire_probe": {
+          "downloaded_bytes": 375,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 6,
+          "failed_or_partial_bytes": 186
+        },
+        "historical_wire_status": {
+          "downloaded_bytes": 396,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 2,
+          "failed_or_partial_bytes": 0
+        },
+        "historical_wire_artifact": {
+          "downloaded_bytes": 2544,
+          "on_disk_bytes": 3673,
+          "cache_hits": 0,
+          "events": 2,
+          "failed_or_partial_bytes": 0
+        },
+        "schema_audit": {
+          "downloaded_bytes": 11021212,
+          "on_disk_bytes": 11022821,
+          "cache_hits": 5,
+          "events": 8,
+          "failed_or_partial_bytes": 0
+        },
+        "catalog": {
+          "downloaded_bytes": 8374293,
+          "on_disk_bytes": 8375955,
+          "cache_hits": 0,
+          "events": 4,
+          "failed_or_partial_bytes": 0
+        },
+        "replay_ready_pilot_discovery": {
+          "downloaded_bytes": 1098481,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "schema_match_context": {
+          "downloaded_bytes": 41,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 41
+        },
+        "live_probe": {
+          "downloaded_bytes": 406646,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 13,
+          "failed_or_partial_bytes": 240
+        },
+        "replay_ready_discovery": {
+          "downloaded_bytes": 30486,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 4,
+          "failed_or_partial_bytes": 0
+        },
+        "metadata": {
+          "downloaded_bytes": 29593048,
+          "on_disk_bytes": 29600397,
+          "cache_hits": 2,
+          "events": 15,
+          "failed_or_partial_bytes": 0
+        },
+        "historical_job": {
+          "downloaded_bytes": 93790540,
+          "on_disk_bytes": 93345668,
+          "cache_hits": 1,
+          "events": 6313,
+          "failed_or_partial_bytes": 618
+        },
+        "ranked_semantics_verification": {
+          "downloaded_bytes": 326117,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "pilot_short_discovery": {
+          "downloaded_bytes": 674,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "ranked_pilot_verified_metadata": {
+          "downloaded_bytes": 7585993,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "live_inventory_union_proof": {
+          "downloaded_bytes": 35,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 35
+        },
+        "live_transition_capture": {
+          "downloaded_bytes": 107418246,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 3,
+          "failed_or_partial_bytes": 0
+        },
+        "cohort_replay_ready_discovery": {
+          "downloaded_bytes": 109845,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "cohort_verified_metadata": {
+          "downloaded_bytes": 55604598,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 14,
+          "failed_or_partial_bytes": 20000000
+        },
+        "cohort_failed_job_diagnosis": {
+          "downloaded_bytes": 130,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "live_model_target_discovery": {
+          "downloaded_bytes": 0,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 2,
+          "failed_or_partial_bytes": 0
+        },
+        "live_model_target_registry": {
+          "downloaded_bytes": 3659,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "live_model_target_raw_listing": {
+          "downloaded_bytes": 22758,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "live_model_active_listing_retry": {
+          "downloaded_bytes": 254243,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "live_mode_source_verification": {
+          "downloaded_bytes": 34254,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "actual_app_live_validation_json": {
+          "downloaded_bytes": 10527319,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 8,
+          "failed_or_partial_bytes": 0
+        },
+        "actual_app_live_validation_sse": {
+          "downloaded_bytes": 261724143,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 14,
+          "failed_or_partial_bytes": 0
+        },
+        "live_schema_global_diagnosis": {
+          "downloaded_bytes": 9258838,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 2,
+          "failed_or_partial_bytes": 4000000
+        },
+        "live_schema_diagnosis": {
+          "downloaded_bytes": 0,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "live_target_discovery": {
+          "downloaded_bytes": 259403,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 2,
+          "failed_or_partial_bytes": 0
+        },
+        "public_methodology_paper": {
+          "downloaded_bytes": 688312,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "ldo_probe_metadata": {
+          "downloaded_bytes": 238976,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "ldo_metadata_objectives": {
+          "downloaded_bytes": 1122555,
+          "on_disk_bytes": 1123126,
+          "cache_hits": 2,
+          "events": 3,
+          "failed_or_partial_bytes": 0
+        },
+        "ldo_live_urls_check": {
+          "downloaded_bytes": 27915,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 7,
+          "failed_or_partial_bytes": 0
+        },
+        "ldo_live_obj_probe": {
+          "downloaded_bytes": 98986,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 8,
+          "failed_or_partial_bytes": 0
+        },
+        "replay_availability": {
+          "downloaded_bytes": 49403,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 224,
+          "failed_or_partial_bytes": 0
+        }
+      },
+      "created_at_utc": "2026-11-18T15:04:03.840934+00:00",
+      "updated_at_utc": "2026-11-19T08:46:06.633562+00:00",
+      "effective_committed_bytes": 613983102,
+      "remaining_bytes": 19386016898,
+      "active_reservation_count": 1,
+      "cap_exhausted": false,
+      "ledger_path": "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\live-v2\\budget\\ledger.json",
+      "events_path": "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\live-v2\\budget\\ledger-events.jsonl"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "active": true,
+  "version": "live-v2-20261119-ranked500",
+  "version_dir": "live-v2-20261119-ranked500",
+  "bundle_file": "model_bundle.joblib",
+  "allow_experimental": true,
+  "allow_partial_optional_groups": false,
+  "production_approved": false,
+  "activation_scope": "local_experimental_testing",
+  "reason": "Evaluated and exactly reproduced experimental prototype for local testing. It did not beat the soul-lead baseline; no improved-accuracy or production claim."
+}

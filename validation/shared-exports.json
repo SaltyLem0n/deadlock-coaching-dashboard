@@ -1,0 +1,30 @@
+{
+  "shared_root": "D:\\SCHOOL DOCs\\Deadlock Shared",
+  "exports": [
+    "ict324-frozen-9-15-20-v1",
+    "ict336-comeback-12m-v1"
+  ],
+  "legacy_datasets_registered": [
+    {
+      "version": "legacy-live-v2-ranked500",
+      "storage": "existing local files registered in place; not duplicated",
+      "directory": "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\live-v2\\cohort-500\\matches",
+      "manifest": "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\live-v2\\cohort-500\\cohort_manifest.json",
+      "manifest_sha256": "0be90b713e98f073ca519b341e50675c0ce2f1ecaa21357bbc5aa3aabca7bddd",
+      "integrity_scope": "manifest hash; individual histories require verification before a new training run",
+      "files": 500,
+      "on_disk_bytes": 12770617826
+    },
+    {
+      "version": "legacy-ldo-v1",
+      "storage": "existing local files registered in place; not duplicated",
+      "directory": "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches",
+      "manifest": "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\experiments\\late-game-death-objectives\\ldo-v1\\cohort\\cohort_manifest.json",
+      "manifest_sha256": "2710dfb13eeb7bccae89fac8fbbc254c869aa410bf9f7a5ebd143376a9b77bc5",
+      "integrity_scope": "manifest hash; individual histories require verification before a new training run",
+      "files": 518,
+      "on_disk_bytes": 13765832605
+    }
+  ],
+  "refits": 0
+}

@@ -1,0 +1,368 @@
+{
+  "checked_at_utc": "2026-11-19T14:50:48.431281+00:00",
+  "scope": "Descriptive fixed-cutoff analysis of previously evaluated, saved probabilities; no training, inference, new raw histories or API calls.",
+  "source_sha256": {
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\live-v2\\models\\live-v2-20261119-ranked500\\final_test_receipt.json": "19eb26bc7d3e559704aa1dc08570b2b7517cdbf5039a823b0984446a14f3ca16",
+    "D:\\SCHOOL DOCs\\ICT 324\\Deadlock Project\\data-study\\final-comparison\\test_scores.csv": "2b695a37729364d2aeebc0cd31c2b3ba136256c44c73b09085b1d78e073daca2"
+  },
+  "continuous_test_total_matches": 100,
+  "available_matches_by_minute": {
+    "9": 97,
+    "15": 98,
+    "20": 98
+  },
+  "common_matches": 96,
+  "common_match_ids": [
+    139654885,
+    139654959,
+    139655286,
+    139655360,
+    139655412,
+    139655802,
+    139655932,
+    139655953,
+    139656165,
+    139656190,
+    139656584,
+    139656595,
+    139656747,
+    139656865,
+    139657036,
+    139657424,
+    139657525,
+    139657543,
+    139657637,
+    139657972,
+    139658066,
+    139658226,
+    139658496,
+    139659337,
+    139659747,
+    139660170,
+    139660252,
+    139660283,
+    139660309,
+    139660866,
+    139660944,
+    139661016,
+    139661067,
+    139661081,
+    139661316,
+    139661491,
+    139661492,
+    139661870,
+    139661884,
+    139662011,
+    139662502,
+    139662591,
+    139662637,
+    139662658,
+    139663400,
+    139664038,
+    139664126,
+    139664535,
+    139664603,
+    139664630,
+    139664821,
+    139664998,
+    139665012,
+    139665089,
+    139665344,
+    139665619,
+    139665679,
+    139665863,
+    139666122,
+    139666291,
+    139666427,
+    139666546,
+    139666547,
+    139666690,
+    139666773,
+    139667287,
+    139667751,
+    139667793,
+    139668038,
+    139668393,
+    139668513,
+    139668719,
+    139668995,
+    139669455,
+    139669954,
+    139669971,
+    139669972,
+    139670312,
+    139670698,
+    139670738,
+    139670977,
+    139671021,
+    139671541,
+    139671692,
+    139671834,
+    139671872,
+    139672092,
+    139672515,
+    139672672,
+    139672794,
+    139673553,
+    139673909,
+    139676105,
+    139676402,
+    139677297,
+    139677582
+  ],
+  "max_age_s": 5,
+  "classification_threshold": 0.5,
+  "metrics": [
+    {
+      "model": "continuous_calibrated",
+      "minute": 9,
+      "matches": 96,
+      "correct": 52,
+      "accuracy": 0.5416666666666666,
+      "brier": 0.2755964541033644,
+      "auroc": 0.5659722222222222,
+      "max_observation_age_s": 4.921875
+    },
+    {
+      "model": "continuous_calibrated",
+      "minute": 15,
+      "matches": 96,
+      "correct": 62,
+      "accuracy": 0.6458333333333334,
+      "brier": 0.22002356219937266,
+      "auroc": 0.7595486111111112,
+      "max_observation_age_s": 4.625
+    },
+    {
+      "model": "continuous_calibrated",
+      "minute": 20,
+      "matches": 96,
+      "correct": 67,
+      "accuracy": 0.6979166666666666,
+      "brier": 0.1930803722463994,
+      "auroc": 0.8012152777777778,
+      "max_observation_age_s": 4.8125
+    },
+    {
+      "model": "continuous_raw",
+      "minute": 9,
+      "matches": 96,
+      "correct": 48,
+      "accuracy": 0.5,
+      "brier": 0.25266999851232635,
+      "auroc": 0.5659722222222222,
+      "max_observation_age_s": 4.921875
+    },
+    {
+      "model": "continuous_raw",
+      "minute": 15,
+      "matches": 96,
+      "correct": 69,
+      "accuracy": 0.71875,
+      "brier": 0.2039048732640064,
+      "auroc": 0.7595486111111112,
+      "max_observation_age_s": 4.625
+    },
+    {
+      "model": "continuous_raw",
+      "minute": 20,
+      "matches": 96,
+      "correct": 68,
+      "accuracy": 0.7083333333333334,
+      "brier": 0.18453069453813412,
+      "auroc": 0.8012152777777778,
+      "max_observation_age_s": 4.8125
+    },
+    {
+      "model": "soul_lead_logistic",
+      "minute": 9,
+      "matches": 96,
+      "correct": 52,
+      "accuracy": 0.5416666666666666,
+      "brier": 0.24506944013927504,
+      "auroc": 0.5757378472222222,
+      "max_observation_age_s": 4.921875
+    },
+    {
+      "model": "soul_lead_logistic",
+      "minute": 15,
+      "matches": 96,
+      "correct": 70,
+      "accuracy": 0.7291666666666666,
+      "brier": 0.19095777204367584,
+      "auroc": 0.798828125,
+      "max_observation_age_s": 4.625
+    },
+    {
+      "model": "soul_lead_logistic",
+      "minute": 20,
+      "matches": 96,
+      "correct": 74,
+      "accuracy": 0.7708333333333334,
+      "brier": 0.16893727546046886,
+      "auroc": 0.8294270833333334,
+      "max_observation_age_s": 4.8125
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "model": "continuous_calibrated",
+      "comparison": "20_minus_9",
+      "accuracy_difference_pp": 15.625,
+      "accuracy_difference_95pct_game_bootstrap_pp": [
+        6.25,
+        26.041666666666668
+      ],
+      "brier_difference": -0.082516081856965,
+      "brier_difference_95pct_game_bootstrap": [
+        -0.12192660449987267,
+        -0.04474500433663279
+      ],
+      "earlier_wrong_20_correct": 21,
+      "earlier_correct_20_wrong": 6
+    },
+    {
+      "model": "continuous_calibrated",
+      "comparison": "20_minus_15",
+      "accuracy_difference_pp": 5.208333333333334,
+      "accuracy_difference_95pct_game_bootstrap_pp": [
+        -3.125,
+        13.541666666666666
+      ],
+      "brier_difference": -0.02694318995297325,
+      "brier_difference_95pct_game_bootstrap": [
+        -0.05811091462530868,
+        0.0034791839624879217
+      ],
+      "earlier_wrong_20_correct": 11,
+      "earlier_correct_20_wrong": 6
+    },
+    {
+      "model": "continuous_raw",
+      "comparison": "20_minus_9",
+      "accuracy_difference_pp": 20.833333333333336,
+      "accuracy_difference_95pct_game_bootstrap_pp": [
+        10.416666666666668,
+        31.25
+      ],
+      "brier_difference": -0.06813930397419228,
+      "brier_difference_95pct_game_bootstrap": [
+        -0.10171616685883637,
+        -0.03442281009391945
+      ],
+      "earlier_wrong_20_correct": 26,
+      "earlier_correct_20_wrong": 6
+    },
+    {
+      "model": "continuous_raw",
+      "comparison": "20_minus_15",
+      "accuracy_difference_pp": -1.0416666666666665,
+      "accuracy_difference_95pct_game_bootstrap_pp": [
+        -8.333333333333332,
+        7.291666666666667
+      ],
+      "brier_difference": -0.019374178725872312,
+      "brier_difference_95pct_game_bootstrap": [
+        -0.04793972489053655,
+        0.00978342943017002
+      ],
+      "earlier_wrong_20_correct": 7,
+      "earlier_correct_20_wrong": 8
+    },
+    {
+      "model": "soul_lead_logistic",
+      "comparison": "20_minus_9",
+      "accuracy_difference_pp": 22.916666666666664,
+      "accuracy_difference_95pct_game_bootstrap_pp": [
+        10.416666666666668,
+        34.375
+      ],
+      "brier_difference": -0.07613216467880622,
+      "brier_difference_95pct_game_bootstrap": [
+        -0.10972321842255182,
+        -0.04104028998856648
+      ],
+      "earlier_wrong_20_correct": 31,
+      "earlier_correct_20_wrong": 9
+    },
+    {
+      "model": "soul_lead_logistic",
+      "comparison": "20_minus_15",
+      "accuracy_difference_pp": 4.166666666666666,
+      "accuracy_difference_95pct_game_bootstrap_pp": [
+        -5.208333333333334,
+        13.541666666666666
+      ],
+      "brier_difference": -0.02202049658320697,
+      "brier_difference_95pct_game_bootstrap": [
+        -0.052896639225354376,
+        0.009068197827421071
+      ],
+      "earlier_wrong_20_correct": 12,
+      "earlier_correct_20_wrong": 8
+    }
+  ],
+  "original_ict324_saved_scores": [
+    {
+      "minute": "9",
+      "model": "Soul-lead baseline",
+      "threshold": "",
+      "matches": "200",
+      "correct": "124",
+      "accuracy": "0.62",
+      "roc_auc": "0.6684668466846684"
+    },
+    {
+      "minute": "9",
+      "model": "Random Forest",
+      "threshold": "0.45",
+      "matches": "200",
+      "correct": "127",
+      "accuracy": "0.635",
+      "roc_auc": "0.6347634763476347"
+    },
+    {
+      "minute": "15",
+      "model": "Soul-lead baseline",
+      "threshold": "",
+      "matches": "200",
+      "correct": "128",
+      "accuracy": "0.64",
+      "roc_auc": "0.7336733673367336"
+    },
+    {
+      "minute": "15",
+      "model": "Logistic Regression",
+      "threshold": "0.5",
+      "matches": "200",
+      "correct": "136",
+      "accuracy": "0.68",
+      "roc_auc": "0.7196719671967197"
+    },
+    {
+      "minute": "20",
+      "model": "Soul-lead baseline",
+      "threshold": "",
+      "matches": "200",
+      "correct": "145",
+      "accuracy": "0.725",
+      "roc_auc": "0.7950795079507951"
+    },
+    {
+      "minute": "20",
+      "model": "Random Forest",
+      "threshold": "0.5",
+      "matches": "200",
+      "correct": "136",
+      "accuracy": "0.68",
+      "roc_auc": "0.7567256725672565"
+    }
+  ],
+  "limitations": [
+    "Common-cohort eligibility conditions on fresh saved observations at all three cutoffs and on reaching 20 minutes.",
+    "Continuous cohort covers one narrow day/time window; these games do not establish current-patch or prospective live accuracy.",
+    "The test set was already examined; comparisons and bootstrap intervals are exploratory, conditional on the frozen model.",
+    "Original checkpoint models change family/features/threshold by time; that table does not isolate time alone.",
+    "Classification accuracy does not establish calibration of the displayed win probability."
+  ]
+}

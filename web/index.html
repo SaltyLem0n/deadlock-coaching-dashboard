@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en" data-theme="brown" data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#241c16" />
+    <meta
+      name="description"
+      content="ICT 336 Deadlock Coaching Dashboard integrating frozen ICT 324 match-winner checkpoints, the 12:00 comeback model, and explainable role-tagged playbook prompts."
+    />
+    <title>Deadlock Coaching Dashboard · ICT 336</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#desk-top">Skip to coaching desk</a>
+
+    <header class="wiki-topbar">
+      <div class="wiki-topbar-inner">
+        <a class="topbar-brand" href="/">
+          <span class="brand-display">Deadlock</span>
+          <span class="brand-sub">Coaching &amp; Live Desk</span>
+        </a>
+        <nav class="wiki-tabs" aria-label="Coaching desk sections">
+          <a href="#desk-top" class="wiki-tab is-active">Overview</a>
+          <a href="#scoreboard-section" class="wiki-tab">Scoreboard</a>
+          <a href="#checkpoints-section" class="wiki-tab">Checkpoints</a>
+          <a href="#coaching-section" class="wiki-tab">Playbook</a>
+          <a href="#timeline-section" class="wiki-tab">Timeline</a>
+        </nav>
+        <div class="topbar-meta">
+          <span class="course-tag">ICT 336 · Comeback Study</span>
+          <span id="status" class="status">Ready</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar" aria-label="Match connection and coaching controls">
+        <div class="portlet wordmark-portlet">
+          <a class="sidebar-wordmark" href="/">
+            <span>Deadlock</span>
+            <strong>Coaching Desk</strong>
+            <small>ICT 336 · PREDICTING COMEBACKS</small>
+          </a>
+        </div>
+
+        <section class="portlet control-portlet" aria-labelledby="connect-heading">
+          <h2 id="connect-heading" class="portlet-heading">Match connection</h2>
+          <div class="portlet-body">
+            <p class="intro">
+              Follow continuous win estimates, historical checkpoint calls, and role-tagged coaching prompts.
+            </p>
+            <form id="connect-form" class="control-form">
+              <label for="match-id">Match ID</label>
+              <input
+                id="match-id"
+                name="match-id"
+                inputmode="numeric"
+                pattern="[0-9]+"
+                placeholder="Enter the current match ID"
+                required
+                autocomplete="off"
+              />
+              <button class="btn-primary" type="submit">Connect live match</button>
+            </form>
+            <p id="message" class="message" role="status" aria-live="polite">
+              Enter the match ID shown in the game.
+            </p>
+            <div class="control-actions">
+              <button id="stop" class="btn-secondary" type="button">
+                Stop collecting
+              </button>
+              <button id="playback" class="btn-link" type="button">
+                Try recorded research match
+              </button>
+              <button
+                id="playback-pilot"
+                class="btn-link"
+                type="button"
+                aria-describedby="playback-pilot-hint"
+              >
+                Try recorded live-model demo
+              </button>
+              <p id="playback-pilot-hint" class="hint">
+                Accelerated playback of a completed ranked match (not a current live broadcast).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="portlet" aria-labelledby="focus-heading">
+          <h2 id="focus-heading" class="portlet-heading">Coach focus</h2>
+          <div class="portlet-body">
+            <label for="focus-side">Focus team for playbook</label>
+            <select id="focus-side">
+              <option value="auto">Auto (trailing team on souls)</option>
+              <option value="team_a">Hidden King (Team A)</option>
+              <option value="team_b">The Archmother (Team B)</option>
+            </select>
+            <p class="hint">
+              Hero roles start unassigned. Search the 14 role tags in the roster editor and add as many as you need per hero to feed the playbook calls.
+            </p>
+          </div>
+        </section>
+
+        <section class="portlet">
+          <details class="sidebar-details">
+            <summary>Connection options</summary>
+            <div class="details-body">
+              <label for="broadcast-url">Existing broadcast URL</label>
+              <input
+                id="broadcast-url"
+                type="url"
+                placeholder="Optional Valve broadcast URL"
+              />
+              <p class="hint">
+                Paste a Valve broadcast URL when a match has already been spectated.
+              </p>
+              <form id="key-form" class="control-form">
+                <label for="api-key">Deadlock API key</label>
+                <input
+                  id="api-key"
+                  type="password"
+                  autocomplete="off"
+                  placeholder="Optional"
+                />
+                <button class="btn-secondary" type="submit">
+                  Use key for this session
+                </button>
+              </form>
+              <p id="key-status" class="hint">
+                Public access. A key is optional and stays in memory only.
+              </p>
+            </div>
+          </details>
+
+          <details class="sidebar-details" id="models-panel">
+            <summary>Models from ICT 324 &amp; ICT 336</summary>
+            <div class="details-body">
+              <p class="hint">
+                Frozen ICT 324 primary models (639 fit matches): 9:00 Random Forest (threshold 0.45), 15:00 Logistic Regression (0.50), and 20:00 Random Forest + growth (0.50). Exported bundles match all 600 held-out predictions. The ICT 324 research named the teams Amber Hand (Team A, live team 2) and Sapphire Flame (Team B, live team 3); the dashboard now shows them as Hidden King and The Archmother with identical scores and sides.
+              </p>
+              <div id="model-verification" class="verify-list"></div>
+              <p class="hint">
+                ICT 336 12:00 Comeback Model: Logistic Regression on trailing soul deficit and 9:00→12:00 change (0.2165 Brier vs 0.2508 dummy, 0.720 ROC-AUC on 100 reserved matches).
+              </p>
+              <p class="hint">
+                ICT 324 scores are uncalibrated model outputs; the soul-lead rule is always displayed alongside.
+              </p>
+            </div>
+          </details>
+
+          <p class="source-note">
+            Spectator broadcasts lag behind live gameplay. Displayed match time belongs to the received broadcast.
+          </p>
+        </section>
+      </aside>
+
+      <main class="desk" id="desk-top" tabindex="-1">
+        <header class="page-masthead">
+          <div class="masthead-copy">
+            <p class="masthead-kicker" id="source-label">Waiting for a match</p>
+            <h1>Coaching &amp; Live Desk</h1>
+            <div class="match-strip">
+              <div class="strip-cell">
+                <span class="strip-label">Connection</span>
+                <strong id="match-label">No connection</strong>
+              </div>
+              <div class="strip-cell strip-clock">
+                <span class="strip-label">Observed match time</span>
+                <strong id="clock">—:—</strong>
+              </div>
+              <div class="strip-cell strip-freshness">
+                <span id="freshness">No data received</span>
+                <span id="roster-count">0 / 12 players</span>
+              </div>
+            </div>
+          </div>
+          <div class="masthead-art" aria-hidden="true">
+            <img
+              src="/assets/f0110fb22ccb-280px-Map_Nav.png"
+              width="280"
+              height="140"
+              alt=""
+            />
+          </div>
+        </header>
+
+        <div id="notice" class="notice" role="status" hidden></div>
+
+        <section
+          class="live-v2-card"
+          id="live-v2-section"
+          aria-label="Continuous Live v2 win estimate"
+        >
+          <div class="panel-top-row">
+            <span class="eyebrow-tag">Continuous Live v2 estimate (Primary)</span>
+            <span class="model-chip chip-unavailable" id="live-v2-badge">Pending training</span>
+          </div>
+          <strong class="banner-value" id="live-v2-headline"
+            >Live continuous estimate unavailable — model training pending</strong
+          >
+          <div
+            id="live-v2-warning"
+            class="v2-experimental-warning"
+            role="region"
+            aria-label="Model qualification warning"
+            hidden
+          ></div>
+          <div id="live-v2-scale" class="v2-scale" hidden>
+            <div class="v2-scale-labels">
+              <span id="live-v2-coached-label">Coached team</span>
+              <span id="live-v2-opponent-label">Opponent</span>
+            </div>
+            <div class="v2-scale-track">
+              <i id="live-v2-bar"></i>
+            </div>
+          </div>
+          <p id="live-v2-detail" class="banner-detail">
+            Waiting for verified continuous model activation (live-v2/active-model.json). Fixed 9/15/20 checkpoints remain historical comparisons below.
+          </p>
+          <p id="live-v2-quality" class="v2-quality"></p>
+          <details class="v2-advanced-details" id="live-v2-details">
+            <summary>Model version, qualification, and time-coverage summary</summary>
+            <div id="live-v2-advanced" class="v2-advanced-body"></div>
+          </details>
+        </section>
+
+        <section
+          class="active-call-banner"
+          aria-label="Historical ICT 324 checkpoint comparison and 12-minute comeback model"
+        >
+          <article class="banner-panel banner-main">
+            <div class="panel-top-row">
+              <span class="eyebrow-tag" id="active-checkpoint-label"
+                >Historical comparison · Latest checkpoint (ICT 324)</span
+              >
+              <span class="model-chip">Historical 9/15/20</span>
+            </div>
+            <strong class="banner-value" id="active-checkpoint-winner"
+              >Waiting for 9:00 checkpoint</strong
+            >
+            <p id="active-checkpoint-detail" class="banner-detail">
+              Between 9:00, 15:00, and 20:00, the latest evaluated checkpoint call stays visible here while scoreboard telemetry and coaching prompts update.
+            </p>
+          </article>
+
+          <article class="banner-panel banner-comeback" id="comeback-12m-box">
+            <div class="panel-top-row">
+              <span class="eyebrow-tag">12:00 Comeback model (ICT 336)</span>
+              <span class="model-chip" id="comeback-12m-badge">Pending</span>
+            </div>
+            <strong class="banner-value" id="comeback-12m-status"
+              >Waiting for 12:00 frame</strong
+            >
+            <p id="comeback-12m-detail" class="banner-detail">
+              Requires complete 9:00 and 12:00 snapshots (within 1.0s before each cutoff) to score trailing-team recovery probability.
+            </p>
+          </article>
+        </section>
+
+        <section
+          class="panel-section"
+          id="scoreboard-section"
+          aria-label="Match scoreboard"
+        >
+          <div class="section-heading">
+            <div>
+              <h2>Observed scoreboard</h2>
+              <p>Team soul totals and cumulative match K/D/A from complete 12-player frames.</p>
+            </div>
+            <span id="scoreboard-mode-badge" class="mode-badge">Standby</span>
+          </div>
+
+          <div class="scoreboard">
+            <article class="team amber">
+              <div class="team-heading">
+                <div>
+                  <h3 id="team-a-name">Hidden King</h3>
+                  <span>Team A · Live team 2</span>
+                </div>
+                <div class="team-souls-wrap">
+                  <strong id="amber-souls">—</strong>
+                  <span>total souls</span>
+                </div>
+              </div>
+              <div class="combat-line" id="amber-combat">
+                Kills — · Deaths — · Assists —
+              </div>
+              <div class="table-scroll" id="team-a-roster" role="region" aria-label="Hidden King roster">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Hero</th>
+                      <th scope="col">Souls</th>
+                      <th scope="col">K</th>
+                      <th scope="col">D</th>
+                      <th scope="col">A</th>
+                    </tr>
+                  </thead>
+                  <tbody id="amber-players"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="team sapphire">
+              <div class="team-heading">
+                <div>
+                  <h3 id="team-b-name">The Archmother</h3>
+                  <span>Team B · Live team 3</span>
+                </div>
+                <div class="team-souls-wrap">
+                  <strong id="sapphire-souls">—</strong>
+                  <span>total souls</span>
+                </div>
+              </div>
+              <div class="combat-line" id="sapphire-combat">
+                Kills — · Deaths — · Assists —
+              </div>
+              <div class="table-scroll" id="team-b-roster" role="region" aria-label="The Archmother roster">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Hero</th>
+                      <th scope="col">Souls</th>
+                      <th scope="col">K</th>
+                      <th scope="col">D</th>
+                      <th scope="col">A</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sapphire-players"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section
+          class="panel-section checkpoint-section"
+          id="checkpoints-section"
+          aria-labelledby="checkpoints-heading"
+        >
+          <div class="section-heading">
+            <div>
+              <h2 id="checkpoints-heading">Evaluated checkpoint predictions</h2>
+              <p>
+                Captured at the frozen ICT 324 research cutoffs (9:00, 15:00, 20:00). Model scores are not calibrated win probabilities.
+              </p>
+            </div>
+          </div>
+          <div id="checkpoints" class="checkpoints"></div>
+        </section>
+
+        <section
+          class="panel-section coaching-section"
+          id="coaching-section"
+          aria-labelledby="coaching-heading"
+        >
+          <div class="section-heading">
+            <div>
+              <h2 id="coaching-heading">Explainable comeback playbook</h2>
+              <p id="coaching-summary">
+                Connect a match or run recorded playback to review soul gaps, verified 3-minute trends, and role-assigned playbook prompts.
+              </p>
+            </div>
+            <span id="coaching-focus-badge" class="focus-badge">Auto focus</span>
+          </div>
+
+          <div id="coaching-feed-banner" class="feed-banner" role="status" hidden></div>
+          <div id="dead-heroes-banner" class="dead-banner" role="status" hidden></div>
+
+          <div class="scope-grid" id="coaching-scope-note">
+            <div class="scope-box scope-observed">
+              <strong>Observed in telemetry</strong>
+              <p id="coaching-scope-observed">
+                Team and player souls, cumulative match kills/deaths/assists, and soul-gap change when a complete 180–185s prior snapshot exists. Verified life, respawn, owned items and unspent souls appear when the feed supplies them.
+              </p>
+            </div>
+            <div class="scope-box scope-unobserved">
+              <strong>Not observed (coach confirms in-game)</strong>
+              <p id="coaching-scope-unobserved">
+                Hero positions, Guardians/Walkers/objectives, lane wave locations, intended future item builds, ability cooldowns, and enemy rotations.
+              </p>
+            </div>
+          </div>
+
+          <section
+            id="team-readiness-panel"
+            class="inventory-section"
+            aria-labelledby="team-readiness-heading"
+          >
+            <div class="inventory-head">
+              <strong id="team-readiness-heading" class="inventory-title">
+                Team readiness summary
+              </strong>
+              <span id="team-readiness-freshness" class="inventory-stale-tag" hidden>
+                Last observed (not current)
+              </span>
+            </div>
+            <p id="team-readiness-note" class="inventory-note">
+              Souls held by dead heroes represent temporarily unavailable combat economy while dead — these souls are not lost currency, no score penalty is manually applied, and readiness counts do not claim guaranteed power spikes or fixed outcome percentages.
+            </p>
+            <div id="team-readiness-grid" class="scope-grid">
+              <article id="team-readiness-coached" class="scope-box">
+                <div class="inventory-head">
+                  <strong id="team-readiness-coached-title">Coached team</strong>
+                  <span id="team-readiness-coached-badge" class="hero-life-tag is-unknown">Unavailable</span>
+                </div>
+                <div id="team-readiness-coached-metrics" class="inventory-metrics">
+                  <span class="inventory-pill is-unavailable">Alive: Unavailable</span>
+                  <span class="inventory-pill is-unavailable">Dead respawn total: Unavailable</span>
+                  <span class="inventory-pill is-unavailable">Souls held by dead heroes: Unavailable (temporarily unavailable combat economy)</span>
+                </div>
+              </article>
+              <article id="team-readiness-opponent" class="scope-box">
+                <div class="inventory-head">
+                  <strong id="team-readiness-opponent-title">Opponent</strong>
+                  <span id="team-readiness-opponent-badge" class="hero-life-tag is-unknown">Unavailable</span>
+                </div>
+                <div id="team-readiness-opponent-metrics" class="inventory-metrics">
+                  <span class="inventory-pill is-unavailable">Alive: Unavailable</span>
+                  <span class="inventory-pill is-unavailable">Dead respawn total: Unavailable</span>
+                  <span class="inventory-pill is-unavailable">Souls held by dead heroes: Unavailable (temporarily unavailable combat economy)</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <div id="playbook-cards" class="plays-grid"></div>
+
+          <details class="role-editor" id="role-editor-panel" open>
+            <summary>
+              Coach role assignments &amp; core-item milestones (14 searchable role tags)
+            </summary>
+            <p class="hint">
+              All slots start unassigned. Open a hero's role chooser, search, and tick as many non-exclusive tags as you need; remove a tag with its × button. You can also target verified core-item milestones with an optional mm:ss deadline (blank = incomplete, never late; saving unspent souls ≠ ownership). Tags and milestones are scoped to this match and hero, reset automatically on new matches or hero identity changes, and inform the desk only — they are never fed to prediction models.
+            </p>
+            <div
+              id="role-editor-status"
+              class="role-editor-status"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+            <div id="role-roster" class="role-roster"></div>
+          </details>
+        </section>
+
+        <section
+          class="panel-section telemetry-section"
+          id="timeline-section"
+          aria-labelledby="telemetry-heading"
+        >
+          <div class="section-heading">
+            <div>
+              <h2 id="telemetry-heading">
+                Observed soul-gap timeline (<span id="chart-team-a">Hidden King</span> − <span id="chart-team-b">The Archmother</span>)
+              </h2>
+              <p id="soul-gap-summary">No match timeline points recorded yet.</p>
+            </div>
+          </div>
+          <svg
+            id="soul-chart"
+            viewBox="0 0 680 140"
+            role="img"
+            aria-label="Observed Hidden King minus The Archmother soul gap over match time"
+          ></svg>
+        </section>
+
+        <details class="panel-section experiment">
+          <summary class="experiment-summary">
+            Advanced: Experimental rolling 15-minute score preview (off by default)
+          </summary>
+          <div class="experiment-body">
+            <div class="experiment-heading">
+              <p>
+                Apply the 15-minute Logistic Regression model to the current scoreboard outside evaluated checkpoints.
+              </p>
+              <label class="toggle">
+                <input id="experimental" type="checkbox" />
+                <span>Show experimental estimate</span>
+              </label>
+            </div>
+            <div id="experimental-result" hidden>
+              <p class="experiment-note">
+                Outside 15:00, this timing has not been evaluated in the ICT 324 benchmark.
+              </p>
+              <div class="estimate-line">
+                <strong id="experimental-winner">Waiting for data</strong>
+                <span id="experimental-score"></span>
+              </div>
+              <div class="score-scale">
+                <span id="experimental-scale-label">Hidden King model score</span>
+                <div><i id="experimental-bar"></i></div>
+                <strong id="experimental-value">—</strong>
+              </div>
+              <svg
+                id="history"
+                viewBox="0 0 680 110"
+                role="img"
+                aria-label="Experimental Hidden King model score over observed match time"
+              ></svg>
+            </div>
+          </div>
+        </details>
+
+        <footer class="desk-footer">
+          <p id="session-note">Snapshots and predictions are saved locally.</p>
+          <p class="attribution-note">
+            ICT 324 research → ICT 336 Predicting Comebacks in Ranked Deadlock. Theme adapted from the Deadlock Wiki extraction; see <a href="https://saltylem0n.github.io/deadlock-early-game/ATTRIBUTION.md" target="_blank" rel="noopener noreferrer">asset attribution</a>. <em>Deadlock</em> and related art/fonts belong to Valve Corporation and respective owners; independent academic project with no official affiliation.
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <div id="toast" role="alert" hidden></div>
+  </body>
+</html>

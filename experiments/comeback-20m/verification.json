@@ -1,0 +1,12 @@
+{
+  "verified_at_utc": "2026-11-19T06:24:47.432977+00:00",
+  "all12_brier_scores_recomputed": true,
+  "same183_validation_games_at_all_cutoffs": true,
+  "all20_fold_completion_bounds_precede_validation": true,
+  "final_test_match_ids_excluded": true,
+  "source_frame_lags_within5s_no_future": true,
+  "protected_files_unchanged": 22,
+  "causal_unit_tests_passed": 5,
+  "notebook_code_cells_executed_without_error": 23,
+  "analysis_code_sha256": "40adc2728c855976f8e36fb8753235aa35dc230bb9bc5d298653be9e5390c710"
+}

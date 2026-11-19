@@ -1,0 +1,366 @@
+{
+  "development_matches": 400,
+  "development_date_range_bangkok": [
+    "2026-10-28",
+    "2026-11-06"
+  ],
+  "validation_dates_bangkok": [
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06"
+  ],
+  "scikit_learn": "1.9.1",
+  "pandas": "3.1.1",
+  "scores": {
+    "540": {
+      "dummy_prior": {
+        "brier": 0.2047741650919627,
+        "roc_auc": 0.49498432601880876,
+        "validation_matches": 200,
+        "folds": [
+          {
+            "validation_date_bangkok": "2026-11-02",
+            "train_matches": 200,
+            "validation_matches": 40,
+            "brier": 0.234475
+          },
+          {
+            "validation_date_bangkok": "2026-11-03",
+            "train_matches": 240,
+            "validation_matches": 40,
+            "brier": 0.1811111111111111
+          },
+          {
+            "validation_date_bangkok": "2026-11-04",
+            "train_matches": 280,
+            "validation_matches": 40,
+            "brier": 0.2195790816326531
+          },
+          {
+            "validation_date_bangkok": "2026-11-05",
+            "train_matches": 320,
+            "validation_matches": 40,
+            "brier": 0.19515625
+          },
+          {
+            "validation_date_bangkok": "2026-11-06",
+            "train_matches": 360,
+            "validation_matches": 40,
+            "brier": 0.19354938271604935
+          }
+        ],
+        "brier_reduction_vs_dummy": 0.0
+      },
+      "logistic_deficit": {
+        "brier": 0.2029131224161195,
+        "roc_auc": 0.5938557993730408,
+        "validation_matches": 200,
+        "folds": [
+          {
+            "validation_date_bangkok": "2026-11-02",
+            "train_matches": 200,
+            "validation_matches": 40,
+            "brier": 0.21971258640106545
+          },
+          {
+            "validation_date_bangkok": "2026-11-03",
+            "train_matches": 240,
+            "validation_matches": 40,
+            "brier": 0.1799435327004782
+          },
+          {
+            "validation_date_bangkok": "2026-11-04",
+            "train_matches": 280,
+            "validation_matches": 40,
+            "brier": 0.21959634251205373
+          },
+          {
+            "validation_date_bangkok": "2026-11-05",
+            "train_matches": 320,
+            "validation_matches": 40,
+            "brier": 0.20415438055434992
+          },
+          {
+            "validation_date_bangkok": "2026-11-06",
+            "train_matches": 360,
+            "validation_matches": 40,
+            "brier": 0.19115876991265032
+          }
+        ],
+        "brier_reduction_vs_dummy": 0.009088268898605478
+      },
+      "logistic_deficit_and_change": {
+        "brier": 0.2022338650783044,
+        "roc_auc": 0.6026332288401254,
+        "validation_matches": 200,
+        "folds": [
+          {
+            "validation_date_bangkok": "2026-11-02",
+            "train_matches": 200,
+            "validation_matches": 40,
+            "brier": 0.22275700856564354
+          },
+          {
+            "validation_date_bangkok": "2026-11-03",
+            "train_matches": 240,
+            "validation_matches": 40,
+            "brier": 0.1787274302584955
+          },
+          {
+            "validation_date_bangkok": "2026-11-04",
+            "train_matches": 280,
+            "validation_matches": 40,
+            "brier": 0.2157484539900485
+          },
+          {
+            "validation_date_bangkok": "2026-11-05",
+            "train_matches": 320,
+            "validation_matches": 40,
+            "brier": 0.19661448289590464
+          },
+          {
+            "validation_date_bangkok": "2026-11-06",
+            "train_matches": 360,
+            "validation_matches": 40,
+            "brier": 0.19732194968142988
+          }
+        ],
+        "brier_reduction_vs_dummy": 0.012405373561247157
+      }
+    },
+    "720": {
+      "dummy_prior": {
+        "brier": 0.21693211217009953,
+        "roc_auc": 0.49536554281079825,
+        "validation_matches": 200,
+        "folds": [
+          {
+            "validation_date_bangkok": "2026-11-02",
+            "train_matches": 200,
+            "validation_matches": 40,
+            "brier": 0.23477500000000004
+          },
+          {
+            "validation_date_bangkok": "2026-11-03",
+            "train_matches": 240,
+            "validation_matches": 40,
+            "brier": 0.20631944444444444
+          },
+          {
+            "validation_date_bangkok": "2026-11-04",
+            "train_matches": 280,
+            "validation_matches": 40,
+            "brier": 0.22751275510204083
+          },
+          {
+            "validation_date_bangkok": "2026-11-05",
+            "train_matches": 320,
+            "validation_matches": 40,
+            "brier": 0.204541015625
+          },
+          {
+            "validation_date_bangkok": "2026-11-06",
+            "train_matches": 360,
+            "validation_matches": 40,
+            "brier": 0.21151234567901236
+          }
+        ],
+        "brier_reduction_vs_dummy": 0.0
+      },
+      "logistic_deficit": {
+        "brier": 0.20192097447119323,
+        "roc_auc": 0.6697949252693779,
+        "validation_matches": 200,
+        "folds": [
+          {
+            "validation_date_bangkok": "2026-11-02",
+            "train_matches": 200,
+            "validation_matches": 40,
+            "brier": 0.22271788142574928
+          },
+          {
+            "validation_date_bangkok": "2026-11-03",
+            "train_matches": 240,
+            "validation_matches": 40,
+            "brier": 0.1787458762728458
+          },
+          {
+            "validation_date_bangkok": "2026-11-04",
+            "train_matches": 280,
+            "validation_matches": 40,
+            "brier": 0.20167146431525418
+          },
+          {
+            "validation_date_bangkok": "2026-11-05",
+            "train_matches": 320,
+            "validation_matches": 40,
+            "brier": 0.18007584775136373
+          },
+          {
+            "validation_date_bangkok": "2026-11-06",
+            "train_matches": 360,
+            "validation_matches": 40,
+            "brier": 0.22639380259075326
+          }
+        ],
+        "brier_reduction_vs_dummy": 0.06919739797276236
+      },
+      "logistic_deficit_and_change": {
+        "brier": 0.19366974216617067,
+        "roc_auc": 0.6898389526126752,
+        "validation_matches": 200,
+        "folds": [
+          {
+            "validation_date_bangkok": "2026-11-02",
+            "train_matches": 200,
+            "validation_matches": 40,
+            "brier": 0.21743622602252982
+          },
+          {
+            "validation_date_bangkok": "2026-11-03",
+            "train_matches": 240,
+            "validation_matches": 40,
+            "brier": 0.16261143286614838
+          },
+          {
+            "validation_date_bangkok": "2026-11-04",
+            "train_matches": 280,
+            "validation_matches": 40,
+            "brier": 0.2041333513028122
+          },
+          {
+            "validation_date_bangkok": "2026-11-05",
+            "train_matches": 320,
+            "validation_matches": 40,
+            "brier": 0.17671701385794314
+          },
+          {
+            "validation_date_bangkok": "2026-11-06",
+            "train_matches": 360,
+            "validation_matches": 40,
+            "brier": 0.2074506867814197
+          }
+        ],
+        "brier_reduction_vs_dummy": 0.10723340943496884
+      }
+    },
+    "900": {
+      "dummy_prior": {
+        "brier": 0.21858997466695013,
+        "roc_auc": 0.4126838235294118,
+        "validation_matches": 200,
+        "folds": [
+          {
+            "validation_date_bangkok": "2026-11-02",
+            "train_matches": 200,
+            "validation_matches": 40,
+            "brier": 0.220275
+          },
+          {
+            "validation_date_bangkok": "2026-11-03",
+            "train_matches": 240,
+            "validation_matches": 40,
+            "brier": 0.19
+          },
+          {
+            "validation_date_bangkok": "2026-11-04",
+            "train_matches": 280,
+            "validation_matches": 40,
+            "brier": 0.2204081632653061
+          },
+          {
+            "validation_date_bangkok": "2026-11-05",
+            "train_matches": 320,
+            "validation_matches": 40,
+            "brier": 0.189697265625
+          },
+          {
+            "validation_date_bangkok": "2026-11-06",
+            "train_matches": 360,
+            "validation_matches": 40,
+            "brier": 0.2725694444444444
+          }
+        ],
+        "brier_reduction_vs_dummy": 0.0
+      },
+      "logistic_deficit": {
+        "brier": 0.2032784780296868,
+        "roc_auc": 0.6596966911764706,
+        "validation_matches": 200,
+        "folds": [
+          {
+            "validation_date_bangkok": "2026-11-02",
+            "train_matches": 200,
+            "validation_matches": 40,
+            "brier": 0.21561082787108288
+          },
+          {
+            "validation_date_bangkok": "2026-11-03",
+            "train_matches": 240,
+            "validation_matches": 40,
+            "brier": 0.1675423889113094
+          },
+          {
+            "validation_date_bangkok": "2026-11-04",
+            "train_matches": 280,
+            "validation_matches": 40,
+            "brier": 0.20094741860012313
+          },
+          {
+            "validation_date_bangkok": "2026-11-05",
+            "train_matches": 320,
+            "validation_matches": 40,
+            "brier": 0.17222625196766134
+          },
+          {
+            "validation_date_bangkok": "2026-11-06",
+            "train_matches": 360,
+            "validation_matches": 40,
+            "brier": 0.26006550279825713
+          }
+        ],
+        "brier_reduction_vs_dummy": 0.07004665543601607
+      },
+      "logistic_deficit_and_change": {
+        "brier": 0.19918418749465927,
+        "roc_auc": 0.6906020220588235,
+        "validation_matches": 200,
+        "folds": [
+          {
+            "validation_date_bangkok": "2026-11-02",
+            "train_matches": 200,
+            "validation_matches": 40,
+            "brier": 0.21412892145604542
+          },
+          {
+            "validation_date_bangkok": "2026-11-03",
+            "train_matches": 240,
+            "validation_matches": 40,
+            "brier": 0.16507603349937017
+          },
+          {
+            "validation_date_bangkok": "2026-11-04",
+            "train_matches": 280,
+            "validation_matches": 40,
+            "brier": 0.1987935824152345
+          },
+          {
+            "validation_date_bangkok": "2026-11-05",
+            "train_matches": 320,
+            "validation_matches": 40,
+            "brier": 0.16816225220528458
+          },
+          {
+            "validation_date_bangkok": "2026-11-06",
+            "train_matches": 360,
+            "validation_matches": 40,
+            "brier": 0.2497601478973616
+          }
+        ],
+        "brier_reduction_vs_dummy": 0.0887771143295023
+      }
+    }
+  }
+}

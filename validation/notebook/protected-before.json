@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-11-19T05:49:48.716624+00:00",
+  "files": {
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\models\\checkpoint-15.joblib": "dde82c273c348e4e4e2eb7b566e46ccd12103e73ca0d446f50fc0e1923cbb221",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\models\\checkpoint-20.joblib": "6fe9d96c8d0ce3b7b8eaa308a119fc240b6ce8e17f9dd3206112781fb3fa28c0",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\models\\checkpoint-9.joblib": "deb3ffd81f2c6f334c3302d632088fe82b48dc2a8641817af119dd98b9031515",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\models\\clean_matches.csv": "5286421b8b1c26fe79773085527bd73acab35a8cccdc4a064324e2440270b38b",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\models\\frozen_protocol.json": "ce2e0d97ea482cf4b4a807da0c5bfb5ea6a2fe400273014053a8df67e5e6bf24",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\models\\heroes.json": "f74906a76eb91d26e9fd48b3495641ff739dd592f023c465873f60e82d3ce9e6",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\models\\manifest.json": "1088f2c7ea0e56d3fa565e1a3a00578cbd9c60ba9de5fb676edce3a4eb78f4d4",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\model\\comeback_pipeline.joblib": "6c37df0413fcacb23a6ed2d451f9268cecba8a2e39c10600cb07ce28700784a1",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\model\\model_info.json": "4f6c3c8b78c9e25b876bd00482eae1b03d1009c0660d33335047075a204b803a",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\model\\requirements.txt": "63d0c0f43ad2ef68b4fe1a1bbd74577a6367ddc462feb58675578419debe6620",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\model\\selection.json": "cabe9f8b7fdba257441014b22d6d98a67eefab6c6bc0d64af71e3a8213c0fc88",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\examples\\research-match.json": "bfe75242d8cbfbbf073d49466e70bd86f557c24b0bf529a76d3a3acb08c1ae65",
+    "D:\\SCHOOL DOCs\\ICT 324\\Deadlock Project\\data-study\\final-comparison\\clean_matches.csv": "5286421b8b1c26fe79773085527bd73acab35a8cccdc4a064324e2440270b38b",
+    "D:\\SCHOOL DOCs\\ICT 324\\Deadlock Project\\data-study\\final-comparison\\frozen_protocol.json": "ce2e0d97ea482cf4b4a807da0c5bfb5ea6a2fe400273014053a8df67e5e6bf24",
+    "D:\\SCHOOL DOCs\\ICT 324\\Deadlock Project\\data-study\\final-comparison\\run_final.py": "2d99ace1f3d3b4e7d0b48c19e2fbcab762bf88828efaf9b9322853453bd5a7e0",
+    "D:\\SCHOOL DOCs\\ICT 324\\Deadlock Project\\data-study\\final-comparison\\final_data.py": "da7e4546c9257576e86ec3618300a1b93a2f383be69003bcd92c3fda481a84d6",
+    "D:\\SCHOOL DOCs\\ICT 324\\Deadlock Project\\Deadlock Data Mining Evidence.ipynb": "302c911e44d41480afe623d60dc57d9712552612f33dc9a8761b67b0fe0d8674",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\deadlock_live\\v2\\model.py": "946df2df771b2e84566f23c95bbba4c7a630dbe2cd6dec4a6d7f70bef4a8e99c",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\deadlock_live\\v2\\training.py": "ea78eb859ce2ba7496771ccd518fada421275959f5e3f79041a5da57760fb8d8",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\deadlock_live\\v2\\historical.py": "b270f89e779385778df26003099e5ac2b3380c6654a01aa9d1be08d28f541814",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\deadlock_live\\v2\\decoding.py": "06ec3770a267962522b070d531bbbb8b38511daaeb2be7a72d9b1db63f94fe57",
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\live-v2\\models\\live-v2-20261119-ranked500\\model_bundle.joblib": "69304d36a5615d3340e07c1e08b64f13421db07b868a18db23f146b516e443da"
+  }
+}

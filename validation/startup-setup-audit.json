@@ -1,0 +1,15 @@
+{
+  "setup_preserved_model_and_example_artifacts": true,
+  "startup_checks": [
+    {
+      "port": 8765,
+      "exit_code": 1,
+      "message": "Port 8765 is occupied by the older standalone Deadlock Live Predictor, NOT this integrated ICT 336 Coaching Dashboard.\nRefusing to open the older app or kill existing processes. Stop the older server yourself or start this dashboard on another port: .\\Start.ps1 -Port 8766"
+    },
+    {
+      "port": 8766,
+      "exit_code": 1,
+      "message": "ICT 336 Deadlock Coaching Dashboard is already running on http://127.0.0.1:8766/ (D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard).\nOpen http://127.0.0.1:8766/ directly in your browser, or start a second instance with: .\\Start.ps1 -Port 8767"
+    }
+  ]
+}

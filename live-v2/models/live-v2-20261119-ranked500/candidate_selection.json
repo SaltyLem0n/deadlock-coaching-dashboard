@@ -1,0 +1,2972 @@
+{
+  "generated_at_utc": "2026-11-18T21:15:13.752962+00:00",
+  "model_version": "live-v2-20261119-ranked500",
+  "protocol_hash": "4b8b1793bceef6e0533e5dde4e688b41753d5f38b25ef01751268b4df1e3110c",
+  "selection_objective": "min(tune_brier_match_balanced), ties -> logistic_regression -> lower_C_or_leaves",
+  "selected_candidate_id": "lr_c_0.1",
+  "selected_model_family": "logistic_regression",
+  "selected_hyperparameters": {
+    "C": 0.1,
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "seed": 42
+  },
+  "candidates": [
+    {
+      "candidate_id": "lr_c_0.1",
+      "model_family": "logistic_regression",
+      "preprocessor_mode": "lr_median_indicator_scale",
+      "hyperparameters": {
+        "C": 0.1,
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "seed": 42
+      },
+      "family_tie_rank": 0,
+      "complexity_rank": 0,
+      "fit_metrics": {
+        "match_balanced": {
+          "brier": 0.1778641947508209,
+          "log_loss": 0.5241860028139835,
+          "auroc": 0.8076266260859061,
+          "accuracy": 0.7185702999803951
+        },
+        "row_weighted": {
+          "brier": 0.1814068779221358,
+          "log_loss": 0.5332810654895733,
+          "auroc": 0.799020944993454,
+          "accuracy": 0.711778695523121
+        }
+      },
+      "tune_metrics": {
+        "match_balanced": {
+          "brier": 0.21350345342332402,
+          "log_loss": 0.611195407918938,
+          "auroc": 0.7297105881613595,
+          "accuracy": 0.6238601687764017
+        },
+        "row_weighted": {
+          "brier": 0.21330065461744255,
+          "log_loss": 0.6118964856916892,
+          "auroc": 0.7347360594451617,
+          "accuracy": 0.62554167728779
+        }
+      }
+    },
+    {
+      "candidate_id": "lr_c_1.0",
+      "model_family": "logistic_regression",
+      "preprocessor_mode": "lr_median_indicator_scale",
+      "hyperparameters": {
+        "C": 1.0,
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "seed": 42
+      },
+      "family_tie_rank": 0,
+      "complexity_rank": 1,
+      "fit_metrics": {
+        "match_balanced": {
+          "brier": 0.17604176642811728,
+          "log_loss": 0.5188979543436839,
+          "auroc": 0.810503821744577,
+          "accuracy": 0.7209039351876088
+        },
+        "row_weighted": {
+          "brier": 0.1797333318813641,
+          "log_loss": 0.5287666600225729,
+          "auroc": 0.8022799505576117,
+          "accuracy": 0.7143474867254691
+        }
+      },
+      "tune_metrics": {
+        "match_balanced": {
+          "brier": 0.2166148678948479,
+          "log_loss": 0.6227598744882595,
+          "auroc": 0.731243345430818,
+          "accuracy": 0.6221295370790748
+        },
+        "row_weighted": {
+          "brier": 0.21657053791307188,
+          "log_loss": 0.6244540705892447,
+          "auroc": 0.7367054704207054,
+          "accuracy": 0.62526552808225
+        }
+      }
+    },
+    {
+      "candidate_id": "lr_c_10.0",
+      "model_family": "logistic_regression",
+      "preprocessor_mode": "lr_median_indicator_scale",
+      "hyperparameters": {
+        "C": 10.0,
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "seed": 42
+      },
+      "family_tie_rank": 0,
+      "complexity_rank": 2,
+      "fit_metrics": {
+        "match_balanced": {
+          "brier": 0.1748749051901656,
+          "log_loss": 0.51587687453291,
+          "auroc": 0.8131551537608418,
+          "accuracy": 0.723662361853257
+        },
+        "row_weighted": {
+          "brier": 0.17850989864511504,
+          "log_loss": 0.5256381055133843,
+          "auroc": 0.8051475905179264,
+          "accuracy": 0.7170738499987175
+        }
+      },
+      "tune_metrics": {
+        "match_balanced": {
+          "brier": 0.21781001534292949,
+          "log_loss": 0.6274772974203021,
+          "auroc": 0.7303762193543526,
+          "accuracy": 0.6199167510418395
+        },
+        "row_weighted": {
+          "brier": 0.21747187757240846,
+          "log_loss": 0.628636113650403,
+          "auroc": 0.7363526770449416,
+          "accuracy": 0.6237785708216501
+        }
+      }
+    },
+    {
+      "candidate_id": "hgb_leaves_15",
+      "model_family": "hist_gradient_boosting",
+      "preprocessor_mode": "hgb_native_nan_indicator",
+      "hyperparameters": {
+        "max_leaf_nodes": 15,
+        "max_iter": 200,
+        "learning_rate": 0.05,
+        "l2_regularization": 1.0,
+        "early_stopping": false,
+        "seed": 42
+      },
+      "family_tie_rank": 1,
+      "complexity_rank": 0,
+      "fit_metrics": {
+        "match_balanced": {
+          "brier": 0.14557103336682906,
+          "log_loss": 0.4415953723792069,
+          "auroc": 0.8760294864561559,
+          "accuracy": 0.7766961863165877
+        },
+        "row_weighted": {
+          "brier": 0.148234899186139,
+          "log_loss": 0.44766339983552916,
+          "auroc": 0.8699506953541706,
+          "accuracy": 0.7702269404267638
+        }
+      },
+      "tune_metrics": {
+        "match_balanced": {
+          "brier": 0.22423955752878727,
+          "log_loss": 0.6479333261141835,
+          "auroc": 0.7239894738070608,
+          "accuracy": 0.6287968749412866
+        },
+        "row_weighted": {
+          "brier": 0.22317564472562929,
+          "log_loss": 0.6466401149192668,
+          "auroc": 0.7298142485454282,
+          "accuracy": 0.6278783244115897
+        }
+      }
+    },
+    {
+      "candidate_id": "hgb_leaves_31",
+      "model_family": "hist_gradient_boosting",
+      "preprocessor_mode": "hgb_native_nan_indicator",
+      "hyperparameters": {
+        "max_leaf_nodes": 31,
+        "max_iter": 200,
+        "learning_rate": 0.05,
+        "l2_regularization": 1.0,
+        "early_stopping": false,
+        "seed": 42
+      },
+      "family_tie_rank": 1,
+      "complexity_rank": 1,
+      "fit_metrics": {
+        "match_balanced": {
+          "brier": 0.12491595824879667,
+          "log_loss": 0.3917881035572574,
+          "auroc": 0.9160490376269127,
+          "accuracy": 0.8207437392673499
+        },
+        "row_weighted": {
+          "brier": 0.12705614424360184,
+          "log_loss": 0.39656875492568083,
+          "auroc": 0.9113956757809096,
+          "accuracy": 0.8148894613600302
+        }
+      },
+      "tune_metrics": {
+        "match_balanced": {
+          "brier": 0.22896132023944318,
+          "log_loss": 0.6633905615594371,
+          "auroc": 0.7175501491217927,
+          "accuracy": 0.6240296804340478
+        },
+        "row_weighted": {
+          "brier": 0.227918472959323,
+          "log_loss": 0.6618420305992815,
+          "auroc": 0.7235561546640392,
+          "accuracy": 0.6243308692327301
+        }
+      }
+    }
+  ],
+  "selected_calibration_diagnostics": {
+    "calibrate_uncalibrated": {
+      "match_balanced": {
+        "brier": 0.19843894258287037,
+        "log_loss": 0.5698827543103959,
+        "auroc": 0.7943970148844729,
+        "accuracy": 0.6693272206509515
+      },
+      "row_weighted": {
+        "brier": 0.20671059391682864,
+        "log_loss": 0.5901393964232727,
+        "auroc": 0.7768803411621914,
+        "accuracy": 0.6506666091383699
+      }
+    },
+    "calibrate_calibrated": {
+      "match_balanced": {
+        "brier": 0.1684948863822931,
+        "log_loss": 0.5003515080217411,
+        "auroc": 0.7943970148844729,
+        "accuracy": 0.7448759870535778
+      },
+      "row_weighted": {
+        "brier": 0.1720383055944742,
+        "log_loss": 0.5100146095093341,
+        "auroc": 0.7768803411621914,
+        "accuracy": 0.7415541269361867
+      }
+    },
+    "calibrator": {
+      "method": "sigmoid_platt_logit_l2",
+      "is_fitted": true,
+      "slope": 1.0045604319199006,
+      "intercept": 0.8908982620891536,
+      "l2_reg": 0.0001,
+      "clip_eps": 1e-06,
+      "fit_row_count": 46354,
+      "fit_weight_sum": 50.0,
+      "converged": true
+    }
+  },
+  "baselines": {
+    "class_prior": {
+      "name": "class_prior",
+      "fit_match_balanced_prior": 0.47
+    },
+    "soul_lead_logistic": {
+      "name": "soul_lead_logistic_zero_intercept",
+      "tie_probability": 0.5,
+      "scale": 16721.547552201144,
+      "slope": 1.8197273096390072,
+      "l2_reg": 0.0001,
+      "clip_eps": 1e-06
+    },
+    "soul_lead_sign": {
+      "name": "soul_lead_sign",
+      "tie_probability": 0.5
+    }
+  },
+  "ablations": {
+    "without_death_respawn": {
+      "bundle_file": "ablation_without_death_respawn.joblib",
+      "bundle_sha256": "f938c4178e28703073373310b2b35d4140d43515fa989a155e4b1d5141fd3add",
+      "active_groups": [
+        "time",
+        "economy_kda_core",
+        "inventory_unspent"
+      ],
+      "feature_order": [
+        "elapsed_seconds",
+        "team_a_souls",
+        "team_b_souls",
+        "souls_difference",
+        "team_a_kills",
+        "team_b_kills",
+        "kills_difference",
+        "team_a_deaths",
+        "team_b_deaths",
+        "deaths_difference",
+        "team_a_assists",
+        "team_b_assists",
+        "assists_difference",
+        "team_a_soul_spread",
+        "team_b_soul_spread",
+        "team_a_rank_1_souls",
+        "team_a_rank_1_soul_share",
+        "team_a_rank_1_soul_growth_per_minute",
+        "team_a_rank_2_souls",
+        "team_a_rank_2_soul_share",
+        "team_a_rank_2_soul_growth_per_minute",
+        "team_a_rank_3_souls",
+        "team_a_rank_3_soul_share",
+        "team_a_rank_3_soul_growth_per_minute",
+        "team_a_rank_4_souls",
+        "team_a_rank_4_soul_share",
+        "team_a_rank_4_soul_growth_per_minute",
+        "team_a_rank_5_souls",
+        "team_a_rank_5_soul_share",
+        "team_a_rank_5_soul_growth_per_minute",
+        "team_a_rank_6_souls",
+        "team_a_rank_6_soul_share",
+        "team_a_rank_6_soul_growth_per_minute",
+        "team_b_rank_1_souls",
+        "team_b_rank_1_soul_share",
+        "team_b_rank_1_soul_growth_per_minute",
+        "team_b_rank_2_souls",
+        "team_b_rank_2_soul_share",
+        "team_b_rank_2_soul_growth_per_minute",
+        "team_b_rank_3_souls",
+        "team_b_rank_3_soul_share",
+        "team_b_rank_3_soul_growth_per_minute",
+        "team_b_rank_4_souls",
+        "team_b_rank_4_soul_share",
+        "team_b_rank_4_soul_growth_per_minute",
+        "team_b_rank_5_souls",
+        "team_b_rank_5_soul_share",
+        "team_b_rank_5_soul_growth_per_minute",
+        "team_b_rank_6_souls",
+        "team_b_rank_6_soul_share",
+        "team_b_rank_6_soul_growth_per_minute",
+        "team_a_owned_item_count",
+        "team_b_owned_item_count",
+        "owned_item_count_difference",
+        "team_a_owned_item_value",
+        "team_b_owned_item_value",
+        "owned_item_value_difference",
+        "team_a_owned_tier_1_count",
+        "team_a_owned_tier_2_count",
+        "team_a_owned_tier_3_count",
+        "team_a_owned_tier_4_count",
+        "team_b_owned_tier_1_count",
+        "team_b_owned_tier_2_count",
+        "team_b_owned_tier_3_count",
+        "team_b_owned_tier_4_count",
+        "owned_tier_3_plus_difference",
+        "team_a_unspent_souls",
+        "team_b_unspent_souls",
+        "unspent_souls_difference"
+      ],
+      "calibration_diagnostics": {
+        "calibrate_uncalibrated": {
+          "match_balanced": {
+            "brier": 0.19962604614290774,
+            "log_loss": 0.5733919012720675,
+            "auroc": 0.7914889140045197,
+            "accuracy": 0.6674542319658243
+          },
+          "row_weighted": {
+            "brier": 0.2078038658084499,
+            "log_loss": 0.5934648220664074,
+            "auroc": 0.7740280219542144,
+            "accuracy": 0.648293566898218
+          }
+        },
+        "calibrate_calibrated": {
+          "match_balanced": {
+            "brier": 0.16948779693233756,
+            "log_loss": 0.5034301242810454,
+            "auroc": 0.7914889140045197,
+            "accuracy": 0.7455755717801602
+          },
+          "row_weighted": {
+            "brier": 0.1729146794675461,
+            "log_loss": 0.5128468431753613,
+            "auroc": 0.7740280219542144,
+            "accuracy": 0.7429563791690037
+          }
+        },
+        "calibrator": {
+          "method": "sigmoid_platt_logit_l2",
+          "is_fitted": true,
+          "slope": 0.9990232291885829,
+          "intercept": 0.8896091709325021,
+          "l2_reg": 0.0001,
+          "clip_eps": 1e-06,
+          "fit_row_count": 46354,
+          "fit_weight_sum": 50.0,
+          "converged": true
+        }
+      }
+    },
+    "without_inventory": {
+      "bundle_file": "ablation_without_inventory.joblib",
+      "bundle_sha256": "6dccd18ad6f358dfecbe4a2f0b6e41b024c2ff39607c4d3aecf3800459cd3a70",
+      "active_groups": [
+        "time",
+        "economy_kda_core",
+        "death_respawn"
+      ],
+      "feature_order": [
+        "elapsed_seconds",
+        "team_a_souls",
+        "team_b_souls",
+        "souls_difference",
+        "team_a_kills",
+        "team_b_kills",
+        "kills_difference",
+        "team_a_deaths",
+        "team_b_deaths",
+        "deaths_difference",
+        "team_a_assists",
+        "team_b_assists",
+        "assists_difference",
+        "team_a_soul_spread",
+        "team_b_soul_spread",
+        "team_a_rank_1_souls",
+        "team_a_rank_1_soul_share",
+        "team_a_rank_1_soul_growth_per_minute",
+        "team_a_rank_2_souls",
+        "team_a_rank_2_soul_share",
+        "team_a_rank_2_soul_growth_per_minute",
+        "team_a_rank_3_souls",
+        "team_a_rank_3_soul_share",
+        "team_a_rank_3_soul_growth_per_minute",
+        "team_a_rank_4_souls",
+        "team_a_rank_4_soul_share",
+        "team_a_rank_4_soul_growth_per_minute",
+        "team_a_rank_5_souls",
+        "team_a_rank_5_soul_share",
+        "team_a_rank_5_soul_growth_per_minute",
+        "team_a_rank_6_souls",
+        "team_a_rank_6_soul_share",
+        "team_a_rank_6_soul_growth_per_minute",
+        "team_b_rank_1_souls",
+        "team_b_rank_1_soul_share",
+        "team_b_rank_1_soul_growth_per_minute",
+        "team_b_rank_2_souls",
+        "team_b_rank_2_soul_share",
+        "team_b_rank_2_soul_growth_per_minute",
+        "team_b_rank_3_souls",
+        "team_b_rank_3_soul_share",
+        "team_b_rank_3_soul_growth_per_minute",
+        "team_b_rank_4_souls",
+        "team_b_rank_4_soul_share",
+        "team_b_rank_4_soul_growth_per_minute",
+        "team_b_rank_5_souls",
+        "team_b_rank_5_soul_share",
+        "team_b_rank_5_soul_growth_per_minute",
+        "team_b_rank_6_souls",
+        "team_b_rank_6_soul_share",
+        "team_b_rank_6_soul_growth_per_minute",
+        "team_a_alive_count",
+        "team_b_alive_count",
+        "alive_count_difference",
+        "team_a_dead_count",
+        "team_b_dead_count",
+        "team_a_respawn_total_s",
+        "team_b_respawn_total_s",
+        "respawn_total_s_difference",
+        "team_a_dead_unavailable_souls",
+        "team_b_dead_unavailable_souls",
+        "dead_unavailable_souls_difference"
+      ],
+      "calibration_diagnostics": {
+        "calibrate_uncalibrated": {
+          "match_balanced": {
+            "brier": 0.20239558851041933,
+            "log_loss": 0.5825725548622613,
+            "auroc": 0.7803914083924841,
+            "accuracy": 0.6584348441546685
+          },
+          "row_weighted": {
+            "brier": 0.20869900729817903,
+            "log_loss": 0.5983605872897955,
+            "auroc": 0.7661882510948194,
+            "accuracy": 0.644086810199767
+          }
+        },
+        "calibrate_calibrated": {
+          "match_balanced": {
+            "brier": 0.1752203133102733,
+            "log_loss": 0.5182271746018471,
+            "auroc": 0.7803913305368784,
+            "accuracy": 0.7327355811560413
+          },
+          "row_weighted": {
+            "brier": 0.17714561778157056,
+            "log_loss": 0.5240308949420951,
+            "auroc": 0.7661881851939537,
+            "accuracy": 0.7337878068775079
+          }
+        },
+        "calibrator": {
+          "method": "sigmoid_platt_logit_l2",
+          "is_fitted": true,
+          "slope": 1.0016544955139812,
+          "intercept": 0.8396860162034755,
+          "l2_reg": 0.0001,
+          "clip_eps": 1e-06,
+          "fit_row_count": 46354,
+          "fit_weight_sum": 50.0,
+          "converged": true
+        }
+      }
+    }
+  },
+  "partition_coverage_non_test": {
+    "fit": {
+      "split_name": "fit",
+      "row_count": 272891,
+      "unique_match_count": 300,
+      "observed_seconds_min": 0.015625,
+      "observed_seconds_max": 3806.765625,
+      "observed_seconds_p99": 2693.5484374999996,
+      "per_group": {
+        "time": {
+          "feature_count": 1,
+          "all_columns_non_null_rows": 272891,
+          "all_columns_non_null_rate": 1.0,
+          "any_column_non_null_rate": 1.0,
+          "unique_matches_with_all_columns": 300,
+          "min_feature_non_null_rate": 1.0
+        },
+        "economy_kda_core": {
+          "feature_count": 50,
+          "all_columns_non_null_rows": 254213,
+          "all_columns_non_null_rate": 0.931555,
+          "any_column_non_null_rate": 1.0,
+          "unique_matches_with_all_columns": 300,
+          "min_feature_non_null_rate": 0.931555
+        },
+        "death_respawn": {
+          "feature_count": 11,
+          "all_columns_non_null_rows": 272722,
+          "all_columns_non_null_rate": 0.999381,
+          "any_column_non_null_rate": 0.99982,
+          "unique_matches_with_all_columns": 300,
+          "min_feature_non_null_rate": 0.999381
+        },
+        "inventory_unspent": {
+          "feature_count": 18,
+          "all_columns_non_null_rows": 272891,
+          "all_columns_non_null_rate": 1.0,
+          "any_column_non_null_rate": 1.0,
+          "unique_matches_with_all_columns": 300,
+          "min_feature_non_null_rate": 1.0
+        }
+      },
+      "per_time_band": {
+        "0-9": {
+          "row_count": 67819,
+          "unique_match_count": 300,
+          "group_mean_null_rate": {
+            "time": 0.0,
+            "economy_kda_core": 0.066098,
+            "death_respawn": 0.000265,
+            "inventory_unspent": 0.0
+          }
+        },
+        "9-15": {
+          "row_count": 49916,
+          "unique_match_count": 297,
+          "group_mean_null_rate": {
+            "time": 0.0,
+            "economy_kda_core": 0.0,
+            "death_respawn": 0.000572,
+            "inventory_unspent": 0.0
+          }
+        },
+        "15-20": {
+          "row_count": 38323,
+          "unique_match_count": 294,
+          "group_mean_null_rate": {
+            "time": 0.0,
+            "economy_kda_core": 0.0,
+            "death_respawn": 0.000574,
+            "inventory_unspent": 0.0
+          }
+        },
+        "20-30": {
+          "row_count": 71698,
+          "unique_match_count": 287,
+          "group_mean_null_rate": {
+            "time": 0.0,
+            "economy_kda_core": 0.0,
+            "death_respawn": 0.000529,
+            "inventory_unspent": 0.0
+          }
+        },
+        "30+": {
+          "row_count": 45135,
+          "unique_match_count": 237,
+          "group_mean_null_rate": {
+            "time": 0.0,
+            "economy_kda_core": 0.0,
+            "death_respawn": 0.000419,
+            "inventory_unspent": 0.0
+          }
+        }
+      },
+      "per_feature": {
+        "elapsed_seconds": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 111267,
+          "std": 662.82254121
+        },
+        "team_a_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 115473,
+          "std": 82971.23434509
+        },
+        "team_b_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 115241,
+          "std": 83751.30010366
+        },
+        "souls_difference": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 62543,
+          "std": 16853.61866776
+        },
+        "team_a_kills": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 71,
+          "std": 13.553573
+        },
+        "team_b_kills": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 78,
+          "std": 13.60717364
+        },
+        "kills_difference": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 86,
+          "std": 9.78068044
+        },
+        "team_a_deaths": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 78,
+          "std": 13.64704338
+        },
+        "team_b_deaths": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 72,
+          "std": 13.59440793
+        },
+        "deaths_difference": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 87,
+          "std": 9.79275828
+        },
+        "team_a_assists": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 143,
+          "std": 26.45423212
+        },
+        "team_b_assists": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 149,
+          "std": 26.25746856
+        },
+        "assists_difference": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 187,
+          "std": 19.63622924
+        },
+        "team_a_soul_spread": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 19050,
+          "std": 4685.80579562
+        },
+        "team_b_soul_spread": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 19835,
+          "std": 4943.32265543
+        },
+        "team_a_rank_1_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 39768,
+          "std": 16154.81050644
+        },
+        "team_a_rank_1_soul_share": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 151404,
+          "std": 0.01560806
+        },
+        "team_a_rank_1_soul_growth_per_minute": {
+          "non_null_count": 254213,
+          "null_count": 18678,
+          "non_null_rate": 0.931555,
+          "null_rate": 0.068445,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 153081,
+          "std": 655.64162989
+        },
+        "team_a_rank_2_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 37927,
+          "std": 14697.71608999
+        },
+        "team_a_rank_2_soul_share": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 149396,
+          "std": 0.00837131
+        },
+        "team_a_rank_2_soul_growth_per_minute": {
+          "non_null_count": 254213,
+          "null_count": 18678,
+          "non_null_rate": 0.931555,
+          "null_rate": 0.068445,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 151275,
+          "std": 582.71393489
+        },
+        "team_a_rank_3_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 36700,
+          "std": 13918.13420922
+        },
+        "team_a_rank_3_soul_share": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 148226,
+          "std": 0.00645721
+        },
+        "team_a_rank_3_soul_growth_per_minute": {
+          "non_null_count": 254213,
+          "null_count": 18678,
+          "non_null_rate": 0.931555,
+          "null_rate": 0.068445,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 149894,
+          "std": 537.44446198
+        },
+        "team_a_rank_4_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 36365,
+          "std": 13323.11157002
+        },
+        "team_a_rank_4_soul_share": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 148302,
+          "std": 0.00640223
+        },
+        "team_a_rank_4_soul_growth_per_minute": {
+          "non_null_count": 254213,
+          "null_count": 18678,
+          "non_null_rate": 0.931555,
+          "null_rate": 0.068445,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 149102,
+          "std": 506.97765501
+        },
+        "team_a_rank_5_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 41285,
+          "std": 12856.14168059
+        },
+        "team_a_rank_5_soul_share": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 148713,
+          "std": 0.00715509
+        },
+        "team_a_rank_5_soul_growth_per_minute": {
+          "non_null_count": 254213,
+          "null_count": 18678,
+          "non_null_rate": 0.931555,
+          "null_rate": 0.068445,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 148377,
+          "std": 465.73311692
+        },
+        "team_a_rank_6_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 39953,
+          "std": 12319.49108076
+        },
+        "team_a_rank_6_soul_share": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 149824,
+          "std": 0.00962182
+        },
+        "team_a_rank_6_soul_growth_per_minute": {
+          "non_null_count": 254213,
+          "null_count": 18678,
+          "non_null_rate": 0.931555,
+          "null_rate": 0.068445,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 147394,
+          "std": 433.55569249
+        },
+        "team_b_rank_1_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 40116,
+          "std": 16439.57123226
+        },
+        "team_b_rank_1_soul_share": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 150908,
+          "std": 0.01634286
+        },
+        "team_b_rank_1_soul_growth_per_minute": {
+          "non_null_count": 254213,
+          "null_count": 18678,
+          "non_null_rate": 0.931555,
+          "null_rate": 0.068445,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 153233,
+          "std": 684.61623715
+        },
+        "team_b_rank_2_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 38681,
+          "std": 14864.32140979
+        },
+        "team_b_rank_2_soul_share": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 149092,
+          "std": 0.00860472
+        },
+        "team_b_rank_2_soul_growth_per_minute": {
+          "non_null_count": 254213,
+          "null_count": 18678,
+          "non_null_rate": 0.931555,
+          "null_rate": 0.068445,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 151331,
+          "std": 592.64402011
+        },
+        "team_b_rank_3_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 37222,
+          "std": 14070.4594631
+        },
+        "team_b_rank_3_soul_share": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 147928,
+          "std": 0.00674799
+        },
+        "team_b_rank_3_soul_growth_per_minute": {
+          "non_null_count": 254213,
+          "null_count": 18678,
+          "non_null_rate": 0.931555,
+          "null_rate": 0.068445,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 150211,
+          "std": 541.48939311
+        },
+        "team_b_rank_4_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 36410,
+          "std": 13415.15618884
+        },
+        "team_b_rank_4_soul_share": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 148040,
+          "std": 0.0066875
+        },
+        "team_b_rank_4_soul_growth_per_minute": {
+          "non_null_count": 254213,
+          "null_count": 18678,
+          "non_null_rate": 0.931555,
+          "null_rate": 0.068445,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 148810,
+          "std": 503.93776828
+        },
+        "team_b_rank_5_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 41523,
+          "std": 12936.84619228
+        },
+        "team_b_rank_5_soul_share": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 148432,
+          "std": 0.00746036
+        },
+        "team_b_rank_5_soul_growth_per_minute": {
+          "non_null_count": 254213,
+          "null_count": 18678,
+          "non_null_rate": 0.931555,
+          "null_rate": 0.068445,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 148950,
+          "std": 479.60824777
+        },
+        "team_b_rank_6_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 40084,
+          "std": 12359.36619841
+        },
+        "team_b_rank_6_soul_share": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 149470,
+          "std": 0.00954836
+        },
+        "team_b_rank_6_soul_growth_per_minute": {
+          "non_null_count": 254213,
+          "null_count": 18678,
+          "non_null_rate": 0.931555,
+          "null_rate": 0.068445,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 147573,
+          "std": 447.37879553
+        },
+        "team_a_alive_count": {
+          "non_null_count": 272783,
+          "null_count": 108,
+          "non_null_rate": 0.999604,
+          "null_rate": 0.000396,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 7,
+          "std": 1.11475282
+        },
+        "team_b_alive_count": {
+          "non_null_count": 272781,
+          "null_count": 110,
+          "non_null_rate": 0.999597,
+          "null_rate": 0.000403,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 7,
+          "std": 1.06600154
+        },
+        "alive_count_difference": {
+          "non_null_count": 272722,
+          "null_count": 169,
+          "non_null_rate": 0.999381,
+          "null_rate": 0.000619,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 13,
+          "std": 1.42365181
+        },
+        "team_a_dead_count": {
+          "non_null_count": 272783,
+          "null_count": 108,
+          "non_null_rate": 0.999604,
+          "null_rate": 0.000396,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 7,
+          "std": 1.11475282
+        },
+        "team_b_dead_count": {
+          "non_null_count": 272781,
+          "null_count": 110,
+          "non_null_rate": 0.999597,
+          "null_rate": 0.000403,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 7,
+          "std": 1.06600154
+        },
+        "team_a_respawn_total_s": {
+          "non_null_count": 272783,
+          "null_count": 108,
+          "non_null_rate": 0.999604,
+          "null_rate": 0.000396,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 74397,
+          "std": 44.7087823
+        },
+        "team_b_respawn_total_s": {
+          "non_null_count": 272781,
+          "null_count": 110,
+          "non_null_rate": 0.999597,
+          "null_rate": 0.000403,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 72693,
+          "std": 42.18990878
+        },
+        "respawn_total_s_difference": {
+          "non_null_count": 272722,
+          "null_count": 169,
+          "non_null_rate": 0.999381,
+          "null_rate": 0.000619,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 125029,
+          "std": 53.01713008
+        },
+        "team_a_dead_unavailable_souls": {
+          "non_null_count": 272783,
+          "null_count": 108,
+          "non_null_rate": 0.999604,
+          "null_rate": 0.000396,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 45672,
+          "std": 37152.33848469
+        },
+        "team_b_dead_unavailable_souls": {
+          "non_null_count": 272781,
+          "null_count": 110,
+          "non_null_rate": 0.999597,
+          "null_rate": 0.000403,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 44163,
+          "std": 34678.39576831
+        },
+        "dead_unavailable_souls_difference": {
+          "non_null_count": 272722,
+          "null_count": 169,
+          "non_null_rate": 0.999381,
+          "null_rate": 0.000619,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 75667,
+          "std": 41580.70744005
+        },
+        "team_a_owned_item_count": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 73,
+          "std": 19.51942402
+        },
+        "team_b_owned_item_count": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 73,
+          "std": 19.49014575
+        },
+        "owned_item_count_difference": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 36,
+          "std": 4.35149122
+        },
+        "team_a_owned_item_value": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 444,
+          "std": 75390.24060727
+        },
+        "team_b_owned_item_value": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 435,
+          "std": 75771.0231798
+        },
+        "owned_item_value_difference": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 189,
+          "std": 14920.54897238
+        },
+        "team_a_owned_tier_1_count": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 28,
+          "std": 4.79764189
+        },
+        "team_a_owned_tier_2_count": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 39,
+          "std": 9.05364923
+        },
+        "team_a_owned_tier_3_count": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 39,
+          "std": 9.88059951
+        },
+        "team_a_owned_tier_4_count": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 51,
+          "std": 6.81027911
+        },
+        "team_b_owned_tier_1_count": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 27,
+          "std": 4.91228118
+        },
+        "team_b_owned_tier_2_count": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 39,
+          "std": 8.93745373
+        },
+        "team_b_owned_tier_3_count": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 39,
+          "std": 10.07084382
+        },
+        "team_b_owned_tier_4_count": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 51,
+          "std": 6.82736412
+        },
+        "owned_tier_3_plus_difference": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 33,
+          "std": 3.75951252
+        },
+        "team_a_unspent_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 32957,
+          "std": 8440.48791182
+        },
+        "team_b_unspent_souls": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 33919,
+          "std": 8792.51045131
+        },
+        "unspent_souls_difference": {
+          "non_null_count": 272891,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 300,
+          "distinct_value_count": 39399,
+          "std": 8065.39393204
+        }
+      }
+    },
+    "tune": {
+      "split_name": "tune",
+      "row_count": 47076,
+      "unique_match_count": 50,
+      "observed_seconds_min": 0.015625,
+      "observed_seconds_max": 3459.984375,
+      "observed_seconds_p99": 2854.984375,
+      "per_group": {
+        "time": {
+          "feature_count": 1,
+          "all_columns_non_null_rows": 47076,
+          "all_columns_non_null_rate": 1.0,
+          "any_column_non_null_rate": 1.0,
+          "unique_matches_with_all_columns": 50,
+          "min_feature_non_null_rate": 1.0
+        },
+        "economy_kda_core": {
+          "feature_count": 50,
+          "all_columns_non_null_rows": 43996,
+          "all_columns_non_null_rate": 0.934574,
+          "any_column_non_null_rate": 1.0,
+          "unique_matches_with_all_columns": 50,
+          "min_feature_non_null_rate": 0.934574
+        },
+        "death_respawn": {
+          "feature_count": 11,
+          "all_columns_non_null_rows": 47049,
+          "all_columns_non_null_rate": 0.999426,
+          "any_column_non_null_rate": 0.999915,
+          "unique_matches_with_all_columns": 50,
+          "min_feature_non_null_rate": 0.999426
+        },
+        "inventory_unspent": {
+          "feature_count": 18,
+          "all_columns_non_null_rows": 47076,
+          "all_columns_non_null_rate": 1.0,
+          "any_column_non_null_rate": 1.0,
+          "unique_matches_with_all_columns": 50,
+          "min_feature_non_null_rate": 1.0
+        }
+      },
+      "per_time_band": {
+        "0-9": {
+          "row_count": 11224,
+          "unique_match_count": 50,
+          "group_mean_null_rate": {
+            "time": 0.0,
+            "economy_kda_core": 0.065859,
+            "death_respawn": 0.000283,
+            "inventory_unspent": 0.0
+          }
+        },
+        "9-15": {
+          "row_count": 8219,
+          "unique_match_count": 50,
+          "group_mean_null_rate": {
+            "time": 0.0,
+            "economy_kda_core": 0.0,
+            "death_respawn": 0.000354,
+            "inventory_unspent": 0.0
+          }
+        },
+        "15-20": {
+          "row_count": 6299,
+          "unique_match_count": 49,
+          "group_mean_null_rate": {
+            "time": 0.0,
+            "economy_kda_core": 0.0,
+            "death_respawn": 0.000404,
+            "inventory_unspent": 0.0
+          }
+        },
+        "20-30": {
+          "row_count": 12021,
+          "unique_match_count": 47,
+          "group_mean_null_rate": {
+            "time": 0.0,
+            "economy_kda_core": 0.0,
+            "death_respawn": 0.000431,
+            "inventory_unspent": 0.0
+          }
+        },
+        "30+": {
+          "row_count": 9313,
+          "unique_match_count": 41,
+          "group_mean_null_rate": {
+            "time": 0.0,
+            "economy_kda_core": 0.0,
+            "death_respawn": 0.000517,
+            "inventory_unspent": 0.0
+          }
+        }
+      },
+      "per_feature": {
+        "elapsed_seconds": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 28682,
+          "std": 699.62166721
+        },
+        "team_a_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 25272,
+          "std": 88033.62703797
+        },
+        "team_b_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 25253,
+          "std": 88608.94673611
+        },
+        "souls_difference": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 22293,
+          "std": 17197.44583718
+        },
+        "team_a_kills": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 76,
+          "std": 14.33817445
+        },
+        "team_b_kills": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 66,
+          "std": 14.09920447
+        },
+        "kills_difference": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 72,
+          "std": 9.40950777
+        },
+        "team_a_deaths": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 66,
+          "std": 14.12882373
+        },
+        "team_b_deaths": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 77,
+          "std": 14.39224913
+        },
+        "deaths_difference": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 72,
+          "std": 9.43742334
+        },
+        "team_a_assists": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 140,
+          "std": 28.50609818
+        },
+        "team_b_assists": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 137,
+          "std": 27.43460513
+        },
+        "assists_difference": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 155,
+          "std": 18.4550621
+        },
+        "team_a_soul_spread": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11611,
+          "std": 5030.1623641
+        },
+        "team_b_soul_spread": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11577,
+          "std": 5174.10848871
+        },
+        "team_a_rank_1_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11075,
+          "std": 17493.93088788
+        },
+        "team_a_rank_1_soul_share": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 26489,
+          "std": 0.0149778
+        },
+        "team_a_rank_1_soul_growth_per_minute": {
+          "non_null_count": 43996,
+          "null_count": 3080,
+          "non_null_rate": 0.934574,
+          "null_rate": 0.065426,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 31669,
+          "std": 719.41324595
+        },
+        "team_a_rank_2_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11487,
+          "std": 15491.79719331
+        },
+        "team_a_rank_2_soul_share": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 26392,
+          "std": 0.00785805
+        },
+        "team_a_rank_2_soul_growth_per_minute": {
+          "non_null_count": 43996,
+          "null_count": 3080,
+          "non_null_rate": 0.934574,
+          "null_rate": 0.065426,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 31067,
+          "std": 612.10901056
+        },
+        "team_a_rank_3_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11749,
+          "std": 14481.62967176
+        },
+        "team_a_rank_3_soul_share": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 26413,
+          "std": 0.00643712
+        },
+        "team_a_rank_3_soul_growth_per_minute": {
+          "non_null_count": 43996,
+          "null_count": 3080,
+          "non_null_rate": 0.934574,
+          "null_rate": 0.065426,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30737,
+          "std": 563.0562184
+        },
+        "team_a_rank_4_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11761,
+          "std": 13995.61903758
+        },
+        "team_a_rank_4_soul_share": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 26378,
+          "std": 0.00604809
+        },
+        "team_a_rank_4_soul_growth_per_minute": {
+          "non_null_count": 43996,
+          "null_count": 3080,
+          "non_null_rate": 0.934574,
+          "null_rate": 0.065426,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30568,
+          "std": 534.15022159
+        },
+        "team_a_rank_5_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 16594,
+          "std": 13588.7507145
+        },
+        "team_a_rank_5_soul_share": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 26379,
+          "std": 0.00620296
+        },
+        "team_a_rank_5_soul_growth_per_minute": {
+          "non_null_count": 43996,
+          "null_count": 3080,
+          "non_null_rate": 0.934574,
+          "null_rate": 0.065426,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30457,
+          "std": 486.00074488
+        },
+        "team_a_rank_6_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 16233,
+          "std": 13270.8476508
+        },
+        "team_a_rank_6_soul_share": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 26423,
+          "std": 0.00875257
+        },
+        "team_a_rank_6_soul_growth_per_minute": {
+          "non_null_count": 43996,
+          "null_count": 3080,
+          "non_null_rate": 0.934574,
+          "null_rate": 0.065426,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30167,
+          "std": 455.06406181
+        },
+        "team_b_rank_1_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11651,
+          "std": 17501.20333139
+        },
+        "team_b_rank_1_soul_share": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 26546,
+          "std": 0.01516961
+        },
+        "team_b_rank_1_soul_growth_per_minute": {
+          "non_null_count": 43996,
+          "null_count": 3080,
+          "non_null_rate": 0.934574,
+          "null_rate": 0.065426,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 31415,
+          "std": 693.32040366
+        },
+        "team_b_rank_2_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11575,
+          "std": 15579.77113183
+        },
+        "team_b_rank_2_soul_share": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 26463,
+          "std": 0.0086084
+        },
+        "team_b_rank_2_soul_growth_per_minute": {
+          "non_null_count": 43996,
+          "null_count": 3080,
+          "non_null_rate": 0.934574,
+          "null_rate": 0.065426,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 31053,
+          "std": 594.11912794
+        },
+        "team_b_rank_3_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11836,
+          "std": 14807.29337499
+        },
+        "team_b_rank_3_soul_share": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 26435,
+          "std": 0.0066995
+        },
+        "team_b_rank_3_soul_growth_per_minute": {
+          "non_null_count": 43996,
+          "null_count": 3080,
+          "non_null_rate": 0.934574,
+          "null_rate": 0.065426,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30621,
+          "std": 557.14400599
+        },
+        "team_b_rank_4_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 12213,
+          "std": 14136.21900773
+        },
+        "team_b_rank_4_soul_share": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 26425,
+          "std": 0.00665908
+        },
+        "team_b_rank_4_soul_growth_per_minute": {
+          "non_null_count": 43996,
+          "null_count": 3080,
+          "non_null_rate": 0.934574,
+          "null_rate": 0.065426,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30644,
+          "std": 526.75941812
+        },
+        "team_b_rank_5_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 16474,
+          "std": 13678.95079823
+        },
+        "team_b_rank_5_soul_share": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 26457,
+          "std": 0.00727168
+        },
+        "team_b_rank_5_soul_growth_per_minute": {
+          "non_null_count": 43996,
+          "null_count": 3080,
+          "non_null_rate": 0.934574,
+          "null_rate": 0.065426,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30591,
+          "std": 505.86194111
+        },
+        "team_b_rank_6_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 16028,
+          "std": 13222.73268405
+        },
+        "team_b_rank_6_soul_share": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 26474,
+          "std": 0.00952611
+        },
+        "team_b_rank_6_soul_growth_per_minute": {
+          "non_null_count": 43996,
+          "null_count": 3080,
+          "non_null_rate": 0.934574,
+          "null_rate": 0.065426,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30173,
+          "std": 469.04170134
+        },
+        "team_a_alive_count": {
+          "non_null_count": 47061,
+          "null_count": 15,
+          "non_null_rate": 0.999681,
+          "null_rate": 0.000319,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 7,
+          "std": 1.12500467
+        },
+        "team_b_alive_count": {
+          "non_null_count": 47060,
+          "null_count": 16,
+          "non_null_rate": 0.99966,
+          "null_rate": 0.00034,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 7,
+          "std": 1.12929253
+        },
+        "alive_count_difference": {
+          "non_null_count": 47049,
+          "null_count": 27,
+          "non_null_rate": 0.999426,
+          "null_rate": 0.000574,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 13,
+          "std": 1.46869544
+        },
+        "team_a_dead_count": {
+          "non_null_count": 47061,
+          "null_count": 15,
+          "non_null_rate": 0.999681,
+          "null_rate": 0.000319,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 7,
+          "std": 1.12500467
+        },
+        "team_b_dead_count": {
+          "non_null_count": 47060,
+          "null_count": 16,
+          "non_null_rate": 0.99966,
+          "null_rate": 0.00034,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 7,
+          "std": 1.12929253
+        },
+        "team_a_respawn_total_s": {
+          "non_null_count": 47061,
+          "null_count": 15,
+          "non_null_rate": 0.999681,
+          "null_rate": 0.000319,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 19220,
+          "std": 45.58789114
+        },
+        "team_b_respawn_total_s": {
+          "non_null_count": 47060,
+          "null_count": 16,
+          "non_null_rate": 0.99966,
+          "null_rate": 0.00034,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 19321,
+          "std": 47.3463486
+        },
+        "respawn_total_s_difference": {
+          "non_null_count": 47049,
+          "null_count": 27,
+          "non_null_rate": 0.999426,
+          "null_rate": 0.000574,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 27387,
+          "std": 56.95521611
+        },
+        "team_a_dead_unavailable_souls": {
+          "non_null_count": 47061,
+          "null_count": 15,
+          "non_null_rate": 0.999681,
+          "null_rate": 0.000319,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 9675,
+          "std": 39580.79497875
+        },
+        "team_b_dead_unavailable_souls": {
+          "non_null_count": 47060,
+          "null_count": 16,
+          "non_null_rate": 0.99966,
+          "null_rate": 0.00034,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 9765,
+          "std": 40531.35500374
+        },
+        "dead_unavailable_souls_difference": {
+          "non_null_count": 47049,
+          "null_count": 27,
+          "non_null_rate": 0.999426,
+          "null_rate": 0.000574,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 17328,
+          "std": 46237.7210069
+        },
+        "team_a_owned_item_count": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 73,
+          "std": 19.60753248
+        },
+        "team_b_owned_item_count": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 73,
+          "std": 19.52369826
+        },
+        "owned_item_count_difference": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 33,
+          "std": 3.97359939
+        },
+        "team_a_owned_item_value": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 414,
+          "std": 79752.99933326
+        },
+        "team_b_owned_item_value": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 420,
+          "std": 79695.48004817
+        },
+        "owned_item_value_difference": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 164,
+          "std": 14820.56645359
+        },
+        "team_a_owned_tier_1_count": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 25,
+          "std": 4.79501979
+        },
+        "team_a_owned_tier_2_count": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 32,
+          "std": 8.30812873
+        },
+        "team_a_owned_tier_3_count": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 36,
+          "std": 10.20609271
+        },
+        "team_a_owned_tier_4_count": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 47,
+          "std": 7.62764679
+        },
+        "team_b_owned_tier_1_count": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 23,
+          "std": 4.70058394
+        },
+        "team_b_owned_tier_2_count": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 33,
+          "std": 9.00882473
+        },
+        "team_b_owned_tier_3_count": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 36,
+          "std": 9.77347825
+        },
+        "team_b_owned_tier_4_count": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 51,
+          "std": 7.82587932
+        },
+        "owned_tier_3_plus_difference": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 34,
+          "std": 3.62726425
+        },
+        "team_a_unspent_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 18251,
+          "std": 8998.84925481
+        },
+        "team_b_unspent_souls": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 18256,
+          "std": 9379.51753502
+        },
+        "unspent_souls_difference": {
+          "non_null_count": 47076,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 19964,
+          "std": 8685.35889389
+        }
+      }
+    },
+    "calibrate": {
+      "split_name": "calibrate",
+      "row_count": 46354,
+      "unique_match_count": 50,
+      "observed_seconds_min": 0.03125,
+      "observed_seconds_max": 3169.390625,
+      "observed_seconds_p99": 2692.065625000001,
+      "per_group": {
+        "time": {
+          "feature_count": 1,
+          "all_columns_non_null_rows": 46354,
+          "all_columns_non_null_rate": 1.0,
+          "any_column_non_null_rate": 1.0,
+          "unique_matches_with_all_columns": 50,
+          "min_feature_non_null_rate": 1.0
+        },
+        "economy_kda_core": {
+          "feature_count": 50,
+          "all_columns_non_null_rows": 43170,
+          "all_columns_non_null_rate": 0.931311,
+          "any_column_non_null_rate": 1.0,
+          "unique_matches_with_all_columns": 50,
+          "min_feature_non_null_rate": 0.931311
+        },
+        "death_respawn": {
+          "feature_count": 11,
+          "all_columns_non_null_rows": 46324,
+          "all_columns_non_null_rate": 0.999353,
+          "any_column_non_null_rate": 0.999806,
+          "unique_matches_with_all_columns": 50,
+          "min_feature_non_null_rate": 0.999353
+        },
+        "inventory_unspent": {
+          "feature_count": 18,
+          "all_columns_non_null_rows": 46354,
+          "all_columns_non_null_rate": 1.0,
+          "any_column_non_null_rate": 1.0,
+          "unique_matches_with_all_columns": 50,
+          "min_feature_non_null_rate": 1.0
+        }
+      },
+      "per_time_band": {
+        "0-9": {
+          "row_count": 11467,
+          "unique_match_count": 50,
+          "group_mean_null_rate": {
+            "time": 0.0,
+            "economy_kda_core": 0.06664,
+            "death_respawn": 8.7e-05,
+            "inventory_unspent": 0.0
+          }
+        },
+        "9-15": {
+          "row_count": 8724,
+          "unique_match_count": 50,
+          "group_mean_null_rate": {
+            "time": 0.0,
+            "economy_kda_core": 0.0,
+            "death_respawn": 0.000844,
+            "inventory_unspent": 0.0
+          }
+        },
+        "15-20": {
+          "row_count": 6638,
+          "unique_match_count": 50,
+          "group_mean_null_rate": {
+            "time": 0.0,
+            "economy_kda_core": 0.0,
+            "death_respawn": 9.6e-05,
+            "inventory_unspent": 0.0
+          }
+        },
+        "20-30": {
+          "row_count": 11885,
+          "unique_match_count": 49,
+          "group_mean_null_rate": {
+            "time": 0.0,
+            "economy_kda_core": 0.0,
+            "death_respawn": 0.000742,
+            "inventory_unspent": 0.0
+          }
+        },
+        "30+": {
+          "row_count": 7640,
+          "unique_match_count": 41,
+          "group_mean_null_rate": {
+            "time": 0.0,
+            "economy_kda_core": 0.0,
+            "death_respawn": 0.000595,
+            "inventory_unspent": 0.0
+          }
+        }
+      },
+      "per_feature": {
+        "elapsed_seconds": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 28895,
+          "std": 659.72947173
+        },
+        "team_a_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 24523,
+          "std": 84463.32884544
+        },
+        "team_b_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 24444,
+          "std": 83011.97862207
+        },
+        "souls_difference": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 21932,
+          "std": 16223.8017507
+        },
+        "team_a_kills": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 85,
+          "std": 14.62986331
+        },
+        "team_b_kills": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 79,
+          "std": 14.71733182
+        },
+        "kills_difference": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 79,
+          "std": 10.00140125
+        },
+        "team_a_deaths": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 80,
+          "std": 14.77776683
+        },
+        "team_b_deaths": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 85,
+          "std": 14.66638149
+        },
+        "deaths_difference": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 80,
+          "std": 10.07801132
+        },
+        "team_a_assists": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 138,
+          "std": 27.16692542
+        },
+        "team_b_assists": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 130,
+          "std": 27.90316566
+        },
+        "assists_difference": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 161,
+          "std": 19.12946387
+        },
+        "team_a_soul_spread": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 10682,
+          "std": 4347.57376837
+        },
+        "team_b_soul_spread": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11081,
+          "std": 4826.98377516
+        },
+        "team_a_rank_1_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11483,
+          "std": 16182.92308881
+        },
+        "team_a_rank_1_soul_share": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 25769,
+          "std": 0.01548464
+        },
+        "team_a_rank_1_soul_growth_per_minute": {
+          "non_null_count": 43170,
+          "null_count": 3184,
+          "non_null_rate": 0.931311,
+          "null_rate": 0.068689,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 31640,
+          "std": 672.4320311
+        },
+        "team_a_rank_2_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11305,
+          "std": 14951.54665638
+        },
+        "team_a_rank_2_soul_share": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 25724,
+          "std": 0.00812548
+        },
+        "team_a_rank_2_soul_growth_per_minute": {
+          "non_null_count": 43170,
+          "null_count": 3184,
+          "non_null_rate": 0.931311,
+          "null_rate": 0.068689,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 31200,
+          "std": 597.22247707
+        },
+        "team_a_rank_3_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11325,
+          "std": 14153.56553748
+        },
+        "team_a_rank_3_soul_share": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 25692,
+          "std": 0.00637415
+        },
+        "team_a_rank_3_soul_growth_per_minute": {
+          "non_null_count": 43170,
+          "null_count": 3184,
+          "non_null_rate": 0.931311,
+          "null_rate": 0.068689,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30886,
+          "std": 551.67040105
+        },
+        "team_a_rank_4_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11558,
+          "std": 13544.44345553
+        },
+        "team_a_rank_4_soul_share": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 25658,
+          "std": 0.00625271
+        },
+        "team_a_rank_4_soul_growth_per_minute": {
+          "non_null_count": 43170,
+          "null_count": 3184,
+          "non_null_rate": 0.931311,
+          "null_rate": 0.068689,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30710,
+          "std": 510.42678305
+        },
+        "team_a_rank_5_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 15971,
+          "std": 13208.06245238
+        },
+        "team_a_rank_5_soul_share": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 25674,
+          "std": 0.00677096
+        },
+        "team_a_rank_5_soul_growth_per_minute": {
+          "non_null_count": 43170,
+          "null_count": 3184,
+          "non_null_rate": 0.931311,
+          "null_rate": 0.068689,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30719,
+          "std": 488.68601213
+        },
+        "team_a_rank_6_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 15615,
+          "std": 12681.10022717
+        },
+        "team_a_rank_6_soul_share": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 25717,
+          "std": 0.00915676
+        },
+        "team_a_rank_6_soul_growth_per_minute": {
+          "non_null_count": 43170,
+          "null_count": 3184,
+          "non_null_rate": 0.931311,
+          "null_rate": 0.068689,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30319,
+          "std": 450.26672095
+        },
+        "team_b_rank_1_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11121,
+          "std": 16189.27014514
+        },
+        "team_b_rank_1_soul_share": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 25653,
+          "std": 0.01802215
+        },
+        "team_b_rank_1_soul_growth_per_minute": {
+          "non_null_count": 43170,
+          "null_count": 3184,
+          "non_null_rate": 0.931311,
+          "null_rate": 0.068689,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 31398,
+          "std": 625.0649375
+        },
+        "team_b_rank_2_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11256,
+          "std": 15001.15158262
+        },
+        "team_b_rank_2_soul_share": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 25614,
+          "std": 0.00903985
+        },
+        "team_b_rank_2_soul_growth_per_minute": {
+          "non_null_count": 43170,
+          "null_count": 3184,
+          "non_null_rate": 0.931311,
+          "null_rate": 0.068689,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 31095,
+          "std": 595.16555733
+        },
+        "team_b_rank_3_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11269,
+          "std": 13855.08365526
+        },
+        "team_b_rank_3_soul_share": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 25538,
+          "std": 0.00653353
+        },
+        "team_b_rank_3_soul_growth_per_minute": {
+          "non_null_count": 43170,
+          "null_count": 3184,
+          "non_null_rate": 0.931311,
+          "null_rate": 0.068689,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30836,
+          "std": 547.0127371
+        },
+        "team_b_rank_4_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 11365,
+          "std": 13272.52147579
+        },
+        "team_b_rank_4_soul_share": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 25571,
+          "std": 0.00656902
+        },
+        "team_b_rank_4_soul_growth_per_minute": {
+          "non_null_count": 43170,
+          "null_count": 3184,
+          "non_null_rate": 0.931311,
+          "null_rate": 0.068689,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30656,
+          "std": 502.23389545
+        },
+        "team_b_rank_5_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 15819,
+          "std": 12802.22837437
+        },
+        "team_b_rank_5_soul_share": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 25582,
+          "std": 0.00734341
+        },
+        "team_b_rank_5_soul_growth_per_minute": {
+          "non_null_count": 43170,
+          "null_count": 3184,
+          "non_null_rate": 0.931311,
+          "null_rate": 0.068689,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30451,
+          "std": 448.60861164
+        },
+        "team_b_rank_6_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 15602,
+          "std": 12214.96702143
+        },
+        "team_b_rank_6_soul_share": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 25591,
+          "std": 0.00887775
+        },
+        "team_b_rank_6_soul_growth_per_minute": {
+          "non_null_count": 43170,
+          "null_count": 3184,
+          "non_null_rate": 0.931311,
+          "null_rate": 0.068689,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30007,
+          "std": 421.27118621
+        },
+        "team_a_alive_count": {
+          "non_null_count": 46336,
+          "null_count": 18,
+          "non_null_rate": 0.999612,
+          "null_rate": 0.000388,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 7,
+          "std": 1.06717992
+        },
+        "team_b_alive_count": {
+          "non_null_count": 46333,
+          "null_count": 21,
+          "non_null_rate": 0.999547,
+          "null_rate": 0.000453,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 7,
+          "std": 1.16854934
+        },
+        "alive_count_difference": {
+          "non_null_count": 46324,
+          "null_count": 30,
+          "non_null_rate": 0.999353,
+          "null_rate": 0.000647,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 13,
+          "std": 1.46612888
+        },
+        "team_a_dead_count": {
+          "non_null_count": 46336,
+          "null_count": 18,
+          "non_null_rate": 0.999612,
+          "null_rate": 0.000388,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 7,
+          "std": 1.06717992
+        },
+        "team_b_dead_count": {
+          "non_null_count": 46333,
+          "null_count": 21,
+          "non_null_rate": 0.999547,
+          "null_rate": 0.000453,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 7,
+          "std": 1.16854934
+        },
+        "team_a_respawn_total_s": {
+          "non_null_count": 46336,
+          "null_count": 18,
+          "non_null_rate": 0.999612,
+          "null_rate": 0.000388,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 19003,
+          "std": 40.263053
+        },
+        "team_b_respawn_total_s": {
+          "non_null_count": 46333,
+          "null_count": 21,
+          "non_null_rate": 0.999547,
+          "null_rate": 0.000453,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 19173,
+          "std": 47.64656833
+        },
+        "respawn_total_s_difference": {
+          "non_null_count": 46324,
+          "null_count": 30,
+          "non_null_rate": 0.999353,
+          "null_rate": 0.000647,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 27293,
+          "std": 54.46375377
+        },
+        "team_a_dead_unavailable_souls": {
+          "non_null_count": 46336,
+          "null_count": 18,
+          "non_null_rate": 0.999612,
+          "null_rate": 0.000388,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 9777,
+          "std": 34686.9244949
+        },
+        "team_b_dead_unavailable_souls": {
+          "non_null_count": 46333,
+          "null_count": 21,
+          "non_null_rate": 0.999547,
+          "null_rate": 0.000453,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 9962,
+          "std": 40178.36916202
+        },
+        "dead_unavailable_souls_difference": {
+          "non_null_count": 46324,
+          "null_count": 30,
+          "non_null_rate": 0.999353,
+          "null_rate": 0.000647,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 17569,
+          "std": 43469.760188
+        },
+        "team_a_owned_item_count": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 73,
+          "std": 19.65854157
+        },
+        "team_b_owned_item_count": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 73,
+          "std": 19.73328343
+        },
+        "owned_item_count_difference": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 30,
+          "std": 4.16356692
+        },
+        "team_a_owned_item_value": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 404,
+          "std": 76587.88808655
+        },
+        "team_b_owned_item_value": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 402,
+          "std": 75784.17633111
+        },
+        "owned_item_value_difference": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 150,
+          "std": 14124.66713552
+        },
+        "team_a_owned_tier_1_count": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 23,
+          "std": 4.93843102
+        },
+        "team_a_owned_tier_2_count": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 34,
+          "std": 9.03767556
+        },
+        "team_a_owned_tier_3_count": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 36,
+          "std": 10.03642116
+        },
+        "team_a_owned_tier_4_count": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 42,
+          "std": 6.92255359
+        },
+        "team_b_owned_tier_1_count": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 26,
+          "std": 4.93050567
+        },
+        "team_b_owned_tier_2_count": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 36,
+          "std": 9.19868672
+        },
+        "team_b_owned_tier_3_count": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 37,
+          "std": 10.21426991
+        },
+        "team_b_owned_tier_4_count": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 46,
+          "std": 6.7023472
+        },
+        "owned_tier_3_plus_difference": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 34,
+          "std": 3.69907015
+        },
+        "team_a_unspent_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 17648,
+          "std": 8722.78165637
+        },
+        "team_b_unspent_souls": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 17339,
+          "std": 7844.14008157
+        },
+        "unspent_souls_difference": {
+          "non_null_count": 46354,
+          "null_count": 0,
+          "non_null_rate": 1.0,
+          "null_rate": 0.0,
+          "unique_matches_with_non_null": 50,
+          "distinct_value_count": 19126,
+          "std": 7901.0243235
+        }
+      }
+    }
+  },
+  "final_test_touched": false
+}

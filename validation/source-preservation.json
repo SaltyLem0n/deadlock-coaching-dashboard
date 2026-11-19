@@ -1,0 +1,11 @@
+{
+  "verified_at_utc": "2026-11-18T08:13:36.703933+00:00",
+  "ict324_original_source_hashes_unchanged": {
+    "clean_matches.csv": true,
+    "frozen_protocol.json": true,
+    "run_final.py": true,
+    "final_data.py": true
+  },
+  "copied_dataset_matches_source": true,
+  "copied_protocol_matches_source": true
+}

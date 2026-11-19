@@ -1,0 +1,1096 @@
+{
+  "reviewed_at_utc": "2026-11-19T15:03:17.366061+00:00",
+  "reviewer": "Codex",
+  "scope": "offline saved prediction/telemetry recount; no fitting or new model inference",
+  "protocol_hash_verified": "b8e4051ec0f6fbf2b504c700b9f116fa7fdc60abfce46aeb4d7f41a543e95cc1",
+  "cohort_unique_matches": 1018,
+  "split_counts": {
+    "fit": 612,
+    "tune": 102,
+    "calibrate": 102,
+    "final_test": 202
+  },
+  "calendar_day_counts": {
+    "2026-11-11": 46,
+    "2026-11-12": 45,
+    "2026-11-13": 45,
+    "2026-11-14": 42,
+    "2026-11-15": 46,
+    "2026-11-16": 46,
+    "2026-11-17": 46,
+    "2026-11-18": 500,
+    "2026-11-19": 202
+  },
+  "prior_ids_recounted_from_owning_sources": 1800,
+  "final_prior_overlap": 0,
+  "start_time_order_verified": true,
+  "partition_end_lower_bound_overlaps": [
+    {
+      "left": "fit",
+      "right": "tune",
+      "overlapping_end_lower_bound_matches": 98,
+      "example_ids": [
+        139627249,
+        139627588,
+        139629641,
+        139629699,
+        139629927,
+        139630155,
+        139630554,
+        139630663
+      ],
+      "pause_adjustment": "not included; conservative lower bound"
+    },
+    {
+      "left": "tune",
+      "right": "calibrate",
+      "overlapping_end_lower_bound_matches": 81,
+      "example_ids": [
+        139644027,
+        139644278,
+        139644413,
+        139644480,
+        139644587,
+        139644626,
+        139644962,
+        139645105
+      ],
+      "pause_adjustment": "not included; conservative lower bound"
+    },
+    {
+      "left": "calibrate",
+      "right": "final_test",
+      "overlapping_end_lower_bound_matches": 0,
+      "example_ids": [],
+      "pause_adjustment": "not included; conservative lower bound"
+    }
+  ],
+  "final_metadata_acquired_before_protocol_freeze": 202,
+  "historical_label_blinding": "not established; metadata labels loaded before protocol write in runner",
+  "final_matches_telemetry_recounted": 202,
+  "final_frames_recounted": 190332,
+  "late_frames_missing_life_excluded_from_strata": 30,
+  "metrics": {
+    "overall": {
+      "frames": 190332,
+      "unique_matches": 202,
+      "models": {
+        "soul_lead_logistic": {
+          "brier": 0.19157118860816527,
+          "log_loss": 0.5651899483824091,
+          "auroc": 0.7778688116300099
+        },
+        "step1_base": {
+          "brier": 0.19522866722670534,
+          "log_loss": 0.5754240995408865,
+          "auroc": 0.7718996406425336
+        },
+        "step2_death": {
+          "brier": 0.1946003431316424,
+          "log_loss": 0.5737102629843364,
+          "auroc": 0.7731514439169116
+        },
+        "step3_objectives": {
+          "brier": 0.1939562733019561,
+          "log_loss": 0.5681515947893997,
+          "auroc": 0.7754630880999257
+        },
+        "step4_additive": {
+          "brier": 0.19221622665278162,
+          "log_loss": 0.5626444661689125,
+          "auroc": 0.7789914197778722
+        },
+        "step5_interactions": {
+          "brier": 0.1926529315693287,
+          "log_loss": 0.5642009554179188,
+          "auroc": 0.7780115009428514
+        },
+        "v2_full_80": {
+          "brier": 0.19198754686737218,
+          "log_loss": 0.5628644640282333,
+          "auroc": 0.7781240366124303
+        }
+      }
+    },
+    "0-20": {
+      "frames": 103237,
+      "unique_matches": 202,
+      "models": {
+        "soul_lead_logistic": {
+          "brier": 0.2267969415026207,
+          "log_loss": 0.6427584051260653,
+          "auroc": 0.6662464575152717
+        },
+        "step1_base": {
+          "brier": 0.22956150202388403,
+          "log_loss": 0.6483370793826029,
+          "auroc": 0.6609694461511424
+        },
+        "step2_death": {
+          "brier": 0.2295998849889854,
+          "log_loss": 0.6482348101482409,
+          "auroc": 0.6597003572106344
+        },
+        "step3_objectives": {
+          "brier": 0.23028776096250453,
+          "log_loss": 0.6509911990529114,
+          "auroc": 0.6619836503972054
+        },
+        "step4_additive": {
+          "brier": 0.23016298319693673,
+          "log_loss": 0.6507411831237362,
+          "auroc": 0.6620270562404906
+        },
+        "step5_interactions": {
+          "brier": 0.23018192758217418,
+          "log_loss": 0.6507480412813275,
+          "auroc": 0.6618225044304396
+        },
+        "v2_full_80": {
+          "brier": 0.22753181360803787,
+          "log_loss": 0.6435717383942675,
+          "auroc": 0.6670684387139814
+        }
+      }
+    },
+    "20-30": {
+      "frames": 49630,
+      "unique_matches": 200,
+      "models": {
+        "soul_lead_logistic": {
+          "brier": 0.15795986277853952,
+          "log_loss": 0.48238130854523187,
+          "auroc": 0.8494418120499406
+        },
+        "step1_base": {
+          "brier": 0.16387452128468744,
+          "log_loss": 0.49973874012243447,
+          "auroc": 0.8443788731137678
+        },
+        "step2_death": {
+          "brier": 0.16326983478410156,
+          "log_loss": 0.498471426343091,
+          "auroc": 0.8458744810154232
+        },
+        "step3_objectives": {
+          "brier": 0.1661078324610049,
+          "log_loss": 0.5066148839839606,
+          "auroc": 0.8404047484108658
+        },
+        "step4_additive": {
+          "brier": 0.16305551055205222,
+          "log_loss": 0.4973362153665167,
+          "auroc": 0.8456149276328493
+        },
+        "step5_interactions": {
+          "brier": 0.16420714410772702,
+          "log_loss": 0.5003449837400925,
+          "auroc": 0.8437019986237371
+        },
+        "v2_full_80": {
+          "brier": 0.16190834718908065,
+          "log_loss": 0.49172069650747074,
+          "auroc": 0.8448083844857612
+        }
+      }
+    },
+    "30-40": {
+      "frames": 28877,
+      "unique_matches": 166,
+      "models": {
+        "soul_lead_logistic": {
+          "brier": 0.12741079401078578,
+          "log_loss": 0.41117908241842255,
+          "auroc": 0.9026531409898565
+        },
+        "step1_base": {
+          "brier": 0.13067272035530908,
+          "log_loss": 0.42652114020337867,
+          "auroc": 0.9012222261702365
+        },
+        "step2_death": {
+          "brier": 0.12787927791170398,
+          "log_loss": 0.41931669613210565,
+          "auroc": 0.9062577649879187
+        },
+        "step3_objectives": {
+          "brier": 0.1250276008249879,
+          "log_loss": 0.3966327851770548,
+          "auroc": 0.9114285302275356
+        },
+        "step4_additive": {
+          "brier": 0.12037562570241161,
+          "log_loss": 0.38108976148997653,
+          "auroc": 0.9184925080145846
+        },
+        "step5_interactions": {
+          "brier": 0.12098552576530608,
+          "log_loss": 0.3846383542792012,
+          "auroc": 0.9174518276118676
+        },
+        "v2_full_80": {
+          "brier": 0.12433575517216597,
+          "log_loss": 0.3978050212687524,
+          "auroc": 0.9073426856478852
+        }
+      }
+    },
+    "40+": {
+      "frames": 8588,
+      "unique_matches": 61,
+      "models": {
+        "soul_lead_logistic": {
+          "brier": 0.13263461492634454,
+          "log_loss": 0.44906135791467655,
+          "auroc": 0.883312829347363
+        },
+        "step1_base": {
+          "brier": 0.13874790505780757,
+          "log_loss": 0.4608171538741762,
+          "auroc": 0.8800583202301826
+        },
+        "step2_death": {
+          "brier": 0.1297405611100406,
+          "log_loss": 0.4487449220506765,
+          "auroc": 0.8910398106916073
+        },
+        "step3_objectives": {
+          "brier": 0.10432944160135024,
+          "log_loss": 0.3269351153898645,
+          "auroc": 0.938251368103713
+        },
+        "step4_additive": {
+          "brier": 0.09544869653167176,
+          "log_loss": 0.3001506402461096,
+          "auroc": 0.9471844989898182
+        },
+        "step5_interactions": {
+          "brier": 0.09593455055558935,
+          "log_loss": 0.3028601704242592,
+          "auroc": 0.9461409350433487
+        },
+        "v2_full_80": {
+          "brier": 0.12039827809983669,
+          "log_loss": 0.39527854402173457,
+          "auroc": 0.8991446044894481
+        }
+      }
+    },
+    "30+": {
+      "frames": 37465,
+      "unique_matches": 166,
+      "models": {
+        "soul_lead_logistic": {
+          "brier": 0.11277247047691052,
+          "log_loss": 0.3696563154027374,
+          "auroc": 0.9197639583360415
+        },
+        "step1_base": {
+          "brier": 0.11678973132552994,
+          "log_loss": 0.38399188231812853,
+          "auroc": 0.9176780131937191
+        },
+        "step2_death": {
+          "brier": 0.11270417417032476,
+          "log_loss": 0.37285440562836664,
+          "auroc": 0.9236124655718359
+        },
+        "step3_objectives": {
+          "brier": 0.10667351732452329,
+          "log_loss": 0.34245623311194984,
+          "auroc": 0.9312432834006698
+        },
+        "step4_additive": {
+          "brier": 0.10181721968817203,
+          "log_loss": 0.3260149376250648,
+          "auroc": 0.9381098000063375
+        },
+        "step5_interactions": {
+          "brier": 0.10218588554307197,
+          "log_loss": 0.3287538231157759,
+          "auroc": 0.9371816880864863
+        },
+        "v2_full_80": {
+          "brier": 0.10920322016053084,
+          "log_loss": 0.3523658823690041,
+          "auroc": 0.9257447217013034
+        }
+      }
+    }
+  },
+  "paired_match_bootstrap": {
+    "overall": {
+      "step4_additive_minus_soul_lead_logistic": {
+        "delta": 0.0006450380446164005,
+        "ci95_low": -0.006488388422171778,
+        "ci95_high": 0.00843183316385588,
+        "n_matches": 202,
+        "interval_includes_zero": true
+      },
+      "step4_additive_minus_step1_base": {
+        "delta": -0.003012440573923665,
+        "ci95_low": -0.009818684913367126,
+        "ci95_high": 0.004273802678833925,
+        "n_matches": 202,
+        "interval_includes_zero": true
+      },
+      "step5_interactions_minus_step4_additive": {
+        "delta": 0.0004367049165470271,
+        "ci95_low": -9.148048842831607e-05,
+        "ci95_high": 0.0009658189890875434,
+        "n_matches": 202,
+        "interval_includes_zero": true
+      }
+    },
+    "0-20": {
+      "step4_additive_minus_soul_lead_logistic": {
+        "delta": 0.003366041694316084,
+        "ci95_low": -0.003222434217805006,
+        "ci95_high": 0.010697439231349545,
+        "n_matches": 202,
+        "interval_includes_zero": true
+      },
+      "step4_additive_minus_step1_base": {
+        "delta": 0.0006014811730527061,
+        "ci95_low": -0.003508172932626058,
+        "ci95_high": 0.005036060394948674,
+        "n_matches": 202,
+        "interval_includes_zero": true
+      },
+      "step5_interactions_minus_step4_additive": {
+        "delta": 1.894438523743169e-05,
+        "ci95_low": -0.0005405638380839352,
+        "ci95_high": 0.000579896373115109,
+        "n_matches": 202,
+        "interval_includes_zero": true
+      }
+    },
+    "20-30": {
+      "step4_additive_minus_soul_lead_logistic": {
+        "delta": 0.005095647773512719,
+        "ci95_low": -0.003920145043497399,
+        "ci95_high": 0.014926976315770026,
+        "n_matches": 200,
+        "interval_includes_zero": true
+      },
+      "step4_additive_minus_step1_base": {
+        "delta": -0.0008190107326352358,
+        "ci95_low": -0.00928740911514381,
+        "ci95_high": 0.00813360967772628,
+        "n_matches": 200,
+        "interval_includes_zero": true
+      },
+      "step5_interactions_minus_step4_additive": {
+        "delta": 0.0011516335556748206,
+        "ci95_low": -8.648785900624689e-05,
+        "ci95_high": 0.0023460576342317126,
+        "n_matches": 200,
+        "interval_includes_zero": true
+      }
+    },
+    "30-40": {
+      "step4_additive_minus_soul_lead_logistic": {
+        "delta": -0.007035168308374189,
+        "ci95_low": -0.02416983520458747,
+        "ci95_high": 0.011064587270772685,
+        "n_matches": 166,
+        "interval_includes_zero": true
+      },
+      "step4_additive_minus_step1_base": {
+        "delta": -0.010297094652897477,
+        "ci95_low": -0.028278979684346204,
+        "ci95_high": 0.008416755874079949,
+        "n_matches": 166,
+        "interval_includes_zero": true
+      },
+      "step5_interactions_minus_step4_additive": {
+        "delta": 0.0006099000628944544,
+        "ci95_low": -0.00041954259529085433,
+        "ci95_high": 0.0016641685830624657,
+        "n_matches": 166,
+        "interval_includes_zero": true
+      }
+    },
+    "40+": {
+      "step4_additive_minus_soul_lead_logistic": {
+        "delta": -0.037185918394672786,
+        "ci95_low": -0.08630951029646501,
+        "ci95_high": 0.007948109505482723,
+        "n_matches": 61,
+        "interval_includes_zero": true
+      },
+      "step4_additive_minus_step1_base": {
+        "delta": -0.043299208526135814,
+        "ci95_low": -0.09476389156391794,
+        "ci95_high": 0.004577334457580814,
+        "n_matches": 61,
+        "interval_includes_zero": true
+      },
+      "step5_interactions_minus_step4_additive": {
+        "delta": 0.00048585402391758083,
+        "ci95_low": -0.0025565336834320013,
+        "ci95_high": 0.003717516611348336,
+        "n_matches": 61,
+        "interval_includes_zero": true
+      }
+    },
+    "30+": {
+      "step4_additive_minus_soul_lead_logistic": {
+        "delta": -0.01095525078873848,
+        "ci95_low": -0.027830550026887065,
+        "ci95_high": 0.007024203402423498,
+        "n_matches": 166,
+        "interval_includes_zero": true
+      },
+      "step4_additive_minus_step1_base": {
+        "delta": -0.014972511637357914,
+        "ci95_low": -0.03214808171387387,
+        "ci95_high": 0.0028597269469688223,
+        "n_matches": 166,
+        "interval_includes_zero": true
+      },
+      "step5_interactions_minus_step4_additive": {
+        "delta": 0.00036866585489990516,
+        "ci95_low": -0.0005714336944096895,
+        "ci95_high": 0.001375774186065344,
+        "n_matches": 166,
+        "interval_includes_zero": true
+      }
+    }
+  },
+  "bootstrap": {
+    "replicates": 1000,
+    "seed": 42,
+    "resampling_unit": "whole match",
+    "estimand": "mean within-match mean squared probability error, recomputed in each band"
+  },
+  "saved_probability_precision": 6,
+  "metric_tolerance_overall": 1e-06,
+  "rounded_csv_weight_max_per_match_sum_error": 0.0006029999999999092,
+  "weight_policy": "recomputed 1/n within each match/band; rounded CSV weights not used",
+  "stratification": [
+    {
+      "side": "team_a",
+      "cutoff": 45,
+      "state": "both",
+      "frames": 10254,
+      "unique_matches": 119,
+      "win_rate_match_balanced": 0.31092436974789917,
+      "brier_match_balanced": 0.10866406389233557,
+      "mean_souls_frame_weighted": -17815.87312268383,
+      "mean_souls_match_balanced": -16799.01175140211,
+      "mean_opponent_alive_frame_weighted": 4.7655549054027695
+    },
+    {
+      "side": "team_a",
+      "cutoff": 45,
+      "state": "long_respawn_only",
+      "frames": 4952,
+      "unique_matches": 79,
+      "win_rate_match_balanced": 0.6708860759493671,
+      "brier_match_balanced": 0.15815665704319232,
+      "mean_souls_frame_weighted": 12163.6704361874,
+      "mean_souls_match_balanced": 14664.599359105034,
+      "mean_opponent_alive_frame_weighted": 4.329361873990307
+    },
+    {
+      "side": "team_a",
+      "cutoff": 45,
+      "state": "neither",
+      "frames": 8672,
+      "unique_matches": 88,
+      "win_rate_match_balanced": 0.7159090909090909,
+      "brier_match_balanced": 0.16158101012870915,
+      "mean_souls_frame_weighted": 18263.848016605167,
+      "mean_souls_match_balanced": 18556.943790885096,
+      "mean_opponent_alive_frame_weighted": 4.398754612546125
+    },
+    {
+      "side": "team_a",
+      "cutoff": 45,
+      "state": "objective_deficit_only",
+      "frames": 13557,
+      "unique_matches": 121,
+      "win_rate_match_balanced": 0.32231404958677684,
+      "brier_match_balanced": 0.10989495787375858,
+      "mean_souls_frame_weighted": -5859.649775023973,
+      "mean_souls_match_balanced": -14429.92611382066,
+      "mean_opponent_alive_frame_weighted": 4.605074869071329
+    },
+    {
+      "side": "team_a",
+      "cutoff": 60,
+      "state": "both",
+      "frames": 7634,
+      "unique_matches": 118,
+      "win_rate_match_balanced": 0.3050847457627119,
+      "brier_match_balanced": 0.11219265072748012,
+      "mean_souls_frame_weighted": -18763.459916164527,
+      "mean_souls_match_balanced": -17283.161165957972,
+      "mean_opponent_alive_frame_weighted": 4.837044799580823
+    },
+    {
+      "side": "team_a",
+      "cutoff": 60,
+      "state": "long_respawn_only",
+      "frames": 3453,
+      "unique_matches": 78,
+      "win_rate_match_balanced": 0.6666666666666666,
+      "brier_match_balanced": 0.15721065607144583,
+      "mean_souls_frame_weighted": 13294.545033304374,
+      "mean_souls_match_balanced": 14918.913553350683,
+      "mean_opponent_alive_frame_weighted": 4.345786272806255
+    },
+    {
+      "side": "team_a",
+      "cutoff": 60,
+      "state": "neither",
+      "frames": 10171,
+      "unique_matches": 90,
+      "win_rate_match_balanced": 0.7111111111111111,
+      "brier_match_balanced": 0.15557962675089035,
+      "mean_souls_frame_weighted": 16980.879166257004,
+      "mean_souls_match_balanced": 17916.06698805139,
+      "mean_opponent_alive_frame_weighted": 4.382951528856553
+    },
+    {
+      "side": "team_a",
+      "cutoff": 60,
+      "state": "objective_deficit_only",
+      "frames": 16177,
+      "unique_matches": 122,
+      "win_rate_match_balanced": 0.32786885245901637,
+      "brier_match_balanced": 0.10686220224375001,
+      "mean_souls_frame_weighted": -7348.88928725969,
+      "mean_souls_match_balanced": -14362.394194244362,
+      "mean_opponent_alive_frame_weighted": 4.597329541942264
+    },
+    {
+      "side": "team_b",
+      "cutoff": 45,
+      "state": "both",
+      "frames": 10562,
+      "unique_matches": 115,
+      "win_rate_match_balanced": 0.28695652173913044,
+      "brier_match_balanced": 0.12040154560319605,
+      "mean_souls_frame_weighted": -15151.883828820299,
+      "mean_souls_match_balanced": -18051.883659134015,
+      "mean_opponent_alive_frame_weighted": 4.7208861957962505
+    },
+    {
+      "side": "team_b",
+      "cutoff": 45,
+      "state": "long_respawn_only",
+      "frames": 4975,
+      "unique_matches": 86,
+      "win_rate_match_balanced": 0.6395348837209303,
+      "brier_match_balanced": 0.15706906725068404,
+      "mean_souls_frame_weighted": 16281.480201005024,
+      "mean_souls_match_balanced": 16602.650594743525,
+      "mean_opponent_alive_frame_weighted": 4.405427135678392
+    },
+    {
+      "side": "team_b",
+      "cutoff": 45,
+      "state": "neither",
+      "frames": 9157,
+      "unique_matches": 94,
+      "win_rate_match_balanced": 0.6914893617021277,
+      "brier_match_balanced": 0.15392622168784625,
+      "mean_souls_frame_weighted": 22797.946161406573,
+      "mean_souls_match_balanced": 19039.44778585965,
+      "mean_opponent_alive_frame_weighted": 4.5039860216228025
+    },
+    {
+      "side": "team_b",
+      "cutoff": 45,
+      "state": "objective_deficit_only",
+      "frames": 12741,
+      "unique_matches": 117,
+      "win_rate_match_balanced": 0.3076923076923077,
+      "brier_match_balanced": 0.11552268150743816,
+      "mean_souls_frame_weighted": -6767.311121576015,
+      "mean_souls_match_balanced": -14770.469240458113,
+      "mean_opponent_alive_frame_weighted": 4.686366847186249
+    },
+    {
+      "side": "team_b",
+      "cutoff": 60,
+      "state": "both",
+      "frames": 8054,
+      "unique_matches": 115,
+      "win_rate_match_balanced": 0.28695652173913044,
+      "brier_match_balanced": 0.11668775382393735,
+      "mean_souls_frame_weighted": -15576.588279115967,
+      "mean_souls_match_balanced": -17960.56171488641,
+      "mean_opponent_alive_frame_weighted": 4.779240129128383
+    },
+    {
+      "side": "team_b",
+      "cutoff": 60,
+      "state": "long_respawn_only",
+      "frames": 3568,
+      "unique_matches": 85,
+      "win_rate_match_balanced": 0.6352941176470588,
+      "brier_match_balanced": 0.15636863939741064,
+      "mean_souls_frame_weighted": 17313.04428251121,
+      "mean_souls_match_balanced": 16765.825423198214,
+      "mean_opponent_alive_frame_weighted": 4.460762331838565
+    },
+    {
+      "side": "team_b",
+      "cutoff": 60,
+      "state": "neither",
+      "frames": 10564,
+      "unique_matches": 96,
+      "win_rate_match_balanced": 0.6979166666666666,
+      "brier_match_balanced": 0.15124723627520367,
+      "mean_souls_frame_weighted": 21581.618231730405,
+      "mean_souls_match_balanced": 18927.20230872282,
+      "mean_opponent_alive_frame_weighted": 4.4721696327148805
+    },
+    {
+      "side": "team_b",
+      "cutoff": 60,
+      "state": "objective_deficit_only",
+      "frames": 15249,
+      "unique_matches": 119,
+      "win_rate_match_balanced": 0.3025210084033613,
+      "brier_match_balanced": 0.11446388677134285,
+      "mean_souls_frame_weighted": -7922.005770870221,
+      "mean_souls_match_balanced": -15477.543972498617,
+      "mean_opponent_alive_frame_weighted": 4.661223686799135
+    }
+  ],
+  "state_membership_note": "frames exclusive, unique games overlap between states; two sides not independent",
+  "protected_artifacts_unchanged": 22,
+  "source_and_frozen_artifact_hashes": {
+    "experiments\\late-game-death-objectives\\ldo-v1\\protocol.json": "683fbd34fd3eb08db14aebbc4e69045d68f4aee2536922b7006388b9d3e97acf",
+    "experiments\\late-game-death-objectives\\ldo-v1\\RESULTS_SUMMARY.json": "a9a582a1aa24662892f2cb1dad0da43a89a33dbfa79013fb27aeb68124ddb5c4",
+    "experiments\\late-game-death-objectives\\ldo-v1\\final_test_predictions.csv.gz": "21949ecb9f6ab11db30ee64289826128da845231aa9bc686a617e3ef9cdefdbe",
+    "live-v2\\active-model.json": "e4ff2d579ce7009c69b11c8ab1c8635098b0ff34e7189690d0921cf0bea39177",
+    "live-v2\\budget\\ledger.json": "817ca6b75309fd50f907ff9ed9a7c1f10a4ce9560ded1edc5dac7b3c51fd8b7e",
+    "deadlock_live\\ldo\\__init__.py": "6eb782447d9bb5c9b4d2e2f82336b5d5b999b3994d3a59d9620f16a3ecde56b2",
+    "deadlock_live\\ldo\\cohort_builder.py": "c032fd0a1aee335d0c62ff45808c214165c19098410595ebbfd16c862037b49f",
+    "deadlock_live\\ldo\\evaluation.py": "ca66d822c7c177166c0aad883b5116c881cf4a8d67e5ed33c521daa7c0f91c12",
+    "deadlock_live\\ldo\\features.py": "3b82466ec877b8b88eafa1d6386c1fbba5d48c1a96e8d936d0353e7c0091186f",
+    "deadlock_live\\ldo\\live_parity.py": "b95a06b2343febaf342b39edc9e5cc14b95a8eaa349a938907ba361db6caf9a4",
+    "deadlock_live\\ldo\\objective_pilot.py": "fea498b3ec43ee7ff29dde3de6be445982ab374afcfa458b5000ffdc9872bf5e",
+    "deadlock_live\\ldo\\objectives.py": "bd64167d4aedef7779aecd65284eaaabec360e15690de8077f40248174716f5c",
+    "deadlock_live\\ldo\\run_collection.py": "8169f8eade257670fa34075680dfc96b344bbf7110250ee3c00d15e86a19a761",
+    "deadlock_live\\ldo\\run_experiment.py": "2be7a536a7ad85a2189bf1f0ac6690c11f77db77b39f6ae3b56ac34aa0a79ca5",
+    "deadlock_live\\ldo\\timing_9_12_15_20.py": "8a0f6e7b2c9630563d2c09f0f86b00df3a5a0a976e2557219bc39272147a4cc9",
+    "deadlock_live\\ldo\\timing_audit.py": "c993fdb8c58bc2a611c2a77d0ed911cc6967b15351842c9bb27bf662e08bab4f",
+    "deadlock_live\\ldo\\transport.py": "370dc87f8f6e0f8a1ffb3ab2eb00237960831295ccadadfaf4f8f70ce39d8bf7"
+  },
+  "final_source_data_sha256": {
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140039941.json": "02ccfe86d92b6b76496909f25d1b57cb07ad1509145aef9c7e22f5d80fe32f62",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140039941.json": "fa2a4e2fa7236b1c72f459ffa589986e0d6b3fbdf4e67275b6710544fe1c1607",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140040059.json": "b313d6ea8453acd4aea620a162ad62faf8e6d0425bb41faf3640c567f8d8a5dd",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140040059.json": "ff580627222e7f366fd1cb6c5f34b6ab4f0a296f34f4d99d9b45dce2ba438f60",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140040075.json": "b68787448309c7181d0826bbcea445e1a06c57d39fe814d6499de1df8f61a8f6",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140040075.json": "2a3afd44d947abfdc14a00a1039337f7ec6ec81f105b81c0324e3cfc0fa101de",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140040076.json": "e618144b1548cb33b3b6dbd2f215ccf31a771de0f6c8955979e71b39e56dd374",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140040076.json": "be9b5d8152a04ae210c3e47908cbcd613f79c5abce1dbca61c8e296b6c6a6f93",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140040180.json": "ed41e86cd20754443f258c8a077f42b74bab348612349ffe6a3d39985be4545e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140040180.json": "8059f215e5f59b9bf627e232235e0c5dd61ea200e67698aa683090a93501f09a",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140040211.json": "853980a168a41651c7c900558c90e5eb9b9575b1b4ec35c31ae89053479f1712",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140040211.json": "94d58818f60e8aa1a2bdacf39f84f80ff45fdcf62d111f68f582162db2e6ea6c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140040218.json": "f5076e4cf579d387b31185bd098a111b606c5b511c3576fbcdcef86b10acd291",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140040218.json": "76b793c48a55d77ac8eab31be4d497cef113b9bb053c5003d2e1b5442642fd5d",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140040408.json": "5b7dd93f5388f4a1d51fae1570706fb2b5ba813c499055c9561b7c91376fb1b5",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140040408.json": "bb6672ee18b4bf3afbeaac76a41cdd0b0d3997219c8767db487e026e49ee14ac",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140040484.json": "53894514bc1578ce89e8fe17e7ffd02f4754a75c51d2393787545bcca929343e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140040484.json": "8210dee4098e6360769d413e1d8ce319de3a174b5028bc1a4429c680c05ceb38",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140040596.json": "7c44cc51d877528dd1fa9b10b361823c565f296265a29ca58549f6c515c61d9c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140040596.json": "2eae4503dcb439fcc595e1140b0b16aba6baacc47c293f98316cadd368de44d9",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140040614.json": "d926518d2864fd1a170da9b7de03e581263082e9d957e6ba0a626d5a843194b5",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140040614.json": "848784b3c61082b1eae022f376370fbe8ebfcca18dd664c215ef1e32913a20a5",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140040688.json": "c8f767db75d71ed44ea9f55b51929acfd8f6d2189c6cce1da9b89f06e386d8ea",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140040688.json": "6f8cad12d80e4216a5b5a3a592fbbb6e6eeec3b4fa55893c0632bf4eead63131",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140040702.json": "2f9fce82af35c6b05b6731133d34cbf1e2d6d89b3cb8c5e5e8c47e10cac6d8d5",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140040702.json": "cd482b99ef8bc86b55f0b34b59a2a96a206f96160cdd1809a187bf722cec018e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140040724.json": "deba161b4f0ccfa552a3f83e5a3c94597a03da1a9e5ef3d034464dce3bca0885",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140040724.json": "8259cb5959f5adfeb0d11e9e9acd3627795e43f890279a17a3d567a3cc309f43",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140040822.json": "24b23289aaa32f4822822ba559012a5479f995a33041142a179bdf2c94600ae8",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140040822.json": "267e49eca707f536b40405c5e3e431eb0584e48393694bce997a13639860457f",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140040925.json": "a07a10bc32d90c9cebaf48da2b6f03c64c925af44d76074d4f7319f9aaee6b9b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140040925.json": "d5d3fed6e2737ddb8961a92173bb1f6d138f32da63c86c2130e414c9bf832cc4",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140041054.json": "8d5867ec13fb3e1ddde9f929fdb58da3b3fbd3350cc5ba4bf9422a78a7c1680d",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140041054.json": "bcd9ed61aa955a87ea5dea97b4f828b48732cbe5df5d717c9b90b6b6f9d1ac1a",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140041093.json": "95ffd715994ae4b71c08478670ea8a81a73d56473206bccbbfa8439146010515",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140041093.json": "916967e04a188b3ab4c3f5f86f74301c3311729b40b67b92e75a9ad46216b98c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140041111.json": "bf6dae72ec9d66968109fcc4e005e93583c5b6e5ad956bcdd88bb4980f812a26",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140041111.json": "97c67ce67141f04e7aa7c067e2873a9c167245d7259b6490f22b2c29f278ff29",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140041272.json": "4b0ead7e27a8364a3d460a6e9c374eea9d007452bed6614dfae382dda945bc3d",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140041272.json": "ecf475adcdf8a16c94a6af4ef9b21a201e5a4f69ec4e59060124b3237408face",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140041405.json": "886ea8d6b0018c096c41c6b4bef9ef991e9478df54d86a9b7c38175fc4be9543",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140041405.json": "72bda8f0d90b7fb94b3c5b3a316ad7db0f7459c021c9578814747afa0a24c7af",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140041409.json": "46f47c3cfb5afb1bad72c6e99e05f34d0f6b61fb6086cf916c3a4532b203c2ef",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140041409.json": "861bc40d161de4a86d1fce5b7180f0d8092c156db1574b25737a2cbb3c6040b3",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140041600.json": "1cbd09f1bb2cd371852d3158966a911255144a3be4fbc4b1ce9d4b63b14cae33",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140041600.json": "3150cf87c3a84fbd8a1960deb6bd5d9b6d1a9d4ade458227fb36ff0027134124",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140041634.json": "94e6e2aac25a5aae748dabe15273bcf4bc562134e87c409fd2577de1480a4f18",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140041634.json": "0b16ce56eb4f2f8aec742acf63e839bac0b5925cd0a8ffc7d0d53375c52fa0ea",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140041648.json": "5ecb22142cc8cdc9795084d8e553ee657ed62792a6565107694499f1f716a9ad",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140041648.json": "a13f84f522a3b6ace2d9343b278d28ea1f76666a02b2d9fc9c6663ffb89f0f78",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140041709.json": "85370f8f96ac05eb29c3910cce0914a1b4a87654c3b7e6ebb18170f4abedf32b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140041709.json": "fc8f3379f58de49c8bd5f0231da07a6fadcf9696604f194bcbc5489f6a9f2ea0",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140041851.json": "a0ef466fbffb8bf4aed144281e9f7aec82b031db41fcd584afdc4a8f43d0c6c2",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140041851.json": "6cddc311b7dfca0e726394f2910a335357f6c8d81567374e15a117eb1c6febfd",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140041920.json": "3e25e2b87a10de60399636342a0f48fa3af1805cb49c4fff334627a2685c7494",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140041920.json": "634fd642b07f78b95d2e93d642c6a80ef8b6018e8c766d56e286269c2e240051",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140041964.json": "319a803f31136d931c614f22bd31e9a5b21147a7b58a6db8cc3b2859dd4741ca",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140041964.json": "1f9871da0117be09b81cc51e23f23a354565c988a651c2ba6a0cda622a3455d0",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140042127.json": "478c51fd30ec29821637679fdb2be9dd61a01e73187cfdfff0d47b8e53b007f9",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140042127.json": "7c74361c2b0e731013236920ae7b1b5f01cfdd8c330c7395c7e3f94a0c52d0a5",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140042177.json": "a75e9f5ec265cf76d686afff55b31cd739883e2123d5a80071d0d7c6cd29f530",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140042177.json": "a239b2d54be86a343f576eb9bb421197fc0c9a291917cc9210e5eb9c09377cb7",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140042208.json": "40eeb13048f662ce49dacc1a743d645a16f0e9c393ad76714f3ef0f1ea522ac6",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140042208.json": "f492a9ed2b8d1277a9ae494c99357c5d31c5e1af710052fefbc836d950b79197",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140042307.json": "94f7e7ff5039b56e1a63483b950fb771f1c2586f477a1c8829f78e8236de997b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140042307.json": "87b5268de3d8449337a133e1150486589045236d5a8b8273ee02847cc914bc2b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140042318.json": "64ba607fe904bd40832f3dc19ea1c1e7ae42d95522bee2153c744e83bcb03143",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140042318.json": "b5e02613ea1cbf1610805b4d05b0fcf0549830ecbb8ad9ed9785d75772ee7552",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140042398.json": "347304b2bc4574ddd4929af614c14e3f79c4e4e6636fd3e8be4cd59d90d3fb7c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140042398.json": "bc5f4f6ac76265de0d54bbb6e5c8863dd03f0915bf5c0e2f818afa3d0fc322d0",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140042482.json": "0322409763b5b5c63c6f9cb15928790e0cecce7e47968a145c847a6050be87b7",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140042482.json": "af481cea4a8399058f91dd827cb5fea05695f61604767de933be50c81099236f",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140042521.json": "d602886ccdc783dc19127f9dd2b40db09f4e09118a1b72ffcd0964d1aa524129",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140042521.json": "1c4317740b5dffb1125c5e9e0089b14a3d016caf2d00f3eb784320237ac50774",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140042532.json": "f0179420f9c36f98c203df2e91b86d64a551814fec8ad94d839df7160aa3fc40",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140042532.json": "906bf5c052cff06d0f356bdad059b053e4fe865f1fa527a9f24363f43ff239f8",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140042559.json": "bfc2a9895ee199fec3c51500cab7da87dfb0481027c93128d49c88dc06c67c83",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140042559.json": "4df5b949b2be5d0fec20d4747e19efc0db0101f82a42411d9c4d76c38854518f",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140042667.json": "ca218f486fbb0ade61581fad90c1d04950477e24bf8f76055437bf4ff75aad9f",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140042667.json": "8d22f9801041bd369662d23db4add8bf07a2b23b9ee9f57f20485de9b60c6bd1",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140042702.json": "1bff8456b718887b50c3d95b835bac72a05fe7aa248ebb2d1877214c0a662fe4",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140042702.json": "5369a99dbf03d2daf15b5fc7a105053f7a6242dc63ea98fcf6aa4c6ba4a60f11",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140042864.json": "c17f985a3d94412586c6886a4383ef84532448422cc393b59f5494788269df76",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140042864.json": "cff5594b84f02cc269206297e4d8332906de4baece46261fea7e803200cb8c4c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140042885.json": "0ba70c060732b8bddc5adc7d1f27c798de9642af134dca124fee9d576e506e8e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140042885.json": "3296868ff3f70abbe4359fd06cd46594f4a580128126ffc174b5515a293abaf1",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140043227.json": "78789dda67f654d5da2a0024d9293b936299615c2564e8fb958ce5943ca8b738",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140043227.json": "9f35c3a182e618ee7e6d7e2f69f68b63c6a53e8c8543040e265c16c1b2f04f11",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140043236.json": "11a6b752912bf2b4c9baa451278e9c03a2ccadc820dae6ae9070926dda90c58e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140043236.json": "8fe24626677cc258413d6312dac998a57f32e4317e582b5cf01ad6c5b40831df",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140043283.json": "4d947dc287fd5d8ccbb12fa27ea554b91306fc4198bcd8c306291b4dff460118",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140043283.json": "fa95794789cf3f89fd742ceaf85d90a0ca6301453b55c23667612c078f9f1423",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140043345.json": "a301737a8a85b33fe95c50e4c6f80bcefcf51f7016d75cb70e59547cd6033008",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140043345.json": "90d1dfa4d098afc896576b3bc2ad48322832ca745ba23dff0d806e779a964987",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140043423.json": "6f70c4c3b141baa02c35654b232e99d9881c84a9d245f42e6715f5a6c2713cdd",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140043423.json": "eeff4ba218992636c62cbe96783e1ba3c62833f3cb6cc5e7103501dd6dea6bec",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140043463.json": "9f5d071a5894851155fa4be0a3d33ea0dbd9d79738a79998946a694cdf268577",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140043463.json": "de6e5e4de0a9882017699b4953b29e346606383d8a01d1c6bff4e546ae51f7c7",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140043479.json": "3c8cabb4fb81690a19c3565602a793c774bd68b9e11e12fc223eee2949dd89fa",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140043479.json": "48ade3726fd707807b8aaf06b062455654f54c88ec399d681abe610c95027219",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140043637.json": "563aa96d54719cadf068f3e09aebb451e0b2b474bf2b6cb4ab3b59812d03754b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140043637.json": "d72f0020f02fb5430a9ace0f0cec1700e0c24368946ee63d3404587a47f75160",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140043742.json": "d6a49ce6bae0d137b6e363b8ab1229419e1540630a31cfb8c4512679b65b416d",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140043742.json": "541662c796213b0d112ad82e6692107a622561b47042f69980573c296368ed2c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140043848.json": "0a7f8a44fefd5cf30bec8581131bf146508810c120ba46af6c1e4fc8eb3d34f1",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140043848.json": "b0c3c2da660581dcb9ad17cb46d90a73901df8e22a881f193d9cb9085a747aa1",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140043950.json": "f8950ce05b005b62a7c3cc10a0bf498e2c3b5ccf63ef719cc448ba4f6a54a7fa",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140043950.json": "7a1e376fb6e6ad528bfb0c8b2437c9b87fff38156d172d9b112534b386fc781b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140044042.json": "3fdd53c1ddac5ac46c2850e9b6c5119a9c1aa5313e191c1e0a8d8d5fe71b26f5",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140044042.json": "d9337507f963543d30e018e1afb98888e5a372b30e7b224b6affa907d166225e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140044081.json": "2985cbe5c8505c30378a3e9e9ab20ee55bc1fee1777371aef13f12b34ea31467",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140044081.json": "efd32b184743b46052b79f0ef3c6efc414409bfabfb7ea41e529cdc682c75662",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140044219.json": "1cda6a655fdc98a7877bdf90da7ab751d91fa2ccf06c8b5c784ca765207f8b83",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140044219.json": "037c8e0bb29a3e666c043940119a3fb50854cbc77a43630ffe302f2d1437a6d2",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140044467.json": "d728076ff87beb98b593db24af008bb3e9e2a9ad9d05d2bbd0ba5bf403daeb62",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140044467.json": "b5f8f80d33203afc584a1652fbacd94aef5ee95624756d2a290ad444a233cefd",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140044518.json": "91a619979f0322d7c40734b7597d11fabbbbe8dcbfad047bf211320401b4c23a",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140044518.json": "df873cff113aa02eb8b1ec9f65d6702568d21c446f6bfbde648cbf271ec04089",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140044552.json": "552da538b1618e70ce2e8e9e786df04a8e20090db03691b09bd4fd7ed2258de5",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140044552.json": "862daf5ad9b492dc5d90179a1c49bcda3a5bca1552c4f08523aaedb11026d65b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140044677.json": "7d8a16fef308c3c34d6f6675248a91d48cbd92650b0cf68e263a52aad2f47049",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140044677.json": "87dff6439f89ef1457a1273712fd901e7570bb0e35116952f66c43cf34fe64a3",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140044797.json": "218999577471f36683e38c94a4f74da0fcf789e33ccde009fdefbcc0c9d39bf7",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140044797.json": "87fcc61cd13c9aac4338bcc25fce613c8712fc95fbee9cea3ed5a468c17250e1",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140044946.json": "01d4e5ab41b3d855847fb2f46d927c4b5a79e2cf450c22c2e226fc476eec2be3",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140044946.json": "4f19e5ad6cfb6174e1201d5c10aade36074b42ba5621c69fb5804f86c1de6d40",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140045076.json": "5bf889edcf6738463df9100eb5e03c4090870a439dfe4074231f9001088fbc4a",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140045076.json": "131d4fbe817fd8de8509b7a0f96419811810dede37027407136236ed0986f514",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140045367.json": "bdd0679918e1cdb4b1f96ca29df20e971da788e9706973b87b37a956cf4b7117",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140045367.json": "99f513c43af974041577086826beeb6b3777546b048cf55503852251562d9d7f",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140045379.json": "cdd1704c2728d5e2cd26c5c7ece33b336caa22e680aa3de0f3fa5784f9315ee8",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140045379.json": "cf38707fd2097d0b54aa711f33820a95010ca918cd483f13852ebba8bd8ad893",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140045495.json": "b2b951e8c92f60718de3623a6ed603bc4d253c2e6bc92b21f64676e54fc18f67",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140045495.json": "3859027bd214c7c1704d55c5c9191c4873b77450b928ba1befeccc9368619d30",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140045545.json": "e1755f7d0891f66704e06102d3410ed51e35b6239406160cb6c270f380bb1167",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140045545.json": "762f22b0eac2d751c71354dc0b416f1878fa5b6af9b705d87720cc4fa4489e99",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140045612.json": "78e335f9ad73382a6a3a7ff369097815d822c8d11cabbd58e420a8026f336378",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140045612.json": "36f77fcaad5a6f42f82bd03e401351028aa94d93465c59209df5074a3994a353",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140045654.json": "303daef2dc0a090a4a088945d79cc4065035b42067fe0aebaeea828cdb791afe",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140045654.json": "9d4fc3ec1afbc6d87747d15e16d8930f7bf95ca30ded67ffb35ef483e0a2ecbf",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140045863.json": "39acbe62e4aeee250585af0886abab5e1900d4ef2ca36019101e548c18a1c8b5",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140045863.json": "3f637b33e353b4e8ebaf5030455a893a67bb12a5032ad550c315b0e994000c23",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140045904.json": "a3513421fffe2556b118a4c3826f6ffc65d5750f25bf4f71fe88f5f57fd5acb5",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140045904.json": "1c8bcb62a57a82d315e23a6fb35c863a8262436a6cf9733f9a390979463c987f",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140046021.json": "fd2daa6c29dc11f1091940ff45d80644af888b8b97693026ee23684454d3ba00",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140046021.json": "ba6e332d8b761ac7db1d227882063085c0b78aa671680f52b5ede3498ecbfc31",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140046054.json": "95c419684f4c3b53e0addeb9cc238846c5d917fbed3f76e0b33d02e857f0ef8f",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140046054.json": "5050f5f9a16bd0a7f2ddfe2ea68306e4be5f0047f8947d2127592f0772364338",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140046209.json": "bdd530ed4fe833283d21632866e961b46619e7b147a2b34ff7f0b27e3e93a2cb",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140046209.json": "f5e78398365f6eaf9f1f6e5f38918d8687a78274f13a9500ddcdc5ba0b89c861",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140046359.json": "af8d0d5fae2e574e9018fd475d64465e7a763bda12be314326c7f427b78b0014",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140046359.json": "ea746826cebb8aab2a12e373b040185e1900b57262299d7b769809e627e58e38",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140046387.json": "83f29edac28425d2f6199e48b9a3a202d56a8b583e482d85ca89b9ed5814a311",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140046387.json": "120a409b6a8d070a1988c18be232a02cc2dff28020c19b634c9034ed0270a2cc",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140046403.json": "71c8786d40a1a10942ca93de5a24315978fb1d71288e779968b34b26fc24b6dc",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140046403.json": "1843f63a17ebdbf37b71f3771cf0c562f276e831e2962ca45d907812eb55b352",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140046434.json": "04cb6af6fec6ac025b47ac5cdbb7ec618a94acdedb52763098934676ca05a88c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140046434.json": "ff727f84050ce978c666522759a8f98b75b5324e72448869f7390d137740cc84",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140046548.json": "38784587bacc21171445b962830165fc7394bcc21262689f05313f4ad4ab99d2",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140046548.json": "cbb8e5ab6bb79f6f4de736bc95e7976df55085567bcdd2eca2f5f1e4a559e2ea",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140046806.json": "5c93fa8385a5dfc6667b6d5fba4f103366c142196c9100b79daf02217ef70a0e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140046806.json": "4903f2049bc19825e943cf97b7a59112b0c8fdeb68b4c19082a403756d38b956",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140046855.json": "7a8d1363f49360b6d259039f18ccdb10723025b6bcc4c58072e2a0ad28ead109",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140046855.json": "44dcae4cfc80bd0bb01519a2deeb37be6f71b42d7afe27c82700cc80bf16b7ad",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140046932.json": "abe3eac563a4108dd21d388b25333a667b3c4d930540525e6706b69d0c8e945b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140046932.json": "d30fde3bdb8b4fa42ec40af610cd4b1558caa40430f3da16c254987d350fba0f",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140047164.json": "237269ae404ec9d410b8bae168c466cd5e18d658bff8cb7aa974f2dd8c38eb1d",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140047164.json": "cf32d9d5e0dd7180fb8b3e3629ae9e7f350446b87515a561c8779a1710d53108",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140047328.json": "3d3d563bf00516c40895def47b657a031618a30ef43e15ed4f74765f174e7798",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140047328.json": "c229da8e08f86018c92452e7e6ccecd2d9c31c988473a3df87ab948fd1414976",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140047333.json": "07a221b220bbf8f09b21c7ca694f527a2c3359be673c342464425477a3f50f87",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140047333.json": "abc9573f8508931b207e2f52dc29d4d9559640aa97baab0569ce8c16e89c3d47",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140047365.json": "a790a68f2086eacbda381fbbacfad910e35e2b642c55a7df42552d1846313549",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140047365.json": "ed41a76458554bbe989fe45d8222ee4ce701e5ba738a6f96c0451056a817c2c7",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140047427.json": "d3b8b7a7a99a52b79277e0cb55021054b939c0a7734fe00bcb13b24d7fdc69bb",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140047427.json": "c9d59fd88aa9e7e421eed016604cf2732cbc2dc498a557f55eb5ef1bbb9bca93",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140047470.json": "e3a413096c52901d95e726b130a5ba4fe8340e1993d15c8136f76c1f4e211d0a",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140047470.json": "2a79cfbef65cd331e3783819742863449330f6c21c4ad2408b449dcea34b96f0",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140047632.json": "2992b8d147236fd9304e572eaadf4a987dbd0d19c01a1ea2ca7bcfcff172bd5c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140047632.json": "0f49b215db51b03978efdfcc35f655db7cc0394ecd91dc717892f0c3b50e5f8d",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140047674.json": "4e03c8f1a95fa04f360c3e6c0125124d898ac94c2a063b9e8254942254923993",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140047674.json": "b50e4c6efa9942edf908085f77ef74b0282e93a9661e5a809acb8dd07d58ffd5",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140047679.json": "8e160e81bfda4c712f0b1a8d41c59522564521a631ebe82119144823cb84a804",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140047679.json": "872e5ceb0006b5a3e5faa213b58485aec8522a50ba015c314289b5dc1af24422",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140048127.json": "02f5ce41b8a99953fb801e2871926f8eabeae1199ac0ab14a083ae8ff6e9f936",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140048127.json": "e9977f46b129bf6d49ae6b474b0600d96e4bae58138e32ce0d5fa4355c70c17b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140048130.json": "413a15fde4958f6a9cc0bd6ae171469c5f336cc2537b8c7785c431bf5a9d60bf",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140048130.json": "4c996f15cd0964f28f3173f35ad9d2d69a1e32f557a369363a37e4e6a8e35745",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140048203.json": "0c508ef9c25da630e9dd145bec0c049e44625e6537d39a6ed9e093083ae415a5",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140048203.json": "5ced5a22a454620b8c1ac475b0d18940a3307b8029c615a6b527661045787ed0",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140048385.json": "686daafdd1e1977df51ae342e1965230e84331e06e51174d16da085575a38b8e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140048385.json": "3943c53e20c5a3ea463b77eb3cf41a90d55974c43995a5b5e1916c34d95d7f96",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140048392.json": "c19fd65be5605e6d16e602b9820d5ecf1bbc31c865b69f934adb309e55dd5150",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140048392.json": "a1137e3e435b7ac2e6d33974f633c0f462d6673cb90bf26dd991984100fc2df7",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140048446.json": "d328dd0d2ad3a660133a02d58ab93d8efa9003a3c7fe6dcce40ca1cffdc38c37",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140048446.json": "8ae4d9e45291301e31a47491a80ccf0d16f748b901e006fce5d85ac8017896b0",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140048628.json": "1067e15ed1018e1fb8062da58d868d49c22d5a4798f358268f7409ebe7b5e649",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140048628.json": "b48ee4d948e8e3c56cef5154869fd7b254ca709f6eaaa2815b0a55bb94644014",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140048646.json": "9437affcb57c95ed3d650a3770119b3725b9c983a94c4d4a5c0911ebd0579c86",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140048646.json": "ccd80f333833a7e254833a7100fcc952e944d348e546e8c0db18de242bb8a547",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140048674.json": "d599ce11f9f2cc7d44d25e136711be313a7ad3bd98093a197acfa1e47ec1a0ca",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140048674.json": "4aa2a0f0fb140cc2c179bc984e2e1fa0e210d34e8ed731aea4de60f15c5389e7",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140048711.json": "fd1bc85673dd1bc00c1d9421af5a3c780d679071df975829927927ef58085acd",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140048711.json": "0d5ccf461aa7acdb49461923a677c0af2e3b337dae5e4f6e4c36bf2bccdb744b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140048755.json": "9eabe470ab71a0c9e151f1d55d5eaee73d587645033a9059813541f4ca8998f8",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140048755.json": "577378f1a86940c89a67865ee5ce66ab1bace9b7ef6a0face850fcb33027d10b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140048820.json": "7784355400d30d5b6236d64d27a33c8842dc762da44869995a0f19f84be34569",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140048820.json": "46a458659d27b5aebb87a473dc46b4f81d584db3e4d55b19647d46da44b20191",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140048902.json": "f6e55a11506bd2b235bf8c60d65d91f4d6de9d781b2eeebac04b0230ace732f4",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140048902.json": "5c37714136c134d62e2fff579a2243de01a108e99d91a685dc94f411366bd7f8",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140048925.json": "0cad53d11ce07cd92a4d3763f11678576f06a929468a452a0daabe52682aeb58",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140048925.json": "93dbdc891fb823446bbc113ab43d74d39701e5aea42467ba6428060dc0bd6bf2",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140048952.json": "8d56b3c9efaf16370b9c357f561842c318db22dc6aab44db10b90e41b7d81162",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140048952.json": "3b82d564d387b98d4ff838acc0ecdb3ebcd42809004433c2f2cb6362251878db",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140049093.json": "3739a6d0e2d3328f47c718c9f765de26aa89032994ece154d1a127afb8e3bbec",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140049093.json": "e9fd880e1e626095123ec8537da93ee93662d8340f8d3730d9f7f39c604e2bf1",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140049112.json": "20462f6189bd7797f8306b09b1ccb3d3a3a689664fab8eecdb0fe5d35cc00f2a",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140049112.json": "529f7939c6960614b3dc3f3868cb871f161227cc4224166e431c0828c1ac27a1",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140049203.json": "69e31bedd9791e358c48771d7588cfec96172acfc2099f96f74b4d3f3ca4950e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140049203.json": "634721550e4bec167f58454e8626d203136c700b4dcf966062f7b8e71cfc2e82",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140049348.json": "2135f087e66dfcdd35b0832c159c0505a9c2f34848d5e1dd104534207e65c288",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140049348.json": "09b42fecd0876119765686a5a5891afebf250e20bc9a505029b9de6be923e9a4",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140050345.json": "22c3d4aec18b47464094bf49d1de7e130df58f14337fe7b43adf5f58ff4435a0",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140050345.json": "7996106ca1d49281dcf6755d207b26a2996e1c87bc71e2607dec0c78046bfd81",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140050470.json": "91ac7272e5f83fef01c9faa34f8c72b3f6f2058a3d930b295861bcc52ab80570",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140050470.json": "7ece80c4aae61ae12005458225549a1639fc8369d74163a1660e2fb4eef78b09",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140050597.json": "6539a9bc51863a5ae3bf866413d021a71d2d7aee6dbed513be6f7711c3dbf7d6",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140050597.json": "8c3c5ba87eac5b41c126b5046648ff39348e3a6bd80a5c56a1607f53af3ec8c9",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140050613.json": "81731b6cac36ebeea185352f0d8431ff6e3648037be4b716a9df0c799bfc258d",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140050613.json": "69f377b7a210a1cc43dab9d9766f3671d77c91fa2917dd2865718bb454103f21",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140050696.json": "a87664d1fe65ade5a1a3c791ba297bcb98c3d02f5c6f2b82c39b4e912d3d6a79",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140050696.json": "c1c5d1b90e121356c06be5216b0406b66f5c1e2ec8a132be61acb7503f5f1a3b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140050894.json": "710e9d6f7c6dcd306b7aeab3792918b9aea33434e89e9605fcc621544b720571",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140050894.json": "d367d7ef48bbc8e5f71cb236373e806b2b809f31500be8a29041d011d3524d02",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140051016.json": "699ffdece87b0206f57ac121735bbe4ea85dec705b3fa66dc48c1b7da30d4446",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140051016.json": "7076de537a2d78c57dc11220adf62e98704baae31119bc83abda6951ead78b3f",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140051171.json": "4196ef0726e640e0befca1ef153789e4b82d5829a7991e3e0f3e3808e6e1c624",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140051171.json": "b4be21595e5bc6b96d4a4e7d356c82ce9ee2de65f5a71bbe685fcc5eca7f5d59",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140051231.json": "54f1ba5c9efd04b2740ab8085dba9791be2770e1b45fa6b69defdc81cff1608b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140051231.json": "8f92a85b0d17b52268153069f73f2549948c6eeff3dfe48ce4d3689677244ca8",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140051423.json": "43aeade7ae4319bebd7d3360e7c3a843f0a14e75d030b672b826ab4ec4523f8d",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140051423.json": "55968dd1200defb1c102cc5d409e4157c0c53c8ea73dfa44e0e81f1b585d2c16",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140051503.json": "c9cc0bbce9c9128d36c7b57f60333fca66d0ff8a793365c1c1c1dd191c3b0a96",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140051503.json": "feead6c394d66f30089cae1aaa3b02039d8da234b5877608235332be28751f9b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140051578.json": "9900528ca3f8ec04888f0bc502e33d6d56aeeffa8ab06262415a50d6f075ae06",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140051578.json": "25537cbf01cd3790b9cb39001056b6deeaf2868f86fa9323a7193121ebbc24fb",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140051589.json": "31c5cebdf252f4bd7d3f4a985148f8cbfa565905d2dd92cf6b71d79bea6d03de",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140051589.json": "9a4121adce8649766d6224f236d292489883709c872cf4254cda36d71f6214d4",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140051609.json": "6ec584d001e53e108ab3b362b8910cd718e46f46a56a27efbfdd52236d40593e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140051609.json": "a66d8b1c45b11562c617a72ed7bde85514eadb12c150b26e778c8833bc89ecbc",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140051657.json": "ff1b90a9fd15d2857d9b1e52b7425c6788dcb643fd8d8710f6a515f2be3eab5f",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140051657.json": "67b7bd28d2dd69a8c98b76532b018f02b138154890abcb6c87e73a0f11b39df8",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140051702.json": "eb1e75d4687776fdb419f39f2298b0057f89429f7b4cc09b379b3982b2ad6920",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140051702.json": "049b27778b4fff422b24c5681c030d34e8bcc4d6e5d2155b37b9b04560217cab",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140051713.json": "b40ab3b009d19b2d35ffd20fc07aded74b984e04990382e7d4849c191d8d89ce",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140051713.json": "646eeb91935e51a1aadc74400051cc3aba68573aaeef7f11cff63c4d709d7abb",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140051755.json": "df458299f65578fa902f0741bb4e9bac11c4aeca7657d560e971c73fbf79c759",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140051755.json": "3ca6a7312e5d066ab8223308a9a4ff7b1ce021c36b8f7df79eb744a690461e51",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140051801.json": "24ff6c83bcac58a81d58f7a4504943bd1392f6b083f4b1aa4101d6ebd913312d",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140051801.json": "c1d74d3f64a51026bda89aed865b77cceb3a6e71d5c5b935cddfb7498ae7a2b1",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140051988.json": "64f972c104c107a6addd2bbd0b2bebe7660978614d5de5a817d1b88d6917011c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140051988.json": "e2fa9c95a30fefbfd0103491ee0b135a57a465da74df8a7da327259efc50f0b1",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140052038.json": "06e6a70375455741f9397d111be94e04752861efdfe354d018779d3dfc832003",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140052038.json": "a6ea8e8fca2ab4f27027ca2c3cac2929e90bb257d1e85c3e873705f630cacca9",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140052217.json": "69dd5dc8e3b1d17192ef0d6dfc4053cae7d2bc1dce2b13677282c2f5efc93662",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140052217.json": "76a6a2a0562e169f77c6b665ab8ed1eda86010752ad59f70a21bc3e346ea65a3",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140052322.json": "7c6fe3095e4b7ac2e0735ab59b4b873f367f9ab3053920bef2f294ec089eb654",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140052322.json": "1e8a33c1f46d7f9f1dc21e35d1934d6b072aa163a82dd3b8dd4cfaed91430f0c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140052505.json": "8a4f42afec94806b9229c3081b7e66ffc42755b3dcb0ccb70dd53a63445f7e7a",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140052505.json": "9c5a5070c4c30a99d10b7e2d4d768a587a14569ae0634150a54a0350424a1ff0",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140052568.json": "d0ad04894599729b1858c1274ee7b72db7f8f06ece79c10907ac9eb13eceabfc",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140052568.json": "ef5e5dbd7de7a5c8e5f7e5ed5938a03f448dd87712c8333b682e321dc8cfcafc",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140052774.json": "32824e883bd727dd16a6ef567b95b8fdcc21f6990d050a24c4a0b9279eda1e0f",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140052774.json": "3a3d27e84a1a9decf2d590323c6670566cd4c2c4260e0a2f94bb446923aa40ad",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140052787.json": "0e203eef8497ebf5d0eea1c6730c880010109199cdff1e7c1229e31cc9b50ca9",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140052787.json": "fdac55c44e1dadf4d8671f0b59787c90bc72a3cbf76be2b93848a73487cb6884",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140052810.json": "4fbd4d5244ff8dc41724e51933f36e7ba024e8c4d05bc372567c49b19d76176c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140052810.json": "4049ef29f3d652bf9eb097a7a843d5e12b7d0b45008a028ea30bb58c6279e134",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140052824.json": "bafb5d3aed56a0bfe9cecdcd9d4a23bb168962550a959eea323f5f612d1aadf8",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140052824.json": "b134f5d04560c45cbd1543b90060d31fbb7163254a71d37bf5f9255d2c2d1425",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140052885.json": "9b1fa247ee37fcce1550eac9878c53b01229c5a022187975906914235c633784",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140052885.json": "f832cb06d40834aea14a8c7c6f006b75d3cbfdcd54a2c9ff38f051d966b3f10e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140053000.json": "e7279c26ccc9985271f04cbd1d4412ca5ef970731a105a3a38c1cf6437af1cd3",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140053000.json": "2e9408a5bd4964cdf134334ad56211e7926024fcdd4008b546c3845b26c9ea39",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140053005.json": "f1f865f727d1e0a8e5af3177257645450f7eaa1b8887b41b62a817b0b3261c7f",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140053005.json": "a13b8a16e65ea6168e9bc6b38f0dbbcfee3f3e22bdd5d9c560585c34f549ef1b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140053050.json": "5cc17be5eb6f53e31a60230b7f912679f00d4dad2e83d2a3375476ddeb6c06eb",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140053050.json": "3bb798bf62b8d3f9f7892f0e2af7ecee68586674485bdf1e607b7b70534b1e95",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140053111.json": "d2231dc7a25aa8df715f1a93f06065c62c13d2b0abaf23afa6246061a8adff29",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140053111.json": "dbc898c7d9b68e0e04825fe5b52fa4eba9be875ce9f4e827d043ed72c72b8630",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140053124.json": "9a367445a2435740e595e8683c9a6ed81963b5bec25d51474f2a031473da570c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140053124.json": "f4466431a6fd390a907f9d12e74655bd9f77073b72fb819c7e0e98e42b1ad760",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140053174.json": "d88afd7a305223541ab9ac426caa77bf62e1bd3e194ff118fa88aa17edaf0fca",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140053174.json": "35649df0d3fd85a6bacbac01d0c8a14ec7567a25739e19f4e96eb1946365ecaf",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140053251.json": "69261686d8ef06925e3ebc074da6175c0b71e34de785398880e2700b0dde6a8d",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140053251.json": "48c5fd56b7ba6e3cde6560a69b882a23afd415001ec8a08ccf79280eeb88f48f",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140053420.json": "59c07e53df76ff082fdc8705c13c50ade288f6eefed7bf16963d9914a0750d44",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140053420.json": "d6dc9f4d462cefec0d64bb61418265276e9f643834e71fa5413fc64e2dd16187",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140053446.json": "17351b3f261b17616a696d8fb9ee2d8ac45438b0196c868b4119767648f7ede1",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140053446.json": "143bb1c36f857b341c70db1ed7ed580bb87dc8eb1bb4739a006e780ab129e703",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140053612.json": "a8be911df4efffee221d8f6296d1013fdd0458324178dd9d38a7db51c160a9a9",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140053612.json": "99057aa10992e6874c9c99a7dc0201e96c3f36be55ee90a2cafce97e91ac5899",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140053621.json": "ae7ec6729203acead85ef5e1bc5aea55e2a3ca53dde4dd59f4b545db86650fa3",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140053621.json": "a2fcf08fb299871ed86a357668eb8583de05c36baa5b3c5a48ed33ca20ade189",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140053769.json": "e6f2e37c752ea0338ec0dec137ac4764eb4ee317e48a24585ee211b315e2be9e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140053769.json": "f7b7715941bd025d631060895bdf17ef4ed91d0c6e0518a5fb850367de3767c7",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140053849.json": "c8a5c3f0971b8d4ffa1dd507077ef37e00157dfdb928684cb33e1e9f57a0e010",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140053849.json": "8a3a2c91cd9a1fe27cc82edebbbb6490320520d8450731e92f9e5f163b1e5984",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140053868.json": "c6f70a28920c5ec4af57d1593de171b5f82991a0f5c52aacffffa3e8d7b8dce5",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140053868.json": "875f78c24a7537d0b5836e92a3ca338496a8c6e1a88397d4dd730b19f7972861",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140053949.json": "0bca6739ee4cb3b238631e5a3cd902bd0293dc1809a31946e7ef7b360f7ffe1c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140053949.json": "09efc8a37d1a64151b4f6f9bfa501bd0700f36e5ccc1809d82ea60c56f874cca",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054086.json": "713c96232ad2f3d4e93fcb059305b68a26885c515c70f2e77015d857ade3c31b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054086.json": "7aa729d53acff5446918ec26cd7d19f645234e70a6c8597cc50326bae9640125",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054122.json": "e0a02c2217f09fc6e92a6bbf7ce4f62b176f2196f860221c521b6375f3140c59",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054122.json": "10fe220814760fa6b56602b364b64f07054d528e02755139b0df1a541a166cc6",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054155.json": "0f26eb098bb5233cf6d818ffd7ab0dc1258157aedda74fd66acb04adddfc63ca",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054155.json": "a0e89586371420b667dc679097c1057fe63af287361b1206e735e6580dc354e2",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054181.json": "58ddc5f13d63689ff880b72d941bfac6b4ea50af60e6e8f829aaba248c8e015c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054181.json": "1ee8c119b7111564d377c7d3833666536cf6526d93224d639e3e5d240dbae3b1",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054189.json": "319a46a000085d130a40bf6893c9adcc07162e7c7088cb403ebbee457080c615",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054189.json": "12bfff89c79fef5c560f062532c42604c152ca4caa01989f9c3a6ac63c8c1274",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054251.json": "7efcca8cd5f99228fe0d098e1356bd3c73c8e5e2f8d31baf6cd4022b0ace3ed9",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054251.json": "f97b93cad790b68f89ae523390c473b278d4d8e11ba5c3e0a8b258460dc987a1",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054407.json": "0b920d2d4a46269c5f33b5b12b7aa44a11f5bdd8192761b7554c618c4466295c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054407.json": "d49a566eb21c492e8023cf44b9d5ab5b5857608ea4c1a2a8fa8b61ce6f4de021",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054408.json": "24a0d5fbc55e49954edd0782c74a8e48a2871d62a19dc86ae6f6ff1e63be888c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054408.json": "1fa46439eb3e1aa8e575168f14222bb20c9e13b2d1ffcfff2258b13910a77ef4",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054465.json": "808ede1c89e4b8e7ca62ff55d257f81380ce3b8ae82bf9d51e78b0bca492b86e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054465.json": "bcae0e58992f7bfb3f6d0a535c859b0f19dafaab9007e629cb10e4a930855aa8",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054583.json": "60e9c0c70405d384eba3bd861bf0205bd71c8ac814ee257ffc85352f4002bf84",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054583.json": "a6030953a70cb6823051718891336459fbdfc66aebc7f3cf981342cf35038a2f",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054606.json": "36cd2579444ee6b70b1a3117a4c583c47e9318bc0f8a7d27489e426e129792fe",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054606.json": "02ddc61e183085555e187e7bc96aadbcc7955f100f09651f6638929c18f71264",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054617.json": "588adcb17789b50abcbbf1678a1c8f5859f7d4d2c8fb55844d11ca68b277cb77",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054617.json": "d413227be14ace5ab422b1a42cd90a7154b26517aaf662b9e4a9ddb3e95bbf70",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054717.json": "0eefb6f82d3f55d948d64eec37ffc89d9b7c657f4b0365b6a589d0034fe69f36",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054717.json": "9491bc90c130983d2fa77493d9eb691f7d940ca854feeea91664851d4eb53f04",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054747.json": "6c962f89e23984fc2a97be57c80900dca70b8f21f68aa6aeb4ebd75d509b561e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054747.json": "8b6f4689be31c30a08e8e2c213da29d05b0ca361f5db4d4dce9e6b428fac3f36",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054844.json": "fede700c52272e3adecb5d8b083a4a7c7be3f287ffc8cdd08426e0bae8f36553",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054844.json": "ec0ff3468100db0685c2b0c4f7e294579b1e6d2f1a1c27b0cad375df37177b86",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054880.json": "10084b9504402950c9bfef574d1e48bdab7effef9e627007dd1accf310d7ad7c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054880.json": "68fce28c234950aad2e29dee65fb926d52fa64df81705ce7469dd47ab2e9872f",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054909.json": "2a3b58add8223d4de31e9563c46d84a6acd300751b9501a351c99f6a2e7ec57a",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054909.json": "c824d3d73106740dfa3fcd16a1ce97b2ef45c8d106d7d69243e4b38b74f457a7",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054950.json": "69d1f673eee825782658b85f8612dd86d692b2813be705430e79c697098bb898",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054950.json": "9d1e1bfde89ef590a731420649ab5919ad98361d8b704a5d96f9cc71bc63073b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140054995.json": "5b8facf4e2d10fc59b24513cf6b23dbcae89cfe98ccc94b8918a0bdcf7f263f0",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140054995.json": "156b62976ec95f2eb944d26b4726eae808cf3801d078f01856892fed3cc2811b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140055075.json": "df7a2931635191e8ee581d8789d256c58d87b9d7a185b668a0ae95386b1f6b84",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140055075.json": "e58d249ac2fcc6718bac73b5ed9bb43561e6b3a3c850f740075d894fd2b2d6e5",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140055078.json": "14f91a1164c189ee65c731d31b89d8737e29ea018a39ecf217dda3307c25e109",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140055078.json": "c3d61f700d57d4764cc9b6945be2f8b067f94e4d9e90643f93771d9a944eae3e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140055106.json": "a62644d26a36b19ec4522203c2100f43b0c99315fe6640cfd097c1bbe15ad39c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140055106.json": "47e03e7404f817a91ef58c1c7d9c380908db3250d834e037b24e89ebca1b9f69",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140055239.json": "bf1f842489290e9922b023040c346792ef8b4050c64220d7320d7a0aec972812",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140055239.json": "8db8c4465c6a7b158eea66e7bcd76625ef26cd039c149b952c8db5825f119920",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140055334.json": "8abeb44de796317b95a7274fc45cf1af273e5cf422fde0d69bbee2184656a430",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140055334.json": "1de72da85ee903e9a82d9bf14dfd449fce51bfac552d7e3d4ba1697e0aa79648",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140055350.json": "ab1ba3449390ac7e5439b2eed396a37caf4a6e66c1d19a9f1aac80ca484b8446",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140055350.json": "5176b06d8d463191b7d18935491e06569aa16faa7e179fdcd3fe8453f56685bd",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140055468.json": "67ba66d8eb296d04177ec616b6f0c5a47790fa47b3dc0d2124cd31400e3e7e27",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140055468.json": "0aa1d2a5859619d2726e70168a5f519b8491bd7eed44909df7c3bc4c8955c5c4",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140055722.json": "bffa21b199fa2dafeb25b40d7ce9f5217840416954c9cce227b4f730161bb33d",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140055722.json": "2353c928d44905db696b4785ce449a53f8e3b6091d7f037148892a736dd4ed27",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140055864.json": "299a4fc3eb9658404df0b26d0c68af778b5570c93c62410c2def77d4494c44f9",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140055864.json": "932d6e940f46d74ff061498c54a699aa4843e72d9d62326a4a7db64b9f9d4ddf",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140055887.json": "520132105438fc0b4e037e1293cce5500e007faf8f5778248731ac59f75d286a",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140055887.json": "ff35a9d9c11270ff642eabcfb4aea7762b6c9ba68620e2b889482595db04567b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140055949.json": "fb4d0263e21602ffbb02bcd603c7e773024222e05d81b8bc1562f7a3aab06e8b",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140055949.json": "c92403b8ced2a5055790dc4395f06cb5553c52cfa840aa4011b5618420df3ab2",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140056068.json": "93bf450b02b22d7f5c7cd88713ac1c144f38f72cd5c2ab5739b6b37633a00b50",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140056068.json": "a3b96e9abd1787cf53a34d4e33e101723188417d58f1f11d90248ec86b736be3",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140056104.json": "95d6cce973fd731a7ab0b16d721646c073d8db9e82227729bb2139c763f41aee",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140056104.json": "304f5be7d5b1b5b029d33092ea60d2215f7f1362586a008375b11e747cb07ab8",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140056120.json": "6b9d90497cf9d3da63908b6f3883b0d491cd6a757891ed648b0dc8c59c36ec08",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140056120.json": "bee7d83e146d554632ad052889a0804477c24f51f37ecc29b2a7005e924b9fe7",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140056221.json": "9adfc6a4c2300f2435c7085aa1c6103d63f3d02f127f62f10f163d2f9c1b6abd",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140056221.json": "1b72771618008c93bc4a0c0eb40617a7c3e945de86830431a682f239faec0706",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140056258.json": "e704a865a907c8b7b764b7e86e879e0b83d8b65e212af822b4c60dd092601beb",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140056258.json": "02148da8d79a0acc3c92c940ccbc1d065c1213a70f81026f7a483fc2c8bc4f27",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140056495.json": "64c57f722f37ef17277b1344d5362988153519b146bbcb560d076e37245fe95d",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140056495.json": "eea554be1b60ea31a324052039e8ec4da12d75a2f35f2fc01988724f2198b8d2",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140056506.json": "f47d806cfcab32d895d3ab9160f0365c091a0d4ebc0230e92def57c698f27b4c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140056506.json": "b62faa93fca17111bb6327e397375b5166a73b17635f255aae1ff1030fa183e6",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140056511.json": "3d25954a5bd3d9723fd26ec4415ba460a71d9af6b74270230109396beecda055",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140056511.json": "85137f1281fcaf61f513ca94eae6e1c2e21656177a14b0e0217047edfe34b0eb",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140056578.json": "417afd742b870920f9085a48abfc8c36a9248a6b78043b2bd7757594ea0e2ba0",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140056578.json": "d114948bb704ba1fa39491533e140e5a874d15b4a99ee2876343a6aa89a1151d",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140056724.json": "1df90d7fbe5e26f48d1a95df6f13c22923f8302ac134ff55bf19fe36ba01b09e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140056724.json": "6f7a8e37dc5ebc9b6e99921d3e7bbb0f149e02eaee73258c410c8277547c0649",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140056774.json": "b9c91b2997254eac217f08faa6c9e7e028358fbce9f4f9bfd2360c8e0265542c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140056774.json": "d549f8511683029c4d0951b6bfbee152c62fc09f7aed1de02b83bfb2b8f72aa6",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140056990.json": "aa9fc93c45980aec5fb74682b4850065b7e7e1753470c375788fbb6cdf0c7d16",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140056990.json": "087086adc7d94cf270347342fd0cbccf8616e4e849161eb3770f3fb23abcea2e",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140057033.json": "a66fdef5cacc89df5984ee4269779891ff623e2e0533aec82eacae6afb17933c",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140057033.json": "3e3bd25f2f240877f2ec5763df0320c87c0c0a7088d3d2f6511cad1180902acf",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140057130.json": "f5c5b4eccfa347ac6b6c63f9d8a06221a6f55965b6a29c7498ae0cbaac4db450",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140057130.json": "aa48a8cfc98cf3af90f1dbd47b6686ccea94fd9e8de00b2dbbd2b302688e72e2",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140057219.json": "c4e8a479fb28d629060dae6a723a637d90b672c57f7feec51565b03217249652",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140057219.json": "2bf6ed1261031da54bb934eb320f76768049c5bd00bcdd087c658d1ee0662f99",
+    "experiments\\late-game-death-objectives\\ldo-v1\\cohort\\matches\\140057263.json": "9712b841d083531687b62bd645d7a801a183a6f27c312de43f777d3cca7fb413",
+    "experiments\\late-game-death-objectives\\ldo-v1\\raw\\objectives_metadata\\140057263.json": "c07de4f99549e9516ceefa5a429d5de774e46b09e2bb2dc1968265861c83c460"
+  },
+  "network_requests": 0,
+  "model_refits": 0,
+  "new_prediction_scoring": 0,
+  "assessment": "share_with_caveats; protocol completion claim needs revision"
+}

@@ -1,0 +1,90 @@
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/3767b5d0404c-Inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Valve Occult";
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/667bcdf962fe-ValveOccult-SemiBold.woff2") format("woff2");
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--background-color-base-subtle, #17110e);
+  color: var(--color-base, #f3e7dc);
+  font: 15px/1.5 Inter, system-ui, sans-serif;
+}
+main { max-width: 1190px; margin: auto; padding: 28px clamp(14px, 4vw, 40px); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { color: var(--color-emphasized); }
+h1 {
+  font-family: "Valve Occult", Inter, sans-serif;
+  font-size: clamp(32px, 6vw, 62px);
+  line-height: 1.08;
+  font-weight: 600;
+  margin: 5px 0 9px;
+}
+h2 { font-size: 18px; font-weight: 650; }
+h3 { font-size: 16px; font-weight: 650; margin: 4px 0 9px; }
+a { color: var(--accent); }
+.masthead {
+  padding: 28px clamp(15px, 4vw, 36px);
+  border: 1px solid var(--border-color-subtle);
+  border-bottom-color: var(--accent);
+  background:
+    linear-gradient(90deg, var(--base) 16%, rgb(36 28 22 / 80%) 60%, rgb(36 28 22 / 46%)),
+    url("assets/6218d2ff309c-Main_header.jpeg") center 42% / cover;
+}
+.eyebrow { color: var(--accent); font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.masthead-detail, .secondary, footer { color: var(--color-subtle, #c9b7aa); font-size: 13px; }
+.timing { margin: 23px 0 14px; }
+.timing h2 { margin-bottom: 8px; }
+.snapshots { display: flex; gap: 6px; flex-wrap: wrap; }
+.snapshots button {
+  border: 1px solid var(--border-color-subtle);
+  border-radius: 4px;
+  background: var(--base);
+  color: var(--color-base);
+  padding: 8px 11px;
+  font: 600 13px Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.snapshots button:hover { border-color: var(--accent); }
+.snapshots button[aria-pressed="true"] { background: var(--accent); color: var(--base); border-color: var(--accent); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.columns, .plays { display: grid; gap: 12px; }
+.columns { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.plays { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.panel {
+  padding: clamp(12px, 2.3vw, 22px);
+  min-width: 0;
+  background: var(--base);
+  border: 1px solid var(--border-color-subtle);
+  border-radius: 4px;
+}
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 8px; }
+.metrics strong, .benchmark strong { display: block; font-variant-numeric: tabular-nums; }
+.metrics strong { font-size: clamp(15px, 3vw, 25px); }
+#gap { color: var(--accent); }
+#soul-chart { display: block; width: 100%; height: 190px; color: var(--color-base); }
+#frame-note { min-height: 1.5em; }
+.pending { display: block; margin: 10px 0 17px; font-size: 18px; }
+.benchmark { border-block: 1px solid var(--border-color-subtle); padding: 13px 0; margin-bottom: 13px; }
+.benchmark strong { color: var(--accent); font-size: 33px; line-height: 1.2; margin: 4px 0; }
+.playbook { margin-top: 20px; }
+.playbook .section-heading { margin-bottom: 9px; }
+.plays .secondary { margin-top: 8px; }
+footer { margin-top: 18px; }
+@media (max-width: 720px) {
+  .columns, .plays { grid-template-columns: minmax(0, 1fr); }
+}
+@media (pointer: coarse) {
+  .snapshots button { min-height: 44px; }
+}

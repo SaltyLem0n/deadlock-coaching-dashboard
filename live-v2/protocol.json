@@ -1,0 +1,91 @@
+{
+  "protocol_version": "live-v2-stage-a-draft-2",
+  "status": "repaired_wire_and_budget_pending_ranked_replay_receipts",
+  "target_full_cohort": {
+    "unique_completed_ranked_matches_min": 500,
+    "game_mode": "Normal",
+    "match_mode": "Ranked",
+    "match_outcome": "TeamWin",
+    "include_short_games": true,
+    "min_duration_filter_seconds": null,
+    "sampling_interval_seconds": 5.0,
+    "emit_prompt_intra_bucket_transitions": true,
+    "sample_while_ongoing_strict_lt_duration": true,
+    "preferred_historical_query_mode": "unified_union_all_one_job_per_match_after_probe_verification",
+    "grouped_chronological_splits": {
+      "fit": 0.60,
+      "tune": 0.10,
+      "calibrate": 0.10,
+      "test": 0.20
+    },
+    "group_key": "match_id",
+    "sort_key": ["start_time_utc", "match_id"]
+  },
+  "pilot_stage": {
+    "target_matches": 20,
+    "pilot_budget_cap_bytes": 500000000,
+    "concurrency_limit": 1,
+    "single_owner_lease_enforced": true,
+    "expand_only_after_pilot_review": true,
+    "never_substitute_unranked_without_user_decision": true
+  },
+  "budget_and_accounting": {
+    "hard_cap_bytes": 20000000000,
+    "accounting_basis": "decoded_payload_bytes_conservative",
+    "cross_process_lock": "live-v2/budget/ledger.lock",
+    "pre_request_durable_reservations": true,
+    "crashed_reservations_conservatively_retained": true,
+    "true_retry_after_deadline_preserved": true,
+    "counts_failed_and_retried_bodies": true,
+    "counts_aborted_partial_downloads": true,
+    "cache_hit_bytes": 0,
+    "tracks_on_disk_bytes": true,
+    "ledger_path": "live-v2/budget/ledger.json",
+    "events_journal_path": "live-v2/budget/ledger-events.jsonl"
+  },
+  "verified_wire_facts_2026_11_18": {
+    "api_host": "https://api.deadlock-api.com",
+    "assets_host": "same_host (/v1/assets/items, /v1/assets/heroes, /v1/assets/client-versions)",
+    "historical_format": "ndjson -> .ndjson.zst via result_url (decoded with Python 3.14 compression.zstd)",
+    "salts_availability_endpoint": "GET /v1/matches/{match_id}/salts?disable_steam=true",
+    "live_probe_verified_match": 139677582,
+    "controller_binary_le64_fields": [
+      "m_unLobbyPlayerSlot",
+      "m_PlayerDataGlobal__m_vecAbilityUpgradeState__m_ItemID",
+      "m_PlayerDataGlobal__m_vecAbilityUpgradeState__m_nUpgradeInfo"
+    ],
+    "controller_stable_hero_handle_in_schema": "m_hHeroPawn (UInt32)",
+    "pawn_backref_handles_in_schema": ["m_hController (UInt32)", "m_hDefaultController (UInt32)"]
+  },
+  "team_mapping": {
+    "team_a": {
+      "live_team_num": 2,
+      "metadata_team": "Team0",
+      "display_name": "Hidden King",
+      "target_team_a_win": 1
+    },
+    "team_b": {
+      "live_team_num": 3,
+      "metadata_team": "Team1",
+      "display_name": "The Archmother",
+      "target_team_a_win": 0
+    }
+  },
+  "forbidden_feature_columns": [
+    "match_id",
+    "team_a_win",
+    "winning_team",
+    "start_time_utc",
+    "duration_s",
+    "split",
+    "partition",
+    "retrieved_at_utc"
+  ],
+  "verification_gates_before_500_expansion": [
+    "Confirm replay-ready completed Ranked match discovery (including short games) without substituting Unranked matches.",
+    "Verify unified 1-job UNION ALL SQL query (with LAG transitions + ARRAY_LENGTH) plans cleanly on DataFusion and measure exact .ndjson.zst bytes per match.",
+    "Verify m_PlayerDataGlobal__m_iGold drops by exact item cost on purchases before labeling it unspent_souls (currently guarded as controller_gold_raw with unspent_souls=None).",
+    "Verify m_PlayerDataGlobal__m_vecUpgrades vs m_vecAbilityUpgradeState__m_ItemID / __m_nUpgradeInfo against same-host /v1/assets/items catalog and purchase/sale/upgrade transitions.",
+    "Verify m_lifeState enum values, m_PlayerDataGlobal__m_bAlive, and m_flRespawnTime / m_flDeathTime pause behavior across completed ranked death transitions (live match 139677582 showed m_lifeState=0 alive / 2 dead and server-time death/respawn timestamps; confirm pause behavior)."
+  ]
+}

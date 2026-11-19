@@ -1,0 +1,32 @@
+{
+  "research_rows_checked": 3000,
+  "feature_values_checked": 150000,
+  "matches": 1000,
+  "all_features_match": true,
+  "model_parity": [
+    {
+      "minute": 9,
+      "model": "Random Forest",
+      "matches": 200,
+      "correct": 127,
+      "accuracy": 0.635,
+      "score_parity": true
+    },
+    {
+      "minute": 15,
+      "model": "Logistic Regression",
+      "matches": 200,
+      "correct": 136,
+      "accuracy": 0.68,
+      "score_parity": true
+    },
+    {
+      "minute": 20,
+      "model": "Random Forest",
+      "matches": 200,
+      "correct": 136,
+      "accuracy": 0.68,
+      "score_parity": true
+    }
+  ]
+}

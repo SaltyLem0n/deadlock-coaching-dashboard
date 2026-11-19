@@ -1,0 +1,370 @@
+{
+  "generated_at_utc": "2026-11-19T08:40:49.495124+00:00",
+  "scope": "development_only_fit_tune_calibrate_400",
+  "matches_audited": 400,
+  "total_alive_to_dead_edges": 31750,
+  "total_completed_dead_to_alive": 29751,
+  "anomalies": {
+    "timer_jump_gt_2s": 1172,
+    "death_edge_gap_gt_5s": 132,
+    "completed_respawn_edge_gap_gt_5s": 128,
+    "completed_respawn_with_pause": 26,
+    "death_edge_paused": 1
+  },
+  "bands": {
+    "under_20": {
+      "matches_reaching_band": 400,
+      "first_observed_remaining": {
+        "count": 16438,
+        "median": 19.857,
+        "min": 2.641,
+        "max": 57.29,
+        "p10": 7.969,
+        "p90": 36.14,
+        "unique_matches": 400
+      },
+      "completed_death_to_respawn_unpaused": {
+        "count": 16398,
+        "median": 19.859,
+        "min": 0.609,
+        "max": 513.953,
+        "p10": 8.062,
+        "p90": 36.188,
+        "unique_matches": 400
+      }
+    },
+    "20_30": {
+      "matches_reaching_band": 383,
+      "first_observed_remaining": {
+        "count": 8738,
+        "median": 54.502,
+        "min": 1.359,
+        "max": 89.969,
+        "p10": 38.623,
+        "p90": 68.489,
+        "unique_matches": 383
+      },
+      "completed_death_to_respawn_unpaused": {
+        "count": 8407,
+        "median": 53.328,
+        "min": 2.984,
+        "max": 150.078,
+        "p10": 38.344,
+        "p90": 68.25,
+        "unique_matches": 382
+      }
+    },
+    "30_40": {
+      "matches_reaching_band": 319,
+      "first_observed_remaining": {
+        "count": 5259,
+        "median": 75.407,
+        "min": 0.578,
+        "max": 89.984,
+        "p10": 2.969,
+        "p90": 85.987,
+        "unique_matches": 315
+      },
+      "completed_death_to_respawn_unpaused": {
+        "count": 4009,
+        "median": 73.312,
+        "min": 2.984,
+        "max": 232.188,
+        "p10": 3.0,
+        "p90": 86.156,
+        "unique_matches": 290
+      }
+    },
+    "40_plus": {
+      "matches_reaching_band": 77,
+      "first_observed_remaining": {
+        "count": 1182,
+        "median": 84.969,
+        "min": 0.578,
+        "max": 89.969,
+        "p10": 2.969,
+        "p90": 84.969,
+        "unique_matches": 74
+      },
+      "completed_death_to_respawn_unpaused": {
+        "count": 783,
+        "median": 85.016,
+        "min": 2.984,
+        "max": 90.0,
+        "p10": 3.0,
+        "p90": 85.031,
+        "unique_matches": 61
+      }
+    }
+  },
+  "short_lt20s_at_30p_count": 705,
+  "short_lt20s_at_30p_examples": [
+    {
+      "match_id": 139610047,
+      "slot": 5,
+      "observed_seconds": 1933.953,
+      "first_remaining_s": 2.953,
+      "dt_prev_s": 1.609
+    },
+    {
+      "match_id": 139610047,
+      "slot": 8,
+      "observed_seconds": 2063.016,
+      "first_remaining_s": 2.969,
+      "dt_prev_s": 3.031
+    },
+    {
+      "match_id": 139610047,
+      "slot": 11,
+      "observed_seconds": 2085.125,
+      "first_remaining_s": 2.969,
+      "dt_prev_s": 0.141
+    },
+    {
+      "match_id": 139610047,
+      "slot": 8,
+      "observed_seconds": 2556.719,
+      "first_remaining_s": 2.969,
+      "dt_prev_s": 4.312
+    },
+    {
+      "match_id": 139610047,
+      "slot": 10,
+      "observed_seconds": 2580.969,
+      "first_remaining_s": 2.953,
+      "dt_prev_s": 3.562
+    },
+    {
+      "match_id": 139610047,
+      "slot": 9,
+      "observed_seconds": 2624.047,
+      "first_remaining_s": 2.969,
+      "dt_prev_s": 1.641
+    },
+    {
+      "match_id": 139610068,
+      "slot": 8,
+      "observed_seconds": 1803.578,
+      "first_remaining_s": 2.969,
+      "dt_prev_s": 1.406
+    },
+    {
+      "match_id": 139610068,
+      "slot": 12,
+      "observed_seconds": 2433.219,
+      "first_remaining_s": 2.969,
+      "dt_prev_s": 3.234
+    },
+    {
+      "match_id": 139610068,
+      "slot": 9,
+      "observed_seconds": 2439.031,
+      "first_remaining_s": 2.969,
+      "dt_prev_s": 1.141
+    },
+    {
+      "match_id": 139610073,
+      "slot": 3,
+      "observed_seconds": 1896.297,
+      "first_remaining_s": 2.969,
+      "dt_prev_s": 2.047
+    },
+    {
+      "match_id": 139610073,
+      "slot": 5,
+      "observed_seconds": 1960.312,
+      "first_remaining_s": 2.953,
+      "dt_prev_s": 1.062
+    },
+    {
+      "match_id": 139610073,
+      "slot": 2,
+      "observed_seconds": 1973.391,
+      "first_remaining_s": 2.953,
+      "dt_prev_s": 1.844
+    },
+    {
+      "match_id": 139610117,
+      "slot": 6,
+      "observed_seconds": 2184.828,
+      "first_remaining_s": 2.953,
+      "dt_prev_s": 3.109
+    },
+    {
+      "match_id": 139610117,
+      "slot": 1,
+      "observed_seconds": 2217.859,
+      "first_remaining_s": 2.969,
+      "dt_prev_s": 1.141
+    },
+    {
+      "match_id": 139610117,
+      "slot": 2,
+      "observed_seconds": 2226.141,
+      "first_remaining_s": 2.953,
+      "dt_prev_s": 4.422
+    }
+  ],
+  "timer_jumps_sample": [
+    {
+      "match_id": 139610047,
+      "slot": 1,
+      "observed_seconds": 2620.781,
+      "expected_rem_s": 73.516,
+      "actual_rem_s": 53.516,
+      "jump_s": -20.0
+    },
+    {
+      "match_id": 139610047,
+      "slot": 2,
+      "observed_seconds": 2620.781,
+      "expected_rem_s": 47.469,
+      "actual_rem_s": 27.469,
+      "jump_s": -20.0
+    },
+    {
+      "match_id": 139610047,
+      "slot": 5,
+      "observed_seconds": 2620.781,
+      "expected_rem_s": 48.906,
+      "actual_rem_s": 28.906,
+      "jump_s": -20.0
+    },
+    {
+      "match_id": 139610047,
+      "slot": 6,
+      "observed_seconds": 2620.781,
+      "expected_rem_s": 71.063,
+      "actual_rem_s": 51.063,
+      "jump_s": -20.0
+    },
+    {
+      "match_id": 139610068,
+      "slot": 2,
+      "observed_seconds": 2463.938,
+      "expected_rem_s": 58.922,
+      "actual_rem_s": 38.922,
+      "jump_s": -20.0
+    },
+    {
+      "match_id": 139610068,
+      "slot": 3,
+      "observed_seconds": 2463.938,
+      "expected_rem_s": 77.203,
+      "actual_rem_s": 57.203,
+      "jump_s": -20.0
+    },
+    {
+      "match_id": 139610068,
+      "slot": 4,
+      "observed_seconds": 2463.938,
+      "expected_rem_s": 67.312,
+      "actual_rem_s": 47.313,
+      "jump_s": -19.999
+    },
+    {
+      "match_id": 139610068,
+      "slot": 5,
+      "observed_seconds": 2463.938,
+      "expected_rem_s": 67.125,
+      "actual_rem_s": 47.125,
+      "jump_s": -20.0
+    },
+    {
+      "match_id": 139610073,
+      "slot": 1,
+      "observed_seconds": 2054.25,
+      "expected_rem_s": 48.313,
+      "actual_rem_s": 28.313,
+      "jump_s": -20.0
+    },
+    {
+      "match_id": 139610073,
+      "slot": 3,
+      "observed_seconds": 2054.25,
+      "expected_rem_s": 9.367,
+      "actual_rem_s": 6.937,
+      "jump_s": -2.43
+    },
+    {
+      "match_id": 139610117,
+      "slot": 8,
+      "observed_seconds": 2238.375,
+      "expected_rem_s": 77.26,
+      "actual_rem_s": 57.26,
+      "jump_s": -20.0
+    },
+    {
+      "match_id": 139610117,
+      "slot": 9,
+      "observed_seconds": 2238.375,
+      "expected_rem_s": 61.068,
+      "actual_rem_s": 41.068,
+      "jump_s": -20.0
+    },
+    {
+      "match_id": 139610117,
+      "slot": 11,
+      "observed_seconds": 2238.375,
+      "expected_rem_s": 34.226,
+      "actual_rem_s": 14.226,
+      "jump_s": -20.0
+    },
+    {
+      "match_id": 139610281,
+      "slot": 4,
+      "observed_seconds": 1889.938,
+      "expected_rem_s": 42.139,
+      "actual_rem_s": 22.139,
+      "jump_s": -20.0
+    },
+    {
+      "match_id": 139610348,
+      "slot": 3,
+      "observed_seconds": 2214.984,
+      "expected_rem_s": 76.707,
+      "actual_rem_s": 56.707,
+      "jump_s": -20.0
+    },
+    {
+      "match_id": 139610348,
+      "slot": 4,
+      "observed_seconds": 2214.984,
+      "expected_rem_s": 40.272,
+      "actual_rem_s": 20.271,
+      "jump_s": -20.001
+    },
+    {
+      "match_id": 139610348,
+      "slot": 6,
+      "observed_seconds": 2214.984,
+      "expected_rem_s": 45.3,
+      "actual_rem_s": 25.3,
+      "jump_s": -20.0
+    },
+    {
+      "match_id": 139610480,
+      "slot": 1,
+      "observed_seconds": 1859.969,
+      "expected_rem_s": 14.804,
+      "actual_rem_s": 8.453,
+      "jump_s": -6.351
+    },
+    {
+      "match_id": 139610480,
+      "slot": 5,
+      "observed_seconds": 1859.969,
+      "expected_rem_s": 17.158,
+      "actual_rem_s": 8.453,
+      "jump_s": -8.705
+    },
+    {
+      "match_id": 139612467,
+      "slot": 7,
+      "observed_seconds": 1514.984,
+      "expected_rem_s": 19.167,
+      "actual_rem_s": 8.391,
+      "jump_s": -10.776
+    }
+  ]
+}

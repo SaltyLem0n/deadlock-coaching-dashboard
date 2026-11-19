@@ -1,0 +1,22 @@
+{
+  "protected_files_unchanged": 15,
+  "feature_rows": 3000,
+  "feature_values": 150000,
+  "fresh_saved_prediction_parity": [
+    {
+      "minute": 9,
+      "predictions_checked": 200,
+      "max_score_error": 0.0
+    },
+    {
+      "minute": 15,
+      "predictions_checked": 200,
+      "max_score_error": 0.0
+    },
+    {
+      "minute": 20,
+      "predictions_checked": 200,
+      "max_score_error": 0.0
+    }
+  ]
+}

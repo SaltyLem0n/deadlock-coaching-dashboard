@@ -1,0 +1,18 @@
+{
+  "keyboard_focus_survived_multiple_refresh_cycles": true,
+  "focus_slot": 7,
+  "focus_role": "spirit_damage",
+  "nonexclusive_tags_confirmed_in_browser": [
+    "m1_carry",
+    "spirit_damage"
+  ],
+  "cleared_and_rapid_double_toggled_roles_confirmed_by_server": true,
+  "final_server_roles": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
+}

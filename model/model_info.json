@@ -1,0 +1,53 @@
+{
+  "evaluated_at_utc": "2026-11-12T16:17:41.835085+00:00",
+  "selection_sha256": "cabe9f8b7fdba257441014b22d6d98a67eefab6c6bc0d64af71e3a8213c0fc88",
+  "model_file": "comeback_pipeline.joblib",
+  "model_sha256": "6c37df0413fcacb23a6ed2d451f9268cecba8a2e39c10600cb07ce28700784a1",
+  "scikit_learn": "1.9.1",
+  "classifier": "logistic_regression",
+  "checkpoint_seconds": 720,
+  "features": [
+    "soul_deficit",
+    "deficit_change_3min"
+  ],
+  "target": "trailing_team_won",
+  "test_matches": 100,
+  "test_comebacks": 42,
+  "model": {
+    "brier": 0.21653322094781152,
+    "roc_auc": 0.7196223316912973
+  },
+  "dummy": {
+    "brier": 0.25082499999999996,
+    "roc_auc": 0.5
+  },
+  "relative_brier_reduction": 0.13671595356199917,
+  "required_relative_brier_reduction": 0.1,
+  "success_criterion_met": true,
+  "classification_threshold": 0.5,
+  "confusion_matrix_labels": [
+    0,
+    1
+  ],
+  "confusion_matrix": [
+    [
+      52,
+      6
+    ],
+    [
+      31,
+      11
+    ]
+  ],
+  "rank_badge_cutoff": 46.0,
+  "rank_groups": {
+    "at_or_below_development_median": {
+      "matches": 44,
+      "brier": 0.2341051097807135
+    },
+    "above_development_median": {
+      "matches": 56,
+      "brier": 0.2027267368648172
+    }
+  }
+}

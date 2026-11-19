@@ -1,0 +1,37 @@
+{
+  "schema_version": "live-v2-reproduction-receipt-1",
+  "reproduced_at_utc": "2026-11-18T21:49:47.296820+00:00",
+  "model_version": "live-v2-20261119-ranked500",
+  "protocol_hash": "4b8b1793bceef6e0533e5dde4e688b41753d5f38b25ef01751268b4df1e3110c",
+  "dataset_files_hash": "f7a7160ff083630512f2dedd9f5c8ebe8ae0c4e00fd3967013433e58ca616bba",
+  "semantics_manifest_hash": "748fb75cc60f64c59fa58af663d48ccee81aa460780f3cfb26bb3ac74060d0e9",
+  "code_source_hashes": {
+    "deadlock_live/v2/model.py": "946df2df771b2e84566f23c95bbba4c7a630dbe2cd6dec4a6d7f70bef4a8e99c",
+    "deadlock_live/v2/training.py": "ea78eb859ce2ba7496771ccd518fada421275959f5e3f79041a5da57760fb8d8",
+    "deadlock_live/v2/historical.py": "b270f89e779385778df26003099e5ac2b3380c6654a01aa9d1be08d28f541814",
+    "deadlock_live/v2/decoding.py": "06ec3770a267962522b070d531bbbb8b38511daaeb2be7a72d9b1db63f94fe57"
+  },
+  "candidate_id_matched": true,
+  "test_prediction_count": 91984,
+  "worst_prediction_key": "prob_team_a_full",
+  "max_abs_prediction_diff": 0.0,
+  "max_abs_diff_by_key": {
+    "prob_team_a_full": 0.0,
+    "prob_team_b_full": 0.0,
+    "prob_team_a_full_uncalibrated": 0.0,
+    "prob_team_a_class_prior": 0.0,
+    "prob_team_a_soul_lead_logistic": 0.0,
+    "prob_team_a_soul_lead_sign": 0.0,
+    "prob_team_a_without_death_respawn": 0.0,
+    "prob_team_a_without_inventory": 0.0
+  },
+  "parameter_abs_diffs": {
+    "class_prior.fit_match_balanced_prior": 0.0,
+    "soul_lead_logistic.scale": 0.0,
+    "soul_lead_logistic.slope": 0.0,
+    "calibrator.slope": 0.0,
+    "calibrator.intercept": 0.0
+  },
+  "tolerance": 1e-10,
+  "deterministic_parity_passed": true
+}

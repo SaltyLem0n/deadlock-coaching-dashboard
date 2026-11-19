@@ -1,0 +1,887 @@
+{
+  "generated_at_utc": "2026-11-19T08:41:30.406900+00:00",
+  "pilot_match_count": 20,
+  "records_returned": 20,
+  "positive_kind_counts": {
+    "guardian": 113,
+    "walker": 91,
+    "base_guardian_group": 58,
+    "shrine": 40,
+    "patron_stage1": 19,
+    "patron_core": 19
+  },
+  "zero_time_excluded_counts": {
+    "guardian": 7,
+    "walker": 22,
+    "base_guardian_group": 20,
+    "patron_stage1": 1,
+    "shrine": 2
+  },
+  "lane_ids_seen": {
+    "3": 87,
+    "4": 88,
+    "1": 87
+  },
+  "walker_before_guardian_anomalies": [],
+  "unconventional_no_losing_core_matches": [
+    {
+      "match_id": 139627949,
+      "duration_s": 812,
+      "winning_team": "Team1",
+      "pos_obj_count": 5
+    }
+  ],
+  "per_match_summary": [
+    {
+      "match_id": 139610191,
+      "duration_s": 503,
+      "winning_side": "team_a",
+      "positive_objective_events": 11,
+      "zero_time_excluded": 6,
+      "saw_losing_core": true,
+      "mid_boss_events": 1
+    },
+    {
+      "match_id": 139624763,
+      "duration_s": 796,
+      "winning_side": "team_b",
+      "positive_objective_events": 14,
+      "zero_time_excluded": 4,
+      "saw_losing_core": true,
+      "mid_boss_events": 0
+    },
+    {
+      "match_id": 139622114,
+      "duration_s": 1057,
+      "winning_side": "team_a",
+      "positive_objective_events": 16,
+      "zero_time_excluded": 3,
+      "saw_losing_core": true,
+      "mid_boss_events": 0
+    },
+    {
+      "match_id": 139627949,
+      "duration_s": 812,
+      "winning_side": "team_b",
+      "positive_objective_events": 5,
+      "zero_time_excluded": 4,
+      "saw_losing_core": false,
+      "mid_boss_events": 0
+    },
+    {
+      "match_id": 139612467,
+      "duration_s": 1690,
+      "winning_side": "team_a",
+      "positive_objective_events": 18,
+      "zero_time_excluded": 3,
+      "saw_losing_core": true,
+      "mid_boss_events": 1
+    },
+    {
+      "match_id": 139612855,
+      "duration_s": 1680,
+      "winning_side": "team_b",
+      "positive_objective_events": 17,
+      "zero_time_excluded": 2,
+      "saw_losing_core": true,
+      "mid_boss_events": 1
+    },
+    {
+      "match_id": 139617224,
+      "duration_s": 1699,
+      "winning_side": "team_a",
+      "positive_objective_events": 18,
+      "zero_time_excluded": 1,
+      "saw_losing_core": true,
+      "mid_boss_events": 1
+    },
+    {
+      "match_id": 139615216,
+      "duration_s": 1510,
+      "winning_side": "team_b",
+      "positive_objective_events": 16,
+      "zero_time_excluded": 2,
+      "saw_losing_core": true,
+      "mid_boss_events": 1
+    },
+    {
+      "match_id": 139618092,
+      "duration_s": 1719,
+      "winning_side": "team_a",
+      "positive_objective_events": 19,
+      "zero_time_excluded": 2,
+      "saw_losing_core": true,
+      "mid_boss_events": 1
+    },
+    {
+      "match_id": 139610117,
+      "duration_s": 2264,
+      "winning_side": "team_a",
+      "positive_objective_events": 17,
+      "zero_time_excluded": 3,
+      "saw_losing_core": true,
+      "mid_boss_events": 1
+    },
+    {
+      "match_id": 139610073,
+      "duration_s": 2102,
+      "winning_side": "team_b",
+      "positive_objective_events": 22,
+      "zero_time_excluded": 3,
+      "saw_losing_core": true,
+      "mid_boss_events": 2
+    },
+    {
+      "match_id": 139612486,
+      "duration_s": 1951,
+      "winning_side": "team_a",
+      "positive_objective_events": 19,
+      "zero_time_excluded": 2,
+      "saw_losing_core": true,
+      "mid_boss_events": 1
+    },
+    {
+      "match_id": 139610281,
+      "duration_s": 2050,
+      "winning_side": "team_b",
+      "positive_objective_events": 19,
+      "zero_time_excluded": 2,
+      "saw_losing_core": true,
+      "mid_boss_events": 1
+    },
+    {
+      "match_id": 139613405,
+      "duration_s": 2053,
+      "winning_side": "team_a",
+      "positive_objective_events": 16,
+      "zero_time_excluded": 3,
+      "saw_losing_core": true,
+      "mid_boss_events": 1
+    },
+    {
+      "match_id": 139610348,
+      "duration_s": 2239,
+      "winning_side": "team_b",
+      "positive_objective_events": 18,
+      "zero_time_excluded": 2,
+      "saw_losing_core": true,
+      "mid_boss_events": 2
+    },
+    {
+      "match_id": 139613048,
+      "duration_s": 2661,
+      "winning_side": "team_a",
+      "positive_objective_events": 19,
+      "zero_time_excluded": 1,
+      "saw_losing_core": true,
+      "mid_boss_events": 3
+    },
+    {
+      "match_id": 139610047,
+      "duration_s": 2637,
+      "winning_side": "team_b",
+      "positive_objective_events": 21,
+      "zero_time_excluded": 2,
+      "saw_losing_core": true,
+      "mid_boss_events": 3
+    },
+    {
+      "match_id": 139613422,
+      "duration_s": 2687,
+      "winning_side": "team_a",
+      "positive_objective_events": 19,
+      "zero_time_excluded": 1,
+      "saw_losing_core": true,
+      "mid_boss_events": 4
+    },
+    {
+      "match_id": 139610068,
+      "duration_s": 2496,
+      "winning_side": "team_b",
+      "positive_objective_events": 18,
+      "zero_time_excluded": 4,
+      "saw_losing_core": true,
+      "mid_boss_events": 2
+    },
+    {
+      "match_id": 139616108,
+      "duration_s": 2623,
+      "winning_side": "team_a",
+      "positive_objective_events": 18,
+      "zero_time_excluded": 2,
+      "saw_losing_core": true,
+      "mid_boss_events": 3
+    }
+  ],
+  "demo_event_probes": {
+    "139610191": {
+      "BossKilledEvent": {
+        "row_count": 15,
+        "bytes_charged": 985,
+        "from_cache": false,
+        "rows": [
+          {
+            "tick": 11264,
+            "objective_team": 3,
+            "objective_mask_change": 1,
+            "entity_killed": 16419581,
+            "entity_killed_class": 5,
+            "gametime": 247.73438,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 14576,
+            "objective_team": 4,
+            "entity_killed": 5524617,
+            "entity_killed_class": 8,
+            "gametime": 299.5,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 18834,
+            "objective_team": 3,
+            "objective_mask_change": 5,
+            "entity_killed": 13027043,
+            "entity_killed_class": 29,
+            "gametime": 366.03125,
+            "bosses_remaining": 2
+          },
+          {
+            "tick": 19316,
+            "objective_team": 3,
+            "objective_mask_change": 3,
+            "entity_killed": 68351,
+            "entity_killed_class": 5,
+            "gametime": 373.54688,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 19686,
+            "objective_team": 2,
+            "objective_mask_change": 4,
+            "entity_killed": 11176699,
+            "entity_killed_class": 5,
+            "gametime": 379.32813,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 24755,
+            "objective_team": 3,
+            "objective_mask_change": 7,
+            "entity_killed": 15435496,
+            "entity_killed_class": 29,
+            "gametime": 458.53125,
+            "bosses_remaining": 1
+          },
+          {
+            "tick": 26145,
+            "objective_team": 3,
+            "objective_mask_change": 12,
+            "entity_killed": 8275712,
+            "entity_killed_class": 30,
+            "gametime": 480.25,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 26198,
+            "objective_team": 3,
+            "objective_mask_change": 14,
+            "entity_killed": 4015870,
+            "entity_killed_class": 30,
+            "gametime": 481.07813,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 26258,
+            "objective_team": 3,
+            "objective_mask_change": 12,
+            "entity_killed": 10372865,
+            "entity_killed_class": 30,
+            "gametime": 482.01563,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 26373,
+            "objective_team": 3,
+            "objective_mask_change": 14,
+            "entity_killed": 10995455,
+            "entity_killed_class": 30,
+            "gametime": 483.8125,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 27782,
+            "objective_team": 3,
+            "objective_mask_change": 11,
+            "entity_killed": 1328946,
+            "entity_killed_class": 28,
+            "gametime": 505.82813,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 29733,
+            "objective_team": 3,
+            "objective_mask_change": 10,
+            "entity_killed": 2623281,
+            "entity_killed_class": 28,
+            "gametime": 536.3125,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 30516,
+            "objective_team": 3,
+            "objective_mask_change": 9,
+            "entity_killed": 8128222,
+            "entity_killed_class": 31,
+            "gametime": 548.5625,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 32492,
+            "objective_team": 3,
+            "objective_mask_change": 15,
+            "entity_killed": 10143541,
+            "entity_killed_class": 30,
+            "gametime": 579.4219,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 33565,
+            "objective_team": 3,
+            "objective_mask_change": 4,
+            "entity_killed": 6294268,
+            "entity_killed_class": 5,
+            "gametime": 596.1875,
+            "bosses_remaining": 0
+          }
+        ]
+      },
+      "ObjectiveMaskEvent": {
+        "row_count": 0,
+        "bytes_charged": 401,
+        "from_cache": false,
+        "rows": []
+      }
+    },
+    "139616108": {
+      "BossKilledEvent": {
+        "row_count": 23,
+        "bytes_charged": 984,
+        "from_cache": false,
+        "rows": [
+          {
+            "tick": 30070,
+            "objective_team": 3,
+            "objective_mask_change": 3,
+            "entity_killed": 2870015,
+            "entity_killed_class": 5,
+            "gametime": 539.78125,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 33051,
+            "objective_team": 2,
+            "objective_mask_change": 1,
+            "entity_killed": 5982970,
+            "entity_killed_class": 5,
+            "gametime": 586.3594,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 34624,
+            "objective_team": 2,
+            "objective_mask_change": 4,
+            "entity_killed": 13699835,
+            "entity_killed_class": 5,
+            "gametime": 610.9531,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 37899,
+            "objective_team": 3,
+            "objective_mask_change": 1,
+            "entity_killed": 2755325,
+            "entity_killed_class": 5,
+            "gametime": 662.125,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 42738,
+            "objective_team": 3,
+            "objective_mask_change": 4,
+            "entity_killed": 7817980,
+            "entity_killed_class": 5,
+            "gametime": 737.71875,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 47146,
+            "objective_team": 2,
+            "objective_mask_change": 3,
+            "entity_killed": 15092478,
+            "entity_killed_class": 5,
+            "gametime": 806.59375,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 53151,
+            "objective_team": 2,
+            "objective_mask_change": 8,
+            "entity_killed": 16352997,
+            "entity_killed_class": 29,
+            "gametime": 900.4375,
+            "bosses_remaining": 2
+          },
+          {
+            "tick": 60588,
+            "objective_team": 3,
+            "objective_mask_change": 5,
+            "entity_killed": 9619171,
+            "entity_killed_class": 29,
+            "gametime": 1016.625,
+            "bosses_remaining": 2
+          },
+          {
+            "tick": 73797,
+            "objective_team": 2,
+            "objective_mask_change": 5,
+            "entity_killed": 15156966,
+            "entity_killed_class": 29,
+            "gametime": 1189.7813,
+            "bosses_remaining": 1
+          },
+          {
+            "tick": 84461,
+            "objective_team": 3,
+            "objective_mask_change": 7,
+            "entity_killed": 5867240,
+            "entity_killed_class": 29,
+            "gametime": 1356.4063,
+            "bosses_remaining": 1
+          },
+          {
+            "tick": 85076,
+            "objective_team": 4,
+            "entity_killed": 11422859,
+            "entity_killed_class": 8,
+            "gametime": 1366.0156,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 124689,
+            "objective_team": 3,
+            "objective_mask_change": 8,
+            "entity_killed": 3245796,
+            "entity_killed_class": 29,
+            "gametime": 1984.9844,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 125404,
+            "objective_team": 4,
+            "entity_killed": 11456182,
+            "entity_killed_class": 8,
+            "gametime": 1996.1406,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 129564,
+            "objective_team": 3,
+            "objective_mask_change": 14,
+            "entity_killed": 3999486,
+            "entity_killed_class": 30,
+            "gametime": 2061.1406,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 132744,
+            "objective_team": 3,
+            "objective_mask_change": 14,
+            "entity_killed": 16434943,
+            "entity_killed_class": 30,
+            "gametime": 2110.8281,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 133643,
+            "objective_team": 3,
+            "objective_mask_change": 12,
+            "entity_killed": 3000065,
+            "entity_killed_class": 30,
+            "gametime": 2124.875,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 135162,
+            "objective_team": 3,
+            "objective_mask_change": 12,
+            "entity_killed": 149248,
+            "entity_killed_class": 30,
+            "gametime": 2148.6094,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 139493,
+            "objective_team": 3,
+            "objective_mask_change": 15,
+            "entity_killed": 2017077,
+            "entity_killed_class": 30,
+            "gametime": 2216.2969,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 139503,
+            "objective_team": 3,
+            "objective_mask_change": 15,
+            "entity_killed": 5293876,
+            "entity_killed_class": 30,
+            "gametime": 2216.4375,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 150112,
+            "objective_team": 3,
+            "objective_mask_change": 11,
+            "entity_killed": 5015346,
+            "entity_killed_class": 28,
+            "gametime": 2382.2031,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 154468,
+            "objective_team": 3,
+            "objective_mask_change": 10,
+            "entity_killed": 8226609,
+            "entity_killed_class": 28,
+            "gametime": 2450.2656,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 157071,
+            "objective_team": 3,
+            "objective_mask_change": 9,
+            "entity_killed": 16221918,
+            "entity_killed_class": 31,
+            "gametime": 2490.9531,
+            "bosses_remaining": 0
+          },
+          {
+            "tick": 167574,
+            "objective_team": 4,
+            "entity_killed": 5424992,
+            "entity_killed_class": 8,
+            "gametime": 2655.0625,
+            "bosses_remaining": 0
+          }
+        ]
+      },
+      "ObjectiveMaskEvent": {
+        "row_count": 0,
+        "bytes_charged": 530,
+        "from_cache": false,
+        "rows": []
+      }
+    }
+  },
+  "budget": {
+    "snapshot": {
+      "start_total_downloaded_bytes": 583558266,
+      "start_active_reserved_bytes": 0,
+      "subcap_bytes": 2000000000,
+      "global_hard_cap_bytes": 20000000000,
+      "recorded_at_utc": "2026-11-19T08:04:34.783198+00:00",
+      "note": "Experiment subcap measured from this snapshot of the durable live-v2 ledger. The ledger itself is never reset; this file must never be rewritten."
+    },
+    "experiment_used_bytes": 2368498,
+    "experiment_remaining_bytes": 1997631502,
+    "global": {
+      "schema_version": 2,
+      "accounting_basis": "decoded_payload_bytes_conservative",
+      "accounting_notes": "Counts decoded HTTP response payload bytes yielded by streaming reads. Conservative vs compressed wire bytes. Cache hits count as 0 bytes. Failed, retried, and aborted partial downloads are charged.",
+      "hard_cap_bytes": 20000000000,
+      "configured_cap_bytes": 20000000000,
+      "total_downloaded_bytes": 584926764,
+      "active_reserved_bytes": 1000000,
+      "active_reservations": {
+        "46cd19595e0b4fb6b71447d99edbad67": {
+          "reservation_id": "46cd19595e0b4fb6b71447d99edbad67",
+          "pid": 36756,
+          "category": "ldo_live_obj_probe",
+          "url": "https://api.deadlock-api.com/v1/matches/demo/live/query",
+          "reserved_bytes": 1000000,
+          "created_at_utc": "2026-11-19T08:41:17.853210+00:00"
+        }
+      },
+      "total_on_disk_bytes": 120409665,
+      "failed_or_partial_bytes": 24001161,
+      "cache_hits": 10,
+      "requests_succeeded": 6362,
+      "requests_failed": 52,
+      "requests_blocked_budget": 0,
+      "requests_blocked_oversize": 2,
+      "events_count": 12815,
+      "by_category": {
+        "bootstrap_metadata_probe": {
+          "downloaded_bytes": 461121,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 2,
+          "failed_or_partial_bytes": 41
+        },
+        "capability_audit": {
+          "downloaded_bytes": 5762374,
+          "on_disk_bytes": 5763381,
+          "cache_hits": 0,
+          "events": 2,
+          "failed_or_partial_bytes": 0
+        },
+        "ranked_pilot_metadata": {
+          "downloaded_bytes": 8019607,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "historical_wire_probe": {
+          "downloaded_bytes": 375,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 6,
+          "failed_or_partial_bytes": 186
+        },
+        "historical_wire_status": {
+          "downloaded_bytes": 396,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 2,
+          "failed_or_partial_bytes": 0
+        },
+        "historical_wire_artifact": {
+          "downloaded_bytes": 2544,
+          "on_disk_bytes": 3673,
+          "cache_hits": 0,
+          "events": 2,
+          "failed_or_partial_bytes": 0
+        },
+        "schema_audit": {
+          "downloaded_bytes": 11021212,
+          "on_disk_bytes": 11022821,
+          "cache_hits": 5,
+          "events": 8,
+          "failed_or_partial_bytes": 0
+        },
+        "catalog": {
+          "downloaded_bytes": 8374293,
+          "on_disk_bytes": 8375955,
+          "cache_hits": 0,
+          "events": 4,
+          "failed_or_partial_bytes": 0
+        },
+        "replay_ready_pilot_discovery": {
+          "downloaded_bytes": 1098481,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "schema_match_context": {
+          "downloaded_bytes": 41,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 41
+        },
+        "live_probe": {
+          "downloaded_bytes": 406646,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 13,
+          "failed_or_partial_bytes": 240
+        },
+        "replay_ready_discovery": {
+          "downloaded_bytes": 30486,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 4,
+          "failed_or_partial_bytes": 0
+        },
+        "metadata": {
+          "downloaded_bytes": 774483,
+          "on_disk_bytes": 775041,
+          "cache_hits": 2,
+          "events": 3,
+          "failed_or_partial_bytes": 0
+        },
+        "historical_job": {
+          "downloaded_bytes": 93790540,
+          "on_disk_bytes": 93345668,
+          "cache_hits": 1,
+          "events": 6313,
+          "failed_or_partial_bytes": 618
+        },
+        "ranked_semantics_verification": {
+          "downloaded_bytes": 326117,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "pilot_short_discovery": {
+          "downloaded_bytes": 674,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "ranked_pilot_verified_metadata": {
+          "downloaded_bytes": 7585993,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "live_inventory_union_proof": {
+          "downloaded_bytes": 35,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 35
+        },
+        "live_transition_capture": {
+          "downloaded_bytes": 107418246,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 3,
+          "failed_or_partial_bytes": 0
+        },
+        "cohort_replay_ready_discovery": {
+          "downloaded_bytes": 109845,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "cohort_verified_metadata": {
+          "downloaded_bytes": 55604598,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 14,
+          "failed_or_partial_bytes": 20000000
+        },
+        "cohort_failed_job_diagnosis": {
+          "downloaded_bytes": 130,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "live_model_target_discovery": {
+          "downloaded_bytes": 0,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 2,
+          "failed_or_partial_bytes": 0
+        },
+        "live_model_target_registry": {
+          "downloaded_bytes": 3659,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "live_model_target_raw_listing": {
+          "downloaded_bytes": 22758,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "live_model_active_listing_retry": {
+          "downloaded_bytes": 254243,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "live_mode_source_verification": {
+          "downloaded_bytes": 34254,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "actual_app_live_validation_json": {
+          "downloaded_bytes": 10527319,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 8,
+          "failed_or_partial_bytes": 0
+        },
+        "actual_app_live_validation_sse": {
+          "downloaded_bytes": 261724143,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 14,
+          "failed_or_partial_bytes": 0
+        },
+        "live_schema_global_diagnosis": {
+          "downloaded_bytes": 9258838,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 2,
+          "failed_or_partial_bytes": 4000000
+        },
+        "live_schema_diagnosis": {
+          "downloaded_bytes": 0,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "live_target_discovery": {
+          "downloaded_bytes": 259403,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 2,
+          "failed_or_partial_bytes": 0
+        },
+        "public_methodology_paper": {
+          "downloaded_bytes": 688312,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "ldo_probe_metadata": {
+          "downloaded_bytes": 238976,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        },
+        "ldo_metadata_objectives": {
+          "downloaded_bytes": 1122555,
+          "on_disk_bytes": 1123126,
+          "cache_hits": 2,
+          "events": 3,
+          "failed_or_partial_bytes": 0
+        },
+        "ldo_live_urls_check": {
+          "downloaded_bytes": 4067,
+          "on_disk_bytes": 0,
+          "cache_hits": 0,
+          "events": 1,
+          "failed_or_partial_bytes": 0
+        }
+      },
+      "created_at_utc": "2026-11-18T15:04:03.840934+00:00",
+      "updated_at_utc": "2026-11-19T08:41:30.399752+00:00",
+      "effective_committed_bytes": 585926764,
+      "remaining_bytes": 19414073236,
+      "active_reservation_count": 1,
+      "cap_exhausted": false,
+      "ledger_path": "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\live-v2\\budget\\ledger.json",
+      "events_path": "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\live-v2\\budget\\ledger-events.jsonl"
+    }
+  }
+}

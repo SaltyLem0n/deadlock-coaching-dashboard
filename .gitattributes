@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.ipynb -text
+*.json -text
+*.csv -text
+*.png -text
+*.jpg -text
+*.pdf -text
+*.joblib -text
+models/** -text
+model/** -text
+live-v2/** -text
+deadlock_live/v2/model.py -text
+deadlock_live/v2/training.py -text
+deadlock_live/v2/historical.py -text
+deadlock_live/v2/decoding.py -text
+examples/research-match.json -text

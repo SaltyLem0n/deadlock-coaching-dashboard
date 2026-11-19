@@ -1,0 +1,130 @@
+{
+  "frozen_at_utc": "2026-11-12T16:17:00.438868+00:00",
+  "checkpoint_seconds": 720,
+  "features": [
+    "soul_deficit",
+    "deficit_change_3min"
+  ],
+  "target": "trailing_team_won",
+  "required_relative_brier_reduction": 0.1,
+  "classification_threshold": 0.5,
+  "validation_dates_bangkok": [
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06"
+  ],
+  "development_matches": 400,
+  "validation_matches": 200,
+  "development_csv_sha256": "c31244c3947d2777934962826fb40b992c729085def79e63d19619e9b679a849",
+  "reserved_test_csv_sha256": "86adddbd35a7482d8cb3dbe98e0e5286aa5814dbdbca2073c72ce17c663ccc57",
+  "latest_development_start_utc": "2026-11-06T16:59:58+00:00",
+  "dummy_comeback_probability": 0.335,
+  "dummy_validation_brier": 0.21693211217009956,
+  "dummy_validation_fold_brier": [
+    0.23477500000000004,
+    0.20631944444444444,
+    0.22751275510204083,
+    0.204541015625,
+    0.21151234567901236
+  ],
+  "rank_badge_cutoff": 46.0,
+  "candidates": {
+    "logistic_regression": {
+      "grid": {
+        "classifier__C": [
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      "settings_tried": 4,
+      "parameters": {
+        "classifier__C": 10.0
+      },
+      "validation_brier": 0.19351801597884558,
+      "validation_fold_brier": [
+        0.21775934682231618,
+        0.16161151927808087,
+        0.20428254066198645,
+        0.17650691182685763,
+        0.20742976130498664
+      ]
+    },
+    "random_forest": {
+      "grid": {
+        "classifier__max_depth": [
+          2,
+          4,
+          6
+        ],
+        "classifier__min_samples_leaf": [
+          5,
+          15,
+          30
+        ]
+      },
+      "settings_tried": 9,
+      "parameters": {
+        "classifier__max_depth": 4,
+        "classifier__min_samples_leaf": 30
+      },
+      "validation_brier": 0.20114738920741826,
+      "validation_fold_brier": [
+        0.2313401101274343,
+        0.18032108102907096,
+        0.20333548800705112,
+        0.17653630658428782,
+        0.2142039602892472
+      ]
+    },
+    "hist_gradient_boosting": {
+      "grid": {
+        "classifier__learning_rate": [
+          0.04,
+          0.1
+        ],
+        "classifier__max_iter": [
+          50,
+          100
+        ],
+        "classifier__max_leaf_nodes": [
+          3,
+          7
+        ],
+        "classifier__min_samples_leaf": [
+          15,
+          30
+        ]
+      },
+      "settings_tried": 16,
+      "parameters": {
+        "classifier__learning_rate": 0.04,
+        "classifier__max_iter": 50,
+        "classifier__max_leaf_nodes": 3,
+        "classifier__min_samples_leaf": 30
+      },
+      "validation_brier": 0.19839940154469926,
+      "validation_fold_brier": [
+        0.21772449017101883,
+        0.17070638585232656,
+        0.20913976617311728,
+        0.17845504721407102,
+        0.21597131831296262
+      ]
+    }
+  },
+  "selected_classifier": "logistic_regression",
+  "model_file": "comeback_pipeline.joblib",
+  "model_sha256": "6c37df0413fcacb23a6ed2d451f9268cecba8a2e39c10600cb07ce28700784a1",
+  "package_versions": {
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "tzdata": "2026.6"
+  }
+}

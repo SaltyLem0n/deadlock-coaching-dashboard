@@ -1,0 +1,200 @@
+{
+  "checked_at_utc": "2026-11-19T07:50:42.013085+00:00",
+  "pilot_histories_read": 20,
+  "method": "Known alive to dead transitions; report first verified remaining timer, not full death duration; gap<=5s; active pauses excluded",
+  "death_edge_count_all": 1228,
+  "summaries": [
+    {
+      "band_minutes": "0-20",
+      "near_death_observations": 738,
+      "unique_matches": 20,
+      "median_first_observed_remaining_s": 19.688,
+      "minimum_s": 2.969,
+      "maximum_s": 57.066
+    },
+    {
+      "band_minutes": "20-30",
+      "near_death_observations": 342,
+      "unique_matches": 15,
+      "median_first_observed_remaining_s": 54.586,
+      "minimum_s": 1.813,
+      "maximum_s": 89.503
+    },
+    {
+      "band_minutes": "30-40",
+      "near_death_observations": 144,
+      "unique_matches": 9,
+      "median_first_observed_remaining_s": 74.364,
+      "minimum_s": 2.844,
+      "maximum_s": 89.969
+    },
+    {
+      "band_minutes": "40+",
+      "near_death_observations": 0,
+      "unique_matches": 0,
+      "median_first_observed_remaining_s": null,
+      "minimum_s": null,
+      "maximum_s": null
+    }
+  ],
+  "candidate_objective_tables_from_saved_schema": [
+    {
+      "table": "CNPC_BarrackBoss",
+      "columns": [
+        "m_iHealth",
+        "m_lifeState",
+        "m_iMaxHealth",
+        "m_iTeamNum",
+        "m_iLane"
+      ]
+    },
+    {
+      "table": "CNPC_Boss_Tier2",
+      "columns": [
+        "m_iHealth",
+        "m_lifeState",
+        "m_iMaxHealth",
+        "m_iTeamNum",
+        "m_iLane"
+      ]
+    },
+    {
+      "table": "CNPC_TrooperBoss",
+      "columns": [
+        "m_iHealth",
+        "m_lifeState",
+        "m_iMaxHealth",
+        "m_iTeamNum",
+        "m_iLane"
+      ]
+    },
+    {
+      "table": "CNPC_Boss_Tier3Core",
+      "columns": [
+        "m_iHealth",
+        "m_iMaxHealth",
+        "m_iTeamNum"
+      ]
+    },
+    {
+      "table": "CNPC_Boss_Tier3",
+      "columns": [
+        "m_iHealth",
+        "m_lifeState",
+        "m_iMaxHealth",
+        "m_iTeamNum",
+        "m_iLane"
+      ]
+    },
+    {
+      "table": "BossKilledEvent",
+      "columns": [
+        "tick",
+        "objective_team",
+        "objective_mask_change",
+        "entity_killed",
+        "entity_killed_class",
+        "entity_killer",
+        "gametime",
+        "bosses_remaining",
+        "entity_position",
+        "killfeed_gold",
+        "killer_ability_id"
+      ]
+    }
+  ],
+  "objective_schema_is_not_live_field_proof": true,
+  "old_objective_experiment_raw_match_ids": 300,
+  "matched_ids_with_new_live500": 0,
+  "joint_death_and_tower_effect_tested": false,
+  "joint_check_blocker": "Existing objective experiment has zero match-ID overlap with the new live500; current live objective semantics still need verification.",
+  "new_download_bytes": 0,
+  "model_changes": false,
+  "source_files": [
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139624763.json",
+      "sha256": "8f1563642ceaf12d0ce0fe012ab96e63d3e50d2d0c01ae9f56872c5d346f0abb"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139625875.json",
+      "sha256": "4de4d74d68d3576e868fa1843b41d9c020b241483bdcfda01ed882b30e0c8ccf"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139627949.json",
+      "sha256": "e7d1b3ae5dbd001f8f74ee204ca183980db0f6622fd61c18bcedf81f8d839c7d"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139629298.json",
+      "sha256": "205ba3be6e48d0a70fa8985831be8dae69aee7756dfe6f72cd50c45b90ea07ec"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139652900.json",
+      "sha256": "ca0db3ccc8fb239657a022596cbb31216891f2e674ef64d2748d011481815301"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139653219.json",
+      "sha256": "1090504765ed6134165e0d5936bc207d2ac728e157967fc3b501a604253ce42f"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139653302.json",
+      "sha256": "d6a5e0b255a0cf6e6d3a5759649689a51150bc27fe5228ecf36b70431d19ebda"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139653736.json",
+      "sha256": "77ed22b0f18a1837120d8270b71e0da6e94055a2d1c185063c2e7f11f2ace576"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139653925.json",
+      "sha256": "43374f049c9472ab3f7fdf7f25a1c6b5b8b08426ac136159644aa689de468c1d"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139654302.json",
+      "sha256": "e22c77ccc0cf75a1906d21ee9f6104a3e7f193b4e312843fa5ff972752127a46"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139654620.json",
+      "sha256": "3ae76d6568cc4087b11a809750b606bf36c7af44fd60ce5ad413bf7c7fb0144e"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139654959.json",
+      "sha256": "3dd77f85e45590d6e32e1e1cb084550989cbcaf6edbd6b2aa09b4043b1b27d59"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139655360.json",
+      "sha256": "8c74b01515f6726515e9eaf5805b638331f3580dfbe6cd222eea0e42cbeb7c8f"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139655802.json",
+      "sha256": "8317165f0e9f538ab0be85e5ad422cf8cf922f03b3805d920a113376a40ea079"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139656584.json",
+      "sha256": "2f829f302af1113f63624125bd5ca424da37c2168ccca427148b64bfa1904ed3"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139656595.json",
+      "sha256": "b0244f0781f954e5ad34b4683870963c5f40f3735a3abdb16851c86f553ad078"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139656747.json",
+      "sha256": "e9e6a8ec5a4f123fc828e530c6cc54dd3cf5cf98b204e730c959122c983899d4"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139657543.json",
+      "sha256": "27cc7f5207474e317e3a1f47c6e883844a1d2d312838268934f56c0548336c95"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139658496.json",
+      "sha256": "25df90cf6ea516faeb1d8a47536cda1c93ae7c6617c8d245f397ec28dba02ccf"
+    },
+    {
+      "file": "live-v2\\pilot-20-verified\\matches\\139660720.json",
+      "sha256": "9a91e4fcf4a71caed6158e2cc0ba911db76e1aac161e8d35811ec26fe23622c9"
+    }
+  ],
+  "limits": [
+    "Twenty reviewed pilot histories are not a representative performance cohort.",
+    "Remaining timer at first dead observation is not exact initial duration; multiple game modifiers may apply.",
+    "No outcome or tower-loss association is established by this timing-only preflight."
+  ]
+}

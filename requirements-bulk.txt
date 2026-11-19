@@ -1,0 +1,4 @@
+# Optional local bulk-data importer; retain frozen app dependencies.
+-r requirements.txt
+duckdb==2.0.0
+pytz==2026.6
