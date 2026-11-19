@@ -1,0 +1,30 @@
+{
+  "owner": "Codex",
+  "method": "independent batched predict_proba recount; no refits",
+  "shared_folder": "D:\\SCHOOL DOCs\\Deadlock Shared\\models\\ict324-frozen-9-15-20-v1",
+  "checkpoint_recount": [
+    {
+      "minute": 9,
+      "games": 200,
+      "max_absolute_probability_difference": 0.0,
+      "decision_matches": 200
+    },
+    {
+      "minute": 15,
+      "games": 200,
+      "max_absolute_probability_difference": 0.0,
+      "decision_matches": 200
+    },
+    {
+      "minute": 20,
+      "games": 200,
+      "max_absolute_probability_difference": 0.0,
+      "decision_matches": 200
+    }
+  ],
+  "exact_predictions": 600,
+  "protected_files_unchanged": 22,
+  "static_website_files_byte_identical": 284,
+  "history_preserved": true,
+  "active_pointer_unchanged": true
+}

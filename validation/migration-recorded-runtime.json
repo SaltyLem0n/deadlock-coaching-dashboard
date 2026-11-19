@@ -1,0 +1,14 @@
+{
+  "verified_at_utc": "2026-11-19T16:47:46.348433+00:00",
+  "url": "http://127.0.0.1:8775",
+  "mode": "recorded",
+  "observed_seconds": 2360.765625,
+  "players": 12,
+  "available_prediction": true,
+  "model_version": "live-v2-20261119-ranked500",
+  "prob_team_a": 0.4376264296166847,
+  "score_history_entries": 720,
+  "errors": [],
+  "actual_live_evidence": false,
+  "public_hosting": false
+}

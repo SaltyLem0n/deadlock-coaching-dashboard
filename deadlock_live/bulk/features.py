@@ -31,6 +31,8 @@ def paired(out, prefix, a, b):
 def validate_game(players):
     if len(players) != 12 or len({p['account_id'] for p in players}) != 12:
         raise ValueError('Incomplete or duplicate player roster')
+    if len({p['player_slot'] for p in players})!=12:
+        raise ValueError('Duplicate player slots')
     if any(sum(p['team']==side for p in players)!=6 for side in SIDES):
         raise ValueError('Expected six players per side')
     for field in ('match_id','start_time','duration_s','winning_team','match_mode','game_mode','match_outcome'):

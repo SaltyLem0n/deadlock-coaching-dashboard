@@ -20,8 +20,8 @@ CORE_COLS = ('match_id','start_time','created_at','duration_s','match_mode','gam
 REQUIRED = CORE_COLS+('stats.time_stamp_s',)+tuple('stats.'+s for s in STATS)
 
 
-def import_development(files,version,max_games=10000):
-    if Path(version).name!=version or not (1<=max_games<=10000):
+def import_development(files,version,max_games=10000,per_day_cap=1000):
+    if Path(version).name!=version or not (1<=max_games<=10000) or not (1<=per_day_cap<=2000):
         raise ValueError('Invalid immutable dataset version or game cap')
     files=[Path(p).resolve() for p in files]
     root=shared_root();target=root/'datasets'/version
@@ -36,7 +36,8 @@ def import_development(files,version,max_games=10000):
     target.mkdir(parents=True)
     con=duckdb.connect()
     con.execute("SET memory_limit='1GB'")
-    con.execute("SET threads=2")
+    con.execute("SET threads=1")
+    con.execute("SET preserve_insertion_order=false")
     con.execute("SET TimeZone='UTC'")
     con.execute("SET max_temp_directory_size='2GB'")
     spill=target/'temporary-spill';spill.mkdir()
@@ -50,7 +51,9 @@ def import_development(files,version,max_games=10000):
     q=lambda c:'"'+c.replace('"','""')+'"'
     projection=', '.join(q(c) for c in cols)
     # Equal-timestamp contradictions are rejected, not arbitrarily selected.
-    con.execute('CREATE TEMP VIEW versioned AS SELECT *,hash(r) AS row_hash FROM raw r')
+    # Hash only retained model/evaluation inputs. Hashing all164 source columns
+    # forces decoding irrelevant damage/position arrays and defeats projection.
+    con.execute(f'CREATE TEMP VIEW versioned AS SELECT *,hash(r) AS row_hash FROM (SELECT {projection} FROM raw) r')
     conflicts=con.execute('''SELECT count(*) FROM (
         SELECT match_id,account_id,created_at FROM versioned
         GROUP BY ALL HAVING count(DISTINCT row_hash)>1)''').fetchone()[0]
@@ -60,10 +63,26 @@ def import_development(files,version,max_games=10000):
         SELECT *,row_number() OVER(PARTITION BY match_id,account_id ORDER BY created_at DESC) rn
         FROM versioned) WHERE rn=1''')
     total_rows,unique_games=con.execute('SELECT count(*),count(distinct match_id) FROM latest').fetchone()
+    # Acquisition exposes the whole part, not only selected training rows. These
+    # IDs must all be excluded from any later untouched final cohort.
+    acquired_ids=[int(r[0]) for r in con.execute('SELECT DISTINCT match_id FROM latest ORDER BY match_id').fetchall()]
+    con.execute('''CREATE TEMP VIEW candidates AS SELECT match_id,min(start_time) first_start,
+        count(*) player_rows,count(distinct account_id) accounts,count(distinct player_slot) slots,
+        count(*) FILTER(WHERE team='Team0') side_a,count(*) FILTER(WHERE team='Team1') side_b
+        FROM latest WHERE match_mode='Ranked' AND game_mode='Normal' AND match_outcome='TeamWin'
+        AND winning_team IN ('Team0','Team1') AND not_scored IS DISTINCT FROM true AND duration_s>0
+        GROUP BY match_id''')
+    candidate_count=con.execute('SELECT count(*) FROM candidates').fetchone()[0]
+    roster_count=con.execute('''SELECT count(*) FROM candidates WHERE player_rows=12
+        AND accounts=12 AND slots=12 AND side_a=6 AND side_b=6''').fetchone()[0]
+    con.execute(f'''CREATE TEMP VIEW sampled AS SELECT match_id FROM (
+        SELECT match_id,row_number() OVER(PARTITION BY date_trunc('day',first_start)
+            ORDER BY hash(match_id,336)) day_order FROM candidates WHERE player_rows=12
+            AND accounts=12 AND slots=12 AND side_a=6 AND side_b=6) WHERE day_order<={int(per_day_cap)}''')
     # Order independently of outcomes; incomplete rosters are checked in Python.
     con.execute(f'''SELECT {projection} FROM latest WHERE match_mode='Ranked' AND game_mode='Normal'
         AND match_outcome='TeamWin' AND winning_team IN ('Team0','Team1')
-        AND not_scored IS DISTINCT FROM true AND duration_s>0
+        AND not_scored IS DISTINCT FROM true AND duration_s>0 AND match_id IN(SELECT match_id FROM sampled)
         ORDER BY start_time,match_id,player_slot''')
     names=[d[0] for d in con.description]
     pending=[];current=None;frames=[];games=[];excluded=Counter();inspected_ids=[]
@@ -123,6 +142,10 @@ def import_development(files,version,max_games=10000):
               'imported_at_utc':datetime.now(timezone.utc).isoformat(),'duckdb_version':duckdb.__version__,
               'source_files':{p.name:{'bytes':p.stat().st_size,'sha256':sha256(p)} for p in files},
               'raw_latest_rows':total_rows,'raw_latest_unique_matches':unique_games,
+              'acquired_match_ids':acquired_ids,
+              'ranked_candidate_games':candidate_count,'complete_roster_candidate_games':roster_count,
+              'roster_exclusions':candidate_count-roster_count,
+              'sampling':{'per_utc_start_day_cap':per_day_cap,'seed':336,'order':'hash(match_id,336); no outcome-dependent selection'},
               'eligible_matches':len(games),'frames':len(df),'excluded_games':dict(excluded),
               'inspected_ranked_match_ids':inspected_ids,'feature_order':ALL_FEATURES,
               'stat_timing':'actual complete shared stat timestamps; no interpolation',
@@ -139,5 +162,6 @@ if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--version',required=True);p.add_argument('--max-games',type=int,default=10000)
+    p.add_argument('--per-day-cap',type=int,default=1000)
     p.add_argument('files',nargs='+');args=p.parse_args()
-    import_development(args.files,args.version,args.max_games)
+    import_development(args.files,args.version,args.max_games,args.per_day_cap)

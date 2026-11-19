@@ -70,7 +70,7 @@ Local experimental activation is explicit in `live-v2/active-model.json`; `produ
 .\.venv\Scripts\python.exe scripts\verify_research.py
 # Deterministic verification only; do not repeat finalize on this version:
 .\.venv\Scripts\python.exe -m deadlock_live.v2.training reproduce --dataset-dir live-v2\cohort-500\matches --semantics-manifest live-v2\audit\verified_semantics.json --version-dir live-v2\models\live-v2-20261119-ranked500
-.\.venv\Scripts\python.exe -m runtime.verify_actual_live_receipt
+.\.venv\Scripts\python.exe -m scripts.verify_actual_live_receipt
 ```
 
 Additional downloads are capped at 20,000,000,000 decoded HTTP payload bytes, including failed/retried/probe bodies and excluding cache hits. Response reads and durable reservations are bounded. This is conservative payload accounting, not packet-level TCP/prefetch measurement. Generated match JSON and cached/compressed downloads have different sizes; see the verification report and [budget review](live-v2/BUDGET_REVIEW.md). Normal local live use continues contacting the provider; the finite, accounted QA demonstration is documented separately.

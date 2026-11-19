@@ -1,7 +1,8 @@
 {
   "repository": "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard",
-  "staged_files": 243,
-  "staged_bytes": 10079709,
+  "scope": "entire Git index",
+  "staged_files": 252,
+  "staged_bytes": 10113327,
   "max_new_file_bytes": 8000000,
   "findings": [],
   "passed": true

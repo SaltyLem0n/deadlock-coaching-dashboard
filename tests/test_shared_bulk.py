@@ -7,12 +7,14 @@ import unittest
 
 from deadlock_live.shared import BrowserBudget,atomic_json,sha256,verify_export
 from deadlock_live.bulk.features import common_snapshots,feature_row
+from deadlock_live.bulk.protocol import purged_partitions,expanding_folds
+from datetime import datetime,timedelta,timezone
 
 
 def game():
     rows=[]
     for i in range(12):
-        rows.append({'account_id':i+1,'team':'Team0' if i<6 else 'Team1',
+        rows.append({'account_id':i+1,'player_slot':i,'team':'Team0' if i<6 else 'Team1',
             'match_id':1,'start_time':'2026-01-01T00:00:00+00:00','duration_s':1000,
             'winning_team':'Team0','match_mode':'Ranked','game_mode':'Normal','match_outcome':'TeamWin',
             'stats.time_stamp_s':[180,360,540], 'stats.net_worth':[1000+i,2000+i,3000+i],
@@ -86,6 +88,33 @@ class SharedArtifactTests(unittest.TestCase):
             args['name']='two';args['allowance_bytes']=200
             with self.assertRaises(ValueError):b.reserve(**args)
             self.assertEqual(json.loads(api.read_text())['total_downloaded_bytes'],100)
+
+
+class AvailabilityPurgingTests(unittest.TestCase):
+    def records(self):
+        start=datetime(2026,1,1,tzinfo=timezone.utc)
+        return [{'match_id':i,'start_time_utc':(start+timedelta(hours=i)).isoformat(),
+                 'outcome_available_at_utc':(start+timedelta(hours=i,minutes=30)).isoformat()}
+                for i in range(40)]
+
+    def test_every_main_boundary_purges_delayed_outcomes(self):
+        rows=self.records();rows[29]['outcome_available_at_utc']=rows[31]['start_time_utc']
+        rows[34]['outcome_available_at_utc']=rows[36]['start_time_utc']
+        rows[39]['outcome_available_at_utc']='2026-01-04T00:00:00+00:00'
+        result=purged_partitions(rows,'2026-01-03T00:00:00+00:00')
+        self.assertIn(29,result['purged_ids']['fit'])
+        self.assertIn(34,result['purged_ids']['tune'])
+        self.assertIn(39,result['purged_ids']['calibrate'])
+        self.assertNotIn(29,result['splits']['fit'])
+
+    def test_all_forward_training_outcomes_precede_validation(self):
+        rows=self.records();rows[19]['outcome_available_at_utc']=rows[25]['start_time_utc']
+        folds=expanding_folds(rows);lookup={r['match_id']:r for r in rows}
+        self.assertEqual(len(folds),5)
+        for fold in folds:
+            self.assertFalse(set(fold['train_ids']) & set(fold['validation_ids']))
+            self.assertTrue(all(lookup[i]['outcome_available_at_utc']<fold['decision_boundary']
+                                for i in fold['train_ids']))
 
 
 if __name__=='__main__':unittest.main()

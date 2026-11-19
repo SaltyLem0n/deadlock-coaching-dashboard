@@ -664,7 +664,7 @@ The following are **manual commands**, deliberately kept out of Run All. Use the
 .\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v
 .\\.venv\\Scripts\\python.exe -m deadlock_live verify-models
 .\\.venv\\Scripts\\python.exe scripts\\verify_research.py
-.\\.venv\\Scripts\\python.exe -m runtime.verify_actual_live_receipt
+.\\.venv\\Scripts\\python.exe -m scripts.verify_actual_live_receipt
 
 # Optional expensive deterministic refit/reproduction, not another final-test selection:
 .\\.venv\\Scripts\\python.exe -m deadlock_live.v2.training reproduce --dataset-dir live-v2\\cohort-500\\matches --semantics-manifest live-v2\\audit\\verified_semantics.json --version-dir live-v2\\models\\live-v2-20261119-ranked500

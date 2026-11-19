@@ -8,10 +8,11 @@ import subprocess
 SECRET = re.compile(rb'(?:gh[pousr]_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)')
 
 
-def audit(root,max_bytes=8_000_000):
+def audit(root,max_bytes=8_000_000,all_tracked=False):
     root=Path(root).resolve()
     run=lambda *args:subprocess.check_output(['git','-C',str(root),*args])
-    paths=[p for p in run('diff','--cached','--name-only','--diff-filter=ACMR','-z').decode().split('\0') if p]
+    raw = run('ls-files','-z') if all_tracked else run('diff','--cached','--name-only','--diff-filter=ACMR','-z')
+    paths=[p for p in raw.decode().split('\0') if p]
     findings=[];total=0
     for name in paths:
         blob=run('show',':'+name);total+=len(blob)
@@ -28,13 +29,15 @@ def audit(root,max_bytes=8_000_000):
             # Definitions in source are allowed; an exported numeric account key is not.
             if re.search(rb'"(?:account_id|steam_id|accountId)"\s*:\s*\d+',blob):
                 findings.append({'path':name,'reason':'raw personal account identifier'})
-    return {'repository':str(root),'staged_files':len(paths),'staged_bytes':total,
+    return {'repository':str(root),'scope':'entire Git index' if all_tracked else 'staged changes',
+            'staged_files':len(paths),'staged_bytes':total,
             'max_new_file_bytes':max_bytes,'findings':findings,'passed':not findings}
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('repository',nargs='?',default='.')
-    p.add_argument('--output');args=p.parse_args();result=audit(args.repository)
+    p.add_argument('--output');p.add_argument('--all-tracked',action='store_true')
+    args=p.parse_args();result=audit(args.repository,all_tracked=args.all_tracked)
     rendered=json.dumps(result,indent=2)
     if args.output:Path(args.output).write_text(rendered,encoding='utf-8')
     print(rendered)
