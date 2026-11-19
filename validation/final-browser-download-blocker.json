@@ -1,0 +1,13 @@
+{
+  "checked_at_utc": "2026-11-19T19:07:00.196461+00:00",
+  "candidate": "browser-bulk-v1-balanced8000",
+  "attempted_source": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-124/20261117T170400Z-6658e3169399-0.parquet",
+  "browser_result": "net::ERR_BLOCKED_BY_CLIENT",
+  "confirmed_final_files": 0,
+  "manual_attempt_reserved": "final-part124-browser-bulk-v1-balanced8000-browser-attempt2",
+  "failed_allowance_retained_bytes": 450000000,
+  "combined_incoming_charges_or_reservations_bytes": 6893819876,
+  "next_action": "User browser download of the eight fixed primary files; newest reserved receipt for part124 is attempt2.",
+  "candidate_unchanged": true,
+  "goal_complete": false
+}
