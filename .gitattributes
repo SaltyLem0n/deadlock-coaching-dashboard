@@ -14,3 +14,5 @@ deadlock_live/v2/training.py -text
 deadlock_live/v2/historical.py -text
 deadlock_live/v2/decoding.py -text
 examples/research-match.json -text
+# Bulk protocols hash these exact dependency bytes on disk.
+requirements-bulk.txt -text
