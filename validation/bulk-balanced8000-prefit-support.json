@@ -1,0 +1,140 @@
+{
+  "dataset": "bulk-development-balanced8000-v1",
+  "dataset_manifest_sha256": "bf653a0ff265941c103049308e795a360148204f4f9cbf3739869f39f854abb5",
+  "games": 8000,
+  "frames": 69406,
+  "utc_dates": {
+    "2026-09-27": 2000,
+    "2026-10-06": 2000,
+    "2026-10-13": 2000,
+    "2026-10-19": 2000
+  },
+  "span_days": 21.960416666666667,
+  "main_counts": {
+    "fit": 3626,
+    "tune": 981,
+    "calibrate": 1319
+  },
+  "nested": [
+    {
+      "fold": 0,
+      "outer_train": 3435,
+      "counts": {
+        "fit": 1784,
+        "tune": 188,
+        "calibrate": 687
+      },
+      "classes": {
+        "fit": [
+          0,
+          1
+        ],
+        "tune": [
+          0,
+          1
+        ],
+        "calibrate": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "fold": 1,
+      "outer_train": 3626,
+      "counts": {
+        "fit": 1784,
+        "tune": 181,
+        "calibrate": 726
+      },
+      "classes": {
+        "fit": [
+          0,
+          1
+        ],
+        "tune": [
+          0,
+          1
+        ],
+        "calibrate": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "fold": 2,
+      "outer_train": 3986,
+      "counts": {
+        "fit": 1801,
+        "tune": 176,
+        "calibrate": 798
+      },
+      "classes": {
+        "fit": [
+          0,
+          1
+        ],
+        "tune": [
+          0,
+          1
+        ],
+        "calibrate": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "fold": 3,
+      "outer_train": 5212,
+      "counts": {
+        "fit": 2205,
+        "tune": 563,
+        "calibrate": 1043
+      },
+      "classes": {
+        "fit": [
+          0,
+          1
+        ],
+        "tune": [
+          0,
+          1
+        ],
+        "calibrate": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "fold": 4,
+      "outer_train": 5392,
+      "counts": {
+        "fit": 2252,
+        "tune": 537,
+        "calibrate": 1079
+      },
+      "classes": {
+        "fit": [
+          0,
+          1
+        ],
+        "tune": [
+          0,
+          1
+        ],
+        "calibrate": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "fits_performed": 0,
+  "new_final_data_read": false,
+  "reuse_inventory_sha256": "f8513b1fa3207af26047c0ae9a5b4f9f9fda3196c21e83309acd8a092c254b0d",
+  "previously_observed_sampled_games": 0,
+  "new_relative_to_inventoried_non_browser_sources": 8000
+}

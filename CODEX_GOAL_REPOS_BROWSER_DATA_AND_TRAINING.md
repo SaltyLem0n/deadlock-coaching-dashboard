@@ -15,7 +15,7 @@ This is the active execution prompt. `CODEX_EXECUTION_STATUS.md` and actual rece
 Canonical paths:
 
 - ICT 324: `D:\SCHOOL DOCs\ICT 324\Deadlock Project`.
-- Existing ICT 324 Git checkout: its `website` child; origin `https://github.com/SaltyLem0n/deadlock-early-game.git`.
+- Original ICT 324 Git checkout before migration: its `website` child; origin `https://github.com/SaltyLem0n/deadlock-early-game.git`. The completed migration moved Git metadata to the canonical project root; inspect `REPOSITORY_MIGRATION.md` and actual Git state before acting, and do not repeat the historical move.
 - ICT 336: `D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard`.
 - **Approved shared root: `D:\SCHOOL DOCs\Deadlock Shared`**. Do not use the previously proposed `D:\Deadlock Shared`.
 

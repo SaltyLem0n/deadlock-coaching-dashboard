@@ -8,6 +8,9 @@ from deadlock_live.bulk.protocol import timestamp
 def final_selection(plan, lower, upper):
     if timestamp(lower) >= timestamp(upper):
         raise ValueError('Final match-start window must have positive width')
+    for name,value in [('minimum_start_utc',lower),('maximum_start_exclusive_utc',upper)]:
+        if plan.get(name) is not None and timestamp(plan[name])!=timestamp(value):
+            raise ValueError('Source-selection date window differs from training arguments')
     parts = plan.get('parts', [])
     if not parts or not any(p.get('tier') == 'primary' for p in parts):
         raise ValueError('Final selection needs an ordered primary source pool')

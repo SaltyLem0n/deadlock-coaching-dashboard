@@ -2,6 +2,8 @@
 from datetime import datetime,timezone
 import json
 from pathlib import Path
+import platform
+from importlib.metadata import version as package_version
 
 import duckdb
 import joblib
@@ -27,6 +29,10 @@ def guard_final_files(files,candidate_version):
     if sha256(protocol)!=freeze['development_protocol_sha256']:
         raise ValueError('Frozen development protocol changed')
     declared=json.loads(protocol.read_text())
+    for package,expected in declared.get('environment',{}).items():
+        actual=platform.python_version() if package=='python' else package_version(package)
+        if actual!=expected:
+            raise ValueError('Frozen environment version changed: '+package)
     check_source_prefix([Path(p).name for p in files],declared['final_source_selection'])
     sources={p['file']:p['source_url'] for p in declared['final_source_selection']['parts']}
     ledger=json.loads((shared_root()/'manifests/browser-acquisition-budget.json').read_text())

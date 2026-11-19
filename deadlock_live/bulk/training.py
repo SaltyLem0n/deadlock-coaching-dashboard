@@ -7,6 +7,7 @@ from datetime import datetime,timezone
 from importlib.metadata import version as package_version
 import json
 from pathlib import Path
+import platform
 
 import duckdb
 import joblib
@@ -20,6 +21,7 @@ from deadlock_live.bulk.protocol import purged_partitions,expanding_folds,timest
 from deadlock_live.bulk.exclusions import prior_inventory
 from deadlock_live.bulk.selection import final_selection
 from deadlock_live.bulk.strata import SPEC as STRATA_SPEC
+from deadlock_live.bulk.timing import coverage as timing_coverage
 from deadlock_live.shared import PROJECT,atomic_json,sha256,shared_root
 from deadlock_live.v2.model import (FitOnlyPreprocessor,SigmoidCalibrator,extract_positive_class_proba,
                                     PREPROCESSOR_MODE_LR,PREPROCESSOR_MODE_HGB)
@@ -138,24 +140,37 @@ def prepare(dataset_version,candidate_version,final_not_before,final_before,sele
     if output.exists():raise ValueError('Candidate version already exists')
     output.mkdir(parents=True)
     evidence=PROJECT/'experiments/browser-bulk'/candidate_version;evidence.mkdir(parents=True,exist_ok=False)
+    non_browser_prior=prior_inventory(include_browser=False)
+    atomic_json(evidence/'non-browser-prior-inventory.json',non_browser_prior)
+    already_observed=set(non_browser_prior['match_ids'])
+    reused=sorted(already_observed.intersection(g['match_id'] for g in games))
+    con=duckdb.connect();frame=con.read_parquet(str(data/'features.parquet')).df();con.close()
+    timing_support=timing_coverage(frame)
     source_names=['deadlock_live/bulk/features.py','deadlock_live/bulk/importer.py',
                   'deadlock_live/bulk/protocol.py','deadlock_live/bulk/training.py',
                   'deadlock_live/bulk/exclusions.py',
                   'deadlock_live/bulk/evaluation.py','deadlock_live/shared.py',
                   'deadlock_live/bulk/selection.py',
                   'deadlock_live/bulk/strata.py',
+                  'deadlock_live/bulk/timing.py','requirements.txt','requirements-bulk.txt',
                   'deadlock_live/v2/model.py','deadlock_live/v2/training.py']
     protocol={'schema':1,'created_at_utc':datetime.now(timezone.utc).isoformat(),
         'dataset_version':dataset_version,'dataset_manifest_sha256':sha256(data/'manifest.json'),
         'candidate_version':candidate_version,'final_not_before_utc':final_not_before,
         'final_before_exclusive_utc':final_before,'final_source_selection':source_plan,
         'selection_manifest_sha256':sha256(selection_file),
+        'development_reuse':{'new_relative_to_inventoried_non_browser_sources':len(games)-len(reused),
+            'previously_observed_sampled_games':len(reused),'previously_observed_match_ids':reused,
+            'inventory_sha256':sha256(evidence/'non-browser-prior-inventory.json'),
+            'scope':'existing code-project histories/CSVs/JSON inventories, excluding browser parts and current shared derived datasets; not a claim about all worldwide or unregistered local data'},
         'primary_metric':'match-balanced calibrated Brier','raw_probabilities':'secondary only',
         'calibration':'separate sigmoid partition; never switch based on final results',
         'grid':GRID,'ladder':LADDER,'main_partitions':plan,'expanding_folds':folds,
         'inner_partitions':inner_plans,
         'source_hashes':{name:sha256(PROJECT/name) for name in source_names},
-        'environment':{p:package_version(p) for p in ['scikit-learn','numpy','pandas','duckdb','joblib']},
+        'environment':{'python':platform.python_version(),**{p:package_version(p) for p in
+                       ['scikit-learn','numpy','pandas','scipy','duckdb','joblib','threadpoolctl','matplotlib']}},
+        'timing_coverage':timing_support,
         'final_requirements':{'minimum_games':1000,'minimum_utc_start_dates':7,
             'sample_cap_per_start_day':150,'maximum_final_games':1200,
             'exclude_all_previously_acquired_ids':True,'acquire_only_after_candidate_freeze':True},
@@ -166,7 +181,7 @@ def prepare(dataset_version,candidate_version,final_not_before,final_before,sele
         'death_timing':'cumulative snapshot changes over the actual previous shared interval; incomplete death-event histories excluded',
         'unsupported':['remaining respawn timer','verified owned slots/upgrade consumption','actual live parity']}
     atomic_json(evidence/'development-protocol.json',protocol)
-    con=duckdb.connect();frame=con.read_parquet(str(data/'features.parquet')).df();con.close()
+    atomic_json(evidence/'timing-source-coverage.json',timing_support)
     cv_predictions=[];cv_receipts=[]
     # Model selection/calibration is nested inside every outer forward fold.
     for fold in folds:

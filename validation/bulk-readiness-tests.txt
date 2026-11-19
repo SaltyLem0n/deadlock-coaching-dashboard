@@ -1,0 +1,27 @@
+test_all_forward_training_outcomes_precede_validation (tests.test_shared_bulk.AvailabilityPurgingTests.test_all_forward_training_outcomes_precede_validation) ... ok
+test_every_main_boundary_purges_delayed_outcomes (tests.test_shared_bulk.AvailabilityPurgingTests.test_every_main_boundary_purges_delayed_outcomes) ... ok
+test_future_outcomes_and_death_durations_cannot_change_earlier_features (tests.test_shared_bulk.BulkFeatureTests.test_future_outcomes_and_death_durations_cannot_change_earlier_features) ... ok
+test_incomplete_death_events_do_not_change_snapshot_death_features (tests.test_shared_bulk.BulkFeatureTests.test_incomplete_death_events_do_not_change_snapshot_death_features) ... ok
+test_missing_events_remain_unknown (tests.test_shared_bulk.BulkFeatureTests.test_missing_events_remain_unknown) ... ok
+test_partial_rosters_and_misaligned_arrays_are_rejected (tests.test_shared_bulk.BulkFeatureTests.test_partial_rosters_and_misaligned_arrays_are_rejected) ... ok
+test_snapshot_and_event_boundaries_are_exact (tests.test_shared_bulk.BulkFeatureTests.test_snapshot_and_event_boundaries_are_exact) ... ok
+test_browser_failures_and_api_usage_still_consume_budget (tests.test_shared_bulk.SharedArtifactTests.test_browser_failures_and_api_usage_still_consume_budget) ... ok
+test_corrupt_export_is_rejected (tests.test_shared_bulk.SharedArtifactTests.test_corrupt_export_is_rejected) ... ok
+test_equal_version_contradictions_are_rejected (tests.test_bulk_importer.ParquetImportTests.test_equal_version_contradictions_are_rejected) ... ok
+test_newest_player_version_is_used_without_duplicate_games (tests.test_bulk_importer.ParquetImportTests.test_newest_player_version_is_used_without_duplicate_games) ... ok
+test_start_window_and_known_ids_filter_before_sampling (tests.test_bulk_importer.ParquetImportTests.test_start_window_and_known_ids_filter_before_sampling) ... ok
+test_preprocessing_and_calibration_use_their_own_rows (tests.test_bulk_training_contract.TrainingContractTests.test_preprocessing_and_calibration_use_their_own_rows) ... ok
+test_descriptive_states_do_not_treat_frames_as_independent_games (tests.test_bulk_final_guards.FinalGuardTests.test_descriptive_states_do_not_treat_frames_as_independent_games) ... ok
+test_environment_drift_is_rejected_before_import (tests.test_bulk_final_guards.FinalGuardTests.test_environment_drift_is_rejected_before_import) ... ok
+test_paired_cluster_interval_preserves_identical_predictions (tests.test_bulk_final_guards.FinalGuardTests.test_paired_cluster_interval_preserves_identical_predictions) ... ok
+test_preexisting_or_changed_files_fail_before_label_import (tests.test_bulk_final_guards.FinalGuardTests.test_preexisting_or_changed_files_fail_before_label_import) ... ok
+test_source_pool_window_and_order_are_frozen (tests.test_bulk_final_guards.FinalGuardTests.test_source_pool_window_and_order_are_frozen) ... ok
+test_complete_lookbacks_and_lag_bound_are_checked (tests.test_bulk_timing_coverage.TimingCoverageTests.test_complete_lookbacks_and_lag_bound_are_checked) ... ok
+test_twenty_minute_state_does_not_supply_missing_seventeen_minute_lookback (tests.test_bulk_timing_coverage.TimingCoverageTests.test_twenty_minute_state_does_not_supply_missing_seventeen_minute_lookback) ... ok
+test_synthetic_final_import_scoring_recount_and_reports (tests.test_bulk_evaluation_pipeline.FrozenEvaluationPipelineTests.test_synthetic_final_import_scoring_recount_and_reports) ... ok
+test_reuse_inventory_and_full_final_exclusions_have_distinct_scopes (tests.test_bulk_exclusions.PriorInventoryTests.test_reuse_inventory_and_full_final_exclusions_have_distinct_scopes) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 8.779s
+
+OK

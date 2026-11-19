@@ -1,9 +1,9 @@
 {
-  "executed_at_utc": "2026-11-19T17:35:39.655130+00:00",
+  "executed_at_utc": "2026-11-19T18:08:15.204132+00:00",
   "authored_by": "Codex",
   "interpreter": "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\.venv\\Scripts\\python.exe",
   "notebook": "ICT336 Deadlock Code and Evidence.ipynb",
-  "notebook_sha256": "08e695916ca597807454c7f1028691db8a3591fd30d25332752a4706729c9a12",
+  "notebook_sha256": "b6d658661c604e7ad3692dbd8f40809fc9b3c453ecd8780f56afb2c3751e76ff",
   "html": "validation\\notebook\\ICT336 Deadlock Code and Evidence.html",
   "html_uses_no_external_scripts": true,
   "cells": 59,

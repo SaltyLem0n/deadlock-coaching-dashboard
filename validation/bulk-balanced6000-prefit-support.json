@@ -1,0 +1,136 @@
+{
+  "dataset": "bulk-development-balanced6000-v1",
+  "dataset_manifest_sha256": "0789e3b107beac71a13c79f0c71de8caddfe0e303b307caedbcf6fb7bccb0338",
+  "games": 6000,
+  "frames": 51870,
+  "utc_dates": {
+    "2026-09-27": 2000,
+    "2026-10-06": 2000,
+    "2026-10-13": 2000
+  },
+  "span_days": 16.539756944444445,
+  "main_counts": {
+    "fit": 2225,
+    "tune": 518,
+    "calibrate": 1041
+  },
+  "nested": [
+    {
+      "fold": 0,
+      "outer_train": 2019,
+      "counts": {
+        "fit": 687,
+        "tune": 163,
+        "calibrate": 405
+      },
+      "classes": {
+        "fit": [
+          0,
+          1
+        ],
+        "tune": [
+          0,
+          1
+        ],
+        "calibrate": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "fold": 1,
+      "outer_train": 2225,
+      "counts": {
+        "fit": 753,
+        "tune": 187,
+        "calibrate": 445
+      },
+      "classes": {
+        "fit": [
+          0,
+          1
+        ],
+        "tune": [
+          0,
+          1
+        ],
+        "calibrate": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "fold": 2,
+      "outer_train": 3435,
+      "counts": {
+        "fit": 1784,
+        "tune": 188,
+        "calibrate": 687
+      },
+      "classes": {
+        "fit": [
+          0,
+          1
+        ],
+        "tune": [
+          0,
+          1
+        ],
+        "calibrate": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "fold": 3,
+      "outer_train": 3626,
+      "counts": {
+        "fit": 1784,
+        "tune": 181,
+        "calibrate": 726
+      },
+      "classes": {
+        "fit": [
+          0,
+          1
+        ],
+        "tune": [
+          0,
+          1
+        ],
+        "calibrate": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "fold": 4,
+      "outer_train": 3891,
+      "counts": {
+        "fit": 1794,
+        "tune": 152,
+        "calibrate": 779
+      },
+      "classes": {
+        "fit": [
+          0,
+          1
+        ],
+        "tune": [
+          0,
+          1
+        ],
+        "calibrate": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "fits_performed": 0,
+  "new_final_data_read": false
+}

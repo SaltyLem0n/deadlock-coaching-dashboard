@@ -1,0 +1,89 @@
+{
+  "status": "pre-fit selected source pool; no final outcome files acquired",
+  "catalogue": "https://deadlock-api.com/data-dumps",
+  "catalogue_manifest_version_observed": 1644,
+  "observed_date_utc": "2026-11-19",
+  "selection_basis": "Later match-ID partitions than development; actual match dates are unknown until acquisition. No outcomes were downloaded or opened to choose these sources.",
+  "parts": [
+    {
+      "tier": "primary",
+      "partition": 124,
+      "file": "20261117T170400Z-6658e3169399-0.parquet",
+      "display_mb": 375,
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-124/20261117T170400Z-6658e3169399-0.parquet"
+    },
+    {
+      "tier": "primary",
+      "partition": 125,
+      "file": "20261117T044800Z-73085fe864dd-0.parquet",
+      "display_mb": 364,
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-125/20261117T044800Z-73085fe864dd-0.parquet"
+    },
+    {
+      "tier": "primary",
+      "partition": 126,
+      "file": "20261119T112900Z-f0542a71a9dd-0.parquet",
+      "display_mb": 365,
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-126/20261119T112900Z-f0542a71a9dd-0.parquet"
+    },
+    {
+      "tier": "primary",
+      "partition": 127,
+      "file": "20261118T173400Z-b3fa1f097859-0.parquet",
+      "display_mb": 373,
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-127/20261118T173400Z-b3fa1f097859-0.parquet"
+    },
+    {
+      "tier": "primary",
+      "partition": 128,
+      "file": "20261117T204300Z-d42f2675ecb1-0.parquet",
+      "display_mb": 360,
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-128/20261117T204300Z-d42f2675ecb1-0.parquet"
+    },
+    {
+      "tier": "primary",
+      "partition": 129,
+      "file": "20261119T153300Z-7c7d935a6df1-0.parquet",
+      "display_mb": 366,
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-129/20261119T153300Z-7c7d935a6df1-0.parquet"
+    },
+    {
+      "tier": "primary",
+      "partition": 130,
+      "file": "20261117T233400Z-050697fed1f1-0.parquet",
+      "display_mb": 380,
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-130/20261117T233400Z-050697fed1f1-0.parquet"
+    },
+    {
+      "tier": "primary",
+      "partition": 131,
+      "file": "20261118T223500Z-a0979f386f36-0.parquet",
+      "display_mb": 366,
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-131/20261118T223500Z-a0979f386f36-0.parquet"
+    },
+    {
+      "tier": "fallback",
+      "partition": 132,
+      "file": "20261119T055200Z-ddf24422ca2d-0.parquet",
+      "display_mb": 377,
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-132/20261119T055200Z-ddf24422ca2d-0.parquet"
+    },
+    {
+      "tier": "fallback",
+      "partition": 133,
+      "file": "20261119T014700Z-02e861d0b931-0.parquet",
+      "display_mb": 377,
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-133/20261119T014700Z-02e861d0b931-0.parquet"
+    },
+    {
+      "tier": "fallback",
+      "partition": 134,
+      "file": "20261119T004800Z-506980331a3a-0.parquet",
+      "display_mb": 372,
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-134/20261119T004800Z-506980331a3a-0.parquet"
+    }
+  ],
+  "download_authorization": "Not requested yet. Reserve each transfer only after candidate-freeze.json exists and budget checks pass.",
+  "minimum_start_utc": "2026-10-24T00:00:00+00:00",
+  "maximum_start_exclusive_utc": "2026-11-14T00:00:00+00:00"
+}

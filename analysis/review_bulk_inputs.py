@@ -19,14 +19,22 @@ def review(version,output):
     assert manifest['purpose']=='development_only', 'This command must not open fresh final data'
     assert sha256(dataset/'features.parquet')==manifest['features_sha256']
     games=json.loads((dataset/'matches.json').read_text())
-    selected=sorted(games,key=lambda g:g['match_id'])[:20]
+    # Bound decoding while representing each received start date. Older one-day
+    # receipts still have20games; broader cohorts review up to20perdate/60total.
+    selected=[];per_day=Counter()
+    date_count=len({g['start_time_utc'][:10] for g in games})
+    per_date_cap=min(20,max(1,60//date_count))
+    for g in sorted(games,key=lambda g:(g['start_time_utc'],g['match_id'])):
+        day=g['start_time_utc'][:10]
+        if per_day[day]<per_date_cap and len(selected)<60:
+            selected.append(g);per_day[day]+=1
     ids=[int(g['match_id']) for g in selected]
     sources=[shared_root()/'downloads'/name for name in manifest['source_files']]
     for path in sources:
         assert sha256(path)==manifest['source_files'][path.name]['sha256']
     con=duckdb.connect();con.execute("SET memory_limit='1GB'");con.execute('SET threads=1')
     con.read_parquet([str(p) for p in sources],union_by_name=True).create_view('raw')
-    # Only the twenty already-selected development IDs are decoded into Python.
+    # Only bounded already-selected development IDs are decoded into Python.
     fields=['match_id','account_id','team','created_at','stats.time_stamp_s',
             *['stats.'+s for s in ['net_worth','kills','deaths','assists']],
             'death_details.game_time_s','items.game_time_s','items.sold_time_s',
@@ -89,13 +97,14 @@ def review(version,output):
     overlap=sorted(prior.intersection(manifest['acquired_match_ids']))
     report={'reviewed_at_utc':datetime.now(timezone.utc).isoformat(),'dataset':version,
             'dataset_manifest_sha256':sha256(dataset/'manifest.json'),'checked_games':len(ids),'match_ids':ids,
+            'checked_games_by_utc_start_date':dict(per_day),
             'checked_feature_values':sum(checked.values()),'maximum_absolute_difference':largest,
             'checks_by_column':dict(checked),'death_event_count_minus_snapshot_deaths':dict(sorted(death_consistency.items())),
             'actual_shared_snapshot_interval_counts':dict(sorted(intervals.items())),
             'exact_cutoff_support_in_checked_games':dict(cutoffs),
             'unclassified_objective_names':dict(unknown_objectives),
             'overlap_with_saved_live_v2_and_ldo_histories':overlap,
-            'parity_scope':'different event/stat recount code on20already-acquired development games; not live-feed parity',
+            'parity_scope':'different event/stat recount code on bounded already-acquired development games; not live-feed parity',
             'history_parity':'not established where no raw-source overlap exists',
             'remaining_timers_or_verified_owned_slots_established':False,'refits':0,'new_final_data_opened':False}
     atomic_json(output,report)

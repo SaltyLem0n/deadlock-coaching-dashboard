@@ -6,9 +6,11 @@
 
 The received development part116 contains 3,053 complete Ranked/Normal rosters. `bulk-development-part116-v3` samples 1,000 games/8,549 actual snapshot rows, all from 13 October 2026 UTC. It supersedes the v2 feature policy while preserving that earlier local version. It is a feasibility dataset, not the required multi-week cohort. The small part138 pilot contributes three complete ranked games; the older part0 contributes none.
 
-Development parts108 and112 have arrived and their receipts are settled: their actual UTC match dates are27 September and6 October respectively. Part120 is still pending. The build date in a filename must never substitute for match date. The pending reservation is already included in the conservative 20 GB ledger. The two new files retain a generic Windows internet mark without an origin URL; this is disclosed rather than described as origin verification.
+All four development parts108/112/116/120 are received and settled. Their UTC match dates are27 September,6October,13October and19October. The build date in a filename must never substitute for match date. The user-supplied files108/112/120 retain generic Windows internet marks without origin URLs; this is disclosed rather than described as direct origin verification.
 
 Their combined import with part116 is `bulk-development-threeparts-v1`:3,000 sampled games/26,000actual rows on three UTC dates, from10,414 complete ranked rosters before sampling. It spans multiple weeks but remains below the4,000development-game minimum. The per-day cap is kept to avoid treating one dense date as broad temporal coverage.
+
+That3,000-game version is historical feasibility evidence. The active development dataset is **`bulk-development-balanced8000-v1`**, with8,000games/69,406actual rows:2,000per UTC date across the four received files, spanning21.96days. The per-date cap was raised uniformly before any model fitting/final outcomes to use more already-acquired complete games without letting one date dominate. A60-game recount representing all four dates checked13,572values exactly. The pre-fit inventory finds0overlapping sampled IDs against existing non-browser sources. Main availability-purged fit/tune/calibrate counts are3,626/981/1,319; removed games and all nested folds remain recorded.
 
 ## Receive and import development data
 
@@ -34,13 +36,17 @@ $developmentFiles = @(
 .\.venv\Scripts\python.exe -m deadlock_live.bulk.importer --version bulk-development-multiday-v1 --per-day-cap 1000 @developmentFiles
 ```
 
-Check actual eligible counts, source dates, exclusions and availability after import. Training requires at least4,000 games spanning14 days, two outcome classes, and adequate support after purging in every main/inner partition. If support is insufficient, acquire another bounded development part; do not weaken the requirement or reuse the final pool.
+The command above illustrates the earlier1,000/day pilot. The active candidate's actual import used `--version bulk-development-balanced8000-v1 --max-games 8000 --per-day-cap 2000` with the same four sources. Never overwrite an existing version. Check actual eligible counts, source dates, exclusions and availability after import. Training requires at least4,000 games spanning14 days, two outcome classes, and adequate support after purging in every main/inner partition. If support is insufficient, acquire another bounded development part; do not weaken the requirement or reuse the final pool.
 
 ## Freeze the experiment before final acquisition
 
 `experiments/browser-bulk/final-source-pool-draft.json` records **catalogue metadata only** for the proposed later source pool. It has not been downloaded. After verifying development dates, choose and record an explicit later final start-date window, review the pool and its support-only fallback order, and pass that manifest into `python -m deadlock_live.bulk.training --help`'s required options. No guessed date-window example is provided while actual development coverage remains unknown.
 
+The selected pre-fit manifest is now `experiments/browser-bulk/final-source-selection-v1.json`:24October2026UTC inclusive to14November2026UTC exclusive. It retains primary parts124–131 and ordered support-only fallback parts132–134. These are metadata-selected files whose actual eligible date/game coverage remains unknown until post-freeze acquisition. The selected window is later than all development starts; conservative calibration-outcome availability is purged against its lower boundary.
+
 The trainer saves source/data hashes, feature order, grids, main partitions, outer folds, nested partitions, calibration policy, final sampling rules and descriptive strata before fitting. Initial fit/tune/calibrate fractions are60/20/20, then availability purges apply. This was chosen before fitting because the earlier75/12.5/12.5 sketch left some nested tuning partitions with fewer than30eligible games in the received development data. Every earlier-stage outcome must be available before the next decision boundary. `created_at` is a conservative provider-availability upper bound, including reprocessing; it can remove many otherwise eligible older games. Fit-only preprocessing and separate calibration are checked explicitly. A candidate is frozen only after selection/calibration and immutable binary export finish. No active pointer is written.
+
+Python and numerical-library versions are recorded and checked before final import. The optional bulk requirements include the plotting dependency. A synthetic end-to-end test exercises final import/scoring, independent numerical code, report generation and refusal to rescore, using generated data and dummy estimators in a temporary directory. It is code verification, not real-model performance evidence.
 
 Only after `candidate-freeze.json` exists may the selected final transfers be reserved and started through the browser. The final guard checks the candidate/source/protocol hashes, source-pool order, all previously acquired match IDs, filesystem timestamps and post-freeze browser receipts. These are auditable acquisition records, not cryptographic proof that a person has never seen an outcome. Mixed-window raw labels are treated as acquired even if their rows are not sampled.
 
@@ -62,6 +68,8 @@ The recount uses different numerical code, checks all saved Brier metrics and pa
 ## Feature limits
 
 - Actual shared metadata snapshots vary by source. The checked part116 sample has180- and300-second intervals;19/20 games have a20-minute observation, while0/20 have a17-minute observation. There are no fabricated five-second rows, future interpolation or invented exact lookbacks.
+- On the full3,000-game development dataset,2,964games have a20-minute observation within5seconds of the cutoff, but0have the required actual17-minute lookback. Thus0games support the exact matched9/12/15/20comparison. The9/12/15eligible counts are2,995/2,992/2,986. See `validation/bulk-development-threeparts-timing-coverage.json`; this is coverage evidence, not a timing-model accuracy comparison.
+- The expanded8,000-game dataset confirms the same limit:7,871have20m observations,0have17m lookbacks. Eligible9/12/15counts are7,992/7,976/7,946. `validation/bulk-balanced8000-timing-coverage.json` records the actual support and IDs; no four-cutoff accuracy comparison is claimed.
 - Death-event histories undercounted snapshot deaths in134/2,088 checked player observations. The predictor therefore uses cumulative death-count changes between actual shared snapshots and retains the interval; death_details/completed durations are excluded. Remaining respawn/current alive state stays unverified.
 - Purchase/sale counts describe transaction history. Current ownership, consumed components, occupied slots and power-spike values remain unverified.
 - Objective losses use positive destruction timestamps by t and the lost structure's owner. Missing history remains unknown. They are not final-mask predictors.

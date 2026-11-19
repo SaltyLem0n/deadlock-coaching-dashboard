@@ -10,11 +10,11 @@ from deadlock_live.shared import PROJECT,shared_root
 MATCH_KEY=re.compile(rb'"match_id"\s*:\s*(\d+)')
 
 
-def prior_inventory():
+def prior_inventory(*,include_browser=True,research_root=None):
+    research=Path(research_root or r'D:\SCHOOL DOCs\ICT 324\Deadlock Project')
     roots=[PROJECT/'data',PROJECT/'experiments',PROJECT/'live-v2',PROJECT/'models',
            PROJECT/'sessions',PROJECT/'runtime',
-           Path(r'D:\SCHOOL DOCs\ICT 324\Deadlock Project')/'data-study',
-           Path(r'D:\SCHOOL DOCs\ICT 324\Deadlock Project')/'data-pilot']
+           research/'data-study',research/'data-pilot']
     all_ids=set();counts={}
     for root in roots:
         local=set()
@@ -37,11 +37,13 @@ def prior_inventory():
                 local.update(int(v) for v in MATCH_KEY.findall(body) if int(v)>0)
         counts[str(root)]=len(local);all_ids.update(local)
     # Every downloaded part exposes its raw labels, even for unselected records.
-    con=duckdb.connect();con.execute("SET memory_limit='512MB'")
-    for path in (shared_root()/'downloads').glob('*.parquet'):
-        ids={int(r[0]) for r in con.execute('SELECT DISTINCT match_id FROM read_parquet(?)',[str(path)]).fetchall()}
-        counts[str(path)]=len(ids);all_ids.update(ids)
-    con.close()
+    if include_browser:
+        con=duckdb.connect();con.execute("SET memory_limit='512MB'")
+        for path in (shared_root()/'downloads').glob('*.parquet'):
+            ids={int(r[0]) for r in con.execute('SELECT DISTINCT match_id FROM read_parquet(?)',[str(path)]).fetchall()}
+            counts[str(path)]=len(ids);all_ids.update(ids)
+        con.close()
     return {'match_ids':sorted(all_ids),'source_unique_counts':counts,'total_unique':len(all_ids),
-            'scope':'CSV match_id columns, JSON match_id keys/numeric history filenames, and all browser-part match IDs',
+            'includes_browser_parts':include_browser,
+            'scope':'CSV match_id columns and JSON match_id keys/numeric history filenames; browser parts included only when explicitly requested',
             'limitation':'large single-match JSON headers are bounded; complete numeric-file/cohort/discovery inventories supply membership'}

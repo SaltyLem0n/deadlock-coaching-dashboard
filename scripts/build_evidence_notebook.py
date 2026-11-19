@@ -896,7 +896,7 @@ print('No new model was trained or activated for these preservation checks.')
 md('''
 ### 21.1 Actual browser parts and supported timing
 
-The first small part contains 2024 Unranked/CoopBot games, so it contributes zero games to the Ranked target. The newer pilot has only three complete Ranked/Normal games. The first larger development file contains 3,053 complete Ranked/Normal games; we deterministically sample at most 1,000 per UTC start date to avoid letting one date dominate.
+The first small part contains 2024 Unranked/CoopBot games, so it contributes zero games to the Ranked target. The newer pilot has only three complete Ranked/Normal games. The first larger development file contains 3,053 complete Ranked/Normal games; its initial feasibility dataset samples1,000. The active four-file development dataset uses a balanced2,000games per UTC start date,8,000total across four dates spanning nearly22days. These are independent games, not manufactured high-frequency rows.
 
 Actual cadence varies by source: the checked part116 games contain **180- and 300-second intervals**. Nineteen of twenty checked games have a20-minute observation, but none has the17-minute observation needed for an exact three-minute lookback. Timing availability must be checked rather than assumed. The importer does not invent five-second telemetry, remaining respawn or owned slots. Its revised death group uses **cumulative death-count changes between actual shared snapshots**, retaining the interval; incomplete death-event histories and completed death durations are excluded from predictors. Its item group contains transaction counts. Final-test downloads wait until selection/calibration and candidate hashes are frozen.
 ''')
@@ -917,7 +917,7 @@ display(pd.DataFrame([{'complete_ranked_candidates': bulk_part_manifest['complet
                       'start_dates': ', '.join(bulk_dates)}]))
 assert len(bulk_dates) == 1
 print('This file establishes import feasibility; one date is not multi-week validation.')
-combined_dataset = shared_root() / 'datasets/bulk-development-threeparts-v1'
+combined_dataset = shared_root() / 'datasets/bulk-development-balanced8000-v1'
 combined_manifest = json.loads((combined_dataset / 'manifest.json').read_text())
 combined_games = json.loads((combined_dataset / 'matches.json').read_text())
 assert sha256(combined_dataset / 'features.parquet') == combined_manifest['features_sha256']
@@ -926,15 +926,26 @@ display(pd.DataFrame(combined_games).assign(utc_date=lambda d:d.start_time_utc.s
         .groupby('utc_date').agg(sampled_games=('match_id','size'),actual_frames=('frames','sum')))
 print('Combined development:', combined_manifest['eligible_matches'], 'games /', combined_manifest['frames'],
       'rows; before per-day sampling:', combined_manifest['complete_roster_candidate_games'], 'complete ranked rosters.')
-print('Training minimum remains4000development games; part120 and final evaluation are still pending.')
-print('No candidate performance metrics exist yet for this larger-data GOAL.')
-bulk_input_review = read_json('validation/bulk-part116-v3-independent-input-review.json')
+print('All four development parts are received. Final files wait until candidate selection/calibration and freeze.')
+print('This section records acquisition and source checks; new model results belong to the isolated experiment.')
+bulk_input_review = read_json('validation/bulk-balanced8000-independent-input-review.json')
 assert bulk_input_review['maximum_absolute_difference'] == 0
 print('Separate raw-source feature recount:', bulk_input_review['checked_feature_values'], 'values on',
       bulk_input_review['checked_games'], 'development games; maximum difference0.0.')
 print('Observed snapshot intervals:', bulk_input_review['actual_shared_snapshot_interval_counts'])
 print('Death-event minus cumulative-snapshot counts:', bulk_input_review['death_event_count_minus_snapshot_deaths'])
 print('This undercount is why death_details is excluded; no remaining-timer claim is made.')
+bulk_timing_review = read_json('validation/bulk-balanced8000-timing-coverage.json')
+display(pd.DataFrame(bulk_timing_review['per_cutoff']).T[
+    ['observed_games_within_lag','actual_180second_lookback_games','eligible_untied_games']])
+print('Matched9/12/15/20games with the same actual180-second lookback:',
+      bulk_timing_review['four_cutoff_matched_games'])
+print('20-minute observations exist, but these files cannot supply their missing17-minute lookback.')
+current_runtime_review = read_json('validation/migration-current-live-observation.json')
+display(pd.DataFrame([current_runtime_review['before'],current_runtime_review['after']])[
+    ['read_at_utc','mode','match_id','observed_seconds','players','available_prediction','prob_team_a']])
+print('Advancing original-model live session observed:', current_runtime_review['actual_advancing_live_observation_verified'])
+print('This was read-only inspection of an existing user-started session, not new bulk-candidate validation.')
 from deadlock_live.bulk.protocol import purged_partitions
 show_source(purged_partitions, lines=25)
 ''')

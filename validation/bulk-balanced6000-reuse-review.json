@@ -1,0 +1,23 @@
+{
+  "reviewed_at_utc": "2026-11-19T18:01:47.356404+00:00",
+  "dataset": "bulk-development-balanced6000-v1",
+  "manifest_sha256": "0789e3b107beac71a13c79f0c71de8caddfe0e303b307caedbcf6fb7bccb0338",
+  "sampled_games": 6000,
+  "new_relative_to_inventoried_non_browser_sources": 6000,
+  "previously_observed_sampled_games": 0,
+  "overlap_match_ids": [],
+  "inventoried_non_browser_ids": 4484,
+  "source_counts": {
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\data": 800,
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\experiments": 1053,
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\live-v2": 2247,
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\models": 1000,
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\sessions": 14,
+    "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\runtime": 0,
+    "D:\\SCHOOL DOCs\\ICT 324\\Deadlock Project\\data-study": 1378,
+    "D:\\SCHOOL DOCs\\ICT 324\\Deadlock Project\\data-pilot": 50
+  },
+  "scope": "CSV match_id columns and JSON match_id keys/numeric history filenames; browser parts included only when explicitly requested",
+  "limitation": "large single-match JSON headers are bounded; complete numeric-file/cohort/discovery inventories supply membership",
+  "model_fits": 0
+}

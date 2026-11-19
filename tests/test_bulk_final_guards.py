@@ -59,12 +59,28 @@ class FinalGuardTests(unittest.TestCase):
                         'tier':'primary' if n<2 else 'fallback'} for n in range(4)]}
         frozen=final_selection(plan,'2026-02-01T00:00:00+00:00','2026-02-10T00:00:00+00:00')
         check_source_prefix(['0.parquet','1.parquet'],frozen)
+        with self.assertRaisesRegex(ValueError,'date window differs'):
+            final_selection(frozen,'2026-02-02T00:00:00+00:00','2026-02-10T00:00:00+00:00')
         with self.assertRaisesRegex(ValueError,'full primary'):
             check_source_prefix(['0.parquet'],frozen)
         with self.assertRaisesRegex(ValueError,'source order'):
             check_source_prefix(['0.parquet','1.parquet','3.parquet'],frozen)
         with self.assertRaisesRegex(ValueError,'positive width'):
             final_selection(plan,'2026-02-10T00:00:00+00:00','2026-02-01T00:00:00+00:00')
+
+    def test_environment_drift_is_rejected_before_import(self):
+        import json
+        from deadlock_live.bulk.evaluation import guard_final_files
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);folder,data,freeze=self.fixture(root)
+            path=root/'experiments/browser-bulk/v1/development-protocol.json'
+            protocol=json.loads(path.read_text());protocol['environment']={'numpy':'0.0.synthetic-impossible'}
+            atomic_json(path,protocol);freeze['development_protocol_sha256']=sha256(path)
+            atomic_json(folder/'candidate-freeze.json',freeze)
+            with patch('deadlock_live.bulk.evaluation.shared_root',return_value=root),\
+                 patch('deadlock_live.bulk.evaluation.PROJECT',root):
+                with self.assertRaisesRegex(ValueError,'environment version changed: numpy'):
+                    guard_final_files([data],'v1')
 
     def test_paired_cluster_interval_preserves_identical_predictions(self):
         import pandas as pd
