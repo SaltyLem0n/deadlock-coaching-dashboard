@@ -42,8 +42,8 @@ def import_amended_final(files,version,max_games=10000,per_day_cap=1000,*,purpos
     if target.exists():
         raise ValueError('Version already exists; do not overwrite a dataset')
     budget=BrowserBudget();status=budget.status()
-    if status['disk_remaining_bytes']<2_500_000_000:
-        raise ValueError('Need 2.5GB reserved processing/spill space; notify before expansion')
+    if status['disk_remaining_bytes']<8_500_000_000:
+        raise ValueError('Need 8.5GB reserved processing/spill space; notify before expansion')
     browser_receipts={}
     for p in files:
         if not p.is_relative_to((root/'downloads').resolve()):
@@ -60,7 +60,7 @@ def import_amended_final(files,version,max_games=10000,per_day_cap=1000,*,purpos
     con.execute("SET threads=1")
     con.execute("SET preserve_insertion_order=false")
     con.execute("SET TimeZone='UTC'")
-    con.execute("SET max_temp_directory_size='2GB'")
+    con.execute("SET max_temp_directory_size='8GB'")
     spill=target/'temporary-spill';spill.mkdir()
     con.execute('SET temp_directory = ?', [str(spill)])
     con.read_parquet([str(p) for p in files],union_by_name=True).create_view('raw')

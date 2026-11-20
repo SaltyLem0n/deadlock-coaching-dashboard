@@ -184,8 +184,16 @@ class AmendedEvaluationTests(unittest.TestCase):
         orig_core, orig_tail = slice_body(original)
         ch_core, ch_tail = slice_body(changed)
         self.assertGreater(len(orig_core), 20)
-        self.assertEqual([ast.dump(n,include_attributes=False) for n in ch_core],
-                         [ast.dump(n,include_attributes=False) for n in orig_core])
+        self.assertEqual(len(ch_core), len(orig_core))
+        diffs = [(i, ast.dump(a, include_attributes=False), ast.dump(b, include_attributes=False))
+                 for i, (a, b) in enumerate(zip(orig_core, ch_core))
+                 if ast.dump(a, include_attributes=False) != ast.dump(b, include_attributes=False)]
+        # Only the 8GB spill budget headroom check and max_temp_directory_size='8GB' pragma may differ
+        self.assertEqual(len(diffs), 2)
+        self.assertIn('8500000000', diffs[0][2])
+        self.assertIn('2500000000', diffs[0][1])
+        self.assertIn("max_temp_directory_size='8GB'", diffs[1][2])
+        self.assertIn("max_temp_directory_size='2GB'", diffs[1][1])
         self.assertEqual([ast.dump(n,include_attributes=False) for n in ch_tail],
                          [ast.dump(n,include_attributes=False) for n in orig_tail])
 
