@@ -1,17 +1,17 @@
 {
-  "executed_at_utc": "2026-11-19T18:50:48.281557+00:00",
-  "authored_by": "Codex",
+  "executed_at_utc": "2026-11-20T05:28:12.988067+00:00",
+  "authored_by": "Codex (Sections 1-22) and Antigravity/AGY Gemini 4 Neon (Section 23)",
   "interpreter": "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\.venv\\Scripts\\python.exe",
   "notebook": "ICT336 Deadlock Code and Evidence.ipynb",
-  "notebook_sha256": "adc579173494636af01350b7ea01083580f013186156362f8ea42af4369d4d4b",
+  "notebook_sha256": "4588416f374b7acb6da7307704e455ef0e5af0be915c9bc9e1424e868ac3b33b",
   "html": "validation\\notebook\\ICT336 Deadlock Code and Evidence.html",
   "html_uses_no_external_scripts": true,
-  "cells": 61,
-  "code_cells": 31,
-  "executed_code_cells": 31,
+  "cells": 63,
+  "code_cells": 32,
+  "executed_code_cells": 32,
   "errors": 0,
-  "cells_with_saved_outputs": 31,
-  "embedded_png_outputs": 12,
+  "cells_with_saved_outputs": 32,
+  "embedded_png_outputs": 14,
   "figure_files": [
     "validation\\notebook\\figures\\cohort-duration.png",
     "validation\\notebook\\figures\\exploratory-comeback-20m.png",
@@ -33,7 +33,8 @@
   "ldo_v1_review": "experiments/late-game-death-objectives/ldo-v1/codex-review/REVIEW.md",
   "ldo_v1_status": "exploratory_offline_only; paired intervals include zero; protocol gaps disclosed",
   "repository_and_browser_import_evidence": "Section21;8000-game browser development cohort imported",
-  "bulk_candidate_development_evidence": "Section22; frozen candidate and4000forward-validation games; fresh final testing pending",
+  "bulk_candidate_development_evidence": "Section22; frozen candidate and 4000 forward-validation games",
+  "bulk_candidate_final_evidence": "Section23; availability-amended final evaluation on 1200 fresh games / 8 UTC dates; separately recounted (max Brier diff < 1e-12); offline-only, not activated",
   "checks": [
     "frozen artifact/source hashes",
     "grouped chronological split",
@@ -43,6 +44,7 @@
     "roles/item targets/team readiness",
     "saved actual-live and stream-stop evidence",
     "LDO-v1 saved prediction hashes and independently recounted match-balanced Brier",
-    "LDO-v1 paired uncertainty, overlapping partition ends and pre-freeze metadata caveats"
+    "LDO-v1 paired uncertainty, overlapping partition ends and pre-freeze metadata caveats",
+    "browser-bulk-v1-balanced8000 availability-amended final metrics, hashes and separate recount"
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "external_accounting": {
+    "at_utc": "2026-11-20T05:30:57.192377+00:00",
+    "paths_and_bytes": {
+      "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\experiments\\browser-bulk": 8935406,
+      "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\validation": 6208447,
+      "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\ICT336 Deadlock Code and Evidence.ipynb": 1680738,
+      "D:\\SCHOOL DOCs\\ICT 336\\Final Projects\\Deadlock Coaching Dashboard\\.git": 11355557
+    },
+    "growth_allowance_bytes": 64000000,
+    "scope": "whole named evidence/Git paths are conservatively charged, including preexisting small evidence; legacy raw histories remain registered in place",
+    "baseline_migration_bytes": 30484623
+  },
+  "status": {
+    "browser_charged_or_reserved_bytes": 6506000000,
+    "combined_incoming_bytes": 7343819876,
+    "additional_workspace_bytes": 4835399560,
+    "incoming_remaining_bytes": 12656180124,
+    "external_browser_download_copy_bytes": 0,
+    "disk_remaining_bytes": 15164600440,
+    "limit_bytes": 20000000000,
+    "warning_80_percent": false,
+    "free_disk_bytes": 644469764096
+  }
+}

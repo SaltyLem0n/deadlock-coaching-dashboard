@@ -1,0 +1,3621 @@
+{
+  "candidate_version": "browser-bulk-v1-balanced8000",
+  "scored_at_utc": "2026-11-20T05:25:40.617089+00:00",
+  "candidate_sha256": "d0333e049f0a77cbc3e6c1eacd3b3aefb722d773446afde82e6b8d5e02dd1508",
+  "acquisition_guard_receipts": [
+    {
+      "file": "20261117T170400Z-6658e3169399-0.parquet",
+      "sha256": "e31ab4732ae215b1c0f4a1e9cb5016100c22b94dcfc7404cea86911ef9b5c33c",
+      "bytes": 392779417,
+      "creation_time": 1795150291.3948617,
+      "last_write_time": 1795150301.9878561,
+      "browser_attempt": "final-part124-browser-bulk-v1-balanced8000-browser-attempt2",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-124/20261117T170400Z-6658e3169399-0.parquet"
+    },
+    {
+      "file": "20261117T044800Z-73085fe864dd-0.parquet",
+      "sha256": "7ca647fbccd4db40eabed3cef09d0a64b4a8cb7bb914d2552ff66cfb6058415f",
+      "bytes": 381669823,
+      "creation_time": 1795150308.2529333,
+      "last_write_time": 1795150315.2040668,
+      "browser_attempt": "final-part125-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-125/20261117T044800Z-73085fe864dd-0.parquet"
+    },
+    {
+      "file": "20261119T112900Z-f0542a71a9dd-0.parquet",
+      "sha256": "34cc5a60efb54bdd6e6db7afa01834e77e989022c432cf6023e0a0a4941671aa",
+      "bytes": 382859265,
+      "creation_time": 1795150313.5449128,
+      "last_write_time": 1795150322.908419,
+      "browser_attempt": "final-part126-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-126/20261119T112900Z-f0542a71a9dd-0.parquet"
+    },
+    {
+      "file": "20261118T173400Z-b3fa1f097859-0.parquet",
+      "sha256": "906d914702357f6e2e21f7be2c331851065b74169bbad6b2b8b6d26bc6105155",
+      "bytes": 391482619,
+      "creation_time": 1795150319.4014144,
+      "last_write_time": 1795150329.0218182,
+      "browser_attempt": "final-part127-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-127/20261118T173400Z-b3fa1f097859-0.parquet"
+    },
+    {
+      "file": "20261117T204300Z-d42f2675ecb1-0.parquet",
+      "sha256": "ebf78044857d4e26c1478fafd0de8fb0c267c171c5b645c254396b28359d3924",
+      "bytes": 377622048,
+      "creation_time": 1795150323.9109225,
+      "last_write_time": 1795150332.64264,
+      "browser_attempt": "final-part128-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-128/20261117T204300Z-d42f2675ecb1-0.parquet"
+    },
+    {
+      "file": "20261119T153300Z-7c7d935a6df1-0.parquet",
+      "sha256": "510098cd14169e218e691d96a4874f5a2449c3017aa4764643e1095c2f75e3fe",
+      "bytes": 384073009,
+      "creation_time": 1795150328.2753599,
+      "last_write_time": 1795150336.3895676,
+      "browser_attempt": "final-part129-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-129/20261119T153300Z-7c7d935a6df1-0.parquet"
+    },
+    {
+      "file": "20261119T203300Z-48bfa20500e9-0.parquet",
+      "sha256": "47fce0bd3df0fd6a247def536b000dfe52edd8b9e3638045c556d056e5da1bb3",
+      "bytes": 402413533,
+      "creation_time": 1795151078.163549,
+      "last_write_time": 1795151085.0497234,
+      "browser_attempt": "final-part130-rebuilt-browser-bulk-v1-balanced8000-browser-attempt2",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-130/20261119T203300Z-48bfa20500e9-0.parquet"
+    },
+    {
+      "file": "20261118T223500Z-a0979f386f36-0.parquet",
+      "sha256": "8cb0e8c3ba7628877deef8cf6419b16dba786896aa41f61f771bade88e479179",
+      "bytes": 383956782,
+      "creation_time": 1795150338.3289943,
+      "last_write_time": 1795150348.4639082,
+      "browser_attempt": "final-part131-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-131/20261118T223500Z-a0979f386f36-0.parquet"
+    }
+  ],
+  "final_dataset_version": "bulk-final-balanced1200-amended-v1",
+  "final_manifest_sha256": "29c7840023368d6196e2d545ac6792e4af69b45a6465229cd4af4c8bd6f5a126",
+  "predictions_sha256": "46a32470357c2de765eb281104d3a104766eed4ffe87de8394e4d5cd033006ed",
+  "prediction_columns": [
+    "match_id",
+    "start_time_utc",
+    "observed_seconds",
+    "team_a_win",
+    "game_mode_version",
+    "elapsed_seconds",
+    "previous_snapshot_available",
+    "net_worth_a",
+    "net_worth_b",
+    "net_worth_diff",
+    "kills_a",
+    "kills_b",
+    "kills_diff",
+    "deaths_a",
+    "deaths_b",
+    "deaths_diff",
+    "assists_a",
+    "assists_b",
+    "assists_diff",
+    "souls_std_a",
+    "souls_std_b",
+    "souls_std_diff",
+    "souls_growth_a",
+    "souls_growth_b",
+    "souls_growth_diff",
+    "death_observation_interval_seconds",
+    "death_increase_since_previous_a",
+    "death_increase_since_previous_b",
+    "death_increase_since_previous_diff",
+    "guardian_lost_a",
+    "guardian_lost_b",
+    "guardian_lost_diff",
+    "walker_lost_a",
+    "walker_lost_b",
+    "walker_lost_diff",
+    "base_lost_a",
+    "base_lost_b",
+    "base_lost_diff",
+    "shrine_lost_a",
+    "shrine_lost_b",
+    "shrine_lost_diff",
+    "patron_lost_a",
+    "patron_lost_b",
+    "patron_lost_diff",
+    "base_exposed_a",
+    "base_exposed_b",
+    "base_exposed_diff",
+    "purchases_last180_a",
+    "purchases_last180_b",
+    "purchases_last180_diff",
+    "sales_last180_a",
+    "sales_last180_b",
+    "sales_last180_diff",
+    "snapshot_deaths_x_exposure_a",
+    "snapshot_deaths_x_exposure_b",
+    "snapshot_deaths_x_exposure_diff",
+    "weight",
+    "p_class_prior",
+    "p_soul_lead",
+    "p_base_lr_raw",
+    "p_base_lr_cal",
+    "p_base_hgb_raw",
+    "p_base_hgb_cal",
+    "p_base_raw",
+    "p_base_cal",
+    "p_death_lr_raw",
+    "p_death_lr_cal",
+    "p_death_hgb_raw",
+    "p_death_hgb_cal",
+    "p_death_raw",
+    "p_death_cal",
+    "p_objectives_lr_raw",
+    "p_objectives_lr_cal",
+    "p_objectives_hgb_raw",
+    "p_objectives_hgb_cal",
+    "p_objectives_raw",
+    "p_objectives_cal",
+    "p_additive_lr_raw",
+    "p_additive_lr_cal",
+    "p_additive_hgb_raw",
+    "p_additive_hgb_cal",
+    "p_additive_raw",
+    "p_additive_cal",
+    "p_products_lr_raw",
+    "p_products_lr_cal",
+    "p_products_hgb_raw",
+    "p_products_hgb_cal",
+    "p_products_raw",
+    "p_products_cal",
+    "p_transactions_lr_raw",
+    "p_transactions_lr_cal",
+    "p_transactions_hgb_raw",
+    "p_transactions_hgb_cal",
+    "p_transactions_raw",
+    "p_transactions_cal"
+  ],
+  "prediction_precision": "17 significant digits; exact weights retained",
+  "primary_comparison": "p_additive_cal minus p_soul_lead",
+  "source_timing": "actual mixed-cadence metadata observations; no live5-second parity",
+  "unsupported_features": [
+    "remaining respawn timer",
+    "verified owned slots/upgrade consumption",
+    "actual live parity"
+  ],
+  "bands": {
+    "all": {
+      "frames": 10314,
+      "games": 1200,
+      "days": 8,
+      "metrics": {
+        "p_class_prior": {
+          "brier": 0.250244201674349,
+          "log_loss": 0.6936356514867037,
+          "auroc": 0.5,
+          "accuracy": 0.49166666666666664
+        },
+        "p_soul_lead": {
+          "brier": 0.18798806327406506,
+          "log_loss": 0.5504407558915948,
+          "auroc": 0.789793600858457,
+          "accuracy": 0.7119727379102379
+        },
+        "p_base_lr_raw": {
+          "brier": 0.18642836639854218,
+          "log_loss": 0.5455711469933866,
+          "auroc": 0.7894943695958877,
+          "accuracy": 0.7064580697080697
+        },
+        "p_base_lr_cal": {
+          "brier": 0.18704841680997533,
+          "log_loss": 0.5470372491562362,
+          "auroc": 0.7894943695958877,
+          "accuracy": 0.7040400652588152
+        },
+        "p_base_hgb_raw": {
+          "brier": 0.1848463374016112,
+          "log_loss": 0.5416998862503479,
+          "auroc": 0.7926405014489544,
+          "accuracy": 0.7062500404687904
+        },
+        "p_base_hgb_cal": {
+          "brier": 0.1854709808306454,
+          "log_loss": 0.5433129049266522,
+          "auroc": 0.7926405014489544,
+          "accuracy": 0.704207242988493
+        },
+        "p_base_raw": {
+          "brier": 0.1848463374016112,
+          "log_loss": 0.5416998862503479,
+          "auroc": 0.7926405014489544,
+          "accuracy": 0.7062500404687904
+        },
+        "p_base_cal": {
+          "brier": 0.1854709808306454,
+          "log_loss": 0.5433129049266522,
+          "auroc": 0.7926405014489544,
+          "accuracy": 0.704207242988493
+        },
+        "p_death_lr_raw": {
+          "brier": 0.18631487407377037,
+          "log_loss": 0.5452054415793159,
+          "auroc": 0.7896468086590307,
+          "accuracy": 0.7065468027343027
+        },
+        "p_death_lr_cal": {
+          "brier": 0.18692433913865955,
+          "log_loss": 0.5466555265387706,
+          "auroc": 0.7896468086590307,
+          "accuracy": 0.7048052977115477
+        },
+        "p_death_hgb_raw": {
+          "brier": 0.184692061428215,
+          "log_loss": 0.5414113319887842,
+          "auroc": 0.7929842403747227,
+          "accuracy": 0.7058447073759573
+        },
+        "p_death_hgb_cal": {
+          "brier": 0.18531842100863608,
+          "log_loss": 0.5430845312354153,
+          "auroc": 0.7929842403747227,
+          "accuracy": 0.7043308300495801
+        },
+        "p_death_raw": {
+          "brier": 0.184692061428215,
+          "log_loss": 0.5414113319887842,
+          "auroc": 0.7929842403747227,
+          "accuracy": 0.7058447073759573
+        },
+        "p_death_cal": {
+          "brier": 0.18531842100863608,
+          "log_loss": 0.5430845312354153,
+          "auroc": 0.7929842403747227,
+          "accuracy": 0.7043308300495801
+        },
+        "p_objectives_lr_raw": {
+          "brier": 0.18407923933697606,
+          "log_loss": 0.5379636761587028,
+          "auroc": 0.7945602933525429,
+          "accuracy": 0.7076596227846227
+        },
+        "p_objectives_lr_cal": {
+          "brier": 0.18468840230175887,
+          "log_loss": 0.5394285087719694,
+          "auroc": 0.7945602933525429,
+          "accuracy": 0.7059456434768935
+        },
+        "p_objectives_hgb_raw": {
+          "brier": 0.18162939426622016,
+          "log_loss": 0.533225271923108,
+          "auroc": 0.8001457224047389,
+          "accuracy": 0.7150245252432752
+        },
+        "p_objectives_hgb_cal": {
+          "brier": 0.18223397720552464,
+          "log_loss": 0.5348900009524249,
+          "auroc": 0.8001457224047389,
+          "accuracy": 0.7133366517741517
+        },
+        "p_objectives_raw": {
+          "brier": 0.18162939426622016,
+          "log_loss": 0.533225271923108,
+          "auroc": 0.8001457224047389,
+          "accuracy": 0.7150245252432752
+        },
+        "p_objectives_cal": {
+          "brier": 0.18223397720552464,
+          "log_loss": 0.5348900009524249,
+          "auroc": 0.8001457224047389,
+          "accuracy": 0.7133366517741517
+        },
+        "p_additive_lr_raw": {
+          "brier": 0.18350103512382734,
+          "log_loss": 0.5362972565874726,
+          "auroc": 0.7954026711821804,
+          "accuracy": 0.70849407999408
+        },
+        "p_additive_lr_cal": {
+          "brier": 0.1840455591191215,
+          "log_loss": 0.5375571737080223,
+          "auroc": 0.7954026711821804,
+          "accuracy": 0.7042923453860953
+        },
+        "p_additive_hgb_raw": {
+          "brier": 0.18154563520038575,
+          "log_loss": 0.5328667212630595,
+          "auroc": 0.8001260098318079,
+          "accuracy": 0.7144720175657676
+        },
+        "p_additive_hgb_cal": {
+          "brier": 0.18212721548920122,
+          "log_loss": 0.5344840097565444,
+          "auroc": 0.8001260098318079,
+          "accuracy": 0.7130401207588708
+        },
+        "p_additive_raw": {
+          "brier": 0.18154563520038575,
+          "log_loss": 0.5328667212630595,
+          "auroc": 0.8001260098318079,
+          "accuracy": 0.7144720175657676
+        },
+        "p_additive_cal": {
+          "brier": 0.18212721548920122,
+          "log_loss": 0.5344840097565444,
+          "auroc": 0.8001260098318079,
+          "accuracy": 0.7130401207588708
+        },
+        "p_products_lr_raw": {
+          "brier": 0.18349895194205781,
+          "log_loss": 0.5362410991415316,
+          "auroc": 0.79534893258222,
+          "accuracy": 0.7081197113072113
+        },
+        "p_products_lr_cal": {
+          "brier": 0.18404541566236418,
+          "log_loss": 0.5374976593970593,
+          "auroc": 0.79534893258222,
+          "accuracy": 0.7037338437025937
+        },
+        "p_products_hgb_raw": {
+          "brier": 0.18138612209663135,
+          "log_loss": 0.5324977154844053,
+          "auroc": 0.8005236716091066,
+          "accuracy": 0.7138939752377251
+        },
+        "p_products_hgb_cal": {
+          "brier": 0.1819909199969563,
+          "log_loss": 0.534180778987407,
+          "auroc": 0.8005236716091066,
+          "accuracy": 0.7113083386520886
+        },
+        "p_products_raw": {
+          "brier": 0.18138612209663135,
+          "log_loss": 0.5324977154844053,
+          "auroc": 0.8005236716091066,
+          "accuracy": 0.7138939752377251
+        },
+        "p_products_cal": {
+          "brier": 0.1819909199969563,
+          "log_loss": 0.534180778987407,
+          "auroc": 0.8005236716091066,
+          "accuracy": 0.7113083386520886
+        },
+        "p_transactions_lr_raw": {
+          "brier": 0.1834655300467773,
+          "log_loss": 0.5362073679104042,
+          "auroc": 0.795176948987389,
+          "accuracy": 0.7072252215377215
+        },
+        "p_transactions_lr_cal": {
+          "brier": 0.18401206554397323,
+          "log_loss": 0.5374774045365762,
+          "auroc": 0.795176948987389,
+          "accuracy": 0.7049780716968217
+        },
+        "p_transactions_hgb_raw": {
+          "brier": 0.1814477821815066,
+          "log_loss": 0.5326887242162984,
+          "auroc": 0.8003975696047619,
+          "accuracy": 0.7159683892496392
+        },
+        "p_transactions_hgb_cal": {
+          "brier": 0.18203832441670614,
+          "log_loss": 0.5343562549302414,
+          "auroc": 0.8003975696047619,
+          "accuracy": 0.712666041134791
+        },
+        "p_transactions_raw": {
+          "brier": 0.1814477821815066,
+          "log_loss": 0.5326887242162984,
+          "auroc": 0.8003975696047619,
+          "accuracy": 0.7159683892496392
+        },
+        "p_transactions_cal": {
+          "brier": 0.18203832441670614,
+          "log_loss": 0.5343562549302414,
+          "auroc": 0.8003975696047619,
+          "accuracy": 0.712666041134791
+        }
+      },
+      "paired_comparisons": {
+        "p_additive_cal_minus_p_soul_lead": {
+          "games": 1200,
+          "days": 8,
+          "delta": -0.005860847784863831,
+          "brier": 0.18212721548920124,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.008107856538142609,
+            -0.0035854651032137474
+          ],
+          "brier_ci95": [
+            0.17642209865929384,
+            0.1873731521683842
+          ],
+          "start_day_cluster_ci95": [
+            -0.008182318896128126,
+            -0.0032686510006966402
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_products_cal_minus_p_additive_cal": {
+          "games": 1200,
+          "days": 8,
+          "delta": -0.0001362954922449188,
+          "brier": 0.18199091999695632,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.00036018655834481203,
+            8.691789682510198e-05
+          ],
+          "brier_ci95": [
+            0.17630966773552909,
+            0.1871466468044496
+          ],
+          "start_day_cluster_ci95": [
+            -0.0002842939569680622,
+            5.4063844123156635e-05
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_cal_minus_p_base_cal": {
+          "games": 1200,
+          "days": 8,
+          "delta": -0.0033437653414441753,
+          "brier": 0.18212721548920124,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.004756731595921741,
+            -0.002066839116422743
+          ],
+          "brier_ci95": [
+            0.17642209865929384,
+            0.1873731521683842
+          ],
+          "start_day_cluster_ci95": [
+            -0.00456429599974429,
+            -0.001971723379757233
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_transactions_cal_minus_p_additive_cal": {
+          "games": 1200,
+          "days": 8,
+          "delta": -8.889107249506888e-05,
+          "brier": 0.18203832441670614,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.00035304099122074675,
+            0.00018601286006779546
+          ],
+          "brier_ci95": [
+            0.17618253846314835,
+            0.18725675204389597
+          ],
+          "start_day_cluster_ci95": [
+            -0.0003732733610228272,
+            0.00017177822127544562
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_death_cal_minus_p_base_cal": {
+          "games": 1200,
+          "days": 8,
+          "delta": -0.00015255982200934655,
+          "brier": 0.18531842100863605,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.00041982627871254945,
+            0.00010820009935689371
+          ],
+          "brier_ci95": [
+            0.1794084267353838,
+            0.1908415252937317
+          ],
+          "start_day_cluster_ci95": [
+            -0.00037904727720174423,
+            0.00010820468247897731
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_objectives_cal_minus_p_base_cal": {
+          "games": 1200,
+          "days": 8,
+          "delta": -0.0032370036251207477,
+          "brier": 0.18223397720552464,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0046637915009177175,
+            -0.0019259783317035835
+          ],
+          "brier_ci95": [
+            0.17643864540906523,
+            0.18750542776889959
+          ],
+          "start_day_cluster_ci95": [
+            -0.004520213631318561,
+            -0.00181584931896585
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_lr_cal_minus_p_base_lr_cal": {
+          "games": 1200,
+          "days": 8,
+          "delta": -0.003002857690853871,
+          "brier": 0.1840455591191215,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.004919983739353512,
+            -0.0012634878907508914
+          ],
+          "brier_ci95": [
+            0.1784513567837268,
+            0.1890796430868072
+          ],
+          "start_day_cluster_ci95": [
+            -0.004374446222019077,
+            -0.001533736585393028
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_hgb_cal_minus_p_base_hgb_cal": {
+          "games": 1200,
+          "days": 8,
+          "delta": -0.0033437653414441753,
+          "brier": 0.18212721548920124,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.004756731595921741,
+            -0.002066839116422743
+          ],
+          "brier_ci95": [
+            0.17642209865929384,
+            0.1873731521683842
+          ],
+          "start_day_cluster_ci95": [
+            -0.00456429599974429,
+            -0.001971723379757233
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        }
+      },
+      "primary_reliability": {
+        "ece_match_balanced": 0.023821259655426735,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "weighted_mass": 101.09324286824287,
+            "mean_probability": 0.049749101581221505,
+            "observed_win_rate": 0.04550715824263441
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "weighted_mass": 73.23746253746253,
+            "mean_probability": 0.1545769297890998,
+            "observed_win_rate": 0.1551819857128632
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "weighted_mass": 114.99806304806305,
+            "mean_probability": 0.2554700978973493,
+            "observed_win_rate": 0.26002703815200817
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "weighted_mass": 153.27359307359308,
+            "mean_probability": 0.35111122266705763,
+            "observed_win_rate": 0.3803933948117735
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "weighted_mass": 184.44868048618048,
+            "mean_probability": 0.45035214178581245,
+            "observed_win_rate": 0.46912224650185236
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "weighted_mass": 194.17492646242647,
+            "mean_probability": 0.5533310577701547,
+            "observed_win_rate": 0.5836168961840521
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "weighted_mass": 139.90447885447884,
+            "mean_probability": 0.6400815037879027,
+            "observed_win_rate": 0.6846406311903739
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "weighted_mass": 83.54782994782994,
+            "mean_probability": 0.7507125060115035,
+            "observed_win_rate": 0.7824641243105992
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "weighted_mass": 74.03058191808191,
+            "mean_probability": 0.8490099264439127,
+            "observed_win_rate": 0.889085795210566
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "weighted_mass": 81.29114080364079,
+            "mean_probability": 0.9483707743775043,
+            "observed_win_rate": 0.9717882375226351
+          }
+        ]
+      }
+    },
+    "0-20": {
+      "frames": 5981,
+      "games": 1200,
+      "days": 8,
+      "metrics": {
+        "p_class_prior": {
+          "brier": 0.2502442016743491,
+          "log_loss": 0.6936356514867039,
+          "auroc": 0.5,
+          "accuracy": 0.49166666666666664
+        },
+        "p_soul_lead": {
+          "brier": 0.22416508676740704,
+          "log_loss": 0.6381860526439328,
+          "auroc": 0.6911208182828449,
+          "accuracy": 0.6397361111111111
+        },
+        "p_base_lr_raw": {
+          "brier": 0.22277702630126253,
+          "log_loss": 0.6346590290568594,
+          "auroc": 0.6880625335741298,
+          "accuracy": 0.6322361111111111
+        },
+        "p_base_lr_cal": {
+          "brier": 0.22349669920853704,
+          "log_loss": 0.6362131531888019,
+          "auroc": 0.6880625335741298,
+          "accuracy": 0.6292222222222221
+        },
+        "p_base_hgb_raw": {
+          "brier": 0.22142782111383308,
+          "log_loss": 0.6321424232999171,
+          "auroc": 0.6919423543576807,
+          "accuracy": 0.6320277777777777
+        },
+        "p_base_hgb_cal": {
+          "brier": 0.22197982068207067,
+          "log_loss": 0.6332925696246724,
+          "auroc": 0.6919423543576807,
+          "accuracy": 0.62925
+        },
+        "p_base_raw": {
+          "brier": 0.22142782111383308,
+          "log_loss": 0.6321424232999171,
+          "auroc": 0.6919423543576807,
+          "accuracy": 0.6320277777777777
+        },
+        "p_base_cal": {
+          "brier": 0.22197982068207067,
+          "log_loss": 0.6332925696246724,
+          "auroc": 0.6919423543576807,
+          "accuracy": 0.62925
+        },
+        "p_death_lr_raw": {
+          "brier": 0.2227933205870805,
+          "log_loss": 0.6347053434848197,
+          "auroc": 0.6876548555154098,
+          "accuracy": 0.6304027777777778
+        },
+        "p_death_lr_cal": {
+          "brier": 0.22349623492389706,
+          "log_loss": 0.6362252958871155,
+          "auroc": 0.6876548555154098,
+          "accuracy": 0.6285138888888888
+        },
+        "p_death_hgb_raw": {
+          "brier": 0.22142052567307804,
+          "log_loss": 0.6321184399193569,
+          "auroc": 0.691995853014715,
+          "accuracy": 0.6321944444444444
+        },
+        "p_death_hgb_cal": {
+          "brier": 0.221950041112368,
+          "log_loss": 0.6332416322096712,
+          "auroc": 0.691995853014715,
+          "accuracy": 0.628361111111111
+        },
+        "p_death_raw": {
+          "brier": 0.22142052567307804,
+          "log_loss": 0.6321184399193569,
+          "auroc": 0.691995853014715,
+          "accuracy": 0.6321944444444444
+        },
+        "p_death_cal": {
+          "brier": 0.221950041112368,
+          "log_loss": 0.6332416322096712,
+          "auroc": 0.691995853014715,
+          "accuracy": 0.628361111111111
+        },
+        "p_objectives_lr_raw": {
+          "brier": 0.22350389614271735,
+          "log_loss": 0.6359638415130419,
+          "auroc": 0.6855725502454271,
+          "accuracy": 0.6289444444444444
+        },
+        "p_objectives_lr_cal": {
+          "brier": 0.22419694637989016,
+          "log_loss": 0.6374723336825667,
+          "auroc": 0.6855725502454271,
+          "accuracy": 0.6256666666666666
+        },
+        "p_objectives_hgb_raw": {
+          "brier": 0.22113946011557792,
+          "log_loss": 0.6314551033274106,
+          "auroc": 0.6934037278873645,
+          "accuracy": 0.6388472222222221
+        },
+        "p_objectives_hgb_cal": {
+          "brier": 0.22168735957599253,
+          "log_loss": 0.6326583068265604,
+          "auroc": 0.6934037278873645,
+          "accuracy": 0.6348888888888888
+        },
+        "p_objectives_raw": {
+          "brier": 0.22113946011557792,
+          "log_loss": 0.6314551033274106,
+          "auroc": 0.6934037278873645,
+          "accuracy": 0.6388472222222221
+        },
+        "p_objectives_cal": {
+          "brier": 0.22168735957599253,
+          "log_loss": 0.6326583068265604,
+          "auroc": 0.6934037278873645,
+          "accuracy": 0.6348888888888888
+        },
+        "p_additive_lr_raw": {
+          "brier": 0.22356489369904836,
+          "log_loss": 0.636123956071661,
+          "auroc": 0.6852688246735089,
+          "accuracy": 0.6304444444444445
+        },
+        "p_additive_lr_cal": {
+          "brier": 0.2242378909274434,
+          "log_loss": 0.6375797576018634,
+          "auroc": 0.6852688246735089,
+          "accuracy": 0.6235
+        },
+        "p_additive_hgb_raw": {
+          "brier": 0.2213504717797057,
+          "log_loss": 0.6319505578880478,
+          "auroc": 0.6925948619986917,
+          "accuracy": 0.6373472222222222
+        },
+        "p_additive_hgb_cal": {
+          "brier": 0.22187437803508955,
+          "log_loss": 0.6330874801764161,
+          "auroc": 0.6925948619986917,
+          "accuracy": 0.6348888888888888
+        },
+        "p_additive_raw": {
+          "brier": 0.2213504717797057,
+          "log_loss": 0.6319505578880478,
+          "auroc": 0.6925948619986917,
+          "accuracy": 0.6373472222222222
+        },
+        "p_additive_cal": {
+          "brier": 0.22187437803508955,
+          "log_loss": 0.6330874801764161,
+          "auroc": 0.6925948619986917,
+          "accuracy": 0.6348888888888888
+        },
+        "p_products_lr_raw": {
+          "brier": 0.22356344019111163,
+          "log_loss": 0.6361197309070142,
+          "auroc": 0.6852693711215962,
+          "accuracy": 0.6299444444444445
+        },
+        "p_products_lr_cal": {
+          "brier": 0.2242410763990865,
+          "log_loss": 0.6375854631656135,
+          "auroc": 0.6852693711215962,
+          "accuracy": 0.6231666666666666
+        },
+        "p_products_hgb_raw": {
+          "brier": 0.22143150888601512,
+          "log_loss": 0.6322596490230866,
+          "auroc": 0.6924509400759353,
+          "accuracy": 0.6346805555555555
+        },
+        "p_products_hgb_cal": {
+          "brier": 0.2219659094575988,
+          "log_loss": 0.6334069192556128,
+          "auroc": 0.6924509400759353,
+          "accuracy": 0.6317222222222222
+        },
+        "p_products_raw": {
+          "brier": 0.22143150888601512,
+          "log_loss": 0.6322596490230866,
+          "auroc": 0.6924509400759353,
+          "accuracy": 0.6346805555555555
+        },
+        "p_products_cal": {
+          "brier": 0.2219659094575988,
+          "log_loss": 0.6334069192556128,
+          "auroc": 0.6924509400759353,
+          "accuracy": 0.6317222222222222
+        },
+        "p_transactions_lr_raw": {
+          "brier": 0.22360162473557915,
+          "log_loss": 0.6362318206087291,
+          "auroc": 0.68434686486986,
+          "accuracy": 0.6279444444444444
+        },
+        "p_transactions_lr_cal": {
+          "brier": 0.22427780945121556,
+          "log_loss": 0.6376982862958286,
+          "auroc": 0.68434686486986,
+          "accuracy": 0.6244999999999999
+        },
+        "p_transactions_hgb_raw": {
+          "brier": 0.22143566379127544,
+          "log_loss": 0.6321819651140569,
+          "auroc": 0.6925209479484926,
+          "accuracy": 0.6378472222222221
+        },
+        "p_transactions_hgb_cal": {
+          "brier": 0.22194140822915254,
+          "log_loss": 0.6332799570411622,
+          "auroc": 0.6925209479484926,
+          "accuracy": 0.6343472222222223
+        },
+        "p_transactions_raw": {
+          "brier": 0.22143566379127544,
+          "log_loss": 0.6321819651140569,
+          "auroc": 0.6925209479484926,
+          "accuracy": 0.6378472222222221
+        },
+        "p_transactions_cal": {
+          "brier": 0.22194140822915254,
+          "log_loss": 0.6332799570411622,
+          "auroc": 0.6925209479484926,
+          "accuracy": 0.6343472222222223
+        }
+      },
+      "paired_comparisons": {
+        "p_additive_cal_minus_p_soul_lead": {
+          "games": 1200,
+          "days": 8,
+          "delta": -0.0022907087323174894,
+          "brier": 0.2218743780350896,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.005053831037785225,
+            0.0004978565779874077
+          ],
+          "brier_ci95": [
+            0.21544430901965128,
+            0.2280479412339423
+          ],
+          "start_day_cluster_ci95": [
+            -0.004793433164450883,
+            0.00040889583467970463
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_products_cal_minus_p_additive_cal": {
+          "games": 1200,
+          "days": 8,
+          "delta": 9.153142250922655e-05,
+          "brier": 0.2219659094575988,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.00014470811275172894,
+            0.00031739711459040506
+          ],
+          "brier_ci95": [
+            0.21553365158211904,
+            0.22804609300627415
+          ],
+          "start_day_cluster_ci95": [
+            -0.00015512044588448934,
+            0.000346326702375108
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_cal_minus_p_base_cal": {
+          "games": 1200,
+          "days": 8,
+          "delta": -0.00010544264698113158,
+          "brier": 0.2218743780350896,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0009998974403332907,
+            0.0008027740751572342
+          ],
+          "brier_ci95": [
+            0.21544430901965128,
+            0.2280479412339423
+          ],
+          "start_day_cluster_ci95": [
+            -0.0011275006432112887,
+            0.000970717126356629
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_transactions_cal_minus_p_additive_cal": {
+          "games": 1200,
+          "days": 8,
+          "delta": 6.70301940629862e-05,
+          "brier": 0.22194140822915254,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.00030380080092640973,
+            0.00047107521815808155
+          ],
+          "brier_ci95": [
+            0.2155600391489516,
+            0.2280014880597069
+          ],
+          "start_day_cluster_ci95": [
+            -0.0003001036158720996,
+            0.0004021488632691909
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_death_cal_minus_p_base_cal": {
+          "games": 1200,
+          "days": 8,
+          "delta": -2.9779569702729098e-05,
+          "brier": 0.22195004111236794,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0003138639586163589,
+            0.0002604240526907059
+          ],
+          "brier_ci95": [
+            0.21520501319777086,
+            0.2280635666647944
+          ],
+          "start_day_cluster_ci95": [
+            -0.0002518700509125532,
+            0.0002390083833766173
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_objectives_cal_minus_p_base_cal": {
+          "games": 1200,
+          "days": 8,
+          "delta": -0.0002924611060781724,
+          "brier": 0.22168735957599253,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0011622944943610876,
+            0.0005980780379615757
+          ],
+          "brier_ci95": [
+            0.21525582683963929,
+            0.22774989416891925
+          ],
+          "start_day_cluster_ci95": [
+            -0.0014373312265530077,
+            0.000916958654788551
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_lr_cal_minus_p_base_lr_cal": {
+          "games": 1200,
+          "days": 8,
+          "delta": 0.0007411917189063339,
+          "brier": 0.2242378909274434,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0008831314154503244,
+            0.0023368727372359115
+          ],
+          "brier_ci95": [
+            0.21877127319788817,
+            0.229607322265366
+          ],
+          "start_day_cluster_ci95": [
+            -0.0006756348479105,
+            0.002132684912120147
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_hgb_cal_minus_p_base_hgb_cal": {
+          "games": 1200,
+          "days": 8,
+          "delta": -0.00010544264698113158,
+          "brier": 0.2218743780350896,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0009998974403332907,
+            0.0008027740751572342
+          ],
+          "brier_ci95": [
+            0.21544430901965128,
+            0.2280479412339423
+          ],
+          "start_day_cluster_ci95": [
+            -0.0011275006432112887,
+            0.000970717126356629
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        }
+      },
+      "primary_reliability": {
+        "ece_match_balanced": 0.025431760321880898,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "weighted_mass": 13.3,
+            "mean_probability": 0.06482936843352836,
+            "observed_win_rate": 0.09022556390977443
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "weighted_mass": 44.78333333333333,
+            "mean_probability": 0.1633510912562685,
+            "observed_win_rate": 0.1786378861183476
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "weighted_mass": 123.16666666666666,
+            "mean_probability": 0.25779804294028064,
+            "observed_win_rate": 0.28579161028416783
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "weighted_mass": 208.20000000000005,
+            "mean_probability": 0.3520145901058301,
+            "observed_win_rate": 0.39313160422670496
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "weighted_mass": 248.38333333333333,
+            "mean_probability": 0.45113809624488993,
+            "observed_win_rate": 0.4699724887606522
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "weighted_mass": 267.69999999999993,
+            "mean_probability": 0.5530192844041856,
+            "observed_win_rate": 0.5762047067613001
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "weighted_mass": 173.03333333333336,
+            "mean_probability": 0.6370499186716265,
+            "observed_win_rate": 0.6688499325756114
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "weighted_mass": 70.38333333333333,
+            "mean_probability": 0.7468425433951281,
+            "observed_win_rate": 0.7556239640066303
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "weighted_mass": 44.85000000000001,
+            "mean_probability": 0.8393124474136561,
+            "observed_win_rate": 0.8439241917502784
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "weighted_mass": 6.200000000000002,
+            "mean_probability": 0.9233772442045589,
+            "observed_win_rate": 0.967741935483871
+          }
+        ]
+      }
+    },
+    "20-30": {
+      "frames": 2327,
+      "games": 1180,
+      "days": 8,
+      "metrics": {
+        "p_class_prior": {
+          "brier": 0.2502627432183143,
+          "log_loss": 0.6936727389228244,
+          "auroc": 0.5,
+          "accuracy": 0.4906779661016949
+        },
+        "p_soul_lead": {
+          "brier": 0.15436579102358275,
+          "log_loss": 0.4653794074347684,
+          "auroc": 0.8574716434037686,
+          "accuracy": 0.7711864406779662
+        },
+        "p_base_lr_raw": {
+          "brier": 0.15410823181843875,
+          "log_loss": 0.46510341646131254,
+          "auroc": 0.8579792171366663,
+          "accuracy": 0.7699152542372881
+        },
+        "p_base_lr_cal": {
+          "brier": 0.15448745276306672,
+          "log_loss": 0.46648950175179255,
+          "auroc": 0.8579792171366663,
+          "accuracy": 0.7699152542372881
+        },
+        "p_base_hgb_raw": {
+          "brier": 0.15421889939897326,
+          "log_loss": 0.46574100040982236,
+          "auroc": 0.8575689912322295,
+          "accuracy": 0.7694915254237288
+        },
+        "p_base_hgb_cal": {
+          "brier": 0.15469162899022426,
+          "log_loss": 0.46733619420161665,
+          "auroc": 0.8575689912322295,
+          "accuracy": 0.7703389830508475
+        },
+        "p_base_raw": {
+          "brier": 0.15421889939897326,
+          "log_loss": 0.46574100040982236,
+          "auroc": 0.8575689912322295,
+          "accuracy": 0.7694915254237288
+        },
+        "p_base_cal": {
+          "brier": 0.15469162899022426,
+          "log_loss": 0.46733619420161665,
+          "auroc": 0.8575689912322295,
+          "accuracy": 0.7703389830508475
+        },
+        "p_death_lr_raw": {
+          "brier": 0.154113364259044,
+          "log_loss": 0.46483311967256735,
+          "auroc": 0.8579267714431044,
+          "accuracy": 0.7733050847457628
+        },
+        "p_death_lr_cal": {
+          "brier": 0.1544909893082582,
+          "log_loss": 0.46620755690603194,
+          "auroc": 0.8579267714431044,
+          "accuracy": 0.7720338983050847
+        },
+        "p_death_hgb_raw": {
+          "brier": 0.15425195778585143,
+          "log_loss": 0.4657012293150927,
+          "auroc": 0.8572877242592225,
+          "accuracy": 0.7682203389830509
+        },
+        "p_death_hgb_cal": {
+          "brier": 0.15470243668971426,
+          "log_loss": 0.46730681440963573,
+          "auroc": 0.8572877242592225,
+          "accuracy": 0.7707627118644068
+        },
+        "p_death_raw": {
+          "brier": 0.15425195778585143,
+          "log_loss": 0.4657012293150927,
+          "auroc": 0.8572877242592225,
+          "accuracy": 0.7682203389830509
+        },
+        "p_death_cal": {
+          "brier": 0.15470243668971426,
+          "log_loss": 0.46730681440963573,
+          "auroc": 0.8572877242592225,
+          "accuracy": 0.7707627118644068
+        },
+        "p_objectives_lr_raw": {
+          "brier": 0.15165692123250338,
+          "log_loss": 0.4582124142563634,
+          "auroc": 0.8625463030815078,
+          "accuracy": 0.773728813559322
+        },
+        "p_objectives_lr_cal": {
+          "brier": 0.15209722772529516,
+          "log_loss": 0.45966014970548497,
+          "auroc": 0.8625463030815078,
+          "accuracy": 0.7745762711864407
+        },
+        "p_objectives_hgb_raw": {
+          "brier": 0.15107362653429682,
+          "log_loss": 0.4573526842684985,
+          "auroc": 0.8632568344641487,
+          "accuracy": 0.7771186440677966
+        },
+        "p_objectives_hgb_cal": {
+          "brier": 0.15152300068376426,
+          "log_loss": 0.4590438358025427,
+          "auroc": 0.8632568344641487,
+          "accuracy": 0.777542372881356
+        },
+        "p_objectives_raw": {
+          "brier": 0.15107362653429682,
+          "log_loss": 0.4573526842684985,
+          "auroc": 0.8632568344641487,
+          "accuracy": 0.7771186440677966
+        },
+        "p_objectives_cal": {
+          "brier": 0.15152300068376426,
+          "log_loss": 0.4590438358025427,
+          "auroc": 0.8632568344641487,
+          "accuracy": 0.777542372881356
+        },
+        "p_additive_lr_raw": {
+          "brier": 0.15118827031507204,
+          "log_loss": 0.4565311199533443,
+          "auroc": 0.8632510869908818,
+          "accuracy": 0.7699152542372881
+        },
+        "p_additive_lr_cal": {
+          "brier": 0.1515090905808118,
+          "log_loss": 0.4574910380728906,
+          "auroc": 0.8632510869908818,
+          "accuracy": 0.7716101694915254
+        },
+        "p_additive_hgb_raw": {
+          "brier": 0.1510286977622001,
+          "log_loss": 0.45670767447062516,
+          "auroc": 0.8634357245695862,
+          "accuracy": 0.7758474576271186
+        },
+        "p_additive_hgb_cal": {
+          "brier": 0.15142957117757927,
+          "log_loss": 0.45832280791727137,
+          "auroc": 0.8634357245695862,
+          "accuracy": 0.7754237288135594
+        },
+        "p_additive_raw": {
+          "brier": 0.1510286977622001,
+          "log_loss": 0.45670767447062516,
+          "auroc": 0.8634357245695862,
+          "accuracy": 0.7758474576271186
+        },
+        "p_additive_cal": {
+          "brier": 0.15142957117757927,
+          "log_loss": 0.45832280791727137,
+          "auroc": 0.8634357245695862,
+          "accuracy": 0.7754237288135594
+        },
+        "p_products_lr_raw": {
+          "brier": 0.1511883529483789,
+          "log_loss": 0.45646660417004215,
+          "auroc": 0.8632525238591985,
+          "accuracy": 0.7699152542372881
+        },
+        "p_products_lr_cal": {
+          "brier": 0.15150615894668157,
+          "log_loss": 0.4574083612035537,
+          "auroc": 0.8632525238591985,
+          "accuracy": 0.7711864406779662
+        },
+        "p_products_hgb_raw": {
+          "brier": 0.15059398203204155,
+          "log_loss": 0.45541185137598844,
+          "auroc": 0.8641247029274756,
+          "accuracy": 0.7779661016949152
+        },
+        "p_products_hgb_cal": {
+          "brier": 0.15103022552091175,
+          "log_loss": 0.45714601768338103,
+          "auroc": 0.8641247029274756,
+          "accuracy": 0.7758474576271186
+        },
+        "p_products_raw": {
+          "brier": 0.15059398203204155,
+          "log_loss": 0.45541185137598844,
+          "auroc": 0.8641247029274756,
+          "accuracy": 0.7779661016949152
+        },
+        "p_products_cal": {
+          "brier": 0.15103022552091175,
+          "log_loss": 0.45714601768338103,
+          "auroc": 0.8641247029274756,
+          "accuracy": 0.7758474576271186
+        },
+        "p_transactions_lr_raw": {
+          "brier": 0.15105884061853858,
+          "log_loss": 0.4561981585539582,
+          "auroc": 0.8635054126829493,
+          "accuracy": 0.7707627118644068
+        },
+        "p_transactions_lr_cal": {
+          "brier": 0.15136965485169826,
+          "log_loss": 0.45715396661494506,
+          "auroc": 0.8635054126829493,
+          "accuracy": 0.7720338983050847
+        },
+        "p_transactions_hgb_raw": {
+          "brier": 0.150788524358733,
+          "log_loss": 0.45604773304865404,
+          "auroc": 0.8636753223614069,
+          "accuracy": 0.7792372881355932
+        },
+        "p_transactions_hgb_cal": {
+          "brier": 0.15120694251407477,
+          "log_loss": 0.45777095349129127,
+          "auroc": 0.8636753223614069,
+          "accuracy": 0.7762711864406779
+        },
+        "p_transactions_raw": {
+          "brier": 0.150788524358733,
+          "log_loss": 0.45604773304865404,
+          "auroc": 0.8636753223614069,
+          "accuracy": 0.7792372881355932
+        },
+        "p_transactions_cal": {
+          "brier": 0.15120694251407477,
+          "log_loss": 0.45777095349129127,
+          "auroc": 0.8636753223614069,
+          "accuracy": 0.7762711864406779
+        }
+      },
+      "paired_comparisons": {
+        "p_additive_cal_minus_p_soul_lead": {
+          "games": 1180,
+          "days": 8,
+          "delta": -0.002936219846003456,
+          "brier": 0.1514295711775793,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.005601899794227222,
+            -0.0004012017544627412
+          ],
+          "brier_ci95": [
+            0.14144464705898724,
+            0.16070460822324656
+          ],
+          "start_day_cluster_ci95": [
+            -0.00536073155405785,
+            -0.0007256305377891602
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_products_cal_minus_p_additive_cal": {
+          "games": 1180,
+          "days": 8,
+          "delta": -0.00039934565666755264,
+          "brier": 0.15103022552091175,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0008462615609849002,
+            8.944826395374402e-05
+          ],
+          "brier_ci95": [
+            0.14112235412168017,
+            0.16021957409335183
+          ],
+          "start_day_cluster_ci95": [
+            -0.0007559941461136707,
+            -7.343650381858038e-05
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_cal_minus_p_base_cal": {
+          "games": 1180,
+          "days": 8,
+          "delta": -0.003262057812644972,
+          "brier": 0.1514295711775793,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.005568278780506192,
+            -0.001000107982542049
+          ],
+          "brier_ci95": [
+            0.14144464705898724,
+            0.16070460822324656
+          ],
+          "start_day_cluster_ci95": [
+            -0.004696089460867357,
+            -0.0018711734222714275
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_transactions_cal_minus_p_additive_cal": {
+          "games": 1180,
+          "days": 8,
+          "delta": -0.000222628663504544,
+          "brier": 0.15120694251407477,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0007078616981960246,
+            0.00022829597127419686
+          ],
+          "brier_ci95": [
+            0.14134211162163351,
+            0.1604725099179813
+          ],
+          "start_day_cluster_ci95": [
+            -0.0006559223261702674,
+            0.00021403436780714647
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_death_cal_minus_p_base_cal": {
+          "games": 1180,
+          "days": 8,
+          "delta": 1.080769948999059e-05,
+          "brier": 0.15470243668971426,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0005086865909369549,
+            0.0005441159757664811
+          ],
+          "brier_ci95": [
+            0.14471312954017113,
+            0.1646681574345518
+          ],
+          "start_day_cluster_ci95": [
+            -0.00042844523003806613,
+            0.00042514773886280553
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_objectives_cal_minus_p_base_cal": {
+          "games": 1180,
+          "days": 8,
+          "delta": -0.0031686283064600203,
+          "brier": 0.15152300068376426,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.005507915196882369,
+            -0.0009562197058079076
+          ],
+          "brier_ci95": [
+            0.1416422416900245,
+            0.16057858792594537
+          ],
+          "start_day_cluster_ci95": [
+            -0.004548671787903541,
+            -0.001780809169548305
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_lr_cal_minus_p_base_lr_cal": {
+          "games": 1180,
+          "days": 8,
+          "delta": -0.002978362182254924,
+          "brier": 0.1515090905808118,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.006131117266987394,
+            -4.37385344833551e-05
+          ],
+          "brier_ci95": [
+            0.1420820684035198,
+            0.16082474605712213
+          ],
+          "start_day_cluster_ci95": [
+            -0.004684438571674133,
+            -0.0011610621024257819
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_hgb_cal_minus_p_base_hgb_cal": {
+          "games": 1180,
+          "days": 8,
+          "delta": -0.003262057812644972,
+          "brier": 0.1514295711775793,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.005568278780506192,
+            -0.001000107982542049
+          ],
+          "brier_ci95": [
+            0.14144464705898724,
+            0.16070460822324656
+          ],
+          "start_day_cluster_ci95": [
+            -0.004696089460867357,
+            -0.0018711734222714275
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        }
+      },
+      "primary_reliability": {
+        "ece_match_balanced": 0.019838940957606254,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "weighted_mass": 166.5,
+            "mean_probability": 0.04860676762318557,
+            "observed_win_rate": 0.04804804804804805
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "weighted_mass": 109.5,
+            "mean_probability": 0.1542149166645244,
+            "observed_win_rate": 0.1552511415525114
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "weighted_mass": 118.0,
+            "mean_probability": 0.25335707104677846,
+            "observed_win_rate": 0.2584745762711864
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "weighted_mass": 92.5,
+            "mean_probability": 0.3471779501512542,
+            "observed_win_rate": 0.3945945945945946
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "weighted_mass": 116.5,
+            "mean_probability": 0.4480595868387852,
+            "observed_win_rate": 0.45064377682403434
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "weighted_mass": 105.5,
+            "mean_probability": 0.5540407760533562,
+            "observed_win_rate": 0.5971563981042654
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "weighted_mass": 108.0,
+            "mean_probability": 0.6477507721684473,
+            "observed_win_rate": 0.6666666666666666
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "weighted_mass": 121.0,
+            "mean_probability": 0.7543380423706811,
+            "observed_win_rate": 0.7727272727272727
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "weighted_mass": 112.0,
+            "mean_probability": 0.8539521936653821,
+            "observed_win_rate": 0.8973214285714286
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "weighted_mass": 130.5,
+            "mean_probability": 0.9445331216865412,
+            "observed_win_rate": 0.9770114942528736
+          }
+        ]
+      }
+    },
+    "30-40": {
+      "frames": 1554,
+      "games": 956,
+      "days": 8,
+      "metrics": {
+        "p_class_prior": {
+          "brier": 0.25014677267674074,
+          "log_loss": 0.693440770643347,
+          "auroc": 0.5,
+          "accuracy": 0.49686192468619245
+        },
+        "p_soul_lead": {
+          "brier": 0.11473428741903674,
+          "log_loss": 0.3625406400071347,
+          "auroc": 0.9196323448955028,
+          "accuracy": 0.8357740585774058
+        },
+        "p_base_lr_raw": {
+          "brier": 0.11357991968808424,
+          "log_loss": 0.35580890518648634,
+          "auroc": 0.9216730495677863,
+          "accuracy": 0.8321129707112971
+        },
+        "p_base_lr_cal": {
+          "brier": 0.11374096758083417,
+          "log_loss": 0.3565211201642803,
+          "auroc": 0.9216730495677863,
+          "accuracy": 0.8326359832635983
+        },
+        "p_base_hgb_raw": {
+          "brier": 0.11453229761432006,
+          "log_loss": 0.3595256925413062,
+          "auroc": 0.9198232848232848,
+          "accuracy": 0.8336820083682008
+        },
+        "p_base_hgb_cal": {
+          "brier": 0.11486286514634157,
+          "log_loss": 0.36093563377974036,
+          "auroc": 0.9198232848232848,
+          "accuracy": 0.8289748953974896
+        },
+        "p_base_raw": {
+          "brier": 0.11453229761432006,
+          "log_loss": 0.3595256925413062,
+          "auroc": 0.9198232848232848,
+          "accuracy": 0.8336820083682008
+        },
+        "p_base_cal": {
+          "brier": 0.11486286514634157,
+          "log_loss": 0.36093563377974036,
+          "auroc": 0.9198232848232848,
+          "accuracy": 0.8289748953974896
+        },
+        "p_death_lr_raw": {
+          "brier": 0.11302613654908952,
+          "log_loss": 0.35483030481128774,
+          "auroc": 0.9220800962906226,
+          "accuracy": 0.8342050209205021
+        },
+        "p_death_lr_cal": {
+          "brier": 0.11319911497953956,
+          "log_loss": 0.3555730689297173,
+          "auroc": 0.9220800962906226,
+          "accuracy": 0.8342050209205021
+        },
+        "p_death_hgb_raw": {
+          "brier": 0.11387628016189998,
+          "log_loss": 0.3585405032634604,
+          "auroc": 0.9204540978225189,
+          "accuracy": 0.8321129707112971
+        },
+        "p_death_hgb_cal": {
+          "brier": 0.11423331442226652,
+          "log_loss": 0.36013881996239017,
+          "auroc": 0.9204540978225189,
+          "accuracy": 0.8326359832635983
+        },
+        "p_death_raw": {
+          "brier": 0.11387628016189998,
+          "log_loss": 0.3585405032634604,
+          "auroc": 0.9204540978225189,
+          "accuracy": 0.8321129707112971
+        },
+        "p_death_cal": {
+          "brier": 0.11423331442226652,
+          "log_loss": 0.36013881996239017,
+          "auroc": 0.9204540978225189,
+          "accuracy": 0.8326359832635983
+        },
+        "p_objectives_lr_raw": {
+          "brier": 0.10313903969530669,
+          "log_loss": 0.32474039948888556,
+          "auroc": 0.9346985446985446,
+          "accuracy": 0.8441422594142259
+        },
+        "p_objectives_lr_cal": {
+          "brier": 0.1032651227423746,
+          "log_loss": 0.32542425905254874,
+          "auroc": 0.9346985446985446,
+          "accuracy": 0.8483263598326359
+        },
+        "p_objectives_hgb_raw": {
+          "brier": 0.1031749900815879,
+          "log_loss": 0.3295385347399864,
+          "auroc": 0.9336546668125616,
+          "accuracy": 0.8451882845188284
+        },
+        "p_objectives_hgb_cal": {
+          "brier": 0.10343424603304953,
+          "log_loss": 0.33093837046596886,
+          "auroc": 0.9336546668125616,
+          "accuracy": 0.8478033472803347
+        },
+        "p_objectives_raw": {
+          "brier": 0.1031749900815879,
+          "log_loss": 0.3295385347399864,
+          "auroc": 0.9336546668125616,
+          "accuracy": 0.8451882845188284
+        },
+        "p_objectives_cal": {
+          "brier": 0.10343424603304953,
+          "log_loss": 0.33093837046596886,
+          "auroc": 0.9336546668125616,
+          "accuracy": 0.8478033472803347
+        },
+        "p_additive_lr_raw": {
+          "brier": 0.10074100926408189,
+          "log_loss": 0.31954270817443475,
+          "auroc": 0.9371112813218075,
+          "accuracy": 0.8519874476987448
+        },
+        "p_additive_lr_cal": {
+          "brier": 0.10085953722312409,
+          "log_loss": 0.3200793889416552,
+          "auroc": 0.9371112813218075,
+          "accuracy": 0.8519874476987448
+        },
+        "p_additive_hgb_raw": {
+          "brier": 0.1022572858932413,
+          "log_loss": 0.3275452707218824,
+          "auroc": 0.9344753255279572,
+          "accuracy": 0.8519874476987448
+        },
+        "p_additive_hgb_cal": {
+          "brier": 0.10254381292308827,
+          "log_loss": 0.3289978199418055,
+          "auroc": 0.9344753255279572,
+          "accuracy": 0.8535564853556485
+        },
+        "p_additive_raw": {
+          "brier": 0.1022572858932413,
+          "log_loss": 0.3275452707218824,
+          "auroc": 0.9344753255279572,
+          "accuracy": 0.8519874476987448
+        },
+        "p_additive_cal": {
+          "brier": 0.10254381292308827,
+          "log_loss": 0.3289978199418055,
+          "auroc": 0.9344753255279572,
+          "accuracy": 0.8535564853556485
+        },
+        "p_products_lr_raw": {
+          "brier": 0.10081710932393213,
+          "log_loss": 0.319668652391017,
+          "auroc": 0.9370762665499507,
+          "accuracy": 0.8514644351464435
+        },
+        "p_products_lr_cal": {
+          "brier": 0.10094346029137748,
+          "log_loss": 0.32020024198972924,
+          "auroc": 0.9370762665499507,
+          "accuracy": 0.8509414225941423
+        },
+        "p_products_hgb_raw": {
+          "brier": 0.1016183260833511,
+          "log_loss": 0.3261426094146506,
+          "auroc": 0.935135135135135,
+          "accuracy": 0.8540794979079498
+        },
+        "p_products_hgb_cal": {
+          "brier": 0.10191265920398561,
+          "log_loss": 0.32766308070362593,
+          "auroc": 0.935135135135135,
+          "accuracy": 0.8519874476987448
+        },
+        "p_products_raw": {
+          "brier": 0.1016183260833511,
+          "log_loss": 0.3261426094146506,
+          "auroc": 0.935135135135135,
+          "accuracy": 0.8540794979079498
+        },
+        "p_products_cal": {
+          "brier": 0.10191265920398561,
+          "log_loss": 0.32766308070362593,
+          "auroc": 0.935135135135135,
+          "accuracy": 0.8519874476987448
+        },
+        "p_transactions_lr_raw": {
+          "brier": 0.10066216592470799,
+          "log_loss": 0.31923877107829257,
+          "auroc": 0.9372403982930299,
+          "accuracy": 0.8519874476987448
+        },
+        "p_transactions_lr_cal": {
+          "brier": 0.10078639890753588,
+          "log_loss": 0.3197832001906213,
+          "auroc": 0.9372403982930299,
+          "accuracy": 0.850418410041841
+        },
+        "p_transactions_hgb_raw": {
+          "brier": 0.10215060430849822,
+          "log_loss": 0.3277013131281164,
+          "auroc": 0.9344414049677208,
+          "accuracy": 0.8556485355648535
+        },
+        "p_transactions_hgb_cal": {
+          "brier": 0.10243250362808157,
+          "log_loss": 0.32920765496252985,
+          "auroc": 0.9344414049677208,
+          "accuracy": 0.8514644351464435
+        },
+        "p_transactions_raw": {
+          "brier": 0.10215060430849822,
+          "log_loss": 0.3277013131281164,
+          "auroc": 0.9344414049677208,
+          "accuracy": 0.8556485355648535
+        },
+        "p_transactions_cal": {
+          "brier": 0.10243250362808157,
+          "log_loss": 0.32920765496252985,
+          "auroc": 0.9344414049677208,
+          "accuracy": 0.8514644351464435
+        }
+      },
+      "paired_comparisons": {
+        "p_additive_cal_minus_p_soul_lead": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.012190474495948463,
+          "brier": 0.10254381292308828,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.01689169511935038,
+            -0.00790302673907755
+          ],
+          "brier_ci95": [
+            0.0921701396540187,
+            0.1130469743090276
+          ],
+          "start_day_cluster_ci95": [
+            -0.01762523115945222,
+            -0.007594296839185293
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_products_cal_minus_p_additive_cal": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.0006311537191026747,
+          "brier": 0.10191265920398561,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0012543001308812298,
+            5.4254025566174285e-05
+          ],
+          "brier_ci95": [
+            0.09151059973579882,
+            0.11233760871934254
+          ],
+          "start_day_cluster_ci95": [
+            -0.0011849523346891741,
+            -0.0001770779600260741
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_cal_minus_p_base_cal": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.012319052223253295,
+          "brier": 0.10254381292308828,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.01648847280264801,
+            -0.008585936669336143
+          ],
+          "brier_ci95": [
+            0.0921701396540187,
+            0.1130469743090276
+          ],
+          "start_day_cluster_ci95": [
+            -0.015140458906646118,
+            -0.0093962507082433
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_transactions_cal_minus_p_additive_cal": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.00011130929500671601,
+          "brier": 0.10243250362808157,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0006545748073611208,
+            0.00046903796487729785
+          ],
+          "brier_ci95": [
+            0.09203720225090312,
+            0.11292751171338543
+          ],
+          "start_day_cluster_ci95": [
+            -0.0005190634921846688,
+            0.0002518625901101136
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_death_cal_minus_p_base_cal": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.0006295507240750764,
+          "brier": 0.11423331442226649,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0015302481766128837,
+            0.00018206335700792653
+          ],
+          "brier_ci95": [
+            0.10303579596504979,
+            0.12478493417571832
+          ],
+          "start_day_cluster_ci95": [
+            -0.0011859284298395595,
+            6.591420044093638e-05
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_objectives_cal_minus_p_base_cal": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.011428619113292049,
+          "brier": 0.10343424603304953,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.015573277965610165,
+            -0.0077906616544754555
+          ],
+          "brier_ci95": [
+            0.09288366002816507,
+            0.11400483835068084
+          ],
+          "start_day_cluster_ci95": [
+            -0.014578276838215222,
+            -0.00839276130500066
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_lr_cal_minus_p_base_lr_cal": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.012881430357710088,
+          "brier": 0.10085953722312412,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.01713854980105733,
+            -0.008883564833944334
+          ],
+          "brier_ci95": [
+            0.09035808579948218,
+            0.11110044136861368
+          ],
+          "start_day_cluster_ci95": [
+            -0.016596783957017646,
+            -0.009221580430820706
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_hgb_cal_minus_p_base_hgb_cal": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.012319052223253295,
+          "brier": 0.10254381292308828,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.01648847280264801,
+            -0.008585936669336143
+          ],
+          "brier_ci95": [
+            0.0921701396540187,
+            0.1130469743090276
+          ],
+          "start_day_cluster_ci95": [
+            -0.015140458906646118,
+            -0.0093962507082433
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        }
+      },
+      "primary_reliability": {
+        "ece_match_balanced": 0.02275795007823166,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "weighted_mass": 258.0,
+            "mean_probability": 0.04503790461335315,
+            "observed_win_rate": 0.03682170542635659
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "weighted_mass": 79.5,
+            "mean_probability": 0.14433982499064288,
+            "observed_win_rate": 0.16981132075471697
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "weighted_mass": 59.5,
+            "mean_probability": 0.2522495739542956,
+            "observed_win_rate": 0.21008403361344538
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "weighted_mass": 40.5,
+            "mean_probability": 0.3505144380102868,
+            "observed_win_rate": 0.4074074074074074
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "weighted_mass": 51.5,
+            "mean_probability": 0.448613994940877,
+            "observed_win_rate": 0.4854368932038835
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "weighted_mass": 48.5,
+            "mean_probability": 0.5502276415127512,
+            "observed_win_rate": 0.5567010309278351
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "weighted_mass": 47.5,
+            "mean_probability": 0.6476333374591107,
+            "observed_win_rate": 0.6526315789473685
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "weighted_mass": 52.5,
+            "mean_probability": 0.7556176785390825,
+            "observed_win_rate": 0.819047619047619
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "weighted_mass": 82.5,
+            "mean_probability": 0.8571500356558441,
+            "observed_win_rate": 0.896969696969697
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "weighted_mass": 236.0,
+            "mean_probability": 0.954509012680183,
+            "observed_win_rate": 0.9703389830508474
+          }
+        ]
+      }
+    },
+    "40+": {
+      "frames": 452,
+      "games": 291,
+      "days": 8,
+      "metrics": {
+        "p_class_prior": {
+          "brier": 0.24966903151155,
+          "log_loss": 0.6924851762775608,
+          "auroc": 0.5,
+          "accuracy": 0.5223367697594502
+        },
+        "p_soul_lead": {
+          "brier": 0.13732293219631134,
+          "log_loss": 0.4452783441544597,
+          "auroc": 0.8840268480704158,
+          "accuracy": 0.8077892325315006
+        },
+        "p_base_lr_raw": {
+          "brier": 0.1356249290448471,
+          "log_loss": 0.43257855408555784,
+          "auroc": 0.8870987984048853,
+          "accuracy": 0.8089347079037801
+        },
+        "p_base_lr_cal": {
+          "brier": 0.13564924578685375,
+          "log_loss": 0.4320057549648569,
+          "auroc": 0.8870987984048853,
+          "accuracy": 0.8066437571592211
+        },
+        "p_base_hgb_raw": {
+          "brier": 0.1347880319604059,
+          "log_loss": 0.4238775805478844,
+          "auroc": 0.8914058321012363,
+          "accuracy": 0.807879234167894
+        },
+        "p_base_hgb_cal": {
+          "brier": 0.13571315873182876,
+          "log_loss": 0.42655349411709154,
+          "auroc": 0.8914058321012363,
+          "accuracy": 0.809711994763541
+        },
+        "p_base_raw": {
+          "brier": 0.1347880319604059,
+          "log_loss": 0.4238775805478844,
+          "auroc": 0.8914058321012363,
+          "accuracy": 0.807879234167894
+        },
+        "p_base_cal": {
+          "brier": 0.13571315873182876,
+          "log_loss": 0.42655349411709154,
+          "auroc": 0.8914058321012363,
+          "accuracy": 0.809711994763541
+        },
+        "p_death_lr_raw": {
+          "brier": 0.13450360051050805,
+          "log_loss": 0.4286517662561785,
+          "auroc": 0.888138624438795,
+          "accuracy": 0.8163802978235968
+        },
+        "p_death_lr_cal": {
+          "brier": 0.1345130692512562,
+          "log_loss": 0.428193290368773,
+          "auroc": 0.888138624438795,
+          "accuracy": 0.815807560137457
+        },
+        "p_death_hgb_raw": {
+          "brier": 0.13326366262474118,
+          "log_loss": 0.42046850448152195,
+          "auroc": 0.8925414837303091,
+          "accuracy": 0.8084519718540337
+        },
+        "p_death_hgb_cal": {
+          "brier": 0.13426944012095499,
+          "log_loss": 0.4235302773509335,
+          "auroc": 0.8925414837303091,
+          "accuracy": 0.8045573555882835
+        },
+        "p_death_raw": {
+          "brier": 0.13326366262474118,
+          "log_loss": 0.42046850448152195,
+          "auroc": 0.8925414837303091,
+          "accuracy": 0.8084519718540337
+        },
+        "p_death_cal": {
+          "brier": 0.13426944012095499,
+          "log_loss": 0.4235302773509335,
+          "auroc": 0.8925414837303091,
+          "accuracy": 0.8045573555882835
+        },
+        "p_objectives_lr_raw": {
+          "brier": 0.11901192849785708,
+          "log_loss": 0.3788280273260842,
+          "auroc": 0.9134578803122912,
+          "accuracy": 0.8255441008018327
+        },
+        "p_objectives_lr_cal": {
+          "brier": 0.1192823952453137,
+          "log_loss": 0.3792542131035113,
+          "auroc": 0.9134578803122912,
+          "accuracy": 0.8273768613974799
+        },
+        "p_objectives_hgb_raw": {
+          "brier": 0.11390829902350831,
+          "log_loss": 0.3634056445242836,
+          "auroc": 0.9193911787862943,
+          "accuracy": 0.843904434626084
+        },
+        "p_objectives_hgb_cal": {
+          "brier": 0.11449610686122784,
+          "log_loss": 0.36565458358251574,
+          "auroc": 0.9193911787862943,
+          "accuracy": 0.8433644248077238
+        },
+        "p_objectives_raw": {
+          "brier": 0.11390829902350831,
+          "log_loss": 0.3634056445242836,
+          "auroc": 0.9193911787862943,
+          "accuracy": 0.843904434626084
+        },
+        "p_objectives_cal": {
+          "brier": 0.11449610686122784,
+          "log_loss": 0.36565458358251574,
+          "auroc": 0.9193911787862943,
+          "accuracy": 0.8433644248077238
+        },
+        "p_additive_lr_raw": {
+          "brier": 0.11515993856605589,
+          "log_loss": 0.36624017199778147,
+          "auroc": 0.9182301996748465,
+          "accuracy": 0.8229667812142039
+        },
+        "p_additive_lr_cal": {
+          "brier": 0.11565627773358224,
+          "log_loss": 0.36740608207282366,
+          "auroc": 0.9182301996748465,
+          "accuracy": 0.8238258877434135
+        },
+        "p_additive_hgb_raw": {
+          "brier": 0.11281098010669276,
+          "log_loss": 0.3595925937235896,
+          "auroc": 0.921140709612761,
+          "accuracy": 0.8261495663557519
+        },
+        "p_additive_hgb_cal": {
+          "brier": 0.1133996532350343,
+          "log_loss": 0.3618739883977686,
+          "auroc": 0.921140709612761,
+          "accuracy": 0.8178448699067256
+        },
+        "p_additive_raw": {
+          "brier": 0.11281098010669276,
+          "log_loss": 0.3595925937235896,
+          "auroc": 0.921140709612761,
+          "accuracy": 0.8261495663557519
+        },
+        "p_additive_cal": {
+          "brier": 0.1133996532350343,
+          "log_loss": 0.3618739883977686,
+          "auroc": 0.921140709612761,
+          "accuracy": 0.8178448699067256
+        },
+        "p_products_lr_raw": {
+          "brier": 0.11513055787132179,
+          "log_loss": 0.3658824692073131,
+          "auroc": 0.9185492395557238,
+          "accuracy": 0.8252577319587628
+        },
+        "p_products_lr_cal": {
+          "brier": 0.11562980746952042,
+          "log_loss": 0.36704237725756395,
+          "auroc": 0.9185492395557238,
+          "accuracy": 0.8261168384879725
+        },
+        "p_products_hgb_raw": {
+          "brier": 0.11275326960721205,
+          "log_loss": 0.3591718373166505,
+          "auroc": 0.9208116401615549,
+          "accuracy": 0.830330551464572
+        },
+        "p_products_hgb_cal": {
+          "brier": 0.11336043227358962,
+          "log_loss": 0.36153291339198795,
+          "auroc": 0.9208116401615549,
+          "accuracy": 0.828039600720013
+        },
+        "p_products_raw": {
+          "brier": 0.11275326960721205,
+          "log_loss": 0.3591718373166505,
+          "auroc": 0.9208116401615549,
+          "accuracy": 0.830330551464572
+        },
+        "p_products_cal": {
+          "brier": 0.11336043227358962,
+          "log_loss": 0.36153291339198795,
+          "auroc": 0.9208116401615549,
+          "accuracy": 0.828039600720013
+        },
+        "p_transactions_lr_raw": {
+          "brier": 0.11516121206265904,
+          "log_loss": 0.3662895832584401,
+          "auroc": 0.9182179256594724,
+          "accuracy": 0.8229667812142039
+        },
+        "p_transactions_lr_cal": {
+          "brier": 0.115664589929589,
+          "log_loss": 0.3674825461173436,
+          "auroc": 0.9182179256594724,
+          "accuracy": 0.827262313860252
+        },
+        "p_transactions_hgb_raw": {
+          "brier": 0.11094579279287743,
+          "log_loss": 0.35472550251741986,
+          "auroc": 0.9236226901937097,
+          "accuracy": 0.8221404025527737
+        },
+        "p_transactions_hgb_cal": {
+          "brier": 0.11161050357077554,
+          "log_loss": 0.35730569187321204,
+          "auroc": 0.9236226901937097,
+          "accuracy": 0.8199639993454426
+        },
+        "p_transactions_raw": {
+          "brier": 0.11094579279287743,
+          "log_loss": 0.35472550251741986,
+          "auroc": 0.9236226901937097,
+          "accuracy": 0.8221404025527737
+        },
+        "p_transactions_cal": {
+          "brier": 0.11161050357077554,
+          "log_loss": 0.35730569187321204,
+          "auroc": 0.9236226901937097,
+          "accuracy": 0.8199639993454426
+        }
+      },
+      "paired_comparisons": {
+        "p_additive_cal_minus_p_soul_lead": {
+          "games": 291,
+          "days": 8,
+          "delta": -0.023923278961277043,
+          "brier": 0.11339965323503427,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.03915212855790168,
+            -0.00870551028691481
+          ],
+          "brier_ci95": [
+            0.0952382486423513,
+            0.1336419703315167
+          ],
+          "start_day_cluster_ci95": [
+            -0.03875460617582822,
+            -0.010960311816872027
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_products_cal_minus_p_additive_cal": {
+          "games": 291,
+          "days": 8,
+          "delta": -3.922096144467245e-05,
+          "brier": 0.11336043227358962,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0017725180389440945,
+            0.0017065873244071616
+          ],
+          "brier_ci95": [
+            0.0953040443764377,
+            0.133386440140665
+          ],
+          "start_day_cluster_ci95": [
+            -0.0013098280702768914,
+            0.0014516471221234161
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_cal_minus_p_base_cal": {
+          "games": 291,
+          "days": 8,
+          "delta": -0.022313505496794495,
+          "brier": 0.11339965323503427,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.03346220838780246,
+            -0.010806497483061504
+          ],
+          "brier_ci95": [
+            0.0952382486423513,
+            0.1336419703315167
+          ],
+          "start_day_cluster_ci95": [
+            -0.0348014097998268,
+            -0.011378846574134918
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_transactions_cal_minus_p_additive_cal": {
+          "games": 291,
+          "days": 8,
+          "delta": -0.0017891496642587763,
+          "brier": 0.11161050357077551,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.003476078441953903,
+            -5.3382668709744464e-05
+          ],
+          "brier_ci95": [
+            0.09350775573343342,
+            0.13121911465255426
+          ],
+          "start_day_cluster_ci95": [
+            -0.003173880951295863,
+            -0.00021744187363497097
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_death_cal_minus_p_base_cal": {
+          "games": 291,
+          "days": 8,
+          "delta": -0.001443718610873805,
+          "brier": 0.13426944012095499,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.00427441793403683,
+            0.001511269753281476
+          ],
+          "brier_ci95": [
+            0.11495990753428562,
+            0.15197671215321962
+          ],
+          "start_day_cluster_ci95": [
+            -0.003327589740813891,
+            0.0008183636025835431
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_objectives_cal_minus_p_base_cal": {
+          "games": 291,
+          "days": 8,
+          "delta": -0.02121705187060093,
+          "brier": 0.11449610686122787,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.03287404833154977,
+            -0.009827198933726676
+          ],
+          "brier_ci95": [
+            0.09625250075910044,
+            0.13514519564537633
+          ],
+          "start_day_cluster_ci95": [
+            -0.033333528868714164,
+            -0.01051796837459525
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_lr_cal_minus_p_base_lr_cal": {
+          "games": 291,
+          "days": 8,
+          "delta": -0.019992968053271522,
+          "brier": 0.11565627773358224,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.030953940289236363,
+            -0.00801307181734983
+          ],
+          "brier_ci95": [
+            0.09316823596513904,
+            0.13795845900412834
+          ],
+          "start_day_cluster_ci95": [
+            -0.02986789383381994,
+            -0.010537491732990564
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_hgb_cal_minus_p_base_hgb_cal": {
+          "games": 291,
+          "days": 8,
+          "delta": -0.022313505496794495,
+          "brier": 0.11339965323503427,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.03346220838780246,
+            -0.010806497483061504
+          ],
+          "brier_ci95": [
+            0.0952382486423513,
+            0.1336419703315167
+          ],
+          "start_day_cluster_ci95": [
+            -0.0348014097998268,
+            -0.011378846574134918
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        }
+      },
+      "primary_reliability": {
+        "ece_match_balanced": 0.05828198424609693,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "weighted_mass": 66.98333333333332,
+            "mean_probability": 0.06044157269011359,
+            "observed_win_rate": 0.037322717093804435
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "weighted_mass": 35.03333333333333,
+            "mean_probability": 0.1425385171728657,
+            "observed_win_rate": 0.11417697431018078
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "weighted_mass": 23.616666666666664,
+            "mean_probability": 0.2455872257211758,
+            "observed_win_rate": 0.3175723359209598
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "weighted_mass": 16.7,
+            "mean_probability": 0.34908749150868007,
+            "observed_win_rate": 0.29940119760479045
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "weighted_mass": 27.326190476190476,
+            "mean_probability": 0.4470206127817595,
+            "observed_win_rate": 0.5977171734773896
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "weighted_mass": 11.31904761904762,
+            "mean_probability": 0.5524968358735992,
+            "observed_win_rate": 0.353386621792175
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "weighted_mass": 13.735714285714284,
+            "mean_probability": 0.6512928820411141,
+            "observed_win_rate": 0.7765643959091697
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "weighted_mass": 14.80952380952381,
+            "mean_probability": 0.7638329387999949,
+            "observed_win_rate": 0.7371382636655949
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "weighted_mass": 30.142857142857146,
+            "mean_probability": 0.8546571653389671,
+            "observed_win_rate": 0.9178515007898892
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "weighted_mass": 51.33333333333333,
+            "mean_probability": 0.9530100779046559,
+            "observed_win_rate": 0.9821428571428573
+          }
+        ]
+      }
+    },
+    "30+": {
+      "frames": 2006,
+      "games": 956,
+      "days": 8,
+      "metrics": {
+        "p_class_prior": {
+          "brier": 0.25014677267674074,
+          "log_loss": 0.6934407706433469,
+          "auroc": 0.5,
+          "accuracy": 0.49686192468619245
+        },
+        "p_soul_lead": {
+          "brier": 0.10272637591031138,
+          "log_loss": 0.3315329034703742,
+          "auroc": 0.9327798785483001,
+          "accuracy": 0.8560283422992627
+        },
+        "p_base_lr_raw": {
+          "brier": 0.1022063385174475,
+          "log_loss": 0.3276205137440402,
+          "auroc": 0.9343503595990443,
+          "accuracy": 0.8528902669854552
+        },
+        "p_base_lr_cal": {
+          "brier": 0.1024988980178264,
+          "log_loss": 0.32871057131948517,
+          "auroc": 0.9343503595990443,
+          "accuracy": 0.8526636282127914
+        },
+        "p_base_hgb_raw": {
+          "brier": 0.10304285616755508,
+          "log_loss": 0.3301482548593812,
+          "auroc": 0.9348287550998083,
+          "accuracy": 0.8541907418476455
+        },
+        "p_base_hgb_cal": {
+          "brier": 0.1036621805774869,
+          "log_loss": 0.33261439023474215,
+          "auroc": 0.9348287550998083,
+          "accuracy": 0.85048731487016
+        },
+        "p_base_raw": {
+          "brier": 0.10304285616755508,
+          "log_loss": 0.3301482548593812,
+          "auroc": 0.9348287550998083,
+          "accuracy": 0.8541907418476455
+        },
+        "p_base_cal": {
+          "brier": 0.1036621805774869,
+          "log_loss": 0.33261439023474215,
+          "auroc": 0.9348287550998083,
+          "accuracy": 0.85048731487016
+        },
+        "p_death_lr_raw": {
+          "brier": 0.10163591407846352,
+          "log_loss": 0.3263442653549119,
+          "auroc": 0.9349138781783524,
+          "accuracy": 0.8563683004582586
+        },
+        "p_death_lr_cal": {
+          "brier": 0.10192992880408784,
+          "log_loss": 0.3274533557814717,
+          "auroc": 0.9349138781783524,
+          "accuracy": 0.855827854154214
+        },
+        "p_death_hgb_raw": {
+          "brier": 0.10220122265826279,
+          "log_loss": 0.328543794793979,
+          "auroc": 0.9355085832651627,
+          "accuracy": 0.8530575479843262
+        },
+        "p_death_hgb_cal": {
+          "brier": 0.10287290379377395,
+          "log_loss": 0.33132606240627255,
+          "auroc": 0.9355085832651627,
+          "accuracy": 0.8527972869761573
+        },
+        "p_death_raw": {
+          "brier": 0.10220122265826279,
+          "log_loss": 0.328543794793979,
+          "auroc": 0.9355085832651627,
+          "accuracy": 0.8530575479843262
+        },
+        "p_death_cal": {
+          "brier": 0.10287290379377395,
+          "log_loss": 0.33132606240627255,
+          "auroc": 0.9355085832651627,
+          "accuracy": 0.8527972869761573
+        },
+        "p_objectives_lr_raw": {
+          "brier": 0.09071351375419984,
+          "log_loss": 0.29222378296761226,
+          "auroc": 0.9479646333725285,
+          "accuracy": 0.865425134488942
+        },
+        "p_objectives_lr_cal": {
+          "brier": 0.09093766062122714,
+          "log_loss": 0.29313562560044737,
+          "auroc": 0.9479646333725285,
+          "accuracy": 0.8692530882645945
+        },
+        "p_objectives_hgb_raw": {
+          "brier": 0.08977091764415578,
+          "log_loss": 0.2937269633750854,
+          "auroc": 0.9489860391334081,
+          "accuracy": 0.8696395364282393
+        },
+        "p_objectives_hgb_cal": {
+          "brier": 0.09028042097261076,
+          "log_loss": 0.2961249425592265,
+          "auroc": 0.9489860391334081,
+          "accuracy": 0.871779321910075
+        },
+        "p_objectives_raw": {
+          "brier": 0.08977091764415578,
+          "log_loss": 0.2937269633750854,
+          "auroc": 0.9489860391334081,
+          "accuracy": 0.8696395364282393
+        },
+        "p_objectives_cal": {
+          "brier": 0.09028042097261076,
+          "log_loss": 0.2961249425592265,
+          "auroc": 0.9489860391334081,
+          "accuracy": 0.871779321910075
+        },
+        "p_additive_lr_raw": {
+          "brier": 0.08836609325064854,
+          "log_loss": 0.28667216901206194,
+          "auroc": 0.9504702875518669,
+          "accuracy": 0.8712480075712293
+        },
+        "p_additive_lr_cal": {
+          "brier": 0.08852602960327957,
+          "log_loss": 0.28719431758952646,
+          "auroc": 0.9504702875518669,
+          "accuracy": 0.8719976588961944
+        },
+        "p_additive_hgb_raw": {
+          "brier": 0.08867548608349467,
+          "log_loss": 0.2909277749858468,
+          "auroc": 0.9499749091920149,
+          "accuracy": 0.8733354917978349
+        },
+        "p_additive_hgb_cal": {
+          "brier": 0.08919093485343807,
+          "log_loss": 0.2933481679575642,
+          "auroc": 0.9499749091920149,
+          "accuracy": 0.8738585043501361
+        },
+        "p_additive_raw": {
+          "brier": 0.08867548608349467,
+          "log_loss": 0.2909277749858468,
+          "auroc": 0.9499749091920149,
+          "accuracy": 0.8733354917978349
+        },
+        "p_additive_cal": {
+          "brier": 0.08919093485343807,
+          "log_loss": 0.2933481679575642,
+          "auroc": 0.9499749091920149,
+          "accuracy": 0.8738585043501361
+        },
+        "p_products_lr_raw": {
+          "brier": 0.08845302999244527,
+          "log_loss": 0.28686983686612966,
+          "auroc": 0.9505025228380497,
+          "accuracy": 0.8709429169157203
+        },
+        "p_products_lr_cal": {
+          "brier": 0.08861826367653437,
+          "log_loss": 0.2873688857251267,
+          "auroc": 0.9505025228380497,
+          "accuracy": 0.8712654413229726
+        },
+        "p_products_hgb_raw": {
+          "brier": 0.08828975514132806,
+          "log_loss": 0.2900357157876315,
+          "auroc": 0.9503080686093849,
+          "accuracy": 0.8750601879524474
+        },
+        "p_products_hgb_cal": {
+          "brier": 0.0888235037665017,
+          "log_loss": 0.29260064315647544,
+          "auroc": 0.9503080686093849,
+          "accuracy": 0.8734998671714153
+        },
+        "p_products_raw": {
+          "brier": 0.08828975514132806,
+          "log_loss": 0.2900357157876315,
+          "auroc": 0.9503080686093849,
+          "accuracy": 0.8750601879524474
+        },
+        "p_products_cal": {
+          "brier": 0.0888235037665017,
+          "log_loss": 0.29260064315647544,
+          "auroc": 0.9503080686093849,
+          "accuracy": 0.8734998671714153
+        },
+        "p_transactions_lr_raw": {
+          "brier": 0.08825761671082553,
+          "log_loss": 0.2863028066738049,
+          "auroc": 0.9506112188533247,
+          "accuracy": 0.8709865012950787
+        },
+        "p_transactions_lr_cal": {
+          "brier": 0.08842292390633424,
+          "log_loss": 0.2868374256535586,
+          "auroc": 0.9506112188533247,
+          "accuracy": 0.87156181510261
+        },
+        "p_transactions_hgb_raw": {
+          "brier": 0.08829026458728154,
+          "log_loss": 0.2903385343666072,
+          "auroc": 0.9501815085907195,
+          "accuracy": 0.8761597595802617
+        },
+        "p_transactions_hgb_cal": {
+          "brier": 0.08883666465750537,
+          "log_loss": 0.2929687730332567,
+          "auroc": 0.9501815085907195,
+          "accuracy": 0.8717415487812976
+        },
+        "p_transactions_raw": {
+          "brier": 0.08829026458728154,
+          "log_loss": 0.2903385343666072,
+          "auroc": 0.9501815085907195,
+          "accuracy": 0.8761597595802617
+        },
+        "p_transactions_cal": {
+          "brier": 0.08883666465750537,
+          "log_loss": 0.2929687730332567,
+          "auroc": 0.9501815085907195,
+          "accuracy": 0.8717415487812976
+        }
+      },
+      "paired_comparisons": {
+        "p_additive_cal_minus_p_soul_lead": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.013535441056873283,
+          "brier": 0.0891909348534381,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.01846177801958278,
+            -0.009044629087343093
+          ],
+          "brier_ci95": [
+            0.08009898417962664,
+            0.09782102549352709
+          ],
+          "start_day_cluster_ci95": [
+            -0.018930708799265575,
+            -0.008823846929521133
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_products_cal_minus_p_additive_cal": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.00036743108693638126,
+          "brier": 0.0888235037665017,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0009508988855447221,
+            0.00025756395620901273
+          ],
+          "brier_ci95": [
+            0.0798291131149737,
+            0.09738752479307618
+          ],
+          "start_day_cluster_ci95": [
+            -0.0007506124527290787,
+            -5.3607830410035626e-05
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_cal_minus_p_base_cal": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.01447124572404882,
+          "brier": 0.0891909348534381,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.018505458329811084,
+            -0.010701509226118476
+          ],
+          "brier_ci95": [
+            0.08009898417962664,
+            0.09782102549352709
+          ],
+          "start_day_cluster_ci95": [
+            -0.01754547872051898,
+            -0.011301727424159176
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_transactions_cal_minus_p_additive_cal": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.0003542701959327232,
+          "brier": 0.08883666465750534,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0008173216603613006,
+            0.00013653540957106686
+          ],
+          "brier_ci95": [
+            0.07980637605360084,
+            0.09752641040701754
+          ],
+          "start_day_cluster_ci95": [
+            -0.0007896082988319302,
+            7.944853671361557e-05
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_death_cal_minus_p_base_cal": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.0007892767837129443,
+          "brier": 0.10287290379377395,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.0015882304177542582,
+            -4.220398166165591e-05
+          ],
+          "brier_ci95": [
+            0.09364242735359615,
+            0.11219779525846435
+          ],
+          "start_day_cluster_ci95": [
+            -0.0013412628534688205,
+            -0.00024337594327454224
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_objectives_cal_minus_p_base_cal": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.013381759604876134,
+          "brier": 0.09028042097261076,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.01759070633325306,
+            -0.009586744547897666
+          ],
+          "brier_ci95": [
+            0.08076185501853905,
+            0.09889625971877723
+          ],
+          "start_day_cluster_ci95": [
+            -0.016830035610464294,
+            -0.010082416875027944
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_lr_cal_minus_p_base_lr_cal": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.01397286841454681,
+          "brier": 0.08852602960327959,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.018248691212900507,
+            -0.010053442980405551
+          ],
+          "brier_ci95": [
+            0.07908925213537558,
+            0.09765481302363052
+          ],
+          "start_day_cluster_ci95": [
+            -0.01735195964809875,
+            -0.010502529978148097
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        },
+        "p_additive_hgb_cal_minus_p_base_hgb_cal": {
+          "games": 956,
+          "days": 8,
+          "delta": -0.01447124572404882,
+          "brier": 0.0891909348534381,
+          "sparse_lt30_games": false,
+          "match_ci95": [
+            -0.018505458329811084,
+            -0.010701509226118476
+          ],
+          "brier_ci95": [
+            0.08009898417962664,
+            0.09782102549352709
+          ],
+          "start_day_cluster_ci95": [
+            -0.01754547872051898,
+            -0.011301727424159176
+          ],
+          "interpretation": "negative favors first model; whole matches and start days, never independent frames"
+        }
+      },
+      "primary_reliability": {
+        "ece_match_balanced": 0.03230996777515629,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "weighted_mass": 266.99761904761897,
+            "mean_probability": 0.045610672998675356,
+            "observed_win_rate": 0.026591997431758805
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "weighted_mass": 79.41904761904763,
+            "mean_probability": 0.14401510234171147,
+            "observed_win_rate": 0.134098812807291
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "weighted_mass": 58.00119047619047,
+            "mean_probability": 0.2510649661264702,
+            "observed_win_rate": 0.20085794626547074
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "weighted_mass": 39.46785714285715,
+            "mean_probability": 0.34941680518793516,
+            "observed_win_rate": 0.3994811932555123
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "weighted_mass": 50.156349206349205,
+            "mean_probability": 0.44884175826045264,
+            "observed_win_rate": 0.491463202367201
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "weighted_mass": 41.38174603174603,
+            "mean_probability": 0.550708727787616,
+            "observed_win_rate": 0.5551964864502024
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "weighted_mass": 42.43174603174603,
+            "mean_probability": 0.6494784822151173,
+            "observed_win_rate": 0.7050538680233427
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "weighted_mass": 51.29444444444444,
+            "mean_probability": 0.7565817382780986,
+            "observed_win_rate": 0.8407343225387199
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "weighted_mass": 83.90555555555555,
+            "mean_probability": 0.8577884683055431,
+            "observed_win_rate": 0.9186916506654309
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "weighted_mass": 242.94444444444443,
+            "mean_probability": 0.955184517443307,
+            "observed_win_rate": 0.9799908529613539
+          }
+        ]
+      }
+    }
+  },
+  "status": "offline experimental; no activation; point estimates and paired uncertainty must both be reviewed",
+  "descriptive_context_analysis": {
+    "specification": {
+      "side": "Team A only; the same game may enter more than one state over time",
+      "time_bands": [
+        "30-40 minutes",
+        "40+ minutes"
+      ],
+      "soul_difference_edges": [
+        -20000,
+        -5000,
+        5000,
+        20000
+      ],
+      "own_death_change": "at least one cumulative death increase since the previous shared snapshot",
+      "observation_interval_seconds": "known positive interval, at most300seconds; actual interval retained",
+      "defense_exposure": "at least one base-group, shrine or patron-stage loss by t",
+      "enemy_context": "zero versus at least one enemy cumulative death increase over the same interval",
+      "sparse_threshold_unique_games": 30,
+      "unsupported": "remaining respawn timers and actual current enemy alive counts",
+      "interpretation": "descriptive associations within coarse context bins; no causal penalty, independent-state replication or elimination of residual confounding"
+    },
+    "excluded_late_frames_with_unknown_context": 0,
+    "excluded_late_frames_with_unsupported_interval": 0,
+    "cells": [
+      {
+        "time_band": "30-40",
+        "economy_bin": "<-20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "both",
+        "frames": 331,
+        "unique_games": 290,
+        "match_balanced_win_rate": 0.06206896551724138,
+        "match_balanced_mean_soul_difference": -36686.48275862069,
+        "match_balanced_mean_death_increase": 8.258620689655173,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "<-20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "death_increase_only",
+        "frames": 69,
+        "unique_games": 67,
+        "match_balanced_win_rate": 0.11940298507462686,
+        "match_balanced_mean_soul_difference": -29661.746268656716,
+        "match_balanced_mean_death_increase": 7.2835820895522385,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "<-20k",
+        "enemy_death_increase": "zero",
+        "state": "both",
+        "frames": 8,
+        "unique_games": 8,
+        "match_balanced_win_rate": 0.125,
+        "match_balanced_mean_soul_difference": -48468.375,
+        "match_balanced_mean_death_increase": 7.75,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "<-20k",
+        "enemy_death_increase": "zero",
+        "state": "death_increase_only",
+        "frames": 7,
+        "unique_games": 7,
+        "match_balanced_win_rate": 0.14285714285714285,
+        "match_balanced_mean_soul_difference": -33325.857142857145,
+        "match_balanced_mean_death_increase": 6.571428571428571,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "-20k to -5k",
+        "enemy_death_increase": "one_or_more",
+        "state": "both",
+        "frames": 146,
+        "unique_games": 131,
+        "match_balanced_win_rate": 0.21374045801526717,
+        "match_balanced_mean_soul_difference": -13489.106870229007,
+        "match_balanced_mean_death_increase": 6.645038167938932,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "-20k to -5k",
+        "enemy_death_increase": "one_or_more",
+        "state": "death_increase_only",
+        "frames": 124,
+        "unique_games": 116,
+        "match_balanced_win_rate": 0.3620689655172414,
+        "match_balanced_mean_soul_difference": -11239.806034482759,
+        "match_balanced_mean_death_increase": 6.306034482758621,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "-20k to -5k",
+        "enemy_death_increase": "one_or_more",
+        "state": "exposure_only",
+        "frames": 1,
+        "unique_games": 1,
+        "match_balanced_win_rate": 0.0,
+        "match_balanced_mean_soul_difference": -5102.0,
+        "match_balanced_mean_death_increase": 0.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "-20k to -5k",
+        "enemy_death_increase": "zero",
+        "state": "both",
+        "frames": 1,
+        "unique_games": 1,
+        "match_balanced_win_rate": 0.0,
+        "match_balanced_mean_soul_difference": -13082.0,
+        "match_balanced_mean_death_increase": 2.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "-20k to -5k",
+        "enemy_death_increase": "zero",
+        "state": "death_increase_only",
+        "frames": 2,
+        "unique_games": 2,
+        "match_balanced_win_rate": 1.0,
+        "match_balanced_mean_soul_difference": -8958.5,
+        "match_balanced_mean_death_increase": 3.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "-5k to +5k",
+        "enemy_death_increase": "one_or_more",
+        "state": "both",
+        "frames": 70,
+        "unique_games": 67,
+        "match_balanced_win_rate": 0.417910447761194,
+        "match_balanced_mean_soul_difference": -714.4626865671642,
+        "match_balanced_mean_death_increase": 5.67910447761194,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "-5k to +5k",
+        "enemy_death_increase": "one_or_more",
+        "state": "death_increase_only",
+        "frames": 124,
+        "unique_games": 116,
+        "match_balanced_win_rate": 0.5431034482758621,
+        "match_balanced_mean_soul_difference": 255.90086206896552,
+        "match_balanced_mean_death_increase": 5.637931034482759,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "-5k to +5k",
+        "enemy_death_increase": "one_or_more",
+        "state": "exposure_only",
+        "frames": 2,
+        "unique_games": 2,
+        "match_balanced_win_rate": 0.0,
+        "match_balanced_mean_soul_difference": 2560.0,
+        "match_balanced_mean_death_increase": 0.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "-5k to +5k",
+        "enemy_death_increase": "one_or_more",
+        "state": "neither",
+        "frames": 1,
+        "unique_games": 1,
+        "match_balanced_win_rate": 1.0,
+        "match_balanced_mean_soul_difference": -537.0,
+        "match_balanced_mean_death_increase": 0.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "+5k to +20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "both",
+        "frames": 58,
+        "unique_games": 54,
+        "match_balanced_win_rate": 0.5925925925925926,
+        "match_balanced_mean_soul_difference": 12803.277777777777,
+        "match_balanced_mean_death_increase": 5.722222222222222,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "+5k to +20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "death_increase_only",
+        "frames": 216,
+        "unique_games": 193,
+        "match_balanced_win_rate": 0.7564766839378239,
+        "match_balanced_mean_soul_difference": 12308.183937823835,
+        "match_balanced_mean_death_increase": 5.077720207253886,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "+5k to +20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "neither",
+        "frames": 3,
+        "unique_games": 3,
+        "match_balanced_win_rate": 0.3333333333333333,
+        "match_balanced_mean_soul_difference": 10527.0,
+        "match_balanced_mean_death_increase": 0.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": "+5k to +20k",
+        "enemy_death_increase": "zero",
+        "state": "death_increase_only",
+        "frames": 2,
+        "unique_games": 2,
+        "match_balanced_win_rate": 0.5,
+        "match_balanced_mean_soul_difference": 11477.0,
+        "match_balanced_mean_death_increase": 3.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": ">+20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "both",
+        "frames": 60,
+        "unique_games": 48,
+        "match_balanced_win_rate": 0.8333333333333334,
+        "match_balanced_mean_soul_difference": 33044.6875,
+        "match_balanced_mean_death_increase": 4.354166666666667,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": ">+20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "death_increase_only",
+        "frames": 311,
+        "unique_games": 264,
+        "match_balanced_win_rate": 0.946969696969697,
+        "match_balanced_mean_soul_difference": 35272.719696969696,
+        "match_balanced_mean_death_increase": 4.109848484848484,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": ">+20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "exposure_only",
+        "frames": 1,
+        "unique_games": 1,
+        "match_balanced_win_rate": 1.0,
+        "match_balanced_mean_soul_difference": 28427.0,
+        "match_balanced_mean_death_increase": 0.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": ">+20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "neither",
+        "frames": 16,
+        "unique_games": 16,
+        "match_balanced_win_rate": 0.9375,
+        "match_balanced_mean_soul_difference": 35506.6875,
+        "match_balanced_mean_death_increase": 0.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "30-40",
+        "economy_bin": ">+20k",
+        "enemy_death_increase": "zero",
+        "state": "death_increase_only",
+        "frames": 1,
+        "unique_games": 1,
+        "match_balanced_win_rate": 0.0,
+        "match_balanced_mean_soul_difference": 23981.0,
+        "match_balanced_mean_death_increase": 5.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "<-20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "both",
+        "frames": 119,
+        "unique_games": 100,
+        "match_balanced_win_rate": 0.1,
+        "match_balanced_mean_soul_difference": -35563.935,
+        "match_balanced_mean_death_increase": 7.148333333333333,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "<-20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "death_increase_only",
+        "frames": 3,
+        "unique_games": 3,
+        "match_balanced_win_rate": 0.6666666666666666,
+        "match_balanced_mean_soul_difference": -34706.0,
+        "match_balanced_mean_death_increase": 5.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "<-20k",
+        "enemy_death_increase": "zero",
+        "state": "both",
+        "frames": 3,
+        "unique_games": 3,
+        "match_balanced_win_rate": 0.0,
+        "match_balanced_mean_soul_difference": -38836.0,
+        "match_balanced_mean_death_increase": 6.333333333333333,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "-20k to -5k",
+        "enemy_death_increase": "one_or_more",
+        "state": "both",
+        "frames": 71,
+        "unique_games": 61,
+        "match_balanced_win_rate": 0.2786885245901639,
+        "match_balanced_mean_soul_difference": -10913.18306010929,
+        "match_balanced_mean_death_increase": 6.316939890710382,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "-20k to -5k",
+        "enemy_death_increase": "one_or_more",
+        "state": "death_increase_only",
+        "frames": 8,
+        "unique_games": 8,
+        "match_balanced_win_rate": 0.875,
+        "match_balanced_mean_soul_difference": -11786.375,
+        "match_balanced_mean_death_increase": 4.875,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "-20k to -5k",
+        "enemy_death_increase": "one_or_more",
+        "state": "neither",
+        "frames": 1,
+        "unique_games": 1,
+        "match_balanced_win_rate": 0.0,
+        "match_balanced_mean_soul_difference": -7144.0,
+        "match_balanced_mean_death_increase": 0.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "-20k to -5k",
+        "enemy_death_increase": "zero",
+        "state": "both",
+        "frames": 1,
+        "unique_games": 1,
+        "match_balanced_win_rate": 0.0,
+        "match_balanced_mean_soul_difference": -14510.0,
+        "match_balanced_mean_death_increase": 6.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "-5k to +5k",
+        "enemy_death_increase": "one_or_more",
+        "state": "both",
+        "frames": 45,
+        "unique_games": 41,
+        "match_balanced_win_rate": 0.4634146341463415,
+        "match_balanced_mean_soul_difference": -476.2317073170732,
+        "match_balanced_mean_death_increase": 5.7317073170731705,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "-5k to +5k",
+        "enemy_death_increase": "one_or_more",
+        "state": "death_increase_only",
+        "frames": 8,
+        "unique_games": 8,
+        "match_balanced_win_rate": 0.375,
+        "match_balanced_mean_soul_difference": 280.875,
+        "match_balanced_mean_death_increase": 5.375,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "-5k to +5k",
+        "enemy_death_increase": "one_or_more",
+        "state": "exposure_only",
+        "frames": 1,
+        "unique_games": 1,
+        "match_balanced_win_rate": 1.0,
+        "match_balanced_mean_soul_difference": -819.0,
+        "match_balanced_mean_death_increase": 0.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "-5k to +5k",
+        "enemy_death_increase": "one_or_more",
+        "state": "neither",
+        "frames": 1,
+        "unique_games": 1,
+        "match_balanced_win_rate": 1.0,
+        "match_balanced_mean_soul_difference": 4054.0,
+        "match_balanced_mean_death_increase": 0.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "+5k to +20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "both",
+        "frames": 66,
+        "unique_games": 59,
+        "match_balanced_win_rate": 0.6271186440677966,
+        "match_balanced_mean_soul_difference": 12177.101694915254,
+        "match_balanced_mean_death_increase": 5.601694915254237,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "+5k to +20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "death_increase_only",
+        "frames": 20,
+        "unique_games": 18,
+        "match_balanced_win_rate": 0.8333333333333334,
+        "match_balanced_mean_soul_difference": 11751.138888888889,
+        "match_balanced_mean_death_increase": 5.388888888888889,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "+5k to +20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "exposure_only",
+        "frames": 1,
+        "unique_games": 1,
+        "match_balanced_win_rate": 0.0,
+        "match_balanced_mean_soul_difference": 16653.0,
+        "match_balanced_mean_death_increase": 0.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "+5k to +20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "neither",
+        "frames": 1,
+        "unique_games": 1,
+        "match_balanced_win_rate": 1.0,
+        "match_balanced_mean_soul_difference": 19361.0,
+        "match_balanced_mean_death_increase": 0.0,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": "+5k to +20k",
+        "enemy_death_increase": "zero",
+        "state": "death_increase_only",
+        "frames": 2,
+        "unique_games": 2,
+        "match_balanced_win_rate": 0.5,
+        "match_balanced_mean_soul_difference": 10993.0,
+        "match_balanced_mean_death_increase": 3.5,
+        "sparse_lt30_games": true
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": ">+20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "both",
+        "frames": 55,
+        "unique_games": 43,
+        "match_balanced_win_rate": 0.813953488372093,
+        "match_balanced_mean_soul_difference": 36107.135658914725,
+        "match_balanced_mean_death_increase": 4.538759689922481,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": ">+20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "death_increase_only",
+        "frames": 45,
+        "unique_games": 40,
+        "match_balanced_win_rate": 0.95,
+        "match_balanced_mean_soul_difference": 36372.1125,
+        "match_balanced_mean_death_increase": 4.25,
+        "sparse_lt30_games": false
+      },
+      {
+        "time_band": "40+",
+        "economy_bin": ">+20k",
+        "enemy_death_increase": "one_or_more",
+        "state": "exposure_only",
+        "frames": 1,
+        "unique_games": 1,
+        "match_balanced_win_rate": 1.0,
+        "match_balanced_mean_soul_difference": 21425.0,
+        "match_balanced_mean_death_increase": 0.0,
+        "sparse_lt30_games": true
+      }
+    ]
+  },
+  "source_capability_limits": [
+    "Remaining respawn was not inferred from completed death duration.",
+    "Transactions are not verified current inventory slots or power-spike values.",
+    "Death_details histories undercounted some observed deaths and are excluded from death predictors.",
+    "Exact cutoff/lookback availability varies by source; no uniform3-minute grid or fabricated lookback.",
+    "Historical full client/patch versions are unknown; publication/version drift remains a limitation."
+  ],
+  "availability_amendment": {
+    "status": "availability-amended final evaluation; original source protocol preserved",
+    "amendment_file": "final-source-availability-amendment-v1.json",
+    "amendment_sha256": "645ea505d08efdfaa68336226fd5766a039e00dc9cbf64bf5696f0ae2261927e",
+    "record": {
+      "schema": 1,
+      "candidate_version": "browser-bulk-v1-balanced8000",
+      "recorded_at_utc": "2026-11-20T05:01:46.238370+00:00",
+      "status": "Availability-only source amendment selected before replacement acquisition; original frozen protocol preserved; revised evaluation guard still required.",
+      "reason": "User could not download original Part130. Current provider catalogue v1657 lists a rebuilt Part130 generation with20shards instead of the selected original file.",
+      "catalogue_url": "https://deadlock-api.com/data-dumps?q=match_player",
+      "catalogue_manifest_version_observed": 1657,
+      "catalogue_updated_at_utc": "2026-11-20T04:32:00+00:00",
+      "original_source_selection_sha256": "6203d6e0342379c6e5a70e9951409ce7512fa5e888758ba7bd215defc0cfe534",
+      "frozen_development_protocol_sha256": "f00640327b95aa8b30611db4fd818e884d98b9eebc74de29b0437c00474e9da5",
+      "candidate_sha256": "d0333e049f0a77cbc3e6c1eacd3b3aefb722d773446afde82e6b8d5e02dd1508",
+      "candidate_frozen_at_utc": "2026-11-19T18:15:41.241345+00:00",
+      "original_part": {
+        "tier": "primary",
+        "partition": 130,
+        "file": "20261117T233400Z-050697fed1f1-0.parquet",
+        "display_mb": 380,
+        "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-130/20261117T233400Z-050697fed1f1-0.parquet"
+      },
+      "replacement_part": {
+        "tier": "primary",
+        "partition": 130,
+        "file": "20261119T203300Z-48bfa20500e9-0.parquet",
+        "display_mb": 384,
+        "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-130/20261119T203300Z-48bfa20500e9-0.parquet"
+      },
+      "replacement_browser_attempt": "final-part130-rebuilt-browser-bulk-v1-balanced8000-browser-attempt2",
+      "failed_browser_attempt": "final-part130-browser-bulk-v1-balanced8000-browser-attempt1",
+      "failed_allowance_retained_bytes": 450000000,
+      "selection_rule": "Use suffix0, the first listed shard of the current rebuilt generation in the originally selected partition130. Do not select another shard using labels, model scores or favorable class mix. No byte or row equivalence to the old shard is claimed.",
+      "replacement_not_yet_acquired": true,
+      "new_final_predictions_exist": false,
+      "received_original_primary_parts": [
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        131
+      ],
+      "unchanged_requirements": [
+        "All other seven original primary files required",
+        "Original match-start window and exclusions",
+        "Minimum1000fresh games and7UTCstart dates; maximum1200games;150perday",
+        "Original ordered fallback pool only for support shortfalls",
+        "Frozen model weights, feature code, tuning and calibration",
+        "Original primary metrics, comparisons and uncertainty",
+        "No activation or public hosting"
+      ],
+      "evaluation_requirement": "Do not weaken or silently bypass the original full-primary guard. Before scoring, implement and test an explicitly versioned availability-amended evaluator that validates this amendment, all frozen hashes and post-freeze receipts, and writes the amendment digest into final evidence. Report results as availability-amended, not as the exact original source protocol.",
+      "budget": {
+        "browser_charged_or_reserved_bytes": 6506000000,
+        "combined_incoming_bytes": 7343819876,
+        "additional_workspace_bytes": 4421971380,
+        "incoming_remaining_bytes": 12656180124,
+        "external_browser_download_copy_bytes": 0,
+        "disk_remaining_bytes": 15578028620,
+        "limit_bytes": 20000000000,
+        "warning_80_percent": false,
+        "free_disk_bytes": 644881092608
+      }
+    },
+    "amended_evaluator_sha256": "92faf92191f1390d3c0c0f9390e4824d2a993314d379793646726a39248e9f35",
+    "original_evaluator_sha256": "30f082c2e679979a0d795a545439465e1b83ee995d18c8965f126cfdcf647a7c",
+    "amended_importer_sha256": "d576efe375bd60f2efeb21eb532528ef54c23a8ca4e5707169f5032add593c9a",
+    "original_importer_sha256": "3527cfdbf882736fc861bfe619ee469bb33436ea10a750be73db2e7504731e9c",
+    "numeric_engine": "Frozen scoring and import transformation bodies retained; AST parity tests exclude only acquisition guard and provenance changes."
+  }
+}

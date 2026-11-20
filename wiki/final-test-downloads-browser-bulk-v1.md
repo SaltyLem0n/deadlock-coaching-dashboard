@@ -1,14 +1,14 @@
 # Frozen final-test browser downloads
 
-## Current download needed: rebuilt Part 130, first file only
+## Status: ALL EIGHT FILES RECEIVED, SETTLED, AND EVALUATED (20 November 2026)
 
-On 20 November 2026, all seven other original primary files passed completeness/hash/metadata intake (2,694,442,963 bytes). They do not need downloading again. The original Part 130 could not be downloaded. Provider catalogue v1657 now lists a rebuilt Part 130 generation containing 20 shards; the original filename is no longer listed.
+**No additional download is needed.** All seven original primary files (Parts 124–129, 131; `2,694,442,963` bytes) plus the availability-amended rebuilt Part 130 suffix-0 shard (`20261119T203300Z-48bfa20500e9-0.parquet`, `402,413,533` bytes, SHA256 `47fce0bd3df0fd6a247def536b000dfe52edd8b9e3638045c556d056e5da1bb3`, attempt `final-part130-rebuilt-browser-bulk-v1-balanced8000-browser-attempt2`) are settled in `D:\SCHOOL DOCs\Deadlock Shared\manifests\final-browser-batch-v3.json` and have been evaluated once into `bulk-final-balanced1200-amended-v1` (1,200 fresh games / 8 UTC start dates / 10,314 actual frames).
 
-Download **only [rebuilt Part 130, file 0 (384 MB displayed)](https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-130/20261119T203300Z-48bfa20500e9-0.parquet)** into **D:\SCHOOL DOCs\Deadlock Shared\downloads**, keeping its original filename. Do not download the other 19 shards.
+See `experiments/browser-bulk/browser-bulk-v1-balanced8000/MODEL_CARD.md`, `final-evaluation.json`, and `numerical-review.json` for results and availability-amendment provenance. Combined API/browser charges and reservations remain **7.343819876 GB of 20 GB**; additional workspace is **4.835399560 GB of 20 GB**. Do not re-evaluate or treat this cohort as fresh testing for modified models.
 
-This is a different source version, with no claim of byte or row equivalence to the original file. The first listed shard was selected for availability before its acquisition, without model scores. The explicit amendment is `experiments/browser-bulk/final-source-availability-amendment-v1.json`; the original frozen protocol/model/source files remain unchanged. Final evaluation must use a tested, explicitly versioned amendment-aware guard and disclose this source deviation. The existing frozen evaluator intentionally rejects the replacement until that work is done. No final model scoring has occurred.
+## Historical Part 130 availability amendment record
 
-The failed original Part 130 allowance remains charged; a fresh 450 MB allowance is reserved for the replacement. Combined API/browser charges and reservations are **7.343819876 GB of 20 GB**. Its intake attempt is `final-part130-rebuilt-browser-bulk-v1-balanced8000-browser-attempt2`, recorded in Shared's `manifests/final-browser-batch-v3.json`.
+Original Part 130 (`20261117T233400Z-050697fed1f1-0.parquet`) became unavailable on provider catalogue v1657, which listed a rebuilt 20-shard Part 130 generation. Under `experiments/browser-bulk/final-source-availability-amendment-v1.json` (SHA256 `645ea505d08efdfaa68336226fd5766a039e00dc9cbf64bf5696f0ae2261927e`), suffix-0 shard [20261119T203300Z-48bfa20500e9-0.parquet](https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-130/20261119T203300Z-48bfa20500e9-0.parquet) was selected before acquisition and without model scores. No byte or row equivalence to the original file is claimed, and all 14 frozen source/dependency files remained unchanged.
 
 ## Original selected batch (historical provenance)
 

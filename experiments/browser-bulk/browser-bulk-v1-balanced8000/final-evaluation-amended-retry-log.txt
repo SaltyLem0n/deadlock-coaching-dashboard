@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard\deadlock_live\bulk\amended_evaluation.py", line 216, in <module>
+    result = score_final(args.candidate_version, args.files, args.dataset_version,
+                         args.amendment, args.amendment_sha256)
+  File "D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard\deadlock_live\bulk\amended_evaluation.py", line 137, in score_final
+    final=import_amended_final(files,dataset_version,max_games=1200,per_day_cap=150,
+            purpose='final_test',frozen_candidate=candidate_version,
+            excluded_match_ids=freeze['all_previously_acquired_match_ids'],minimum_start_utc=final_boundary,
+            maximum_start_utc=final_upper,amendment_path=amendment_path,amendment_sha256=amendment_sha256)
+  File "D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard\deadlock_live\bulk\amended_importer.py", line 117, in import_amended_final
+    con.execute(f'''SELECT {projection} FROM latest WHERE match_mode='Ranked' AND game_mode='Normal'
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        AND match_outcome='TeamWin' AND winning_team IN ('Team0','Team1')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        AND not_scored IS DISTINCT FROM true AND duration_s>0 AND match_id IN(SELECT match_id FROM sampled)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ORDER BY start_time,match_id,player_slot''')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.OutOfMemoryException: Out of Memory Error: failed to offload data block of size 256.0 KiB (1.8 GiB/1.8 GiB used).
+This limit was set by the 'max_temp_directory_size' setting.
+By default, this setting utilizes the available disk space on the drive where the 'temp_directory' is located.
+You can adjust this setting, by using (for example) PRAGMA max_temp_directory_size='10GiB'
+
+Possible solutions:
+* Reducing the number of threads (SET threads=X)
+* Disabling insertion-order preservation (SET preserve_insertion_order=false)
+* Increasing the memory limit (SET memory_limit='...GB')
+
+See also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads

@@ -68,7 +68,7 @@ packages = ['nbformat','nbclient','ipykernel','matplotlib','nbconvert']
     '# Optional notebook authoring/execution tools; retain the frozen app dependencies.\n'
     '-r requirements.txt\n' + '\n'.join(f'{p}=={version(p)}' for p in packages)+'\n', encoding='utf-8')
 receipt = {
-    'executed_at_utc': datetime.now(timezone.utc).isoformat(), 'authored_by': 'Codex',
+    'executed_at_utc': datetime.now(timezone.utc).isoformat(), 'authored_by': 'Codex (Sections 1-22) and Antigravity/AGY Gemini 4 Neon (Section 23)',
     'interpreter': sys.executable, 'notebook': str(NOTEBOOK.relative_to(ROOT)),
     'notebook_sha256': hashlib.sha256(NOTEBOOK.read_bytes()).hexdigest(),
     'html': str(html_path.relative_to(ROOT)), 'html_uses_no_external_scripts': True, 'cells':len(notebook.cells),
@@ -83,12 +83,14 @@ receipt = {
     'ldo_v1_review': 'experiments/late-game-death-objectives/ldo-v1/codex-review/REVIEW.md',
     'ldo_v1_status': 'exploratory_offline_only; paired intervals include zero; protocol gaps disclosed',
     'repository_and_browser_import_evidence': 'Section21;8000-game browser development cohort imported',
-    'bulk_candidate_development_evidence': 'Section22; frozen candidate and4000forward-validation games; fresh final testing pending',
+    'bulk_candidate_development_evidence': 'Section22; frozen candidate and 4000 forward-validation games',
+    'bulk_candidate_final_evidence': 'Section23; availability-amended final evaluation on 1200 fresh games / 8 UTC dates; separately recounted (max Brier diff < 1e-12); offline-only, not activated',
     'checks': ['frozen artifact/source hashes','grouped chronological split','saved metrics and match bootstrap',
                'frozen recorded inference','stale/unknown gates','roles/item targets/team readiness',
                'saved actual-live and stream-stop evidence',
                'LDO-v1 saved prediction hashes and independently recounted match-balanced Brier',
-               'LDO-v1 paired uncertainty, overlapping partition ends and pre-freeze metadata caveats'],
+               'LDO-v1 paired uncertainty, overlapping partition ends and pre-freeze metadata caveats',
+               'browser-bulk-v1-balanced8000 availability-amended final metrics, hashes and separate recount'],
 }
 (OUT/'execution-receipt.json').write_text(json.dumps(receipt,indent=2),encoding='utf-8')
 print(json.dumps(receipt,indent=2))

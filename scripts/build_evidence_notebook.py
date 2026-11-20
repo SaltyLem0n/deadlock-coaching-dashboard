@@ -990,6 +990,64 @@ print('Current dashboard active model remains:', manifest['model_version'])
 print('No bulk-model fitting, recalibration or new final predictions are performed by this notebook.')
 ''')
 
+md('''
+## 23. Availability-amended final evaluation (`browser-bulk-v1-balanced8000`)
+
+This section presents the **availability-amended final evaluation** of the frozen `browser-bulk-v1-balanced8000` candidate (frozen `2026-11-19T18:15:41Z`, SHA256 `d0333e049f0a77cbc3e6c1eacd3b3aefb722d773446afde82e6b8d5e02dd1508`). All 14 frozen source/dependency files, the candidate weights, preprocessing and separate calibration remained unchanged. Because original primary Part 130 became unavailable on the provider catalogue, a pre-acquisition availability amendment (`experiments/browser-bulk/final-source-availability-amendment-v1.json`, SHA256 `645ea505d08efdfaa68336226fd5766a039e00dc9cbf64bf5696f0ae2261927e`) selected suffix-0 shard `20261119T203300Z-48bfa20500e9-0.parquet` of the rebuilt Part 130 generation before download and without model scores. **No byte or row equivalence to the original Part 130 shard is claimed; this is an availability-amended evaluation, not an unchanged execution of the original source protocol.**
+
+Across **1,200 fresh Ranked/Normal games** spanning **8 UTC start dates** (`2026-10-24` to `2026-11-04`, 150 games/day, 0 overlap with all 98,684 previously acquired IDs) and **10,314 actual snapshot frames**:
+- **Primary comparison (`p_additive_cal` vs `p_soul_lead`, all times):** calibrated additive Brier **0.182127** (raw **0.181546**, weighted frame accuracy **71.30%**, ECE **0.02382**) vs soul-lead **0.187988** (delta **-0.005861**; whole-match 95% CI **[-0.008108, -0.003585]**; start-day 95% CI **[-0.008182, -0.003269]**). Brier is probability error, not an accuracy percentage.
+- **Time bands:** no reliable gain in `0-20m` (delta `-0.002291`, both CIs span zero); gains grow sharply in late game (`30+m`, 956 games: **0.089191** vs **0.102726**, delta **-0.013535**, match CI `[-0.018462, -0.009045]`; `40+m`, 291 games: **0.113400** vs **0.137323**, delta **-0.023923**).
+- **Incremental feature findings:** objective history drives almost all of the gain (`+Objectives` minus `Base`: **-0.003237** overall, **-0.013382** at `30+m`), confirmed in both fixed families (LR **-0.003003**, HGB **-0.003344**). Overall incremental deltas for **death-count change alone** (`-0.000153`), **explicit product columns** (`-0.000136`; HGB can already learn interactions), and **unclassified raw item/ability events** (`-0.000089`) have 95% CIs spanning zero.
+- **Preserved limits:** offline-only, not activated; actual remaining respawn timers, current alive availability, verified owned inventory slots, historical public API visibility beyond `created_at`, and exact 20m/17m lookback comparisons remain unsupported by this source.
+
+[Final model card](experiments/browser-bulk/browser-bulk-v1-balanced8000/MODEL_CARD.md) · [Final evaluation JSON](experiments/browser-bulk/browser-bulk-v1-balanced8000/final-evaluation.json) · [Separate numerical recount](experiments/browser-bulk/browser-bulk-v1-balanced8000/numerical-review.json) · [Availability amendment](experiments/browser-bulk/final-source-availability-amendment-v1.json).
+''')
+code('''
+bulk_final_eval = json.loads((bulk_candidate_root / 'final-evaluation.json').read_text(encoding='utf-8'))
+bulk_final_review = json.loads((bulk_candidate_root / 'numerical-review.json').read_text(encoding='utf-8'))
+bulk_amendment = bulk_final_eval['availability_amendment']
+assert bulk_final_eval['candidate_sha256'] == bulk_freeze['candidate_sha256']
+assert bulk_amendment['amendment_sha256'] == sha256(ROOT / 'experiments/browser-bulk' / bulk_amendment['amendment_file'])
+assert bulk_final_review['final_games'] == 1200
+assert bulk_final_review['frames'] == 10314
+assert bulk_final_review['maximum_brier_difference'] < 1e-12
+assert bulk_final_review['new_model_predictions_generated'] == 0 and bulk_final_review['refits'] == 0
+
+final_all = bulk_final_eval['bands']['all']
+display(pd.DataFrame([
+    {'pipeline': name, **final_all['metrics'][name]}
+    for name in ['p_class_prior','p_soul_lead','p_base_cal','p_death_cal','p_objectives_cal',
+                 'p_additive_cal','p_additive_raw','p_products_cal','p_transactions_cal',
+                 'p_base_lr_cal','p_additive_lr_cal','p_base_hgb_cal','p_additive_hgb_cal']
+]).round(6))
+
+display(pd.DataFrame([
+    {
+        'band': b,
+        'games': bulk_final_eval['bands'][b]['games'],
+        'days': bulk_final_eval['bands'][b]['days'],
+        'frames': bulk_final_eval['bands'][b]['frames'],
+        'soul_lead_brier': bulk_final_eval['bands'][b]['metrics']['p_soul_lead']['brier'],
+        'additive_cal_brier': bulk_final_eval['bands'][b]['metrics']['p_additive_cal']['brier'],
+        'additive_raw_brier': bulk_final_eval['bands'][b]['metrics']['p_additive_raw']['brier'],
+        'delta_vs_soul': bulk_final_eval['bands'][b]['paired_comparisons']['p_additive_cal_minus_p_soul_lead']['delta'],
+        'match_ci95': [round(x, 6) for x in bulk_final_eval['bands'][b]['paired_comparisons']['p_additive_cal_minus_p_soul_lead']['match_ci95']],
+        'day_ci95': [round(x, 6) for x in bulk_final_eval['bands'][b]['paired_comparisons']['p_additive_cal_minus_p_soul_lead']['start_day_cluster_ci95']],
+    }
+    for b in ['all','0-20','20-30','30-40','40+','30+']
+]).round(6))
+
+display(Image(filename=str(bulk_candidate_root / 'plots/final-brier-and-paired-intervals.png'), width=1100))
+display(Image(filename=str(bulk_candidate_root / 'plots/final-calibration.png'), width=500))
+print('Availability amendment SHA256:', bulk_amendment['amendment_sha256'])
+print('Amended evaluator SHA256:', bulk_amendment['amended_evaluator_sha256'])
+print('Amended importer SHA256:', bulk_amendment['amended_importer_sha256'])
+print('Separate numerical recount max Brier diff:', bulk_final_review['maximum_brier_difference'],
+      'by', bulk_final_review['owner'])
+print('Current dashboard active model remains unchanged:', manifest['model_version'])
+''')
+
 code('''
 assert manifest['production_approved'] is False
 assert sha256(VERSION / manifest['bundle_file']) == manifest['bundle_sha256']
@@ -1004,7 +1062,7 @@ nb = nbf.v4.new_notebook(cells=cells, metadata={
     'kernelspec': {'display_name': 'Python (ICT336 project .venv)', 'language': 'python', 'name': 'ict336-deadlock'},
     'language_info': {'name': 'python', 'version': '3.14'},
     'title': 'ICT336 Deadlock Code and Evidence',
-    'authors': [{'name': 'ICT 336 project owner, assisted by Codex'}],
+    'authors': [{'name': 'ICT 336 project owner, assisted by Codex and Antigravity (AGY)'}],
     'evidence_scope': 'Offline code and saved evidence; no new final-test evaluation or live connection',
 })
 nbf.validate(nb)

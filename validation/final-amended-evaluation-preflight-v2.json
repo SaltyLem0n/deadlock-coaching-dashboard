@@ -1,0 +1,119 @@
+{
+  "checked_at_utc": "2026-11-20T05:24:49.886711+00:00",
+  "checked_by": "Antigravity (AGY, Gemini 4 Neon)",
+  "tested_commit": "52c008c845fac4878eaa4bd3aa1e2449f344ccdc",
+  "candidate": "browser-bulk-v1-balanced8000",
+  "candidate_sha256": "d0333e049f0a77cbc3e6c1eacd3b3aefb722d773446afde82e6b8d5e02dd1508",
+  "all_frozen_sources_unchanged": 14,
+  "amendment_sha256": "645ea505d08efdfaa68336226fd5766a039e00dc9cbf64bf5696f0ae2261927e",
+  "adapter_working_file_sha256": {
+    "deadlock_live/bulk/amended_importer.py": "d576efe375bd60f2efeb21eb532528ef54c23a8ca4e5707169f5032add593c9a",
+    "deadlock_live/bulk/amended_evaluation.py": "92faf92191f1390d3c0c0f9390e4824d2a993314d379793646726a39248e9f35",
+    "analysis/review_browser_bulk.py": "d60ed4fe3b3a406c2849a9248eacc6dad18d4bead70c2b08ef7288444644fd8b",
+    "deadlock_live/bulk/reports.py": "65e4f913ce658bea3ac9102b12a923cc74e5cdfc8d1c1d4c496cf4d69e229e7a",
+    "tests/test_bulk_amended_evaluation.py": "f7bdd38969f3de7b6f1290c8a05f9ffdfe209a474c145ba3be351395691b78ab"
+  },
+  "adapter_git_blob_oid": {
+    "deadlock_live/bulk/amended_importer.py": "c67138c090212037214b8df5317fd7f7e2bc6419",
+    "deadlock_live/bulk/amended_evaluation.py": "22a8cd863c3b332744ea46dc049f0966e7178d84",
+    "analysis/review_browser_bulk.py": "5888b8d6dd5f2d209105a5e44d42e47852727fbb",
+    "deadlock_live/bulk/reports.py": "c836a4df8eb2f557db0c619f36effef2b7760197",
+    "tests/test_bulk_amended_evaluation.py": "e244947304c9d5faef5922aa391b895ea2298645"
+  },
+  "line_ending_note": "Working-file SHA256 hashes reflect actual bytes on disk; Git blob OIDs reflect normalized LF repository objects.",
+  "batch_manifest": "D:\\SCHOOL DOCs\\Deadlock Shared\\manifests\\final-browser-batch-v3.json",
+  "acquisition_receipts": [
+    {
+      "file": "20261117T170400Z-6658e3169399-0.parquet",
+      "sha256": "e31ab4732ae215b1c0f4a1e9cb5016100c22b94dcfc7404cea86911ef9b5c33c",
+      "bytes": 392779417,
+      "creation_time": 1795150291.3948617,
+      "last_write_time": 1795150301.9878561,
+      "browser_attempt": "final-part124-browser-bulk-v1-balanced8000-browser-attempt2",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-124/20261117T170400Z-6658e3169399-0.parquet"
+    },
+    {
+      "file": "20261117T044800Z-73085fe864dd-0.parquet",
+      "sha256": "7ca647fbccd4db40eabed3cef09d0a64b4a8cb7bb914d2552ff66cfb6058415f",
+      "bytes": 381669823,
+      "creation_time": 1795150308.2529333,
+      "last_write_time": 1795150315.2040668,
+      "browser_attempt": "final-part125-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-125/20261117T044800Z-73085fe864dd-0.parquet"
+    },
+    {
+      "file": "20261119T112900Z-f0542a71a9dd-0.parquet",
+      "sha256": "34cc5a60efb54bdd6e6db7afa01834e77e989022c432cf6023e0a0a4941671aa",
+      "bytes": 382859265,
+      "creation_time": 1795150313.5449128,
+      "last_write_time": 1795150322.908419,
+      "browser_attempt": "final-part126-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-126/20261119T112900Z-f0542a71a9dd-0.parquet"
+    },
+    {
+      "file": "20261118T173400Z-b3fa1f097859-0.parquet",
+      "sha256": "906d914702357f6e2e21f7be2c331851065b74169bbad6b2b8b6d26bc6105155",
+      "bytes": 391482619,
+      "creation_time": 1795150319.4014144,
+      "last_write_time": 1795150329.0218182,
+      "browser_attempt": "final-part127-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-127/20261118T173400Z-b3fa1f097859-0.parquet"
+    },
+    {
+      "file": "20261117T204300Z-d42f2675ecb1-0.parquet",
+      "sha256": "ebf78044857d4e26c1478fafd0de8fb0c267c171c5b645c254396b28359d3924",
+      "bytes": 377622048,
+      "creation_time": 1795150323.9109225,
+      "last_write_time": 1795150332.64264,
+      "browser_attempt": "final-part128-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-128/20261117T204300Z-d42f2675ecb1-0.parquet"
+    },
+    {
+      "file": "20261119T153300Z-7c7d935a6df1-0.parquet",
+      "sha256": "510098cd14169e218e691d96a4874f5a2449c3017aa4764643e1095c2f75e3fe",
+      "bytes": 384073009,
+      "creation_time": 1795150328.2753599,
+      "last_write_time": 1795150336.3895676,
+      "browser_attempt": "final-part129-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-129/20261119T153300Z-7c7d935a6df1-0.parquet"
+    },
+    {
+      "file": "20261119T203300Z-48bfa20500e9-0.parquet",
+      "sha256": "47fce0bd3df0fd6a247def536b000dfe52edd8b9e3638045c556d056e5da1bb3",
+      "bytes": 402413533,
+      "creation_time": 1795151078.163549,
+      "last_write_time": 1795151085.0497234,
+      "browser_attempt": "final-part130-rebuilt-browser-bulk-v1-balanced8000-browser-attempt2",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-130/20261119T203300Z-48bfa20500e9-0.parquet"
+    },
+    {
+      "file": "20261118T223500Z-a0979f386f36-0.parquet",
+      "sha256": "8cb0e8c3ba7628877deef8cf6419b16dba786896aa41f61f771bade88e479179",
+      "bytes": 383956782,
+      "creation_time": 1795150338.3289943,
+      "last_write_time": 1795150348.4639082,
+      "browser_attempt": "final-part131-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-131/20261118T223500Z-a0979f386f36-0.parquet"
+    }
+  ],
+  "budget_status": {
+    "browser_charged_or_reserved_bytes": 6506000000,
+    "combined_incoming_bytes": 7343819876,
+    "additional_workspace_bytes": 4827129377,
+    "incoming_remaining_bytes": 12656180124,
+    "external_browser_download_copy_bytes": 0,
+    "disk_remaining_bytes": 15172870623,
+    "limit_bytes": 20000000000,
+    "warning_80_percent": false,
+    "free_disk_bytes": 644478271488
+  },
+  "tests": "8 amended tests passed (test_bulk_amended_evaluation), including AST parity (only 8GB spill cap + 8.5GB headroom differ) and 0.0 synthetic numeric scoring parity",
+  "prior_aborted_attempts": [
+    "experiments/browser-bulk/browser-bulk-v1-balanced8000/final-evaluation-log.txt (nested original importer guard)",
+    "experiments/browser-bulk/browser-bulk-v1-balanced8000/final-evaluation-amended-retry-log.txt (DuckDB 2GB spill OOM before any output written)"
+  ],
+  "prior_final_evaluation_exists": false,
+  "prior_final_dataset_exists": false,
+  "new_final_model_predictions_generated": 0,
+  "refits": 0
+}
