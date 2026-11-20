@@ -1,0 +1,1354 @@
+{
+  "generated_at_utc": "2026-11-20T08:41:58.155048+00:00",
+  "phase": "Phase A1 (Corrected) \u2014 Clock-Corrected One-to-One Objective Lifecycle Audit",
+  "author": "Antigravity (AGY, Gemini 4 Neon)",
+  "completed_match_ids": [
+    139610047,
+    139610073,
+    139610281
+  ],
+  "aggregate_summary": {
+    "t1_t2_total_meta_events": 36,
+    "t1_t2_one_to_one_matched": 36,
+    "t1_t2_ambiguous_count": 0,
+    "t1_t2_lane_bijection": {
+      "m_iLane=1->Lane1": 12,
+      "m_iLane=4->Lane3": 12,
+      "m_iLane=6->Lane4": 12
+    },
+    "barrack_total_meta_events": 12,
+    "barrack_second_statue_within_2s_corrected": 12
+  },
+  "completed_analyses": [
+    {
+      "match_id": 139610047,
+      "tick_rate": 64.0,
+      "clock_max_pause_offset_s": 27.578,
+      "total_lifecycle_rows": 800,
+      "initial_creates_le_60s": {
+        "barrack:team2": 6,
+        "barrack:team3": 6,
+        "t1:team2": 3,
+        "t1:team3": 3,
+        "t2:team2": 3,
+        "t2:team3": 3,
+        "t3:team2": 1,
+        "t3:team3": 1
+      },
+      "lifecycle_signals_by_kind": {
+        "barrack": {
+          "saw_create": 12,
+          "saw_zero_hp": 10,
+          "saw_non_alive_lifestate": 10,
+          "saw_delete": 10
+        },
+        "core": {
+          "saw_create": 1,
+          "saw_zero_hp": 1
+        },
+        "t1": {
+          "saw_create": 6,
+          "saw_zero_hp": 6,
+          "saw_non_alive_lifestate": 6,
+          "saw_delete": 6
+        },
+        "t2": {
+          "saw_create": 6,
+          "saw_zero_hp": 6,
+          "saw_non_alive_lifestate": 6,
+          "saw_delete": 6
+        },
+        "t3": {
+          "saw_create": 2,
+          "saw_zero_hp": 1,
+          "saw_non_alive_lifestate": 1
+        }
+      },
+      "cross_kind_entity_index_reuse": {},
+      "delete_without_death_signal": [],
+      "t1_t2_one_to_one": {
+        "total_meta_events": 12,
+        "total_dead_entities": 12,
+        "matched_count": 12,
+        "unmatched_meta_count": 0,
+        "unmatched_dead_entities_count": 0,
+        "ambiguous_meta_count": 0,
+        "ambiguous_entity_count": 0,
+        "matches": [
+          {
+            "kind": "t2",
+            "team": "Team1",
+            "meta_lane": "3",
+            "entity_index": 1768,
+            "entity_lane": 4,
+            "meta_destroyed_s": 1660,
+            "raw_death_s": 1660.25,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 1660.25,
+            "raw_delta_s": 0.25,
+            "corrected_delta_s": 0.25,
+            "delete_corrected_s": 1667.25,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team1",
+            "meta_lane": "4",
+            "entity_index": 2812,
+            "entity_lane": 6,
+            "meta_destroyed_s": 475,
+            "raw_death_s": 475.328,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 475.328,
+            "raw_delta_s": 0.328,
+            "corrected_delta_s": 0.328,
+            "delete_corrected_s": 485.312,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team1",
+            "meta_lane": "1",
+            "entity_index": 2813,
+            "entity_lane": 1,
+            "meta_destroyed_s": 572,
+            "raw_death_s": 572.344,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 572.344,
+            "raw_delta_s": 0.344,
+            "corrected_delta_s": 0.344,
+            "delete_corrected_s": 582.328,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team1",
+            "meta_lane": "1",
+            "entity_index": 1763,
+            "entity_lane": 1,
+            "meta_destroyed_s": 2482,
+            "raw_death_s": 2509.969,
+            "clock_offset_s": 27.578,
+            "corrected_death_s": 2482.391,
+            "raw_delta_s": 27.969,
+            "corrected_delta_s": 0.391,
+            "delete_corrected_s": 2489.375,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team1",
+            "meta_lane": "3",
+            "entity_index": 2815,
+            "entity_lane": 4,
+            "meta_destroyed_s": 797,
+            "raw_death_s": 797.594,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 797.594,
+            "raw_delta_s": 0.594,
+            "corrected_delta_s": 0.594,
+            "delete_corrected_s": 807.594,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team1",
+            "meta_lane": "4",
+            "entity_index": 1764,
+            "entity_lane": 6,
+            "meta_destroyed_s": 1150,
+            "raw_death_s": 1150.672,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 1150.672,
+            "raw_delta_s": 0.672,
+            "corrected_delta_s": 0.672,
+            "delete_corrected_s": 1157.672,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team0",
+            "meta_lane": "4",
+            "entity_index": 1765,
+            "entity_lane": 6,
+            "meta_destroyed_s": 1222,
+            "raw_death_s": 1222.719,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 1222.719,
+            "raw_delta_s": 0.719,
+            "corrected_delta_s": 0.719,
+            "delete_corrected_s": 1229.719,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team0",
+            "meta_lane": "3",
+            "entity_index": 2814,
+            "entity_lane": 4,
+            "meta_destroyed_s": 562,
+            "raw_death_s": 562.75,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 562.75,
+            "raw_delta_s": 0.75,
+            "corrected_delta_s": 0.75,
+            "delete_corrected_s": 572.734,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team0",
+            "meta_lane": "1",
+            "entity_index": 2810,
+            "entity_lane": 1,
+            "meta_destroyed_s": 827,
+            "raw_death_s": 827.766,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 827.766,
+            "raw_delta_s": 0.766,
+            "corrected_delta_s": 0.766,
+            "delete_corrected_s": 837.75,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team0",
+            "meta_lane": "1",
+            "entity_index": 1766,
+            "entity_lane": 1,
+            "meta_destroyed_s": 1590,
+            "raw_death_s": 1590.797,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 1590.797,
+            "raw_delta_s": 0.797,
+            "corrected_delta_s": 0.797,
+            "delete_corrected_s": 1597.797,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team0",
+            "meta_lane": "3",
+            "entity_index": 1767,
+            "entity_lane": 4,
+            "meta_destroyed_s": 1553,
+            "raw_death_s": 1553.812,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 1553.812,
+            "raw_delta_s": 0.812,
+            "corrected_delta_s": 0.812,
+            "delete_corrected_s": 1560.797,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team0",
+            "meta_lane": "4",
+            "entity_index": 2811,
+            "entity_lane": 6,
+            "meta_destroyed_s": 710,
+            "raw_death_s": 710.969,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 710.969,
+            "raw_delta_s": 0.969,
+            "corrected_delta_s": 0.969,
+            "delete_corrected_s": 720.953,
+            "ambiguous_within_tolerance": false
+          }
+        ],
+        "unmatched_meta": [],
+        "unmatched_dead_entities": []
+      },
+      "lane_bijection_counts": {
+        "m_iLane=1->Lane1": 4,
+        "m_iLane=4->Lane3": 4,
+        "m_iLane=6->Lane4": 4
+      },
+      "lane_bijection_mismatches": [],
+      "barrack_total_meta_events": 5,
+      "barrack_two_statue_checks": [
+        {
+          "team": "Team1",
+          "meta_lane": "3",
+          "entity_lane": 4,
+          "distinct_statues_in_group": 2,
+          "exactly_two_statues": true,
+          "dead_statues_count": 2,
+          "meta_destroyed_s": 1678,
+          "statue1_raw_s": 1675.766,
+          "statue1_corrected_s": 1675.766,
+          "statue1_clock_offset_s": 0.0,
+          "delta_vs_first_corrected_s": -2.234,
+          "statue2_raw_s": 1678.672,
+          "statue2_corrected_s": 1678.672,
+          "statue2_clock_offset_s": 0.0,
+          "delta_vs_second_raw_s": 0.672,
+          "delta_vs_second_corrected_s": 0.672
+        },
+        {
+          "team": "Team0",
+          "meta_lane": "4",
+          "entity_lane": 6,
+          "distinct_statues_in_group": 2,
+          "exactly_two_statues": true,
+          "dead_statues_count": 2,
+          "meta_destroyed_s": 2096,
+          "statue1_raw_s": 2078.0,
+          "statue1_corrected_s": 2078.0,
+          "statue1_clock_offset_s": 0.0,
+          "delta_vs_first_corrected_s": -18.0,
+          "statue2_raw_s": 2096.531,
+          "statue2_corrected_s": 2096.531,
+          "statue2_clock_offset_s": 0.0,
+          "delta_vs_second_raw_s": 0.531,
+          "delta_vs_second_corrected_s": 0.531
+        },
+        {
+          "team": "Team0",
+          "meta_lane": "3",
+          "entity_lane": 4,
+          "distinct_statues_in_group": 2,
+          "exactly_two_statues": true,
+          "dead_statues_count": 2,
+          "meta_destroyed_s": 1566,
+          "statue1_raw_s": 1562.438,
+          "statue1_corrected_s": 1562.438,
+          "statue1_clock_offset_s": 0.0,
+          "delta_vs_first_corrected_s": -3.562,
+          "statue2_raw_s": 1566.672,
+          "statue2_corrected_s": 1566.672,
+          "statue2_clock_offset_s": 0.0,
+          "delta_vs_second_raw_s": 0.672,
+          "delta_vs_second_corrected_s": 0.672
+        },
+        {
+          "team": "Team0",
+          "meta_lane": "1",
+          "entity_lane": 1,
+          "distinct_statues_in_group": 2,
+          "exactly_two_statues": true,
+          "dead_statues_count": 2,
+          "meta_destroyed_s": 2025,
+          "statue1_raw_s": 2023.219,
+          "statue1_corrected_s": 2023.219,
+          "statue1_clock_offset_s": 0.0,
+          "delta_vs_first_corrected_s": -1.781,
+          "statue2_raw_s": 2025.75,
+          "statue2_corrected_s": 2025.75,
+          "statue2_clock_offset_s": 0.0,
+          "delta_vs_second_raw_s": 0.75,
+          "delta_vs_second_corrected_s": 0.75
+        },
+        {
+          "team": "Team1",
+          "meta_lane": "4",
+          "entity_lane": 6,
+          "distinct_statues_in_group": 2,
+          "exactly_two_statues": true,
+          "dead_statues_count": 2,
+          "meta_destroyed_s": 1695,
+          "statue1_raw_s": 1686.938,
+          "statue1_corrected_s": 1686.938,
+          "statue1_clock_offset_s": 0.0,
+          "delta_vs_first_corrected_s": -8.062,
+          "statue2_raw_s": 1695.281,
+          "statue2_corrected_s": 1695.281,
+          "statue2_clock_offset_s": 0.0,
+          "delta_vs_second_raw_s": 0.281,
+          "delta_vs_second_corrected_s": 0.281
+        }
+      ],
+      "barrack_unmatched": [],
+      "barrack_unmapped_lanes": [],
+      "patron_checks": [
+        {
+          "kind": "t3",
+          "entities": [
+            {
+              "kind": "t3",
+              "entity_index": 1758,
+              "team": 3,
+              "meta_team": "Team1",
+              "lane": 0,
+              "create_count": 47,
+              "create_tick": 1,
+              "create_corrected_s": 0.016,
+              "death_tick": null,
+              "death_raw_s": null,
+              "death_clock_offset_s": null,
+              "death_corrected_s": null,
+              "delete_tick": null,
+              "delete_corrected_s": null
+            },
+            {
+              "kind": "t3",
+              "entity_index": 1759,
+              "team": 2,
+              "meta_team": "Team0",
+              "lane": 0,
+              "create_count": 47,
+              "create_tick": 1,
+              "create_corrected_s": 0.016,
+              "death_tick": 170505,
+              "death_raw_s": 2664.141,
+              "death_clock_offset_s": 27.578,
+              "death_corrected_s": 2636.562,
+              "delete_tick": null,
+              "delete_corrected_s": null
+            }
+          ],
+          "metadata_events": [
+            {
+              "kind": "t3",
+              "team": "Team0",
+              "meta_lane": null,
+              "raw_name": "Titan",
+              "destroyed_time_s": 2618
+            }
+          ]
+        },
+        {
+          "kind": "core",
+          "entities": [
+            {
+              "kind": "core",
+              "entity_index": 2389,
+              "team": 0,
+              "meta_team": null,
+              "lane": null,
+              "create_count": 2,
+              "create_tick": 169753,
+              "create_corrected_s": 2624.812,
+              "death_tick": 169753,
+              "death_raw_s": 2652.391,
+              "death_clock_offset_s": 27.578,
+              "death_corrected_s": 2624.812,
+              "delete_tick": null,
+              "delete_corrected_s": null
+            }
+          ],
+          "metadata_events": [
+            {
+              "kind": "core",
+              "team": "Team0",
+              "meta_lane": null,
+              "raw_name": "Core",
+              "destroyed_time_s": 2636
+            }
+          ]
+        }
+      ],
+      "query_bytes_charged": 0,
+      "from_cache": true
+    },
+    {
+      "match_id": 139610073,
+      "tick_rate": 64.0,
+      "clock_max_pause_offset_s": 45.734,
+      "total_lifecycle_rows": 726,
+      "initial_creates_le_60s": {
+        "barrack:team2": 6,
+        "barrack:team3": 6,
+        "t1:team2": 3,
+        "t1:team3": 3,
+        "t2:team2": 3,
+        "t2:team3": 3,
+        "t3:team2": 1,
+        "t3:team3": 1
+      },
+      "lifecycle_signals_by_kind": {
+        "barrack": {
+          "saw_create": 12,
+          "saw_zero_hp": 8,
+          "saw_non_alive_lifestate": 8,
+          "saw_delete": 8
+        },
+        "core": {
+          "saw_create": 1,
+          "saw_zero_hp": 1
+        },
+        "t1": {
+          "saw_create": 6,
+          "saw_zero_hp": 6,
+          "saw_non_alive_lifestate": 6,
+          "saw_delete": 6
+        },
+        "t2": {
+          "saw_create": 6,
+          "saw_zero_hp": 6,
+          "saw_non_alive_lifestate": 6,
+          "saw_delete": 6
+        },
+        "t3": {
+          "saw_create": 2,
+          "saw_zero_hp": 1,
+          "saw_non_alive_lifestate": 1
+        }
+      },
+      "cross_kind_entity_index_reuse": {},
+      "delete_without_death_signal": [],
+      "t1_t2_one_to_one": {
+        "total_meta_events": 12,
+        "total_dead_entities": 12,
+        "matched_count": 12,
+        "unmatched_meta_count": 0,
+        "unmatched_dead_entities_count": 0,
+        "ambiguous_meta_count": 0,
+        "ambiguous_entity_count": 0,
+        "matches": [
+          {
+            "kind": "t2",
+            "team": "Team1",
+            "meta_lane": "1",
+            "entity_index": 1763,
+            "entity_lane": 1,
+            "meta_destroyed_s": 1468,
+            "raw_death_s": 1468.047,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 1468.047,
+            "raw_delta_s": 0.047,
+            "corrected_delta_s": 0.047,
+            "delete_corrected_s": 1475.031,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team1",
+            "meta_lane": "3",
+            "entity_index": 1768,
+            "entity_lane": 4,
+            "meta_destroyed_s": 1925,
+            "raw_death_s": 1970.812,
+            "clock_offset_s": 45.734,
+            "corrected_death_s": 1925.078,
+            "raw_delta_s": 45.812,
+            "corrected_delta_s": 0.078,
+            "delete_corrected_s": 1932.062,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team0",
+            "meta_lane": "4",
+            "entity_index": 2811,
+            "entity_lane": 6,
+            "meta_destroyed_s": 564,
+            "raw_death_s": 564.188,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 564.188,
+            "raw_delta_s": 0.188,
+            "corrected_delta_s": 0.188,
+            "delete_corrected_s": 574.172,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team1",
+            "meta_lane": "4",
+            "entity_index": 1764,
+            "entity_lane": 6,
+            "meta_destroyed_s": 921,
+            "raw_death_s": 921.188,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 921.188,
+            "raw_delta_s": 0.188,
+            "corrected_delta_s": 0.188,
+            "delete_corrected_s": 928.188,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team0",
+            "meta_lane": "3",
+            "entity_index": 2814,
+            "entity_lane": 4,
+            "meta_destroyed_s": 446,
+            "raw_death_s": 446.438,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 446.438,
+            "raw_delta_s": 0.438,
+            "corrected_delta_s": 0.438,
+            "delete_corrected_s": 456.422,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team0",
+            "meta_lane": "1",
+            "entity_index": 1766,
+            "entity_lane": 1,
+            "meta_destroyed_s": 1032,
+            "raw_death_s": 1032.578,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 1032.578,
+            "raw_delta_s": 0.578,
+            "corrected_delta_s": 0.578,
+            "delete_corrected_s": 1039.578,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team1",
+            "meta_lane": "1",
+            "entity_index": 2813,
+            "entity_lane": 1,
+            "meta_destroyed_s": 509,
+            "raw_death_s": 509.641,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 509.641,
+            "raw_delta_s": 0.641,
+            "corrected_delta_s": 0.641,
+            "delete_corrected_s": 519.625,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team0",
+            "meta_lane": "4",
+            "entity_index": 1765,
+            "entity_lane": 6,
+            "meta_destroyed_s": 1180,
+            "raw_death_s": 1180.688,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 1180.688,
+            "raw_delta_s": 0.688,
+            "corrected_delta_s": 0.688,
+            "delete_corrected_s": 1187.672,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team0",
+            "meta_lane": "3",
+            "entity_index": 1767,
+            "entity_lane": 4,
+            "meta_destroyed_s": 1466,
+            "raw_death_s": 1466.734,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 1466.734,
+            "raw_delta_s": 0.734,
+            "corrected_delta_s": 0.734,
+            "delete_corrected_s": 1473.719,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team1",
+            "meta_lane": "4",
+            "entity_index": 2812,
+            "entity_lane": 6,
+            "meta_destroyed_s": 426,
+            "raw_death_s": 426.891,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 426.891,
+            "raw_delta_s": 0.891,
+            "corrected_delta_s": 0.891,
+            "delete_corrected_s": 436.875,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team1",
+            "meta_lane": "3",
+            "entity_index": 2815,
+            "entity_lane": 4,
+            "meta_destroyed_s": 336,
+            "raw_death_s": 336.938,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 336.938,
+            "raw_delta_s": 0.938,
+            "corrected_delta_s": 0.938,
+            "delete_corrected_s": 346.922,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team0",
+            "meta_lane": "1",
+            "entity_index": 2810,
+            "entity_lane": 1,
+            "meta_destroyed_s": 346,
+            "raw_death_s": 346.953,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 346.953,
+            "raw_delta_s": 0.953,
+            "corrected_delta_s": 0.953,
+            "delete_corrected_s": 356.938,
+            "ambiguous_within_tolerance": false
+          }
+        ],
+        "unmatched_meta": [],
+        "unmatched_dead_entities": []
+      },
+      "lane_bijection_counts": {
+        "m_iLane=1->Lane1": 4,
+        "m_iLane=4->Lane3": 4,
+        "m_iLane=6->Lane4": 4
+      },
+      "lane_bijection_mismatches": [],
+      "barrack_total_meta_events": 4,
+      "barrack_two_statue_checks": [
+        {
+          "team": "Team0",
+          "meta_lane": "1",
+          "entity_lane": 1,
+          "distinct_statues_in_group": 2,
+          "exactly_two_statues": true,
+          "dead_statues_count": 2,
+          "meta_destroyed_s": 1614,
+          "statue1_raw_s": 1612.766,
+          "statue1_corrected_s": 1612.766,
+          "statue1_clock_offset_s": 0.0,
+          "delta_vs_first_corrected_s": -1.234,
+          "statue2_raw_s": 1614.156,
+          "statue2_corrected_s": 1614.156,
+          "statue2_clock_offset_s": 0.0,
+          "delta_vs_second_raw_s": 0.156,
+          "delta_vs_second_corrected_s": 0.156
+        },
+        {
+          "team": "Team0",
+          "meta_lane": "4",
+          "entity_lane": 6,
+          "distinct_statues_in_group": 2,
+          "exactly_two_statues": true,
+          "dead_statues_count": 2,
+          "meta_destroyed_s": 1811,
+          "statue1_raw_s": 1484.0,
+          "statue1_corrected_s": 1484.0,
+          "statue1_clock_offset_s": 0.0,
+          "delta_vs_first_corrected_s": -327.0,
+          "statue2_raw_s": 1856.859,
+          "statue2_corrected_s": 1811.125,
+          "statue2_clock_offset_s": 45.734,
+          "delta_vs_second_raw_s": 45.859,
+          "delta_vs_second_corrected_s": 0.125
+        },
+        {
+          "team": "Team0",
+          "meta_lane": "3",
+          "entity_lane": 4,
+          "distinct_statues_in_group": 2,
+          "exactly_two_statues": true,
+          "dead_statues_count": 2,
+          "meta_destroyed_s": 2014,
+          "statue1_raw_s": 2058.453,
+          "statue1_corrected_s": 2012.719,
+          "statue1_clock_offset_s": 45.734,
+          "delta_vs_first_corrected_s": -1.281,
+          "statue2_raw_s": 2060.562,
+          "statue2_corrected_s": 2014.828,
+          "statue2_clock_offset_s": 45.734,
+          "delta_vs_second_raw_s": 46.562,
+          "delta_vs_second_corrected_s": 0.828
+        },
+        {
+          "team": "Team1",
+          "meta_lane": "3",
+          "entity_lane": 4,
+          "distinct_statues_in_group": 2,
+          "exactly_two_statues": true,
+          "dead_statues_count": 2,
+          "meta_destroyed_s": 1933,
+          "statue1_raw_s": 1978.156,
+          "statue1_corrected_s": 1932.422,
+          "statue1_clock_offset_s": 45.734,
+          "delta_vs_first_corrected_s": -0.578,
+          "statue2_raw_s": 1979.391,
+          "statue2_corrected_s": 1933.656,
+          "statue2_clock_offset_s": 45.734,
+          "delta_vs_second_raw_s": 46.391,
+          "delta_vs_second_corrected_s": 0.656
+        }
+      ],
+      "barrack_unmatched": [],
+      "barrack_unmapped_lanes": [],
+      "patron_checks": [
+        {
+          "kind": "t3",
+          "entities": [
+            {
+              "kind": "t3",
+              "entity_index": 1758,
+              "team": 3,
+              "meta_team": "Team1",
+              "lane": 0,
+              "create_count": 38,
+              "create_tick": 1,
+              "create_corrected_s": 0.016,
+              "death_tick": null,
+              "death_raw_s": null,
+              "death_clock_offset_s": null,
+              "death_corrected_s": null,
+              "delete_tick": null,
+              "delete_corrected_s": null
+            },
+            {
+              "kind": "t3",
+              "entity_index": 1759,
+              "team": 2,
+              "meta_team": "Team0",
+              "lane": 0,
+              "create_count": 38,
+              "create_tick": 1,
+              "create_corrected_s": 0.016,
+              "death_tick": 137483,
+              "death_raw_s": 2148.172,
+              "death_clock_offset_s": 45.734,
+              "death_corrected_s": 2102.438,
+              "delete_tick": null,
+              "delete_corrected_s": null
+            }
+          ],
+          "metadata_events": [
+            {
+              "kind": "t3",
+              "team": "Team0",
+              "meta_lane": null,
+              "raw_name": "Titan",
+              "destroyed_time_s": 2051
+            }
+          ]
+        },
+        {
+          "kind": "core",
+          "entities": [
+            {
+              "kind": "core",
+              "entity_index": 2389,
+              "team": 0,
+              "meta_team": null,
+              "lane": null,
+              "create_count": 2,
+              "create_tick": 134589,
+              "create_corrected_s": 2057.219,
+              "death_tick": 134589,
+              "death_raw_s": 2102.953,
+              "death_clock_offset_s": 45.734,
+              "death_corrected_s": 2057.219,
+              "delete_tick": null,
+              "delete_corrected_s": null
+            }
+          ],
+          "metadata_events": [
+            {
+              "kind": "core",
+              "team": "Team0",
+              "meta_lane": null,
+              "raw_name": "Core",
+              "destroyed_time_s": 2102
+            }
+          ]
+        }
+      ],
+      "query_bytes_charged": 0,
+      "from_cache": true
+    },
+    {
+      "match_id": 139610281,
+      "tick_rate": 64.0,
+      "clock_max_pause_offset_s": 5.047,
+      "total_lifecycle_rows": 746,
+      "initial_creates_le_60s": {
+        "barrack:team2": 6,
+        "barrack:team3": 6,
+        "t1:team2": 3,
+        "t1:team3": 3,
+        "t2:team2": 3,
+        "t2:team3": 3,
+        "t3:team2": 1,
+        "t3:team3": 1
+      },
+      "lifecycle_signals_by_kind": {
+        "barrack": {
+          "saw_create": 12,
+          "saw_zero_hp": 6,
+          "saw_non_alive_lifestate": 6,
+          "saw_delete": 6
+        },
+        "core": {
+          "saw_create": 1,
+          "saw_zero_hp": 1
+        },
+        "t1": {
+          "saw_create": 6,
+          "saw_zero_hp": 6,
+          "saw_non_alive_lifestate": 6,
+          "saw_delete": 6
+        },
+        "t2": {
+          "saw_create": 6,
+          "saw_zero_hp": 6,
+          "saw_non_alive_lifestate": 6,
+          "saw_delete": 6
+        },
+        "t3": {
+          "saw_create": 2,
+          "saw_zero_hp": 1,
+          "saw_non_alive_lifestate": 1
+        }
+      },
+      "cross_kind_entity_index_reuse": {},
+      "delete_without_death_signal": [],
+      "t1_t2_one_to_one": {
+        "total_meta_events": 12,
+        "total_dead_entities": 12,
+        "matched_count": 12,
+        "unmatched_meta_count": 0,
+        "unmatched_dead_entities_count": 0,
+        "ambiguous_meta_count": 0,
+        "ambiguous_entity_count": 0,
+        "matches": [
+          {
+            "kind": "t1",
+            "team": "Team1",
+            "meta_lane": "1",
+            "entity_index": 2813,
+            "entity_lane": 1,
+            "meta_destroyed_s": 806,
+            "raw_death_s": 806.047,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 806.047,
+            "raw_delta_s": 0.047,
+            "corrected_delta_s": 0.047,
+            "delete_corrected_s": 816.031,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team0",
+            "meta_lane": "4",
+            "entity_index": 1765,
+            "entity_lane": 6,
+            "meta_destroyed_s": 1251,
+            "raw_death_s": 1251.047,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 1251.047,
+            "raw_delta_s": 0.047,
+            "corrected_delta_s": 0.047,
+            "delete_corrected_s": 1258.031,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team1",
+            "meta_lane": "1",
+            "entity_index": 1763,
+            "entity_lane": 1,
+            "meta_destroyed_s": 1168,
+            "raw_death_s": 1168.125,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 1168.125,
+            "raw_delta_s": 0.125,
+            "corrected_delta_s": 0.125,
+            "delete_corrected_s": 1175.125,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team0",
+            "meta_lane": "1",
+            "entity_index": 2810,
+            "entity_lane": 1,
+            "meta_destroyed_s": 655,
+            "raw_death_s": 655.141,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 655.141,
+            "raw_delta_s": 0.141,
+            "corrected_delta_s": 0.141,
+            "delete_corrected_s": 665.125,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team1",
+            "meta_lane": "3",
+            "entity_index": 2815,
+            "entity_lane": 4,
+            "meta_destroyed_s": 504,
+            "raw_death_s": 504.188,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 504.188,
+            "raw_delta_s": 0.188,
+            "corrected_delta_s": 0.188,
+            "delete_corrected_s": 514.188,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team0",
+            "meta_lane": "3",
+            "entity_index": 2814,
+            "entity_lane": 4,
+            "meta_destroyed_s": 621,
+            "raw_death_s": 621.25,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 621.25,
+            "raw_delta_s": 0.25,
+            "corrected_delta_s": 0.25,
+            "delete_corrected_s": 631.234,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team0",
+            "meta_lane": "3",
+            "entity_index": 1767,
+            "entity_lane": 4,
+            "meta_destroyed_s": 959,
+            "raw_death_s": 959.328,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 959.328,
+            "raw_delta_s": 0.328,
+            "corrected_delta_s": 0.328,
+            "delete_corrected_s": 966.312,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team1",
+            "meta_lane": "4",
+            "entity_index": 1764,
+            "entity_lane": 6,
+            "meta_destroyed_s": 1644,
+            "raw_death_s": 1649.422,
+            "clock_offset_s": 5.047,
+            "corrected_death_s": 1644.375,
+            "raw_delta_s": 5.422,
+            "corrected_delta_s": 0.375,
+            "delete_corrected_s": 1651.359,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team1",
+            "meta_lane": "3",
+            "entity_index": 1768,
+            "entity_lane": 4,
+            "meta_destroyed_s": 1592,
+            "raw_death_s": 1597.766,
+            "clock_offset_s": 5.047,
+            "corrected_death_s": 1592.719,
+            "raw_delta_s": 5.766,
+            "corrected_delta_s": 0.719,
+            "delete_corrected_s": 1599.719,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t2",
+            "team": "Team0",
+            "meta_lane": "1",
+            "entity_index": 1766,
+            "entity_lane": 1,
+            "meta_destroyed_s": 1324,
+            "raw_death_s": 1329.844,
+            "clock_offset_s": 5.047,
+            "corrected_death_s": 1324.797,
+            "raw_delta_s": 5.844,
+            "corrected_delta_s": 0.797,
+            "delete_corrected_s": 1331.781,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team1",
+            "meta_lane": "4",
+            "entity_index": 2812,
+            "entity_lane": 6,
+            "meta_destroyed_s": 666,
+            "raw_death_s": 666.812,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 666.812,
+            "raw_delta_s": 0.812,
+            "corrected_delta_s": 0.812,
+            "delete_corrected_s": 676.797,
+            "ambiguous_within_tolerance": false
+          },
+          {
+            "kind": "t1",
+            "team": "Team0",
+            "meta_lane": "4",
+            "entity_index": 2811,
+            "entity_lane": 6,
+            "meta_destroyed_s": 996,
+            "raw_death_s": 996.922,
+            "clock_offset_s": 0.0,
+            "corrected_death_s": 996.922,
+            "raw_delta_s": 0.922,
+            "corrected_delta_s": 0.922,
+            "delete_corrected_s": 1006.906,
+            "ambiguous_within_tolerance": false
+          }
+        ],
+        "unmatched_meta": [],
+        "unmatched_dead_entities": []
+      },
+      "lane_bijection_counts": {
+        "m_iLane=1->Lane1": 4,
+        "m_iLane=4->Lane3": 4,
+        "m_iLane=6->Lane4": 4
+      },
+      "lane_bijection_mismatches": [],
+      "barrack_total_meta_events": 3,
+      "barrack_two_statue_checks": [
+        {
+          "team": "Team0",
+          "meta_lane": "3",
+          "entity_lane": 4,
+          "distinct_statues_in_group": 2,
+          "exactly_two_statues": true,
+          "dead_statues_count": 2,
+          "meta_destroyed_s": 1850,
+          "statue1_raw_s": 1850.109,
+          "statue1_corrected_s": 1845.062,
+          "statue1_clock_offset_s": 5.047,
+          "delta_vs_first_corrected_s": -4.938,
+          "statue2_raw_s": 1855.406,
+          "statue2_corrected_s": 1850.359,
+          "statue2_clock_offset_s": 5.047,
+          "delta_vs_second_raw_s": 5.406,
+          "delta_vs_second_corrected_s": 0.359
+        },
+        {
+          "team": "Team0",
+          "meta_lane": "4",
+          "entity_lane": 6,
+          "distinct_statues_in_group": 2,
+          "exactly_two_statues": true,
+          "dead_statues_count": 2,
+          "meta_destroyed_s": 1866,
+          "statue1_raw_s": 1867.469,
+          "statue1_corrected_s": 1862.422,
+          "statue1_clock_offset_s": 5.047,
+          "delta_vs_first_corrected_s": -3.578,
+          "statue2_raw_s": 1871.75,
+          "statue2_corrected_s": 1866.703,
+          "statue2_clock_offset_s": 5.047,
+          "delta_vs_second_raw_s": 5.75,
+          "delta_vs_second_corrected_s": 0.703
+        },
+        {
+          "team": "Team0",
+          "meta_lane": "1",
+          "entity_lane": 1,
+          "distinct_statues_in_group": 2,
+          "exactly_two_statues": true,
+          "dead_statues_count": 2,
+          "meta_destroyed_s": 1830,
+          "statue1_raw_s": 1833.797,
+          "statue1_corrected_s": 1828.75,
+          "statue1_clock_offset_s": 5.047,
+          "delta_vs_first_corrected_s": -1.25,
+          "statue2_raw_s": 1835.344,
+          "statue2_corrected_s": 1830.297,
+          "statue2_clock_offset_s": 5.047,
+          "delta_vs_second_raw_s": 5.344,
+          "delta_vs_second_corrected_s": 0.297
+        }
+      ],
+      "barrack_unmatched": [],
+      "barrack_unmapped_lanes": [],
+      "patron_checks": [
+        {
+          "kind": "t3",
+          "entities": [
+            {
+              "kind": "t3",
+              "entity_index": 1758,
+              "team": 3,
+              "meta_team": "Team1",
+              "lane": 0,
+              "create_count": 36,
+              "create_tick": 1,
+              "create_corrected_s": 0.016,
+              "death_tick": null,
+              "death_raw_s": null,
+              "death_clock_offset_s": null,
+              "death_corrected_s": null,
+              "delete_tick": null,
+              "delete_corrected_s": null
+            },
+            {
+              "kind": "t3",
+              "entity_index": 1759,
+              "team": 2,
+              "meta_team": "Team0",
+              "lane": 0,
+              "create_count": 36,
+              "create_tick": 1,
+              "create_corrected_s": 0.016,
+              "death_tick": 131507,
+              "death_raw_s": 2054.797,
+              "death_clock_offset_s": 5.047,
+              "death_corrected_s": 2049.75,
+              "delete_tick": null,
+              "delete_corrected_s": null
+            }
+          ],
+          "metadata_events": [
+            {
+              "kind": "t3",
+              "team": "Team0",
+              "meta_lane": null,
+              "raw_name": "Titan",
+              "destroyed_time_s": 1889
+            }
+          ]
+        },
+        {
+          "kind": "core",
+          "entities": [
+            {
+              "kind": "core",
+              "entity_index": 2389,
+              "team": 0,
+              "meta_team": null,
+              "lane": null,
+              "create_count": 4,
+              "create_tick": 121621,
+              "create_corrected_s": 1895.281,
+              "death_tick": 121621,
+              "death_raw_s": 1900.328,
+              "death_clock_offset_s": 5.047,
+              "death_corrected_s": 1895.281,
+              "delete_tick": null,
+              "delete_corrected_s": null
+            }
+          ],
+          "metadata_events": [
+            {
+              "kind": "core",
+              "team": "Team0",
+              "meta_lane": null,
+              "raw_name": "Core",
+              "destroyed_time_s": 2049
+            }
+          ]
+        }
+      ],
+      "query_bytes_charged": 0,
+      "from_cache": true
+    }
+  ],
+  "live_broadcast_audit_retained": {
+    "active_urls_found": 41,
+    "probes": [
+      {
+        "match_id": 140578584,
+        "approx_match_seconds": 1928.4,
+        "first_tick": 126876,
+        "stop_reason": "max_events_reached",
+        "bytes_read": 49281,
+        "events_received": 300,
+        "counts": {
+          "barrack:create:team2": 2,
+          "barrack:create:team3": 6,
+          "barrack:update:team2": 145,
+          "t3:create:team2": 1,
+          "t3:create:team3": 1,
+          "t3:update:team2": 73,
+          "t3:update:team3": 72
+        },
+        "created_entity_counts": {
+          "barrack": 8,
+          "t3": 2
+        },
+        "created_lanes_by_kind": {
+          "barrack": [
+            1,
+            4,
+            6
+          ],
+          "t3": [
+            0
+          ]
+        },
+        "reconnect_check": {
+          "bytes_read": 48433,
+          "events_received": 300,
+          "pass1_counts": {
+            "barrack": 8,
+            "t3": 2
+          },
+          "pass2_counts": {
+            "barrack": 8,
+            "t3": 2
+          },
+          "exact_entity_set_match": true
+        }
+      },
+      {
+        "match_id": 140584095,
+        "approx_match_seconds": 749.7,
+        "first_tick": 51821,
+        "stop_reason": "max_events_reached",
+        "bytes_read": 48243,
+        "events_received": 300,
+        "counts": {
+          "barrack:create:team2": 6,
+          "barrack:create:team3": 6,
+          "t1:create:team2": 1,
+          "t1:create:team3": 1,
+          "t2:create:team2": 2,
+          "t2:create:team3": 3,
+          "t3:create:team2": 1,
+          "t3:create:team3": 1,
+          "t3:update:team2": 139,
+          "t3:update:team3": 140
+        },
+        "created_entity_counts": {
+          "barrack": 12,
+          "t1": 2,
+          "t2": 5,
+          "t3": 2
+        },
+        "created_lanes_by_kind": {
+          "barrack": [
+            1,
+            4,
+            6
+          ],
+          "t1": [
+            1,
+            6
+          ],
+          "t2": [
+            1,
+            4,
+            6
+          ],
+          "t3": [
+            0
+          ]
+        }
+      },
+      {
+        "match_id": 140570609,
+        "approx_match_seconds": null,
+        "first_tick": null,
+        "stop_reason": "max_seconds_reached",
+        "bytes_read": 804,
+        "events_received": 5,
+        "counts": {},
+        "created_entity_counts": {},
+        "created_lanes_by_kind": {}
+      }
+    ]
+  },
+  "budget_delta_bytes_this_run": 0,
+  "combined_budget_status": {
+    "browser_charged_or_reserved_bytes": 6506000000,
+    "combined_incoming_bytes": 7343986899,
+    "additional_workspace_bytes": 4835399560,
+    "incoming_remaining_bytes": 12656013101,
+    "external_browser_download_copy_bytes": 0,
+    "disk_remaining_bytes": 15164600440,
+    "limit_bytes": 20000000000,
+    "warning_80_percent": false,
+    "free_disk_bytes": 644468142080
+  },
+  "api_ledger_summary": {
+    "total_downloaded_bytes": 837986899,
+    "active_reserved_bytes": 0
+  }
+}

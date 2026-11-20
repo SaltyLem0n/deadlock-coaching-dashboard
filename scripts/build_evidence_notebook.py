@@ -1048,6 +1048,77 @@ print('Separate numerical recount max Brier diff:', bulk_final_review['maximum_b
 print('Current dashboard active model remains unchanged:', manifest['model_version'])
 ''')
 
+md('''
+## 24. Phase A Live Objectives: Corrected Lifecycle Audit, Isolated Tracker & 4-Stream Validation
+
+Because Section 23 proved that objective history drives nearly all late-game Brier improvement (`-0.013382` at `30+m`), Phase A audited live demo-entity objective semantics and implemented an isolated, budget-enforced 4th live SSE stream (`objectives`) **without starting Phase B training or altering the active model**:
+
+- **Corrected Phase A1 lifecycle audit (0 new network bytes, 3 cached demos `139610047`, `139610073`, `139610281`):**
+  - Applied piecewise-exact pause clock correction from cached `cohort-500` match samples (max pause offsets: `27.578s`, `45.734s`, `5.047s`).
+  - **Strict one-to-one bipartite matching:** **36/36** Guardian/Walker metadata events matched (`0` unmatched, `0` ambiguous, max `|corrected_delta_s| <= 0.969s`), establishing exact `m_iLane` bijection `1 -> Lane1` (12/12), `4 -> Lane3` (12/12), `6 -> Lane4` (12/12).
+  - **Base Guardian statues (`CNPC_BarrackBoss`):** **12/12** metadata events matched via the separately established lane map + 1-to-1 group use; every group had **exactly 2 distinct statues**, and all 12 matched the **2nd statue's pause-corrected death time** within `<= 0.828s`.
+  - **Honest limitations:** `CNPC_Boss_Tier3` only reaches `0 HP` at match end (not Patron Stage 1), and `CNPC_Boss_Tier3Core` spawns late with `m_iTeamNum = 0` and `health = 0`. Shrines (`shrines_available = False`) and Patron phase (`patron_phase_available = False`) remain unavailable live; total losses remain `None` (`unknown`) until full-map completeness is proven.
+- **Isolated live objective tracker & UI (`deadlock_live/objectives_live.py`, `runner.py`, `coaching.py`, `web/`):**
+  - Displays **observed standing** Guardians, Walkers, Base Guardian statues, and Patron entity presence aligned to `objective_tick <= player_tick` with a bounded-lag (`75s`), wall-clock quiet (`20s`), pause, and player/coaching tick-match contract (`current_aligned` vs. `stale_retained` / `quiet_retained` / `paused_retained`).
+  - Retains per-generation deletion tombstones and explicit same-tick ordering (`create < update < delete`) so delayed older updates or creates cannot resurrect deleted entities.
+  - Objective reconnects, errors, end events, messages, and budget stops never mutate player roster state, player generations, `received_at_utc`, or staleness gating.
+  - Structural warning (`"Base defenses weakened"`, labeled as retained when not current) is strictly separated from urgent defense advice, which requires `current_supported` alignment matching the player snapshot tick, all 12 players with verified life-state availability, fresh/unpaused telemetry, an ally on `45s+` respawn, and `enemy_alive_count > 0`.
+  - `CombinedBudgetObjectiveStream` uses a bounded raw byte reader (`raw.read(remaining)`), an incremental byte-level SSE parser (CRLF/LF/CR/comments/partial lines), in-place chunk reservation renewal without reconnecting, and cross-process locking via `BrowserBudget.locked()` so consumed/charged bytes never exceed the per-session allowance or combined 20 GB cap.
+- **Actual bounded 4-stream network reconnect & recovery validation (`live-v2/audit/live-objectives-4stream-validation.json`, retained redacted trace `live-v2/audit/live-objectives-reconnect-trace.json`):** verified all 4 concurrent streams (`players`, `clock`, `pawn`, `objectives`) receiving on live match `140616360`, forced a real TCP socket shutdown (`SHUT_RDWR`) on attempt-0's objective HTTP socket, confirmed automatic SSE reconnect (`http_connections_opened = 2`, `stream_generation: 0 -> 1`, `365` attempt-0 rows + `418` attempt-1 rows) and gen-1 standing reconstruction with zero core-stream disruption (`player_generation_unchanged = True`, `live_prediction = available`). Discloses both ledger-metered objective bytes (`131,072`) and unmetered auxiliary/core stream sizes separately.
+- **Labelled local UI fixture visual verification (`validation/phase-a-ui-fixture-verification.md`, `scripts/preview_ui_fixtures.py`):** visually inspected `active`, `retained` (203.1s lag, urgent suppressed), and `urgent` (separated structural + urgent banners) states on desktop (`1440x900`) and mobile (`390x844`) with 0 console errors and 0 horizontal overflow after fixing a hyphen/underscore DOM-ID slug mismatch, mobile sticky-header scroll margin, and singular/plural alert copy.
+
+[Phase A1 report](live-v2/audit/PHASE_A1_OBJECTIVE_LIFECYCLE_REPORT.md) · [Phase A1 audit JSON](live-v2/audit/phase-a1-objective-lifecycle-audit.json) · [4-stream reconnect validation JSON](live-v2/audit/live-objectives-4stream-validation.json) · [Retained redacted trace](live-v2/audit/live-objectives-reconnect-trace.json) · [UI fixture verification](validation/phase-a-ui-fixture-verification.md).
+''')
+code('''
+phase_a1 = json.loads((ROOT / 'live-v2/audit/phase-a1-objective-lifecycle-audit.json').read_text(encoding='utf-8'))
+live_4stream = json.loads((ROOT / 'live-v2/audit/live-objectives-4stream-validation.json').read_text(encoding='utf-8'))
+reconnect_trace = json.loads((ROOT / 'live-v2/audit/live-objectives-reconnect-trace.json').read_text(encoding='utf-8'))
+
+a1_summary = phase_a1['aggregate_summary']
+assert a1_summary['t1_t2_one_to_one_matched'] == 36 and a1_summary['t1_t2_total_meta_events'] == 36
+assert a1_summary['t1_t2_ambiguous_count'] == 0
+assert a1_summary['barrack_second_statue_within_2s_corrected'] == 12 and a1_summary['barrack_total_meta_events'] == 12
+
+display(pd.DataFrame([
+    {
+        'match_id': m['match_id'],
+        'max_pause_offset_s': m['clock_max_pause_offset_s'],
+        't1_t2_matched': f"{m['t1_t2_one_to_one']['matched_count']}/{m['t1_t2_one_to_one']['total_meta_events']}",
+        't1_t2_ambiguous': m['t1_t2_one_to_one']['ambiguous_meta_count'],
+        't1_t2_max_abs_delta_s': max(abs(x['corrected_delta_s']) for x in m['t1_t2_one_to_one']['matches']),
+        'barrack_matched': f"{len(m['barrack_two_statue_checks'])}/{m['barrack_total_meta_events']}",
+        'barrack_all_2_statues': all(x['exactly_two_statues'] for x in m['barrack_two_statue_checks']),
+        'barrack_max_abs_delta_s': max(abs(x['delta_vs_second_corrected_s']) for x in m['barrack_two_statue_checks']),
+    }
+    for m in phase_a1['completed_analyses']
+]))
+
+rec = live_4stream['real_network_reconnect_recovery']
+post_obj = rec['post_recovery_objectives']
+assert live_4stream['objectives_stream_enabled'] is True
+assert rec['passed'] is True
+assert rec['socket_dropped'] is True
+assert rec['http_connections_opened'] >= 2
+assert rec['player_generation_unchanged'] is True
+assert rec['objective_generation_before'] == 0 and rec['objective_generation_after'] >= 1
+assert post_obj['completeness_verified'] is False
+assert post_obj['lost_counts'] is None
+assert post_obj['shrines_available'] is False
+assert post_obj['patron_phase_available'] is False
+assert post_obj['current_supported'] is True
+assert reconnect_trace['match_id'] == live_4stream['match_id']
+assert reconnect_trace['messages_per_attempt']['0'] > 0 and reconnect_trace['messages_per_attempt']['1'] > 0
+
+print('Real network reconnect validation match:', live_4stream['match_id'],
+      '| HTTP connections opened:', rec['http_connections_opened'],
+      '| obj gen:', f"{rec['objective_generation_before']}->{rec['objective_generation_after']}",
+      '| messages/attempt:', reconnect_trace['messages_per_attempt'])
+print('Objectives ledger-metered bytes:', live_4stream['network_accounting_disclosure']['objectives_ledger_metered_bytes'],
+      '| auxiliary control HTTP bytes (unmetered):', live_4stream['network_accounting_disclosure']['auxiliary_control_http_bytes_unmetered'])
+print('Combined 20 GB incoming usage after validation:',
+      f"{live_4stream['budget_after']['combined_incoming_bytes']:,} / 20,000,000,000 bytes")
+''')
+
 code('''
 assert manifest['production_approved'] is False
 assert sha256(VERSION / manifest['bundle_file']) == manifest['bundle_sha256']

@@ -818,10 +818,180 @@ def build_team_readiness(players, coached_side='team_a', snapshot_paused=False,
     }
 
 
+def _build_objective_coaching_alerts(
+    objectives,
+    *,
+    side_key,
+    team_name,
+    opp_name,
+    dead_heroes,
+    team_alive_known,
+    opp_alive_known,
+    opp_alive_count,
+    suppressed,
+    paused,
+    snapshot_tick=None,
+):
+    """Build separated structural warning and gated urgent-defense alerts from tick-aligned objectives.
+
+    - Structural warning ('Base defenses weakened') never implies Patron vulnerability while
+      Shrine and Patron phase states are unavailable live. Retained/lagging observations are
+      explicitly labeled as retained with tick/lag metadata.
+    - Urgent defense advice is strictly separate and requires:
+      (1) current_supported AND aligned live objectives matching snapshot_tick with
+          base_defenses_weakened on coached side (never fires on retained/lagging/quiet/mismatched state),
+      (2) fresh, unpaused, non-suppressed player telemetry,
+      (3) all 12 players have verified life-state availability (NOT all 12 alive),
+      (4) at least one coached-side hero dead with respawn_remaining_s >= 45s,
+      (5) enemy alive count > 0 (suppressed when all enemies are dead or unknown).
+    """
+    base = {
+        'available': False,
+        'aligned': False,
+        'current_supported': False,
+        'retained_observation': False,
+        'alignment_status': 'unaligned',
+        'structural_warning': None,
+        'urgent_defense': None,
+        'urgent_suppressed_reason': None,
+        'shrines_available': False,
+        'patron_phase_available': False,
+    }
+    if not isinstance(objectives, dict):
+        return base
+    if objectives.get('availability') not in ('observed_standing_only', 'live'):
+        return base
+
+    aligned_tick = objectives.get('aligned_tick')
+    if aligned_tick is None and not objectives.get('aligned'):
+        return base
+
+    req_tick = objectives.get('requested_tick')
+    tick_mismatched = (
+        snapshot_tick is not None
+        and req_tick is not None
+        and int(snapshot_tick) != int(req_tick)
+    )
+    current_supported = bool(
+        objectives.get('aligned') is True
+        and objectives.get('current_supported', objectives.get('aligned')) is True
+        and not tick_mismatched
+    )
+    retained_obs = bool(not current_supported)
+
+    base['available'] = True
+    base['aligned'] = current_supported
+    base['current_supported'] = current_supported
+    base['retained_observation'] = retained_obs
+    base['alignment_status'] = (
+        'tick_mismatch_retained'
+        if tick_mismatched
+        else str(objectives.get('alignment_status') or ('current_aligned' if current_supported else 'stale_retained'))
+    )
+
+    weakened_map = objectives.get('base_defenses_weakened') or {}
+    if not weakened_map.get(side_key):
+        return base
+
+    lag_s = objectives.get('lag_seconds')
+    last_utc = objectives.get('last_received_at_utc')
+    if retained_obs:
+        lag_desc = f'lag {float(lag_s):.1f}s' if isinstance(lag_s, (int, float)) else 'lag unknown'
+        ts_desc = f', last received {last_utc}' if last_utc else ''
+        struct_title = 'Base defenses weakened (retained observation)'
+        struct_msg = (
+            f"Retained observation (tick {aligned_tick}, {lag_desc}{ts_desc}): Base Guardian statue loss "
+            f"observed on {team_name}'s side. Current objective alignment is not verified; Shrines and "
+            f"Patron phase are unavailable live."
+        )
+    else:
+        struct_title = 'Base defenses weakened'
+        struct_msg = (
+            f"Observed Base Guardian statue loss on {team_name}'s side. "
+            f"Shrines and Patron phase are unavailable live; confirm base vulnerability in-game."
+        )
+
+    base['structural_warning'] = {
+        'id': 'base_defenses_weakened',
+        'severity': 'structural',
+        'title': struct_title,
+        'message': struct_msg,
+        'is_retained': retained_obs,
+        'aligned_tick': aligned_tick,
+        'lag_seconds': lag_s,
+        'last_received_at_utc': last_utc,
+        'shrines_available': False,
+        'patron_phase_available': False,
+    }
+
+    if tick_mismatched:
+        base['urgent_suppressed_reason'] = (
+            f'Urgent defense advice suppressed: objective requested tick ({req_tick}) does not match '
+            f'coaching player snapshot tick ({snapshot_tick}).'
+        )
+        return base
+
+    if not current_supported:
+        reason = objectives.get('alignment_reason') or 'Objective observation is retained/lagging and not supported at the current tick.'
+        base['urgent_suppressed_reason'] = f'Urgent defense advice suppressed: {reason}'
+        return base
+
+    if suppressed or paused:
+        base['urgent_suppressed_reason'] = (
+            'Urgent defense advice suppressed while telemetry is stale, historical, or paused.'
+        )
+        return base
+
+    if not (team_alive_known and opp_alive_known):
+        base['urgent_suppressed_reason'] = (
+            'Urgent defense advice requires verified life-state availability for all 12 players.'
+        )
+        return base
+
+    if opp_alive_count is None or opp_alive_count <= 0:
+        base['urgent_suppressed_reason'] = (
+            f'Urgent defense advice suppressed: no {opp_name} heroes are currently alive.'
+        )
+        return base
+
+    long_respawn = [
+        {
+            'slot': h['slot'],
+            'hero': h['hero'],
+            'respawn_remaining_s': round(float(h['respawn_remaining_s']), 1),
+        }
+        for h in (dead_heroes or [])
+        if isinstance(h.get('respawn_remaining_s'), (int, float))
+        and not isinstance(h.get('respawn_remaining_s'), bool)
+        and float(h['respawn_remaining_s']) >= 45.0
+    ]
+    if not long_respawn:
+        base['urgent_suppressed_reason'] = (
+            f'No {team_name} hero is currently on a 45s+ respawn timer.'
+        )
+        return base
+
+    hero_list = ', '.join(f"{h['hero']} ({h['respawn_remaining_s']:.0f}s)" for h in long_respawn)
+    remain_verb = 'remains' if len(long_respawn) == 1 else 'remain'
+    opp_unit = 'hero is' if int(opp_alive_count) == 1 else 'heroes are'
+    base['urgent_defense'] = {
+        'id': 'urgent_base_defense',
+        'severity': 'urgent',
+        'title': 'Urgent base defense check',
+        'long_respawn_heroes': long_respawn,
+        'enemy_alive_count': int(opp_alive_count),
+        'message': (
+            f"Base defenses weakened while {hero_list} {remain_verb} on 45s+ respawn and "
+            f"{opp_alive_count} {opp_name} {opp_unit} alive. Confirm enemy push and Shrine state in-game."
+        ),
+    }
+    return base
+
+
 def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=None, comeback_12m=None,
                           focus_side='auto', role_overrides=None, catalog=None,
                           mode=None, status='live', stale=False, role_scope=None, role_revision=0,
-                          core_item_targets=None, item_catalog=None):
+                          core_item_targets=None, item_catalog=None, objectives=None):
     """Compute explainable coaching advice and role-tagged playbook calls from observed telemetry."""
     catalog = catalog or {}
     role_overrides = role_overrides or {}
@@ -870,6 +1040,11 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
             'available_roles': available_roles,
             'role_scope': role_scope,
             'role_revision': role_revision,
+            'objective_alerts': _build_objective_coaching_alerts(
+                None, side_key=None, team_name='', opp_name='', dead_heroes=[],
+                team_alive_known=False, opp_alive_known=False, opp_alive_count=None,
+                suppressed=True, paused=False,
+            ),
             'plays': _default_playbook_cards(),
         }
 
@@ -914,6 +1089,11 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
             'available_roles': available_roles,
             'role_scope': role_scope,
             'role_revision': role_revision,
+            'objective_alerts': _build_objective_coaching_alerts(
+                None, side_key=None, team_name='', opp_name='', dead_heroes=[],
+                team_alive_known=False, opp_alive_known=False, opp_alive_count=None,
+                suppressed=True, paused=False,
+            ),
             'plays': _default_playbook_cards(),
         }
 
@@ -1104,6 +1284,19 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
         snapshot_paused=bool(snapshot.get('paused') is True),
         is_historical=bool(suppressed),
         is_playback=is_playback,
+    )
+    objective_alerts = _build_objective_coaching_alerts(
+        objectives,
+        side_key=side_key,
+        team_name=team_name,
+        opp_name=opp_name,
+        dead_heroes=dead_heroes,
+        team_alive_known=team_alive_known,
+        opp_alive_known=opp_alive_known,
+        opp_alive_count=(numbers_window.get('opponent_alive') if numbers_window.get('available') else None),
+        suppressed=bool(suppressed),
+        paused=bool(snapshot.get('paused') is True),
+        snapshot_tick=snapshot.get('tick'),
     )
 
     def players_for_role(tag):
@@ -1536,6 +1729,7 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
         'available_roles': available_roles,
         'role_scope': role_scope,
         'role_revision': role_revision,
+        'objective_alerts': objective_alerts,
         'plays': plays,
     }
 

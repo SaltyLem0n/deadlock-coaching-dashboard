@@ -427,6 +427,58 @@
             </div>
           </section>
 
+          <section
+            id="live-objectives-panel"
+            class="inventory-section"
+            aria-labelledby="live-objectives-heading"
+          >
+            <div class="inventory-head">
+              <strong id="live-objectives-heading" class="inventory-title">
+                Live objectives (observed standing)
+              </strong>
+              <span id="live-objectives-status-badge" class="hero-life-tag is-unknown">
+                Waiting
+              </span>
+            </div>
+            <p id="live-objectives-note" class="inventory-note">
+              Shows observed standing structures from the isolated live objective stream (tick-aligned to player telemetry). Total losses remain unknown until full-map completeness is verified; Shrines and Patron phase are unavailable live.
+            </p>
+            <div class="inventory-metrics" id="live-objectives-meta-pills">
+              <span class="inventory-pill is-unavailable">Losses: unknown (completeness unverified)</span>
+              <span class="inventory-pill is-unavailable">Shrines: unavailable live</span>
+              <span class="inventory-pill is-unavailable">Patron phase: unavailable live</span>
+              <span id="live-objectives-budget-badge" class="inventory-pill">Budget: 0.0 / 50.0 MB</span>
+            </div>
+            <div id="live-objectives-structural-warning" class="dead-banner" hidden></div>
+            <div id="live-objectives-urgent-defense" class="dead-banner has-dead" hidden></div>
+            <div id="live-objectives-grid" class="scope-grid">
+              <article id="live-objectives-team-a" class="scope-box">
+                <div class="inventory-head">
+                  <strong id="live-objectives-team-a-title">Hidden King</strong>
+                  <span id="live-objectives-team-a-badge" class="hero-life-tag is-unknown">Unavailable</span>
+                </div>
+                <div id="live-objectives-team-a-metrics" class="inventory-metrics">
+                  <span class="inventory-pill is-unavailable">Observed standing Guardians: —</span>
+                  <span class="inventory-pill is-unavailable">Observed standing Walkers: —</span>
+                  <span class="inventory-pill is-unavailable">Observed standing Base Guardians: —</span>
+                  <span class="inventory-pill is-unavailable">Observed Patron entity: —</span>
+                </div>
+              </article>
+              <article id="live-objectives-team-b" class="scope-box">
+                <div class="inventory-head">
+                  <strong id="live-objectives-team-b-title">The Archmother</strong>
+                  <span id="live-objectives-team-b-badge" class="hero-life-tag is-unknown">Unavailable</span>
+                </div>
+                <div id="live-objectives-team-b-metrics" class="inventory-metrics">
+                  <span class="inventory-pill is-unavailable">Observed standing Guardians: —</span>
+                  <span class="inventory-pill is-unavailable">Observed standing Walkers: —</span>
+                  <span class="inventory-pill is-unavailable">Observed standing Base Guardians: —</span>
+                  <span class="inventory-pill is-unavailable">Observed Patron entity: —</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
           <div id="playbook-cards" class="plays-grid"></div>
 
           <details class="role-editor" id="role-editor-panel" open>

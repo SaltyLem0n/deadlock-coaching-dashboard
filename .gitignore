@@ -30,6 +30,12 @@ Thumbs.db
 /live-v2/models/live-v2-20261119-ranked500/*
 !/live-v2/models/live-v2-20261119-ranked500/*.json
 !/live-v2/models/live-v2-20261119-ranked500/*.md
+!/live-v2/audit/
+/live-v2/audit/*
+!/live-v2/audit/PHASE_A1_OBJECTIVE_LIFECYCLE_REPORT.md
+!/live-v2/audit/phase-a1-objective-lifecycle-audit.json
+!/live-v2/audit/live-objectives-4stream-validation.json
+!/live-v2/audit/live-objectives-reconnect-trace.json
 /experiments/**/cohort/
 /experiments/**/raw/
 /experiments/**/budget/

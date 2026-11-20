@@ -1,0 +1,397 @@
+{
+  "captured_at_utc": "2026-11-20T09:23:16.305688+00:00",
+  "match_id": 140616360,
+  "redaction_note": "Structural objective entity rows and stream lifecycle events only; no API keys, player accounts, or personal identifiers.",
+  "total_objective_jsonl_records": 786,
+  "messages_per_attempt": {
+    "0": 365,
+    "1": 418
+  },
+  "lifecycle_events": [
+    {
+      "event": "connection",
+      "received_at_utc": "2026-11-20T09:23:06.598706+00:00",
+      "data": {
+        "attempt": 0,
+        "used_bytes": 0,
+        "session_limit_bytes": 1500000
+      }
+    },
+    {
+      "event": "reconnecting",
+      "received_at_utc": "2026-11-20T09:23:06.947798+00:00",
+      "data": {
+        "message": "Objective stream reconnecting: (\"Connection broken: BrokenPipeError(10058, 'A request to send or receive data was disallowed because the socket had already been shut down in that direction with a previous shutdown call', None, 10058, None)\", BrokenPipeError(10058, 'A request to send or receive data was disallowed because the socket had already been shut down in that direction with a previous shutdown call', None, 10058, None))",
+        "used_bytes": 57344,
+        "session_limit_bytes": 1500000
+      }
+    },
+    {
+      "event": "connection",
+      "received_at_utc": "2026-11-20T09:23:10.111108+00:00",
+      "data": {
+        "attempt": 1,
+        "used_bytes": 57344,
+        "session_limit_bytes": 1500000
+      }
+    }
+  ],
+  "sampled_rows": {
+    "attempt_0_head": [
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:06.605179+00:00",
+        "used_bytes": 8192,
+        "data": {
+          "kind": "t2",
+          "tick": 26588,
+          "entity_index": 1763,
+          "delta_type": "create",
+          "m_iTeamNum": 3,
+          "m_iHealth": 6000,
+          "m_iMaxHealth": 6000,
+          "m_lifeState": 0,
+          "m_iLane": 1
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:06.605475+00:00",
+        "used_bytes": 8192,
+        "data": {
+          "kind": "t2",
+          "tick": 26588,
+          "entity_index": 1764,
+          "delta_type": "create",
+          "m_iTeamNum": 3,
+          "m_iHealth": 6000,
+          "m_iMaxHealth": 6000,
+          "m_lifeState": 0,
+          "m_iLane": 6
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:06.605543+00:00",
+        "used_bytes": 8192,
+        "data": {
+          "kind": "t2",
+          "tick": 26588,
+          "entity_index": 1765,
+          "delta_type": "create",
+          "m_iTeamNum": 2,
+          "m_iHealth": 6000,
+          "m_iMaxHealth": 6000,
+          "m_lifeState": 0,
+          "m_iLane": 6
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:06.605920+00:00",
+        "used_bytes": 8192,
+        "data": {
+          "kind": "t2",
+          "tick": 26588,
+          "entity_index": 1766,
+          "delta_type": "create",
+          "m_iTeamNum": 2,
+          "m_iHealth": 6000,
+          "m_iMaxHealth": 6000,
+          "m_lifeState": 0,
+          "m_iLane": 1
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:06.606121+00:00",
+        "used_bytes": 8192,
+        "data": {
+          "kind": "t2",
+          "tick": 26588,
+          "entity_index": 1767,
+          "delta_type": "create",
+          "m_iTeamNum": 2,
+          "m_iHealth": 6000,
+          "m_iMaxHealth": 6000,
+          "m_lifeState": 0,
+          "m_iLane": 4
+        }
+      }
+    ],
+    "attempt_0_tail": [
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:06.712080+00:00",
+        "used_bytes": 57344,
+        "data": {
+          "kind": "t1",
+          "tick": 26771,
+          "entity_index": 2812,
+          "delta_type": "update",
+          "m_iTeamNum": 3,
+          "m_iHealth": 1012,
+          "m_iMaxHealth": 5500,
+          "m_lifeState": 0,
+          "m_iLane": 6
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:06.712111+00:00",
+        "used_bytes": 57344,
+        "data": {
+          "kind": "t1",
+          "tick": 26771,
+          "entity_index": 2813,
+          "delta_type": "update",
+          "m_iTeamNum": 3,
+          "m_iHealth": 5350,
+          "m_iMaxHealth": 5500,
+          "m_lifeState": 0,
+          "m_iLane": 1
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:06.712150+00:00",
+        "used_bytes": 57344,
+        "data": {
+          "kind": "t1",
+          "tick": 26773,
+          "entity_index": 2812,
+          "delta_type": "update",
+          "m_iTeamNum": 3,
+          "m_iHealth": 1012,
+          "m_iMaxHealth": 5500,
+          "m_lifeState": 0,
+          "m_iLane": 6
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:06.712189+00:00",
+        "used_bytes": 57344,
+        "data": {
+          "kind": "t1",
+          "tick": 26773,
+          "entity_index": 2813,
+          "delta_type": "update",
+          "m_iTeamNum": 3,
+          "m_iHealth": 5350,
+          "m_iMaxHealth": 5500,
+          "m_lifeState": 0,
+          "m_iLane": 1
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:06.712233+00:00",
+        "used_bytes": 57344,
+        "data": {
+          "kind": "t1",
+          "tick": 26775,
+          "entity_index": 2812,
+          "delta_type": "update",
+          "m_iTeamNum": 3,
+          "m_iHealth": 1012,
+          "m_iMaxHealth": 5500,
+          "m_lifeState": 0,
+          "m_iLane": 6
+        }
+      }
+    ],
+    "attempt_1_head": [
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:10.113171+00:00",
+        "used_bytes": 65536,
+        "data": {
+          "kind": "barrack",
+          "tick": 26780,
+          "entity_index": 1784,
+          "delta_type": "create",
+          "m_iTeamNum": 2,
+          "m_iHealth": 4000,
+          "m_iMaxHealth": 4000,
+          "m_lifeState": 0,
+          "m_iLane": 4
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:10.113295+00:00",
+        "used_bytes": 65536,
+        "data": {
+          "kind": "barrack",
+          "tick": 26780,
+          "entity_index": 1785,
+          "delta_type": "create",
+          "m_iTeamNum": 2,
+          "m_iHealth": 4000,
+          "m_iMaxHealth": 4000,
+          "m_lifeState": 0,
+          "m_iLane": 4
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:10.113346+00:00",
+        "used_bytes": 65536,
+        "data": {
+          "kind": "barrack",
+          "tick": 26780,
+          "entity_index": 1786,
+          "delta_type": "create",
+          "m_iTeamNum": 2,
+          "m_iHealth": 4000,
+          "m_iMaxHealth": 4000,
+          "m_lifeState": 0,
+          "m_iLane": 6
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:10.113383+00:00",
+        "used_bytes": 65536,
+        "data": {
+          "kind": "barrack",
+          "tick": 26780,
+          "entity_index": 1787,
+          "delta_type": "create",
+          "m_iTeamNum": 2,
+          "m_iHealth": 4000,
+          "m_iMaxHealth": 4000,
+          "m_lifeState": 0,
+          "m_iLane": 6
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:10.113418+00:00",
+        "used_bytes": 65536,
+        "data": {
+          "kind": "barrack",
+          "tick": 26780,
+          "entity_index": 1788,
+          "delta_type": "create",
+          "m_iTeamNum": 2,
+          "m_iHealth": 4000,
+          "m_iMaxHealth": 4000,
+          "m_lifeState": 0,
+          "m_iLane": 1
+        }
+      }
+    ],
+    "attempt_1_tail": [
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:10.140924+00:00",
+        "used_bytes": 122880,
+        "data": {
+          "kind": "t3",
+          "tick": 26959,
+          "entity_index": 1759,
+          "delta_type": "update",
+          "m_iTeamNum": 2,
+          "m_iHealth": 12000,
+          "m_iMaxHealth": 12000,
+          "m_lifeState": 0,
+          "m_iLane": 0
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:10.140949+00:00",
+        "used_bytes": 122880,
+        "data": {
+          "kind": "t3",
+          "tick": 26961,
+          "entity_index": 1758,
+          "delta_type": "update",
+          "m_iTeamNum": 3,
+          "m_iHealth": 12000,
+          "m_iMaxHealth": 12000,
+          "m_lifeState": 0,
+          "m_iLane": 0
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:10.140972+00:00",
+        "used_bytes": 122880,
+        "data": {
+          "kind": "t3",
+          "tick": 26961,
+          "entity_index": 1759,
+          "delta_type": "update",
+          "m_iTeamNum": 2,
+          "m_iHealth": 12000,
+          "m_iMaxHealth": 12000,
+          "m_lifeState": 0,
+          "m_iLane": 0
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:10.140995+00:00",
+        "used_bytes": 122880,
+        "data": {
+          "kind": "t3",
+          "tick": 26963,
+          "entity_index": 1758,
+          "delta_type": "update",
+          "m_iTeamNum": 3,
+          "m_iHealth": 12000,
+          "m_iMaxHealth": 12000,
+          "m_lifeState": 0,
+          "m_iLane": 0
+        }
+      },
+      {
+        "event": "message",
+        "received_at_utc": "2026-11-20T09:23:10.141019+00:00",
+        "used_bytes": 122880,
+        "data": {
+          "kind": "t3",
+          "tick": 26963,
+          "entity_index": 1759,
+          "delta_type": "update",
+          "m_iTeamNum": 2,
+          "m_iHealth": 12000,
+          "m_iMaxHealth": 12000,
+          "m_lifeState": 0,
+          "m_iLane": 0
+        }
+      }
+    ]
+  },
+  "pre_disconnect_standing": {
+    "team_a": {
+      "guardians": 3,
+      "walkers": 3,
+      "base_guardian_statues": 6,
+      "patron_entity": 1
+    },
+    "team_b": {
+      "guardians": 3,
+      "walkers": 3,
+      "base_guardian_statues": 6,
+      "patron_entity": 1
+    }
+  },
+  "post_recovery_standing": {
+    "team_a": {
+      "guardians": 3,
+      "walkers": 3,
+      "base_guardian_statues": 6,
+      "patron_entity": 1
+    },
+    "team_b": {
+      "guardians": 3,
+      "walkers": 3,
+      "base_guardian_statues": 6,
+      "patron_entity": 1
+    }
+  }
+}

@@ -2360,6 +2360,16 @@ td.empty {
   }
 }
 
+#live-objectives-panel {
+  scroll-margin-top: 96px;
+}
+
+@media (max-width: 760px) {
+  #live-objectives-panel {
+    scroll-margin-top: 144px;
+  }
+}
+
 @media (pointer: coarse) {
   .role-chooser-summary,
   .inventory-details-summary,

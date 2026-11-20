@@ -90,7 +90,7 @@ _SEMANTIC_CHANGE_KEYS = (
 )
 
 
-def build_stream_queries(schema_payload=None, *, enable_pawn=True, item_entity_fallback=False, schema_scope=None):
+def build_stream_queries(schema_payload=None, *, enable_pawn=True, enable_objectives=True, item_entity_fallback=False, schema_scope=None):
     """Build narrow schema-verified live SSE SQL queries (zero joins, aggs, ORDER BY, or tick filters)."""
     if not schema_payload:
         return dict(QUERIES), {
@@ -99,6 +99,7 @@ def build_stream_queries(schema_payload=None, *, enable_pawn=True, item_entity_f
             'controller_extra_fields': [],
             'pawn_fields': [],
             'clock_extra_fields': [],
+            'objectives_stream_enabled': False,
             'item_entity_fallback_active': False,
             'schema_scope': schema_scope or 'fallback_core',
             'schema_match_id': None,
@@ -114,6 +115,7 @@ def build_stream_queries(schema_payload=None, *, enable_pawn=True, item_entity_f
             'controller_extra_fields': [],
             'pawn_fields': [],
             'clock_extra_fields': [],
+            'objectives_stream_enabled': False,
             'item_entity_fallback_active': False,
             'schema_scope': schema_scope or 'fallback_core',
             'schema_match_id': None,
@@ -147,6 +149,12 @@ def build_stream_queries(schema_payload=None, *, enable_pawn=True, item_entity_f
             if pawn_fields:
                 queries['pawn'] = build_live_projection_sql(pawn_table.name, pawn_fields)
 
+    if enable_objectives:
+        from .objectives_live import build_live_objective_query
+        obj_sql = build_live_objective_query(schema_payload)
+        if obj_sql:
+            queries['objectives'] = obj_sql
+
     if len(queries) > MAX_LIVE_STREAMS:
         raise ValueError(f'Too many live streams requested ({len(queries)} > {MAX_LIVE_STREAMS})')
     for kind, sql in queries.items():
@@ -159,6 +167,7 @@ def build_stream_queries(schema_payload=None, *, enable_pawn=True, item_entity_f
         'controller_extra_fields': sorted(ctrl_extra.keys()),
         'pawn_fields': sorted(pawn_fields.keys()),
         'clock_extra_fields': sorted(clock_extra.keys()),
+        'objectives_stream_enabled': 'objectives' in queries,
         'item_entity_fallback_active': bool(item_entity_fallback and False),
         'schema_scope': schema_scope or 'verified_schema',
         'schema_match_id': catalog.metadata.get('match_id'),

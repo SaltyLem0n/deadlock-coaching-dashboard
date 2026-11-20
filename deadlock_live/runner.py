@@ -18,6 +18,7 @@ from .core_items import (
     MAX_SLOTS_PER_UPDATE,
     sanitize_core_item_targets,
 )
+from .objectives_live import CombinedBudgetObjectiveStream, LiveObjectiveTracker
 from .research import ResearchModels
 from .state import CAPTURE_SECONDS, CUTOFFS, MatchState, feature_row, validate_players
 from .teams import localize_comeback, localize_prediction, team_display_map
@@ -34,18 +35,20 @@ class ConflictError(ValueError):
 
 class MatchRunner:
     def __init__(self, models=None, api=None, sessions=None, comeback_model=None,
-                 item_catalog=None, live_runtime=None):
+                 item_catalog=None, live_runtime=None, objective_stream_factory=None):
         self.models = models or ResearchModels()
         self.comeback_model = comeback_model or ComebackModel()
         self.item_catalog = item_catalog or ItemCatalog()
         self.live_runtime = live_runtime or LiveRuntime()
         self.api = api or DeadlockApi()
+        self.objective_stream_factory = objective_stream_factory
         self.sessions = Path(sessions or PROJECT / 'sessions')
         self.lock = threading.RLock()
         self.stop_event = threading.Event()
         self.threads = []
         self.state = None
         self.v2_tracker = None
+        self.objective_tracker = LiveObjectiveTracker()
         self.status = 'idle'
         self.mode = None
         self.message = 'Enter the match ID shown in the game to connect.'
@@ -100,6 +103,11 @@ class MatchRunner:
                 TIME_ORIGIN_MATCH_RELATIVE if mode == 'recorded' else TIME_ORIGIN_SERVER_ABSOLUTE
             )
             self.v2_tracker = self.live_runtime.create_tracker(match_id, time_origin=resolved_origin)
+            self.objective_tracker = LiveObjectiveTracker()
+            if mode == 'recorded':
+                self.objective_tracker.mark_unavailable(
+                    'Recorded research playback does not include live objective SSE rows.'
+                )
             self.mode = mode
             self.status = 'connecting'
             self.message = 'Resolving the broadcast and waiting for complete player data.'
@@ -278,6 +286,8 @@ class MatchRunner:
                         self.state.tick_rate = rate
                         if self.v2_tracker:
                             self.v2_tracker.set_tick_rate(rate)
+                        if self.objective_tracker:
+                            self.objective_tracker.set_tick_rate(rate)
                         self.live_stream_queries = queries
                         self.live_schema_info = schema_info
                         self.stream_status = {kind: 'waiting' for kind in queries}
@@ -370,8 +380,18 @@ class MatchRunner:
         folder = self.session_folder
         try:
             with (folder / f'{kind}.jsonl').open('a', encoding='utf-8', buffering=1) as handle:
-                stream_fn = self.api.stream
-                records = stream_fn(kind, url, stop, query=query) if query is not None else stream_fn(kind, url, stop)
+                if kind == 'objectives':
+                    if self.objective_stream_factory is not None:
+                        records = self.objective_stream_factory(url, query, stop)
+                    elif isinstance(self.api, DeadlockApi) and self.mode == 'live':
+                        budget_stream = CombinedBudgetObjectiveStream(api_key=self.api.key)
+                        records = budget_stream.stream(url, query, stop)
+                    else:
+                        stream_fn = self.api.stream
+                        records = stream_fn(kind, url, stop, query=query) if query is not None else stream_fn(kind, url, stop)
+                else:
+                    stream_fn = self.api.stream
+                    records = stream_fn(kind, url, stop, query=query) if query is not None else stream_fn(kind, url, stop)
                 for record in records:
                     if stop.is_set():
                         return
@@ -385,6 +405,13 @@ class MatchRunner:
             with self.lock:
                 if stop is not self.stop_event or stop.is_set():
                     return
+                if kind == 'objectives':
+                    self.stream_status['objectives'] = 'error'
+                    if self.objective_tracker is not None:
+                        self.objective_tracker.mark_unavailable(f'Objective stream error: {error}')
+                    self.errors.append({'at': utc_now(), 'message': f'objectives stream: {error}', 'retry_at': None})
+                    self._save('errors.json', self.errors)
+                    return
                 if kind == 'pawn' and self.stream_status.get('players') in ('connected', 'receiving'):
                     self.stream_status['pawn'] = 'error'
                     self.errors.append({'at': utc_now(), 'message': f'pawn stream: {error}', 'retry_at': None})
@@ -392,7 +419,70 @@ class MatchRunner:
                     return
             self._error(RuntimeError(f'{kind} stream: {error}'), stop)
 
+    def _process_objective_event(self, record):
+        """Strictly isolated handler for the live objectives SSE stream.
+
+        NEVER mutates self.state, self.v2_tracker, self.state.latest['received_at_utc'],
+        global self.status/self.message, or calls self._score().
+        """
+        event, data = record['event'], record.get('data', {})
+        if not isinstance(data, dict):
+            data = {}
+        tracker = self.objective_tracker
+        if tracker is not None:
+            used_bytes = record.get('used_bytes', data.get('used_bytes'))
+            limit_bytes = data.get('session_limit_bytes')
+            if isinstance(used_bytes, int) or isinstance(limit_bytes, int):
+                tracker.update_budget(used_bytes=used_bytes, limit_bytes=limit_bytes)
+
+        if event == 'connection':
+            self.stream_status['objectives'] = 'connected'
+            if tracker is not None:
+                if data.get('attempt', 0) > 0:
+                    tracker.reset_on_reconnect()
+                tracker.mark_connected()
+            return
+        if event == 'message':
+            self.stream_status['objectives'] = 'receiving'
+            if tracker is not None:
+                tracker.apply_row(data, received_at_utc=record.get('received_at_utc', utc_now()))
+            self.last_received['objectives'] = time.time()
+            return
+        if event == 'budget_stopped':
+            self.stream_status['objectives'] = 'budget_stopped'
+            if tracker is not None:
+                tracker.mark_unavailable(
+                    data.get('message', 'Objective stream stopped at configured byte allowance.'),
+                    budget_stopped=True,
+                )
+            return
+        if event in ('transport_error', 'reconnecting', 'interrupted'):
+            status_code = data.get('status')
+            if status_code and 400 <= status_code < 500:
+                self.stream_status['objectives'] = 'error'
+                if tracker is not None:
+                    tracker.mark_unavailable(data.get('message', 'Objective stream rejected by provider.'))
+            else:
+                self.stream_status['objectives'] = 'reconnecting'
+                if tracker is not None:
+                    tracker.connected = False
+                    tracker.unavailable_reason = data.get('message', 'Objective stream reconnecting.')
+            return
+        if event == 'error':
+            self.stream_status['objectives'] = 'error'
+            if tracker is not None:
+                tracker.mark_unavailable(data.get('error', data.get('message', 'Objective stream failed.')))
+            return
+        if event == 'end':
+            self.stream_status['objectives'] = 'ended'
+            if tracker is not None:
+                tracker.mark_unavailable('Objective stream ended.')
+            return
+
     def process_event(self, kind, record):
+        if kind == 'objectives':
+            self._process_objective_event(record)
+            return
         event, data = record['event'], record.get('data', {})
         if event == 'connection':
             self.stream_status[kind] = 'connected'
@@ -456,7 +546,8 @@ class MatchRunner:
             if self.v2_tracker:
                 self.v2_tracker.flush()
             self._score()
-            if all(value == 'ended' for value in self.stream_status.values()):
+            core_statuses = [value for stream_kind, value in self.stream_status.items() if stream_kind != 'objectives']
+            if core_statuses and all(value == 'ended' for value in core_statuses):
                 self.status = 'ended'
                 self.message = 'The provider ended the broadcast. Saved predictions remain available.'
 
@@ -818,6 +909,20 @@ class MatchRunner:
                 self._active_core_items_for_players(latest['players']) if latest and latest.get('players') else {}
             )
             role_scope = {'match_id': self.role_scope[0], 'mode': self.role_scope[1]} if self.role_scope else None
+            player_tick = None
+            if latest and latest.get('tick') is not None:
+                player_tick = latest.get('tick')
+            elif v2_sample and v2_sample.get('tick') is not None:
+                player_tick = v2_sample.get('tick')
+            objectives_state = (
+                self.objective_tracker.state_at_tick(
+                    player_tick,
+                    tick_rate=(self.state.tick_rate if self.state else None),
+                    paused=bool(latest.get('paused') is True) if latest else False,
+                )
+                if self.objective_tracker is not None
+                else None
+            )
             coaching = build_coaching_advice(
                 snapshot=latest,
                 earlier_snapshot=earlier,
@@ -833,6 +938,7 @@ class MatchRunner:
                 role_revision=self.role_revision,
                 core_item_targets=active_core_items,
                 item_catalog=self.item_catalog,
+                objectives=objectives_state,
             )
             return {
                 'app_id': APP_ID,
@@ -850,6 +956,7 @@ class MatchRunner:
                 'comeback_12m': copy.deepcopy(display_comeback),
                 'team_display': team_display_map(),
                 'coaching': coaching,
+                'objectives': objectives_state,
                 'role_revision': self.role_revision,
                 'soul_history': copy.deepcopy(self.soul_history),
                 'experimental': copy.deepcopy(localize_prediction(self.preview)),

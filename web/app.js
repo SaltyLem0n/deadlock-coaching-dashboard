@@ -2020,6 +2020,7 @@ function render(state) {
   renderActiveBanner(state.active_checkpoint, state.comeback_12m, snap?.observed_seconds);
   renderCheckpoints(state.checkpoints || [], state.active_checkpoint?.cutoff_seconds, snap?.observed_seconds);
   renderCoaching(state.coaching, state);
+  renderLiveObjectives(state.objectives, state.coaching?.objective_alerts, state.stream_status);
   renderSoulChart(state.soul_history || []);
 
   $("experimental").checked = Boolean(state.experimental_enabled);
@@ -2052,6 +2053,143 @@ function render(state) {
       row.append(text("span", `${item.minute} min · ${item.model}`));
       row.append(text("strong", `${item.correct}/${item.matches}`));
       verification.append(row);
+    }
+  }
+}
+
+function renderLiveObjectives(objectives, objectiveAlerts, streamStatus) {
+  const statusBadge = $("live-objectives-status-badge");
+  const noteEl = $("live-objectives-note");
+  const budgetEl = $("live-objectives-budget-badge");
+  const structEl = $("live-objectives-structural-warning");
+  const urgentEl = $("live-objectives-urgent-defense");
+  if (!statusBadge) return;
+
+  const obj = objectives && typeof objectives === "object" ? objectives : null;
+  const avail = obj?.availability || "unavailable";
+  const isObservedLive = avail === "observed_standing_only" || avail === "live";
+  const currentSupported = Boolean(obj?.current_supported ?? obj?.aligned);
+  const retainedObs = Boolean(isObservedLive && obj?.observed_standing && !currentSupported);
+  const streamState = streamStatus?.objectives || avail;
+  const lagText =
+    typeof obj?.lag_seconds === "number" ? `${obj.lag_seconds.toFixed(1)}s lag` : "lag unknown";
+
+  statusBadge.className = "hero-life-tag";
+  if (isObservedLive && currentSupported) {
+    statusBadge.classList.add("is-alive");
+    statusBadge.textContent = `Observed standing · Aligned (tick ${obj.aligned_tick ?? "—"}, ${lagText})`;
+  } else if (retainedObs) {
+    statusBadge.classList.add("is-stale-ctrl");
+    const statusMap = {
+      paused_retained: `Paused · Retained (tick ${obj.aligned_tick ?? "—"})`,
+      quiet_retained: `Quiet · Retained (tick ${obj.aligned_tick ?? "—"}, ${lagText})`,
+      stale_retained: `Retained · Not current (tick ${obj.aligned_tick ?? "—"}, ${lagText})`,
+    };
+    statusBadge.textContent =
+      statusMap[obj?.alignment_status] || `Retained (tick ${obj.aligned_tick ?? "—"}, ${lagText})`;
+  } else if (avail === "budget_stopped") {
+    statusBadge.classList.add("is-dead");
+    statusBadge.textContent = "Budget cap stopped";
+  } else if (avail === "bootstrapping") {
+    statusBadge.classList.add("is-stale-ctrl");
+    statusBadge.textContent = "Bootstrapping";
+  } else {
+    statusBadge.classList.add("is-unknown");
+    statusBadge.textContent = streamState === "reconnecting" ? "Reconnecting" : "Unavailable";
+  }
+
+  if (budgetEl) {
+    const usedBytes = obj?.budget?.used_bytes ?? obj?.budget_used_bytes ?? 0;
+    const limBytes = obj?.budget?.session_limit_bytes ?? obj?.budget_limit_bytes ?? 50_000_000;
+    const usedMb = (usedBytes / 1e6).toFixed(2);
+    const limMb = (limBytes / 1e6).toFixed(1);
+    budgetEl.textContent = `Objective stream budget: ${usedMb} / ${limMb} MB`;
+  }
+
+  if (noteEl) {
+    if (isObservedLive && currentSupported) {
+      noteEl.textContent =
+        "Observed standing structures aligned to player tick. Total losses remain unknown until full-map completeness is proven; Shrines and Patron phase are unavailable live.";
+    } else if (retainedObs) {
+      const tsNote = obj?.last_received_at_utc ? ` Last received ${obj.last_received_at_utc}.` : "";
+      noteEl.textContent =
+        `${obj?.alignment_reason || "Cached objective observation is not verified at the current tick."}${tsNote} Urgent objective advice is suppressed.`;
+    } else if (obj?.unavailable_reason) {
+      noteEl.textContent = `${obj.unavailable_reason} Core player freshness and model predictions are unaffected.`;
+    } else {
+      noteEl.textContent =
+        "Live objective stream inactive. Core player freshness and model predictions are unaffected.";
+    }
+  }
+
+  if (structEl) {
+    const sw = objectiveAlerts?.structural_warning;
+    if (sw) {
+      structEl.textContent = `${sw.title}: ${sw.message}`;
+      structEl.hidden = false;
+    } else {
+      structEl.textContent = "";
+      structEl.hidden = true;
+    }
+  }
+
+  if (urgentEl) {
+    const ud = objectiveAlerts?.urgent_defense;
+    if (ud) {
+      urgentEl.textContent = `${ud.title}: ${ud.message}`;
+      urgentEl.hidden = false;
+    } else {
+      urgentEl.textContent = "";
+      urgentEl.hidden = true;
+    }
+  }
+
+  for (const side of ["team_a", "team_b"]) {
+    const sideSlug = side.replace("_", "-");
+    const titleEl = $(`live-objectives-${sideSlug}-title`);
+    const badgeEl = $(`live-objectives-${sideSlug}-badge`);
+    const metricsEl = $(`live-objectives-${sideSlug}-metrics`);
+    if (titleEl) titleEl.textContent = teamName(side);
+    if (!metricsEl) continue;
+    metricsEl.replaceChildren();
+
+    const standing = isObservedLive && (currentSupported || retainedObs) ? obj?.observed_standing?.[side] : null;
+    const weakened = Boolean(isObservedLive && (currentSupported || retainedObs) && obj?.base_defenses_weakened?.[side]);
+
+    if (badgeEl) {
+      badgeEl.className = "hero-life-tag";
+      if (!standing) {
+        badgeEl.classList.add("is-unknown");
+        badgeEl.textContent = avail === "bootstrapping" ? "Bootstrapping" : "Unavailable";
+      } else if (retainedObs) {
+        badgeEl.classList.add("is-stale-ctrl");
+        badgeEl.textContent = weakened ? "Base defenses weakened (retained)" : "Retained (not current)";
+      } else if (weakened) {
+        badgeEl.classList.add("is-dead");
+        badgeEl.textContent = "Base defenses weakened";
+      } else {
+        badgeEl.classList.add("is-alive");
+        badgeEl.textContent = "Observed standing";
+      }
+    }
+
+    const items = standing
+      ? [
+          `Observed standing Guardians: ${standing.guardians}`,
+          `Observed standing Walkers: ${standing.walkers}`,
+          `Observed standing Base Guardian statues: ${standing.base_guardian_statues}`,
+          `Observed Patron entity: ${(standing.patron_entity ?? 0) > 0 ? "Present" : "Not observed"}`,
+        ]
+      : [
+          "Observed standing Guardians: —",
+          "Observed standing Walkers: —",
+          "Observed standing Base Guardian statues: —",
+          "Observed Patron entity: —",
+        ];
+
+    for (const label of items) {
+      const pill = text("span", label, standing ? "inventory-pill" : "inventory-pill is-unavailable");
+      metricsEl.append(pill);
     }
   }
 }

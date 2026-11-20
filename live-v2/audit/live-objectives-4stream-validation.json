@@ -1,0 +1,177 @@
+{
+  "validated_at_utc": "2026-11-20T09:23:16.306283+00:00",
+  "validation_scope": "Actual bounded 4-stream live broadcast capture with controlled real network socket disconnect, automatic SSE reconnect, and gen-1 standing reconstruction.",
+  "match_id": 140616360,
+  "elapsed_seconds": 12.39,
+  "runner_status": "live",
+  "runner_errors": [],
+  "stream_status_pre_disconnect": {
+    "players": "receiving",
+    "clock": "receiving",
+    "pawn": "receiving",
+    "objectives": "receiving"
+  },
+  "stream_status_post_recovery": {
+    "players": "receiving",
+    "clock": "receiving",
+    "pawn": "receiving",
+    "objectives": "receiving"
+  },
+  "schema_streams": [
+    "players",
+    "clock",
+    "pawn",
+    "objectives"
+  ],
+  "objectives_stream_enabled": true,
+  "pre_disconnect_state": {
+    "player_tick": 26768,
+    "observed_seconds": 364.75,
+    "live_prediction_status": "available",
+    "objectives": {
+      "availability": "observed_standing_only",
+      "unavailable_reason": null,
+      "completeness_verified": false,
+      "lost_counts": null,
+      "shrines_available": false,
+      "patron_phase_available": false,
+      "stream_generation": 0,
+      "connected": true,
+      "events_received": 365,
+      "rejected_stale_rows": 0,
+      "last_event_tick": 26775,
+      "source_watermark_tick": 26775,
+      "last_received_at_utc": "2026-11-20T09:23:06.712233+00:00",
+      "budget": {
+        "used_bytes": 57344,
+        "session_limit_bytes": 1500000,
+        "stopped": false
+      },
+      "aligned": true,
+      "current_supported": true,
+      "retained_observation": false,
+      "alignment_status": "current_aligned",
+      "alignment_reason": null,
+      "aligned_tick": 26767,
+      "requested_tick": 26768,
+      "tick_lag": 1,
+      "lag_seconds": 0.016,
+      "tick_rate": 64.0,
+      "max_current_lag_seconds": 75.0,
+      "wall_idle_seconds": 0.071,
+      "max_urgent_quiet_seconds": 20.0,
+      "connected_quiet": false,
+      "observed_standing": {
+        "team_a": {
+          "guardians": 3,
+          "walkers": 3,
+          "base_guardian_statues": 6,
+          "patron_entity": 1
+        },
+        "team_b": {
+          "guardians": 3,
+          "walkers": 3,
+          "base_guardian_statues": 6,
+          "patron_entity": 1
+        }
+      },
+      "observed_destructions": [],
+      "base_defenses_weakened": {
+        "team_a": false,
+        "team_b": false
+      }
+    }
+  },
+  "real_network_reconnect_recovery": {
+    "method": "Controlled close of live attempt-0 objective HTTP socket while core streams stay live (NOT synthetic handler injection).",
+    "socket_dropped": true,
+    "drop_at_utc": "2026-11-20T09:23:06.784093+00:00",
+    "saw_reconnecting_or_bootstrapping": true,
+    "http_connections_opened": 2,
+    "chunk_renewals_in_place": 0,
+    "player_generation_before": 0,
+    "player_generation_after": 0,
+    "player_generation_unchanged": true,
+    "player_count_before": 12,
+    "player_count_after": 12,
+    "objective_generation_before": 0,
+    "objective_generation_after": 1,
+    "post_recovery_live_prediction_status": "available",
+    "post_recovery_objectives": {
+      "availability": "observed_standing_only",
+      "unavailable_reason": null,
+      "completeness_verified": false,
+      "lost_counts": null,
+      "shrines_available": false,
+      "patron_phase_available": false,
+      "stream_generation": 1,
+      "connected": true,
+      "events_received": 783,
+      "rejected_stale_rows": 0,
+      "last_event_tick": 26963,
+      "source_watermark_tick": 26963,
+      "last_received_at_utc": "2026-11-20T09:23:10.141019+00:00",
+      "budget": {
+        "used_bytes": 122880,
+        "session_limit_bytes": 1500000,
+        "stopped": false
+      },
+      "aligned": true,
+      "current_supported": true,
+      "retained_observation": false,
+      "alignment_status": "current_aligned",
+      "alignment_reason": null,
+      "aligned_tick": 26963,
+      "requested_tick": 28304,
+      "tick_lag": 1341,
+      "lag_seconds": 20.953,
+      "tick_rate": 64.0,
+      "max_current_lag_seconds": 75.0,
+      "wall_idle_seconds": 0.084,
+      "max_urgent_quiet_seconds": 20.0,
+      "connected_quiet": false,
+      "observed_standing": {
+        "team_a": {
+          "guardians": 3,
+          "walkers": 3,
+          "base_guardian_statues": 6,
+          "patron_entity": 1
+        },
+        "team_b": {
+          "guardians": 3,
+          "walkers": 3,
+          "base_guardian_statues": 6,
+          "patron_entity": 1
+        }
+      },
+      "observed_destructions": [],
+      "base_defenses_weakened": {
+        "team_a": false,
+        "team_b": false
+      }
+    },
+    "retained_trace_file": "live-v2/audit/live-objectives-reconnect-trace.json",
+    "passed": true
+  },
+  "network_accounting_disclosure": {
+    "accounting_note": "delta_combined_incoming_bytes reflects ONLY the BudgetLedger-metered objectives stream (CombinedBudgetObjectiveStream). Auxiliary validation HTTP calls (broadcast registry + /sync) and legacy core SSE streams (players, clock, pawn) use the existing unmetered API path; their exact measured sizes are disclosed separately below.",
+    "objectives_ledger_metered_bytes": 131072,
+    "objectives_stream_used_bytes": 131072,
+    "auxiliary_control_http_bytes_unmetered": 5739,
+    "core_streams_logged_jsonl_bytes_unmetered": {
+      "players": 2311904,
+      "clock": 459,
+      "pawn": 826486
+    },
+    "objectives_logged_jsonl_bytes": 215444
+  },
+  "budget_before": {
+    "combined_incoming_bytes": 7345991863,
+    "incoming_remaining_bytes": 12654008137
+  },
+  "budget_after": {
+    "combined_incoming_bytes": 7346122935,
+    "incoming_remaining_bytes": 12653877065
+  },
+  "delta_combined_incoming_bytes": 131072
+}
