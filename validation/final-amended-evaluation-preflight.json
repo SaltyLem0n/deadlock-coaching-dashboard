@@ -1,0 +1,85 @@
+{
+  "checked_at_utc": "2026-11-20T05:07:51.293822+00:00",
+  "candidate": "browser-bulk-v1-balanced8000",
+  "candidate_sha256": "d0333e049f0a77cbc3e6c1eacd3b3aefb722d773446afde82e6b8d5e02dd1508",
+  "all_frozen_sources_unchanged": 14,
+  "amendment_sha256": "645ea505d08efdfaa68336226fd5766a039e00dc9cbf64bf5696f0ae2261927e",
+  "amended_evaluator_sha256": "f58228d852217264f28b2d9991ecc0db109e30eb65188e959eba9a36e00cc2a4",
+  "acquisition_receipts": [
+    {
+      "file": "20261117T170400Z-6658e3169399-0.parquet",
+      "sha256": "e31ab4732ae215b1c0f4a1e9cb5016100c22b94dcfc7404cea86911ef9b5c33c",
+      "bytes": 392779417,
+      "creation_time": 1795150291.3948617,
+      "last_write_time": 1795150301.9878561,
+      "browser_attempt": "final-part124-browser-bulk-v1-balanced8000-browser-attempt2",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-124/20261117T170400Z-6658e3169399-0.parquet"
+    },
+    {
+      "file": "20261117T044800Z-73085fe864dd-0.parquet",
+      "sha256": "7ca647fbccd4db40eabed3cef09d0a64b4a8cb7bb914d2552ff66cfb6058415f",
+      "bytes": 381669823,
+      "creation_time": 1795150308.2529333,
+      "last_write_time": 1795150315.2040668,
+      "browser_attempt": "final-part125-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-125/20261117T044800Z-73085fe864dd-0.parquet"
+    },
+    {
+      "file": "20261119T112900Z-f0542a71a9dd-0.parquet",
+      "sha256": "34cc5a60efb54bdd6e6db7afa01834e77e989022c432cf6023e0a0a4941671aa",
+      "bytes": 382859265,
+      "creation_time": 1795150313.5449128,
+      "last_write_time": 1795150322.908419,
+      "browser_attempt": "final-part126-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-126/20261119T112900Z-f0542a71a9dd-0.parquet"
+    },
+    {
+      "file": "20261118T173400Z-b3fa1f097859-0.parquet",
+      "sha256": "906d914702357f6e2e21f7be2c331851065b74169bbad6b2b8b6d26bc6105155",
+      "bytes": 391482619,
+      "creation_time": 1795150319.4014144,
+      "last_write_time": 1795150329.0218182,
+      "browser_attempt": "final-part127-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-127/20261118T173400Z-b3fa1f097859-0.parquet"
+    },
+    {
+      "file": "20261117T204300Z-d42f2675ecb1-0.parquet",
+      "sha256": "ebf78044857d4e26c1478fafd0de8fb0c267c171c5b645c254396b28359d3924",
+      "bytes": 377622048,
+      "creation_time": 1795150323.9109225,
+      "last_write_time": 1795150332.64264,
+      "browser_attempt": "final-part128-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-128/20261117T204300Z-d42f2675ecb1-0.parquet"
+    },
+    {
+      "file": "20261119T153300Z-7c7d935a6df1-0.parquet",
+      "sha256": "510098cd14169e218e691d96a4874f5a2449c3017aa4764643e1095c2f75e3fe",
+      "bytes": 384073009,
+      "creation_time": 1795150328.2753599,
+      "last_write_time": 1795150336.3895676,
+      "browser_attempt": "final-part129-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-129/20261119T153300Z-7c7d935a6df1-0.parquet"
+    },
+    {
+      "file": "20261119T203300Z-48bfa20500e9-0.parquet",
+      "sha256": "47fce0bd3df0fd6a247def536b000dfe52edd8b9e3638045c556d056e5da1bb3",
+      "bytes": 402413533,
+      "creation_time": 1795151078.163549,
+      "last_write_time": 1795151085.0497234,
+      "browser_attempt": "final-part130-rebuilt-browser-bulk-v1-balanced8000-browser-attempt2",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-130/20261119T203300Z-48bfa20500e9-0.parquet"
+    },
+    {
+      "file": "20261118T223500Z-a0979f386f36-0.parquet",
+      "sha256": "8cb0e8c3ba7628877deef8cf6419b16dba786896aa41f61f771bade88e479179",
+      "bytes": 383956782,
+      "creation_time": 1795150338.3289943,
+      "last_write_time": 1795150348.4639082,
+      "browser_attempt": "final-part131-browser-bulk-v1-balanced8000-browser-attempt1",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-131/20261118T223500Z-a0979f386f36-0.parquet"
+    }
+  ],
+  "tests": "10 amendment/original guard tests passed, including AST parity of the numeric engine",
+  "new_final_model_predictions_generated": 0,
+  "refits": 0
+}
