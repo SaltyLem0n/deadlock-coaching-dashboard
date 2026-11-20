@@ -34,7 +34,7 @@ Use `.\.venv\Scripts\python.exe`. No new package installation or retraining is c
 - Availability amendment SHA256: **`645ea505d08efdfaa68336226fd5766a039e00dc9cbf64bf5696f0ae2261927e`**. Preserve the amendment bytes; append new execution evidence separately.
 - Combined conservative transfer charges/reservations: **7,343,819,876 / 20,000,000,000 bytes**. Additional workspace at last check: **4,827,068,182 bytes**. Recompute before further processing; account for spill space. Failed transfer allowances stay charged. No cap reset or increase; ask the user before exceeding the cap.
 - No `final-evaluation.json` exists. `Shared\datasets\bulk-final-balanced1200-amended-v1` does **not** exist. The attempted evaluation failed **before importer target creation or final model scoring**.
-- Latest local commit: **`90b26d2`**, one commit ahead of `origin/main` at handoff. Previous pushed commit: `66e6965`. The failed evaluation log is untracked and must be preserved. Inspect actual Git state first; do not overwrite unrelated work.
+- Before packaging this handoff, the adapter was committed as **`90b26d2`**, one ahead of the then-remote `66e6965`. The handoff/status and preserved failure log were subsequently committed as **`6f4261f`** and pushed together with the adapter. Inspect actual Git state first; later commits may update this handoff. Do not overwrite unrelated work or the failure log.
 - The authoritative notebook currently has **61 cells / 31 executed code cells**, zero errors, Sections21–22 covering migration and development. Final Section23 remains to be added.
 
 ## Immediate coding blocker — fix this first
