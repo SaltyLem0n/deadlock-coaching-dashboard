@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard\deadlock_live\bulk\amended_evaluation.py", line 214, in <module>
+    result = score_final(args.candidate_version, args.files, args.dataset_version,
+                         args.amendment, args.amendment_sha256)
+  File "D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard\deadlock_live\bulk\amended_evaluation.py", line 135, in score_final
+    final=import_development(files,dataset_version,max_games=1200,per_day_cap=150,
+            purpose='final_test',frozen_candidate=candidate_version,
+            excluded_match_ids=freeze['all_previously_acquired_match_ids'],minimum_start_utc=final_boundary,
+            maximum_start_utc=final_upper)
+  File "D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard\deadlock_live\bulk\importer.py", line 33, in import_development
+    frozen,_=guard_final_files(files,frozen_candidate)
+             ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard\deadlock_live\bulk\evaluation.py", line 36, in guard_final_files
+    check_source_prefix([Path(p).name for p in files],declared['final_source_selection'])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard\deadlock_live\bulk\selection.py", line 44, in check_source_prefix
+    raise ValueError('Final files do not follow the predeclared source order')
+ValueError: Final files do not follow the predeclared source order

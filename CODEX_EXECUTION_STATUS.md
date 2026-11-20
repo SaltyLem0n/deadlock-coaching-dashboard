@@ -4,7 +4,7 @@ Goal: two clear course repositories, shared local artifacts under SCHOOL DOCs, b
 
 ## Current state
 
-**The 8,000-game development candidate is trained, calibrated and frozen. Seven original final-test files have passed intake; the remaining Part 130 needs its newly listed source version.** The GOAL remains incomplete. The dashboard stays local and uses its original experimental live-v2 model. No public app deployment or model activation occurred.
+**All eight final files, including the rebuilt Part130, have passed intake. The final run stopped before import/scoring because the frozen importer calls the original source guard again. The user requested handoff to AGY.** Continue from [AGY_HANDOFF_FINAL_BROWSER_EVALUATION.md](AGY_HANDOFF_FINAL_BROWSER_EVALUATION.md), which supersedes earlier missing-download/ownership statements. The 8,000-game candidate and all14frozen source/dependency files remain unchanged. The GOAL is incomplete; the app remains local on its original active model.
 
 - [x] Two canonical repositories, preserved ICT324 history/website URLs, and no bulky Git uploads.
 - [x] Three immutable shared model exports, tested configuration/restore helpers, and legacy-data registrations.
