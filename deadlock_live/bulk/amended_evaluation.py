@@ -119,7 +119,9 @@ def amendment_provenance(amendment_path, amendment_sha256):
             'record':json.loads(amendment_path.read_text()),
             'amended_evaluator_sha256':sha256(Path(__file__)),
             'original_evaluator_sha256':sha256(PROJECT/'deadlock_live/bulk/evaluation.py'),
-            'numeric_engine':'Frozen scoring body retained; AST parity test excludes only acquisition and provenance changes.'}
+            'amended_importer_sha256':sha256(PROJECT/'deadlock_live/bulk/amended_importer.py'),
+            'original_importer_sha256':sha256(PROJECT/'deadlock_live/bulk/importer.py'),
+            'numeric_engine':'Frozen scoring and import transformation bodies retained; AST parity tests exclude only acquisition guard and provenance changes.'}
 
 
 def score_final(candidate_version,files,dataset_version,amendment_path,amendment_sha256):
@@ -128,14 +130,14 @@ def score_final(candidate_version,files,dataset_version,amendment_path,amendment
     evidence=PROJECT/'experiments/browser-bulk'/candidate_version
     if (evidence/'final-evaluation.json').exists():
         raise ValueError('Final evaluation already exists; recount saved probabilities instead of rerunning')
-    from deadlock_live.bulk.importer import import_development
+    from deadlock_live.bulk.amended_importer import import_amended_final
     bundle=joblib.load(folder/'candidate.joblib')
     final_boundary=bundle['protocol']['final_not_before_utc']
     final_upper=bundle['protocol']['final_before_exclusive_utc']
-    final=import_development(files,dataset_version,max_games=1200,per_day_cap=150,
+    final=import_amended_final(files,dataset_version,max_games=1200,per_day_cap=150,
             purpose='final_test',frozen_candidate=candidate_version,
             excluded_match_ids=freeze['all_previously_acquired_match_ids'],minimum_start_utc=final_boundary,
-            maximum_start_utc=final_upper)
+            maximum_start_utc=final_upper,amendment_path=amendment_path,amendment_sha256=amendment_sha256)
     dataset=shared_root()/'datasets'/dataset_version
     con=duckdb.connect();frame=con.read_parquet(str(dataset/'features.parquet')).df();con.close()
     games=json.loads((dataset/'matches.json').read_text())

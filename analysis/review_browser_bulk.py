@@ -19,7 +19,39 @@ def review(candidate):
     dataset=shared_root()/'datasets'/result['final_dataset_version']
     prediction=dataset/'frozen-final-predictions.csv.gz'
     assert sha256(prediction)==result['predictions_sha256']
+    assert sha256(dataset/'manifest.json')==result['final_manifest_sha256']
     assert sha256(shared_root()/'models'/candidate/'candidate.joblib')==freeze['candidate_sha256']
+    for rel_src, expected_hash in freeze.get('source_hashes', {}).items():
+        assert sha256(ROOT/rel_src)==expected_hash, ('Frozen source changed', rel_src)
+    protocol_path=evidence/'development-protocol.json'
+    assert sha256(protocol_path)==freeze['development_protocol_sha256']
+    dataset_manifest=json.loads((dataset/'manifest.json').read_text())
+    amendment_checked=None
+    if 'availability_amendment' in result:
+        amend=result['availability_amendment']
+        amend_file=ROOT/'experiments/browser-bulk'/amend['amendment_file']
+        assert sha256(amend_file)==amend['amendment_sha256']
+        dm_amend=dataset_manifest['availability_amendment']
+        assert dm_amend['amendment_sha256']==amend['amendment_sha256']
+        assert dm_amend['amended_importer_sha256']==amend['amended_importer_sha256']
+        assert dm_amend['amended_evaluator_sha256']==amend['amended_evaluator_sha256']
+        assert 'amended_importer.py' in dataset_manifest['input_code_sha256']
+        assert 'features.py' in dataset_manifest['input_code_sha256']
+        repl=amend['record']['replacement_part']
+        receipts=result['acquisition_guard_receipts']
+        repl_receipts=[r for r in receipts if r['file']==repl['file']]
+        assert len(repl_receipts)==1
+        assert repl_receipts[0]['source_url']==repl['source_url']
+        assert repl_receipts[0]['browser_attempt']==amend['record']['replacement_browser_attempt']
+        amendment_checked={
+            'amendment_file':amend['amendment_file'],
+            'amendment_sha256':amend['amendment_sha256'],
+            'amended_evaluator_sha256':amend['amended_evaluator_sha256'],
+            'amended_importer_sha256':amend['amended_importer_sha256'],
+            'replacement_file':repl['file'],
+            'replacement_browser_attempt':repl_receipts[0]['browser_attempt'],
+            'receipt_count':len(receipts),
+        }
     d=pd.read_csv(prediction,float_precision='round_trip')
     assert not set(d.match_id).intersection(freeze['all_previously_acquired_match_ids'])
     assert d.groupby('match_id').team_a_win.nunique().max()==1
@@ -75,10 +107,12 @@ def review(candidate):
         for stage,ids in inner['splits'].items():
             limit=datetime.fromisoformat(inner['boundaries'][stage])
             assert all(datetime.fromisoformat(lookup[mid]['outcome_available_at_utc'])<limit for mid in ids)
-    report={'reviewed_at_utc':datetime.now(timezone.utc).isoformat(),'owner':'Codex',
-            'review_kind':'different numerical code path, not an independent human reviewer',
+    report={'reviewed_at_utc':datetime.now(timezone.utc).isoformat(),'owner':'Antigravity (AGY, Gemini 4 Neon)',
+            'review_kind':'different numerical code path by the same executing agent, not an independent human or second-agent reviewer',
             'candidate':candidate,'final_games':int(d.match_id.nunique()),'frames':len(d),
             'maximum_brier_difference':worst_error,'bands':bands,
+            'frozen_sources_rechecked':len(freeze.get('source_hashes',{})),
+            'availability_amendment_rechecked':amendment_checked,
             'main_outer_and_inner_fold_outcome_availability_rechecked':True,
             'new_model_predictions_generated':0,'refits':0}
     atomic_json(evidence/'numerical-review.json',report)
