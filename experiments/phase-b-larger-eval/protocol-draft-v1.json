@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "protocol_id": "phase-b-larger-evaluation-live-parity-v1",
+  "status": "draft_awaiting_codex_review_and_user_authorization",
+  "created_at_utc": "2026-11-20T10:48:00+00:00",
+  "author": "Antigravity (AGY)",
+  "authorizes_downloads": false,
+  "authorizes_training": false,
+  "authorizes_model_activation": false,
+  "authorizes_public_deployment": false,
+  "active_model_preserved": "live-v2-20261119-ranked500",
+  "verified_feature_contract": {
+    "exact_live_parity_base": [
+      "elapsed_seconds",
+      "previous_snapshot_available",
+      "net_worth_a",
+      "net_worth_b",
+      "net_worth_diff",
+      "kills_a",
+      "kills_b",
+      "kills_diff",
+      "deaths_a",
+      "deaths_b",
+      "deaths_diff",
+      "assists_a",
+      "assists_b",
+      "assists_diff",
+      "souls_std_a",
+      "souls_std_b",
+      "souls_std_diff",
+      "souls_growth_a",
+      "souls_growth_b",
+      "souls_growth_diff"
+    ],
+    "conditional_live_parity_objectives": {
+      "features": [
+        "guardian_standing_a",
+        "guardian_standing_b",
+        "guardian_standing_diff",
+        "walker_standing_a",
+        "walker_standing_b",
+        "walker_standing_diff",
+        "base_guardian_lanes_intact_a",
+        "base_guardian_lanes_intact_b",
+        "base_guardian_lanes_intact_diff"
+      ],
+      "phase_a_verified_entities": [
+        "CNPC_TrooperBoss",
+        "CNPC_Boss_Tier2",
+        "CNPC_BarrackBoss"
+      ],
+      "phase_a_verified_lane_map": {
+        "1": "Lane1",
+        "4": "Lane3",
+        "6": "Lane4"
+      },
+      "precondition": "Requires Stage 1 live mid-match completeness and cross-patch lane-map verification before assuming complete standing-to-lost equivalence."
+    },
+    "excluded_no_live_parity": [
+      "shrine_lost_a",
+      "shrine_lost_b",
+      "shrine_lost_diff",
+      "patron_lost_a",
+      "patron_lost_b",
+      "patron_lost_diff",
+      "base_exposed_a",
+      "base_exposed_b",
+      "base_exposed_diff",
+      "purchases_last180_a",
+      "purchases_last180_b",
+      "purchases_last180_diff",
+      "sales_last180_a",
+      "sales_last180_b",
+      "sales_last180_diff"
+    ],
+    "live_operational_timing_contract": {
+      "alignment_rule": "objective_tick <= player_tick",
+      "max_current_lag_seconds": 75.0,
+      "max_urgent_quiet_seconds": 20.0,
+      "paused_behavior": "paused_retained (suppresses current urgency)",
+      "missing_fallback": "never impute unobserved entities as destroyed; fallback to base-only or explicit availability flag"
+    }
+  },
+  "stage_1_live_completeness_audit": {
+    "target_matches": "12-20 varied live/recent completed matches (early/mid/late, mid-match joins, >=2 paused)",
+    "max_incoming_budget_bytes": 60000000,
+    "pass_criteria": {
+      "mid_match_keyframe_completeness_rate": 1.0,
+      "lane_bijection_consistency_rate": 1.0,
+      "report_alignment_status_distribution": true
+    }
+  },
+  "stage_2_larger_offline_evaluation": {
+    "disjoint_from_examined_cohorts": {
+      "browser_bulk_v1_prior_acquired_count": 98684,
+      "browser_bulk_v1_amended_final_count": 1200,
+      "ict324_matches_count": 600,
+      "live_v2_ranked500_excluded": true,
+      "ldo_v1_excluded": true,
+      "required_overlap_count": 0
+    },
+    "target_holdout": {
+      "min_games": 2400,
+      "max_games": 3000,
+      "min_utc_start_dates": 14,
+      "min_calendar_weeks": 3,
+      "per_utc_start_day_cap": 200
+    },
+    "arms": [
+      "p_class_prior",
+      "p_soul_lead",
+      "p_base_cal",
+      "p_live_feasible_obj_cal",
+      "p_offline_oracle_obj_cal"
+    ],
+    "model_families": [
+      "lr",
+      "hgb"
+    ],
+    "primary_metric": "match_balanced_calibrated_brier",
+    "secondary_metrics": [
+      "raw_brier",
+      "log_loss",
+      "ece",
+      "weighted_frame_accuracy"
+    ],
+    "time_bands": [
+      "all",
+      "0-20",
+      "20-30",
+      "30-40",
+      "40+",
+      "30+"
+    ],
+    "stratified_breakdowns": [
+      "duration_quartiles",
+      "game_mode_version_patch",
+      "rank_tier_if_available"
+    ],
+    "bootstrap_replicates": 2000,
+    "uncertainty_clusters": [
+      "whole_match",
+      "utc_start_day"
+    ],
+    "independent_numerical_recount_required": true,
+    "max_recount_brier_diff": 1e-12
+  },
+  "budget_envelope": {
+    "baseline_at_utc": "2026-11-20T09:29:18Z",
+    "combined_incoming_used_bytes": 7346122935,
+    "combined_incoming_remaining_bytes": 12653877065,
+    "additional_workspace_used_bytes": 4836722508,
+    "additional_workspace_remaining_bytes": 15163277492,
+    "hard_cap_bytes": 20000000000,
+    "planned_stage_1_max_bytes": 60000000,
+    "planned_stage_2_max_transfer_bytes": 6500000000,
+    "planned_stage_2_max_disk_bytes": 7000000000,
+    "stays_below_80_percent_warning": true
+  },
+  "preservation_invariants": {
+    "frozen_bulk_source_files_unchanged": 14,
+    "notebook_protected_artifacts_unchanged": 22,
+    "ict324_exact_predictions": 600,
+    "active_model_pointer_unchanged": true
+  }
+}
