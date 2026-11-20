@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "candidate_version": "browser-bulk-v1-balanced8000",
+  "recorded_at_utc": "2026-11-20T05:01:46.238370+00:00",
+  "status": "Availability-only source amendment selected before replacement acquisition; original frozen protocol preserved; revised evaluation guard still required.",
+  "reason": "User could not download original Part130. Current provider catalogue v1657 lists a rebuilt Part130 generation with20shards instead of the selected original file.",
+  "catalogue_url": "https://deadlock-api.com/data-dumps?q=match_player",
+  "catalogue_manifest_version_observed": 1657,
+  "catalogue_updated_at_utc": "2026-11-20T04:32:00+00:00",
+  "original_source_selection_sha256": "6203d6e0342379c6e5a70e9951409ce7512fa5e888758ba7bd215defc0cfe534",
+  "frozen_development_protocol_sha256": "f00640327b95aa8b30611db4fd818e884d98b9eebc74de29b0437c00474e9da5",
+  "candidate_sha256": "d0333e049f0a77cbc3e6c1eacd3b3aefb722d773446afde82e6b8d5e02dd1508",
+  "candidate_frozen_at_utc": "2026-11-19T18:15:41.241345+00:00",
+  "original_part": {
+    "tier": "primary",
+    "partition": 130,
+    "file": "20261117T233400Z-050697fed1f1-0.parquet",
+    "display_mb": 380,
+    "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-130/20261117T233400Z-050697fed1f1-0.parquet"
+  },
+  "replacement_part": {
+    "tier": "primary",
+    "partition": 130,
+    "file": "20261119T203300Z-48bfa20500e9-0.parquet",
+    "display_mb": 384,
+    "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-130/20261119T203300Z-48bfa20500e9-0.parquet"
+  },
+  "replacement_browser_attempt": "final-part130-rebuilt-browser-bulk-v1-balanced8000-browser-attempt2",
+  "failed_browser_attempt": "final-part130-browser-bulk-v1-balanced8000-browser-attempt1",
+  "failed_allowance_retained_bytes": 450000000,
+  "selection_rule": "Use suffix0, the first listed shard of the current rebuilt generation in the originally selected partition130. Do not select another shard using labels, model scores or favorable class mix. No byte or row equivalence to the old shard is claimed.",
+  "replacement_not_yet_acquired": true,
+  "new_final_predictions_exist": false,
+  "received_original_primary_parts": [
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    131
+  ],
+  "unchanged_requirements": [
+    "All other seven original primary files required",
+    "Original match-start window and exclusions",
+    "Minimum1000fresh games and7UTCstart dates; maximum1200games;150perday",
+    "Original ordered fallback pool only for support shortfalls",
+    "Frozen model weights, feature code, tuning and calibration",
+    "Original primary metrics, comparisons and uncertainty",
+    "No activation or public hosting"
+  ],
+  "evaluation_requirement": "Do not weaken or silently bypass the original full-primary guard. Before scoring, implement and test an explicitly versioned availability-amended evaluator that validates this amendment, all frozen hashes and post-freeze receipts, and writes the amendment digest into final evidence. Report results as availability-amended, not as the exact original source protocol.",
+  "budget": {
+    "browser_charged_or_reserved_bytes": 6506000000,
+    "combined_incoming_bytes": 7343819876,
+    "additional_workspace_bytes": 4421971380,
+    "incoming_remaining_bytes": 12656180124,
+    "external_browser_download_copy_bytes": 0,
+    "disk_remaining_bytes": 15578028620,
+    "limit_bytes": 20000000000,
+    "warning_80_percent": false,
+    "free_disk_bytes": 644881092608
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "checked_at_utc": "2026-11-20T05:01:46.238370+00:00",
+  "candidate_version": "browser-bulk-v1-balanced8000",
+  "candidate_unchanged": true,
+  "frozen_source_files_unchanged": 14,
+  "final_evaluation_exists": false,
+  "received_files": [
+    {
+      "verified_at_utc": "2026-11-20T04:59:25.244490+00:00",
+      "attempt": "final-part124-browser-bulk-v1-balanced8000-browser-attempt2",
+      "file": "20261117T170400Z-6658e3169399-0.parquet",
+      "bytes": 392779417,
+      "sha256": "e31ab4732ae215b1c0f4a1e9cb5016100c22b94dcfc7404cea86911ef9b5c33c",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-124/20261117T170400Z-6658e3169399-0.parquet",
+      "origin_check": "generic Windows internet mark; no origin URL retained; original filename and reservation only",
+      "rows": 263324,
+      "unique_raw_matches": 23424,
+      "actual_start_range": [
+        "2026-10-24T21:56:05+00:00",
+        "2026-10-24T23:29:16+00:00"
+      ],
+      "mode_rows": [
+        {
+          "match_mode": "Unranked",
+          "game_mode": "StreetBrawl",
+          "rows": 32405
+        },
+        {
+          "match_mode": "PrivateLobby",
+          "game_mode": "Normal",
+          "rows": 243
+        },
+        {
+          "match_mode": "Unranked",
+          "game_mode": "Normal",
+          "rows": 200515
+        },
+        {
+          "match_mode": "Ranked",
+          "game_mode": "Normal",
+          "rows": 29359
+        },
+        {
+          "match_mode": "CoopBot",
+          "game_mode": "Normal",
+          "rows": 665
+        },
+        {
+          "match_mode": "PrivateLobby",
+          "game_mode": "StreetBrawl",
+          "rows": 137
+        }
+      ],
+      "scope": "file completeness/schema and coverage; not roster/feature or model verification"
+    },
+    {
+      "verified_at_utc": "2026-11-20T04:59:25.897045+00:00",
+      "attempt": "final-part125-browser-bulk-v1-balanced8000-browser-attempt1",
+      "file": "20261117T044800Z-73085fe864dd-0.parquet",
+      "bytes": 381669823,
+      "sha256": "7ca647fbccd4db40eabed3cef09d0a64b4a8cb7bb914d2552ff66cfb6058415f",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-125/20261117T044800Z-73085fe864dd-0.parquet",
+      "origin_check": "generic Windows internet mark; no origin URL retained; original filename and reservation only",
+      "rows": 256121,
+      "unique_raw_matches": 23024,
+      "actual_start_range": [
+        "2026-10-26T03:34:52+00:00",
+        "2026-10-26T05:38:24+00:00"
+      ],
+      "mode_rows": [
+        {
+          "match_mode": "Unranked",
+          "game_mode": "Normal",
+          "rows": 190188
+        },
+        {
+          "match_mode": "Ranked",
+          "game_mode": "Normal",
+          "rows": 27376
+        },
+        {
+          "match_mode": "Unranked",
+          "game_mode": "StreetBrawl",
+          "rows": 37287
+        },
+        {
+          "match_mode": "PrivateLobby",
+          "game_mode": "Normal",
+          "rows": 275
+        },
+        {
+          "match_mode": "CoopBot",
+          "game_mode": "Normal",
+          "rows": 843
+        },
+        {
+          "match_mode": "PrivateLobby",
+          "game_mode": "StreetBrawl",
+          "rows": 152
+        }
+      ],
+      "scope": "file completeness/schema and coverage; not roster/feature or model verification"
+    },
+    {
+      "verified_at_utc": "2026-11-20T04:59:26.528689+00:00",
+      "attempt": "final-part126-browser-bulk-v1-balanced8000-browser-attempt1",
+      "file": "20261119T112900Z-f0542a71a9dd-0.parquet",
+      "bytes": 382859265,
+      "sha256": "34cc5a60efb54bdd6e6db7afa01834e77e989022c432cf6023e0a0a4941671aa",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-126/20261119T112900Z-f0542a71a9dd-0.parquet",
+      "origin_check": "generic Windows internet mark; no origin URL retained; original filename and reservation only",
+      "rows": 256395,
+      "unique_raw_matches": 22715,
+      "actual_start_range": [
+        "2026-10-27T18:55:58+00:00",
+        "2026-10-27T20:27:08+00:00"
+      ],
+      "mode_rows": [
+        {
+          "match_mode": "Unranked",
+          "game_mode": "Normal",
+          "rows": 194936
+        },
+        {
+          "match_mode": "Ranked",
+          "game_mode": "Normal",
+          "rows": 30555
+        },
+        {
+          "match_mode": "Unranked",
+          "game_mode": "StreetBrawl",
+          "rows": 29967
+        },
+        {
+          "match_mode": "CoopBot",
+          "game_mode": "Normal",
+          "rows": 675
+        },
+        {
+          "match_mode": "PrivateLobby",
+          "game_mode": "Normal",
+          "rows": 248
+        },
+        {
+          "match_mode": "PrivateLobby",
+          "game_mode": "StreetBrawl",
+          "rows": 14
+        }
+      ],
+      "scope": "file completeness/schema and coverage; not roster/feature or model verification"
+    },
+    {
+      "verified_at_utc": "2026-11-20T04:59:27.147472+00:00",
+      "attempt": "final-part127-browser-bulk-v1-balanced8000-browser-attempt1",
+      "file": "20261118T173400Z-b3fa1f097859-0.parquet",
+      "bytes": 391482619,
+      "sha256": "906d914702357f6e2e21f7be2c331851065b74169bbad6b2b8b6d26bc6105155",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-127/20261118T173400Z-b3fa1f097859-0.parquet",
+      "origin_check": "generic Windows internet mark; no origin URL retained; original filename and reservation only",
+      "rows": 263689,
+      "unique_raw_matches": 23706,
+      "actual_start_range": [
+        "2026-10-29T06:39:12+00:00",
+        "2026-10-29T10:24:40+00:00"
+      ],
+      "mode_rows": [
+        {
+          "match_mode": "PrivateLobby",
+          "game_mode": "Normal",
+          "rows": 209
+        },
+        {
+          "match_mode": "Unranked",
+          "game_mode": "Normal",
+          "rows": 189232
+        },
+        {
+          "match_mode": "Ranked",
+          "game_mode": "Normal",
+          "rows": 34641
+        },
+        {
+          "match_mode": "Unranked",
+          "game_mode": "StreetBrawl",
+          "rows": 38749
+        },
+        {
+          "match_mode": "CoopBot",
+          "game_mode": "Normal",
+          "rows": 824
+        },
+        {
+          "match_mode": "PrivateLobby",
+          "game_mode": "StreetBrawl",
+          "rows": 34
+        }
+      ],
+      "scope": "file completeness/schema and coverage; not roster/feature or model verification"
+    },
+    {
+      "verified_at_utc": "2026-11-20T04:59:27.824806+00:00",
+      "attempt": "final-part128-browser-bulk-v1-balanced8000-browser-attempt1",
+      "file": "20261117T204300Z-d42f2675ecb1-0.parquet",
+      "bytes": 377622048,
+      "sha256": "ebf78044857d4e26c1478fafd0de8fb0c267c171c5b645c254396b28359d3924",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-128/20261117T204300Z-d42f2675ecb1-0.parquet",
+      "origin_check": "generic Windows internet mark; no origin URL retained; original filename and reservation only",
+      "rows": 250279,
+      "unique_raw_matches": 22218,
+      "actual_start_range": [
+        "2026-10-30T21:26:33+00:00",
+        "2026-10-30T22:55:40+00:00"
+      ],
+      "mode_rows": [
+        {
+          "match_mode": "Unranked",
+          "game_mode": "Normal",
+          "rows": 197210
+        },
+        {
+          "match_mode": "Ranked",
+          "game_mode": "Normal",
+          "rows": 21755
+        },
+        {
+          "match_mode": "Unranked",
+          "game_mode": "StreetBrawl",
+          "rows": 30478
+        },
+        {
+          "match_mode": "PrivateLobby",
+          "game_mode": "Normal",
+          "rows": 246
+        },
+        {
+          "match_mode": "CoopBot",
+          "game_mode": "Normal",
+          "rows": 562
+        },
+        {
+          "match_mode": "PrivateLobby",
+          "game_mode": "StreetBrawl",
+          "rows": 28
+        }
+      ],
+      "scope": "file completeness/schema and coverage; not roster/feature or model verification"
+    },
+    {
+      "verified_at_utc": "2026-11-20T04:59:28.436655+00:00",
+      "attempt": "final-part129-browser-bulk-v1-balanced8000-browser-attempt1",
+      "file": "20261119T153300Z-7c7d935a6df1-0.parquet",
+      "bytes": 384073009,
+      "sha256": "510098cd14169e218e691d96a4874f5a2449c3017aa4764643e1095c2f75e3fe",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-129/20261119T153300Z-7c7d935a6df1-0.parquet",
+      "origin_check": "generic Windows internet mark; no origin URL retained; original filename and reservation only",
+      "rows": 252562,
+      "unique_raw_matches": 22607,
+      "actual_start_range": [
+        "2026-11-01T07:56:46+00:00",
+        "2026-11-01T10:39:33+00:00"
+      ],
+      "mode_rows": [
+        {
+          "match_mode": "Unranked",
+          "game_mode": "Normal",
+          "rows": 191214
+        },
+        {
+          "match_mode": "Unranked",
+          "game_mode": "StreetBrawl",
+          "rows": 34461
+        },
+        {
+          "match_mode": "Ranked",
+          "game_mode": "Normal",
+          "rows": 26017
+        },
+        {
+          "match_mode": "CoopBot",
+          "game_mode": "Normal",
+          "rows": 557
+        },
+        {
+          "match_mode": "PrivateLobby",
+          "game_mode": "Normal",
+          "rows": 243
+        },
+        {
+          "match_mode": "PrivateLobby",
+          "game_mode": "StreetBrawl",
+          "rows": 70
+        }
+      ],
+      "scope": "file completeness/schema and coverage; not roster/feature or model verification"
+    },
+    {
+      "verified_at_utc": "2026-11-20T04:59:29.047123+00:00",
+      "attempt": "final-part131-browser-bulk-v1-balanced8000-browser-attempt1",
+      "file": "20261118T223500Z-a0979f386f36-0.parquet",
+      "bytes": 383956782,
+      "sha256": "8cb0e8c3ba7628877deef8cf6419b16dba786896aa41f61f771bade88e479179",
+      "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-131/20261118T223500Z-a0979f386f36-0.parquet",
+      "origin_check": "generic Windows internet mark; no origin URL retained; original filename and reservation only",
+      "rows": 262228,
+      "unique_raw_matches": 23566,
+      "actual_start_range": [
+        "2026-11-04T07:31:07+00:00",
+        "2026-11-04T10:38:55+00:00"
+      ],
+      "mode_rows": [
+        {
+          "match_mode": "Unranked",
+          "game_mode": "Normal",
+          "rows": 193319
+        },
+        {
+          "match_mode": "Unranked",
+          "game_mode": "StreetBrawl",
+          "rows": 38518
+        },
+        {
+          "match_mode": "Ranked",
+          "game_mode": "Normal",
+          "rows": 29567
+        },
+        {
+          "match_mode": "PrivateLobby",
+          "game_mode": "Normal",
+          "rows": 197
+        },
+        {
+          "match_mode": "CoopBot",
+          "game_mode": "Normal",
+          "rows": 571
+        },
+        {
+          "match_mode": "PrivateLobby",
+          "game_mode": "StreetBrawl",
+          "rows": 56
+        }
+      ],
+      "scope": "file completeness/schema and coverage; not roster/feature or model verification"
+    }
+  ],
+  "received_file_count": 7,
+  "received_bytes": 2694442963,
+  "missing_original_part": {
+    "tier": "primary",
+    "partition": 130,
+    "file": "20261117T233400Z-050697fed1f1-0.parquet",
+    "display_mb": 380,
+    "source_url": "https://data.deadlock-api.com/v1/tables/match_player/g3/base/part-130/20261117T233400Z-050697fed1f1-0.parquet"
+  },
+  "replacement_amendment": "experiments\\browser-bulk\\final-source-availability-amendment-v1.json",
+  "budget": {
+    "browser_charged_or_reserved_bytes": 6506000000,
+    "combined_incoming_bytes": 7343819876,
+    "additional_workspace_bytes": 4421971380,
+    "incoming_remaining_bytes": 12656180124,
+    "external_browser_download_copy_bytes": 0,
+    "disk_remaining_bytes": 15578028620,
+    "limit_bytes": 20000000000,
+    "warning_80_percent": false,
+    "free_disk_bytes": 644881092608
+  },
+  "scope": "Completeness, hash, metadata coverage and browser receipt intake only; no final model scoring or outcome-based source selection."
+}
