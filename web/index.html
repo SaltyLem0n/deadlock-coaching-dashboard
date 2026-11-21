@@ -17,6 +17,16 @@
 
     <header class="wiki-topbar">
       <div class="wiki-topbar-inner">
+        <button
+          id="controls-toggle"
+          class="controls-toggle btn-secondary"
+          type="button"
+          aria-controls="controls-drawer"
+          aria-expanded="false"
+          aria-label="Controls"
+        >
+          Controls
+        </button>
         <a class="topbar-brand" href="/">
           <span class="brand-display">Deadlock</span>
           <span class="brand-sub">Coaching &amp; Live Desk</span>
@@ -33,10 +43,35 @@
           <span id="status" class="status">Ready</span>
         </div>
       </div>
+      <div class="topbar-status-bar">
+        <div
+          id="compact-status"
+          class="compact-status"
+          role="group"
+          aria-label="Current match status"
+        >
+          <span id="compact-mode" class="compact-mode">Standby</span>
+          <span id="compact-match" class="compact-match">No match</span>
+          <span id="compact-clock" class="compact-clock">—:—</span>
+          <span id="compact-phase" class="compact-phase" role="status" aria-live="polite">Waiting for match</span>
+        </div>
+      </div>
     </header>
 
     <div class="shell">
-      <aside class="sidebar" aria-label="Match connection and coaching controls">
+      <aside
+        id="controls-sidebar"
+        class="sidebar"
+        tabindex="0"
+        aria-label="Match connection and coaching controls"
+      >
+        <div class="drawer-header">
+          <h2 id="controls-drawer-title" class="drawer-title">Match controls</h2>
+          <button id="controls-close" class="drawer-close btn-secondary" type="button">
+            Close controls
+          </button>
+        </div>
+
         <div class="portlet wordmark-portlet">
           <a class="sidebar-wordmark" href="/">
             <span>Deadlock</span>
@@ -62,8 +97,18 @@
                 required
                 autocomplete="off"
               />
-              <button class="btn-primary" type="submit">Connect live match</button>
+              <button id="connect-submit" class="btn-primary" type="submit">Connect live match</button>
             </form>
+            <div
+              id="connection-feedback"
+              class="connection-feedback"
+              role="status"
+              aria-live="polite"
+              hidden
+            >
+              <span class="connection-spinner" aria-hidden="true"></span>
+              <span id="connection-feedback-text" class="connection-feedback-text"></span>
+            </div>
             <p id="message" class="message" role="status" aria-live="polite">
               Enter the match ID shown in the game.
             </p>
@@ -85,6 +130,14 @@
               <p id="playback-pilot-hint" class="hint">
                 Accelerated playback of a completed ranked match (not a current live broadcast).
               </p>
+              <button id="playback-random" class="btn-link" type="button" aria-describedby="playback-random-hint" disabled>
+                Play random recorded match
+              </button>
+              <p id="playback-random-hint" class="hint">Loading saved recording library…</p>
+              <button id="replay-toggle" class="btn-secondary" type="button" hidden>
+                Pause replay
+              </button>
+              <p id="replay-state" class="hint" role="status" aria-live="polite" hidden></p>
             </div>
           </div>
         </section>
@@ -189,6 +242,24 @@
 
         <div id="notice" class="notice" role="status" hidden></div>
 
+        <section class="panel-section match-result-section" aria-labelledby="match-result-heading">
+          <div class="section-heading">
+            <div>
+              <h2 id="match-result-heading">Actual match winner</h2>
+              <p id="match-result-winner" role="status" aria-live="polite">Awaiting a match</p>
+            </div>
+            <button id="check-result" class="btn-secondary" type="button" hidden>Check result</button>
+          </div>
+          <p id="match-result-note" class="hint">Winner checks compare captured predictions with a verified final result.</p>
+          <div class="winner-check-scroll" tabindex="0" role="region" aria-label="Prediction correctness table">
+            <table class="winner-check-table">
+              <thead><tr><th scope="col">Checkpoint</th><th scope="col">Predictor</th><th scope="col">Predicted winner</th><th scope="col">Observed at</th><th scope="col">Result</th></tr></thead>
+              <tbody id="winner-checks"></tbody>
+            </table>
+          </div>
+          <p class="hint">Each call is frozen at its checkpoint. Not captured means missing or gated data, not an incorrect prediction. Continuous estimates remain experimental.</p>
+        </section>
+
         <section
           class="live-v2-card"
           id="live-v2-section"
@@ -221,6 +292,20 @@
             Waiting for verified continuous model activation (live-v2/active-model.json). Fixed 9/15/20 checkpoints remain historical comparisons below.
           </p>
           <p id="live-v2-quality" class="v2-quality"></p>
+          <section class="demo-comparison" aria-labelledby="demo-comparison-title">
+            <h3 id="demo-comparison-title">Class demo: soul lead and live-v2</h3>
+            <p id="demo-comparison-observation">Waiting for the same verified observation for both estimates.</p>
+            <div class="demo-comparison-scroll">
+              <table>
+                <thead><tr><th scope="col">Predictor</th><th scope="col" id="demo-comparison-team">Coached team win estimate</th><th scope="col">Original test Brier ↓</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Soul lead (logistic)</th><td id="demo-comparison-baseline">—</td><td>0.1733</td></tr>
+                  <tr><th scope="row">Live-v2 (experimental)</th><td id="demo-comparison-model">—</td><td>0.2002</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="demo-comparison-note">Brier measures probability error: lower is better. These test scores come from the original 100 held-out matches. The soul-lead baseline performed better overall; one displayed game does not measure accuracy.</p>
+          </section>
           <details class="v2-advanced-details" id="live-v2-details">
             <summary>Model version, qualification, and time-coverage summary</summary>
             <div id="live-v2-advanced" class="v2-advanced-body"></div>
@@ -566,6 +651,38 @@
       </main>
     </div>
 
+    <div
+      id="floating-controls"
+      class="floating-controls"
+      role="region"
+      aria-label="Replay and page controls"
+    >
+      <button
+        id="floating-replay"
+        class="floating-btn floating-replay"
+        type="button"
+        hidden
+      >
+        <span id="floating-replay-icon" class="floating-icon" aria-hidden="true">⏸</span>
+        <span id="floating-replay-label" class="floating-label">Pause replay</span>
+      </button>
+      <button
+        id="back-to-top"
+        class="floating-btn floating-top"
+        type="button"
+        aria-label="Back to top"
+        hidden
+      >
+        Back to top
+      </button>
+    </div>
+
     <div id="toast" role="alert" hidden></div>
+
+    <dialog
+      id="controls-drawer"
+      class="controls-drawer"
+      aria-labelledby="controls-drawer-title"
+    ></dialog>
   </body>
 </html>

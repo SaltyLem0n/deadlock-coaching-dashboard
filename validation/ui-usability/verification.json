@@ -1,0 +1,106 @@
+{
+  "verified_at_utc": "2026-11-21T08:15:16.400431+00:00",
+  "client_date": "2026-11-21",
+  "dashboard_url": "http://127.0.0.1:8766/",
+  "implementation": {
+    "layout_agent": "AGY Gemini 4 Neon High",
+    "layout_conversation": "3ce27c4a-e102-4587-9a76-20b598aa249d",
+    "javascript_integration_review_and_browser_QA": "Codex",
+    "earlier_attempts": "Hydrogen stopped without edits; Sonnet unavailable due to individual quota."
+  },
+  "application_tests_passed": 185,
+  "test_log": "runtime/ui-usability-tests.log",
+  "javascript_syntax_check_passed": true,
+  "protected_artifacts_checked": 30,
+  "protected_artifacts_changed": [],
+  "served_UI_sha256": {
+    "web/index.html": "880a341a72a473117025678b1657a6e4bb1bb7303eff638bb03dd403657998f4",
+    "web/app.js": "02510757ee2d1417083e0dedbd383af6ddded6c4bd8989d31f4de89aee416f02",
+    "web/style.css": "fa560034796c17763be98a3f33f03ec3c2bc1f09d93cb33f7aded98a42adbd94"
+  },
+  "desktop_scroll_before": {
+    "main": 720,
+    "sidebarContent": 1118,
+    "sidebarHeight": 1118,
+    "sidebarTop": 0
+  },
+  "desktop_scroll_after": {
+    "before": {
+      "main": 0,
+      "sidebar": 0
+    },
+    "after": {
+      "main": 0,
+      "sideContent": 1140,
+      "sideHeight": 607,
+      "sidebar": 533.0908813476562
+    }
+  },
+  "browser_checks": {
+    "viewports": [
+      [
+        1280,
+        720
+      ],
+      [
+        1440,
+        960
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        920,
+        720
+      ],
+      [
+        921,
+        720
+      ]
+    ],
+    "main_scroll_preserves_sidebar": true,
+    "keyboard_sidebar_access": true,
+    "drawer_tab_focus_containment": true,
+    "drawer_escape_and_backdrop_close": true,
+    "drawer_focus_return": true,
+    "drawer_background_scroll_lock": true,
+    "breakpoint_cleanup_and_input_preservation": true,
+    "no_duplicate_ids": true,
+    "floating_replay_pause_resume_fixed_and_random": true,
+    "paused_clock_remains_fixed": true,
+    "floating_and_sidebar_labels_synchronized": true,
+    "back_to_top": true,
+    "mobile_floating_button_height_px": 44,
+    "mobile_horizontal_page_overflow": false,
+    "immediate_connect_feedback": true,
+    "duplicate_connect_prevention": "Node behavior regression + disabled browser button",
+    "slow_POST_cancellation_order": true,
+    "connecting_buffering_received_stages": true,
+    "model_gated_does_not_keep_spinner": true,
+    "slow_wait_message_after_15s": true,
+    "quota_wait_without_spinner": true,
+    "reconnecting": true,
+    "stale_state_without_spinner": true,
+    "persistent_HTTP_request_error": true,
+    "switch_to_recorded_clears_feedback": true,
+    "unexpected_console_errors": []
+  },
+  "connection_test_scope": "Offline PreviewRunner fixture IDs 1001-1008; no real provider access or actual live-match verification.",
+  "reduced_motion_verification": "CSS media rule inspected; Back to top auto-scroll branch tested with matchMedia reduced-motion stub in Node. OS/browser preference was not changed.",
+  "game_provider_requests_this_task": 0,
+  "backend_API_changes": false,
+  "model_training_or_research_evaluation": false,
+  "screenshots": [
+    "validation\\ui-usability\\screenshots\\before-desktop.jpg",
+    "validation\\ui-usability\\screenshots\\connection-buffering.jpg",
+    "validation\\ui-usability\\screenshots\\connection-error-offline.jpg",
+    "validation\\ui-usability\\screenshots\\connection-loading-offline.jpg",
+    "validation\\ui-usability\\screenshots\\connection-slow-offline.jpg",
+    "validation\\ui-usability\\screenshots\\desktop-controls-overview.jpg",
+    "validation\\ui-usability\\screenshots\\desktop-independent-scroll.jpg",
+    "validation\\ui-usability\\screenshots\\floating-replay-desktop.jpg",
+    "validation\\ui-usability\\screenshots\\floating-replay-mobile.jpg",
+    "validation\\ui-usability\\screenshots\\mobile-controls-drawer.jpg"
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "app_id": "ict336-deadlock-coaching-dashboard",
+  "match_id": 139618280,
+  "mode": "recorded",
+  "status": "ended",
+  "playback": {
+    "state": "finished"
+  },
+  "match_result": {
+    "status": "verified",
+    "winner_side": "team_a",
+    "source": "Saved development recording metadata",
+    "verified_at_utc": "2026-11-20T15:50:42.156293+00:00",
+    "metadata": {
+      "match_id": 139618280,
+      "start_time": "2026-11-18T11:39:52+00:00",
+      "duration_s": 2109,
+      "winning_team": "Team0",
+      "match_outcome": "TeamWin"
+    },
+    "source_sha256": "ce748bb90b8179224bfc0befbcbc3c7cdc9b6d17db2fb51cad887972322a6a25"
+  },
+  "prediction_checks": [
+    {
+      "cutoff_seconds": 540,
+      "predictor": "ict324",
+      "prediction": {
+        "cutoff_seconds": 540,
+        "observed_seconds": 539.984375,
+        "mode": "checkpoint",
+        "model": "Random Forest",
+        "feature_set": "Team + player souls",
+        "threshold": 0.45,
+        "score_team_a": 0.43,
+        "score_team_b": 0.5700000000000001,
+        "predicted_winner": "The Archmother",
+        "predicted_side": "team_b",
+        "soul_lead_winner": "The Archmother",
+        "soul_lead_side": "team_b",
+        "score_by_side": {
+          "team_a": 0.43,
+          "team_b": 0.5700000000000001
+        },
+        "team_names": {
+          "team_a": "Hidden King",
+          "team_b": "The Archmother"
+        },
+        "calibrated": false,
+        "features": {
+          "team_a_souls": 36291,
+          "team_a_kills": 4,
+          "team_a_deaths": 12,
+          "team_a_assists": 4,
+          "team_a_soul_spread": 4609,
+          "team_a_rank_1_souls": 8996,
+          "team_a_rank_1_soul_share": 0.24788515,
+          "team_a_rank_1_soul_growth_per_minute": 1583.333333,
+          "team_a_rank_2_souls": 6151,
+          "team_a_rank_2_soul_share": 0.16949106,
+          "team_a_rank_2_soul_growth_per_minute": 669.0,
+          "team_a_rank_3_souls": 6112,
+          "team_a_rank_3_soul_share": 0.16841641,
+          "team_a_rank_3_soul_growth_per_minute": 1008.333333,
+          "team_a_rank_4_souls": 5551,
+          "team_a_rank_4_soul_share": 0.15295803,
+          "team_a_rank_4_soul_growth_per_minute": 502.666667,
+          "team_a_rank_5_souls": 5094,
+          "team_a_rank_5_soul_share": 0.14036538,
+          "team_a_rank_5_soul_growth_per_minute": 389.0,
+          "team_a_rank_6_souls": 4387,
+          "team_a_rank_6_soul_share": 0.12088397,
+          "team_a_rank_6_soul_growth_per_minute": 402.0,
+          "team_b_souls": 43689,
+          "team_b_kills": 12,
+          "team_b_deaths": 4,
+          "team_b_assists": 17,
+          "team_b_soul_spread": 2445,
+          "team_b_rank_1_souls": 8583,
+          "team_b_rank_1_soul_share": 0.19645677,
+          "team_b_rank_1_soul_growth_per_minute": 1253.0,
+          "team_b_rank_2_souls": 7859,
+          "team_b_rank_2_soul_share": 0.1798851,
+          "team_b_rank_2_soul_growth_per_minute": 1297.666667,
+          "team_b_rank_3_souls": 7749,
+          "team_b_rank_3_soul_share": 0.1773673,
+          "team_b_rank_3_soul_growth_per_minute": 962.666667,
+          "team_b_rank_4_souls": 6965,
+          "team_b_rank_4_soul_share": 0.15942228,
+          "team_b_rank_4_soul_growth_per_minute": 853.333333,
+          "team_b_rank_5_souls": 6395,
+          "team_b_rank_5_soul_share": 0.14637552,
+          "team_b_rank_5_soul_growth_per_minute": 976.333333,
+          "team_b_rank_6_souls": 6138,
+          "team_b_rank_6_soul_share": 0.14049303,
+          "team_b_rank_6_soul_growth_per_minute": 847.333333,
+          "souls_difference": -7398,
+          "kills_difference": -8,
+          "deaths_difference": 8,
+          "assists_difference": -13
+        },
+        "lag_seconds": 0.015625,
+        "exact": false,
+        "source": "recorded"
+      },
+      "status": "incorrect"
+    },
+    {
+      "cutoff_seconds": 540,
+      "predictor": "continuous",
+      "prediction": {
+        "predicted_side": "team_a",
+        "observed_seconds": 539.984375,
+        "score_team_a": 0.5793165246667872,
+        "threshold": 0.5,
+        "model_version": "live-v2-20261119-ranked500",
+        "issued_at_utc": "2026-11-20T15:52:00.507406+00:00",
+        "predicted_winner": "Hidden King",
+        "score_by_side": {
+          "team_a": 0.5793165246667872,
+          "team_b": 0.4206834753332128
+        },
+        "team_names": {
+          "team_a": "Hidden King",
+          "team_b": "The Archmother"
+        }
+      },
+      "status": "correct"
+    },
+    {
+      "cutoff_seconds": 900,
+      "predictor": "ict324",
+      "prediction": {
+        "cutoff_seconds": 900,
+        "observed_seconds": 899.984375,
+        "mode": "checkpoint",
+        "model": "Logistic Regression",
+        "feature_set": "Team only",
+        "threshold": 0.5,
+        "score_team_a": 0.3542707930259096,
+        "score_team_b": 0.6457292069740904,
+        "predicted_winner": "The Archmother",
+        "predicted_side": "team_b",
+        "soul_lead_winner": "The Archmother",
+        "soul_lead_side": "team_b",
+        "score_by_side": {
+          "team_a": 0.3542707930259096,
+          "team_b": 0.6457292069740904
+        },
+        "team_names": {
+          "team_a": "Hidden King",
+          "team_b": "The Archmother"
+        },
+        "calibrated": false,
+        "features": {
+          "team_a_souls": 77550,
+          "team_a_kills": 8,
+          "team_a_deaths": 22,
+          "team_a_assists": 10,
+          "team_a_soul_spread": 5014,
+          "team_a_rank_1_souls": 16655,
+          "team_a_rank_1_soul_share": 0.21476467,
+          "team_a_rank_1_soul_growth_per_minute": 1175.0,
+          "team_a_rank_2_souls": 12916,
+          "team_a_rank_2_soul_share": 0.16655061,
+          "team_a_rank_2_soul_growth_per_minute": 1482.333333,
+          "team_a_rank_3_souls": 12678,
+          "team_a_rank_3_soul_share": 0.16348162,
+          "team_a_rank_3_soul_growth_per_minute": 1361.666667,
+          "team_a_rank_4_souls": 11998,
+          "team_a_rank_4_soul_share": 0.15471309,
+          "team_a_rank_4_soul_growth_per_minute": 1296.0,
+          "team_a_rank_5_souls": 11662,
+          "team_a_rank_5_soul_share": 0.1503804,
+          "team_a_rank_5_soul_growth_per_minute": 1020.666667,
+          "team_a_rank_6_souls": 11641,
+          "team_a_rank_6_soul_share": 0.15010961,
+          "team_a_rank_6_soul_growth_per_minute": 1177.0,
+          "team_b_souls": 83145,
+          "team_b_kills": 22,
+          "team_b_deaths": 8,
+          "team_b_assists": 33,
+          "team_b_soul_spread": 5512,
+          "team_b_rank_1_souls": 17761,
+          "team_b_rank_1_soul_share": 0.21361477,
+          "team_b_rank_1_soul_growth_per_minute": 824.0,
+          "team_b_rank_2_souls": 14206,
+          "team_b_rank_2_soul_share": 0.17085814,
+          "team_b_rank_2_soul_growth_per_minute": 1050.666667,
+          "team_b_rank_3_souls": 13082,
+          "team_b_rank_3_soul_share": 0.15733959,
+          "team_b_rank_3_soul_growth_per_minute": 1256.333333,
+          "team_b_rank_4_souls": 12990,
+          "team_b_rank_4_soul_share": 0.15623309,
+          "team_b_rank_4_soul_growth_per_minute": 754.666667,
+          "team_b_rank_5_souls": 12857,
+          "team_b_rank_5_soul_share": 0.15463347,
+          "team_b_rank_5_soul_growth_per_minute": 1382.0,
+          "team_b_rank_6_souls": 12249,
+          "team_b_rank_6_soul_share": 0.14732095,
+          "team_b_rank_6_soul_growth_per_minute": 890.0,
+          "souls_difference": -5595,
+          "kills_difference": -14,
+          "deaths_difference": 14,
+          "assists_difference": -23
+        },
+        "lag_seconds": 0.015625,
+        "exact": false,
+        "source": "recorded"
+      },
+      "status": "incorrect"
+    },
+    {
+      "cutoff_seconds": 900,
+      "predictor": "continuous",
+      "prediction": {
+        "predicted_side": "team_b",
+        "observed_seconds": 899.984375,
+        "score_team_a": 0.3993147450804937,
+        "threshold": 0.5,
+        "model_version": "live-v2-20261119-ranked500",
+        "issued_at_utc": "2026-11-20T15:52:10.943747+00:00",
+        "predicted_winner": "The Archmother",
+        "score_by_side": {
+          "team_a": 0.3993147450804937,
+          "team_b": 0.6006852549195063
+        },
+        "team_names": {
+          "team_a": "Hidden King",
+          "team_b": "The Archmother"
+        }
+      },
+      "status": "incorrect"
+    },
+    {
+      "cutoff_seconds": 1200,
+      "predictor": "ict324",
+      "prediction": null,
+      "status": "not_captured"
+    },
+    {
+      "cutoff_seconds": 1200,
+      "predictor": "continuous",
+      "prediction": {
+        "predicted_side": "team_b",
+        "observed_seconds": 1196.875,
+        "score_team_a": 0.3822828506450778,
+        "threshold": 0.5,
+        "model_version": "live-v2-20261119-ranked500",
+        "issued_at_utc": "2026-11-20T15:52:16.707706+00:00",
+        "predicted_winner": "The Archmother",
+        "score_by_side": {
+          "team_a": 0.3822828506450778,
+          "team_b": 0.6177171493549223
+        },
+        "team_names": {
+          "team_a": "Hidden King",
+          "team_b": "The Archmother"
+        }
+      },
+      "status": "incorrect"
+    }
+  ]
+}

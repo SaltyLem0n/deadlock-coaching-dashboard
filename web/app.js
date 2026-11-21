@@ -26,8 +26,183 @@ let itemCatalog = {
 let itemCatalogFetched = false;
 let itemCatalogFetchInFlight = false;
 let busy = false;
+let refreshQueued = false;
 let controlsInitialized = false;
 let toastTimer = null;
+let currentResultSession = null;
+let playbackAction = "pause";
+let playbackWritePending = false;
+let resultWritePending = false;
+let playbackStartPending = false;
+let randomRecordingsAvailable = false;
+let latestState = null;
+let matchRequestPromise = null;
+let matchActionVersion = 0;
+let connectAttempt = null;
+let connectionError = "";
+let dashboardOffline = false;
+let stopWritePending = false;
+let connectionPhaseKey = "";
+let connectionPhaseStarted = 0;
+
+const setText = (node, value) => {
+  if (node && node.textContent !== value) node.textContent = value;
+};
+
+// Pure presentation mapping: received telemetry and model readiness are separate.
+function connectionPresentation(state, local, now = Date.now()) {
+  if (local.error) return {visible: true, busy: false, kind: "error", phase: "Connection error", text: local.error};
+  if (local.offline) return {visible: true, busy: false, kind: "error", phase: "Dashboard offline", text: "The local dashboard is not responding. Check that its server is running."};
+  if (local.stopping) return {visible: true, busy: true, kind: "loading", phase: "Stopping", text: "Stopping the current connection or replay…"};
+  if (local.recording) return {visible: true, busy: true, kind: "loading", phase: "Loading recording", text: "Loading saved recorded observations…"};
+  const pending = local.awaitingConnection;
+  const status = pending ? "connecting" : state?.mode === "live" ? state.status : null;
+  const phases = {connecting: "Finding broadcast", buffering: "Waiting for telemetry", reconnecting: "Reconnecting"};
+  if (phases[status]) {
+    const text = status === "buffering" ? "Broadcast found. Waiting for complete player and clock data."
+      : status === "reconnecting" ? "Reconnecting to the spectator broadcast."
+      : "Finding the spectator broadcast and waiting for data.";
+    return {visible: true, busy: true, kind: "loading", phase: phases[status],
+      text: text + (now - local.since >= 15000 ? " Still waiting for provider data; you can use Stop collecting to cancel." : "")};
+  }
+  if (status === "rate_limited") {
+    const retry = state.cooldown?.retry_at;
+    return {visible: true, busy: false, kind: "waiting", phase: "Provider quota wait",
+      text: (state.message || "Waiting for the provider quota.") + (retry ? ` Retry permitted after ${new Date(retry * 1000).toLocaleTimeString()}.` : " Follow the provider retry time.")};
+  }
+  if (status === "error") return {visible: true, busy: false, kind: "error", phase: "Connection error", text: state.message || "Connection failed. Check the match ID and try again."};
+  if (status === "live" && state.stale) return {visible: true, busy: false, kind: "waiting", phase: "Stale telemetry", text: "The received feed is stale. Displayed observations are historical."};
+  if (status === "live") return {visible: true, busy: false, kind: "ready", phase: "Receiving telemetry",
+    text: "Match telemetry received." + (!state.live_prediction?.available ? " The model is still gated; see its status below." : "")};
+  if (status === "stopped" || status === "ended") return {visible: true, busy: false, kind: "waiting", phase: status === "stopped" ? "Stopped" : "Finished", text: state.message || "Collection is no longer active."};
+  return {visible: false, busy: false, kind: "ready", phase: "", text: ""};
+}
+
+function updateConnectionFeedback() {
+  const state = latestState;
+  const pending = Boolean(connectAttempt?.awaitingState);
+  const key = `${state?.session_id || "none"}:${pending ? "request" : state?.status || "idle"}`;
+  if (key !== connectionPhaseKey) {
+    connectionPhaseKey = key;
+    connectionPhaseStarted = pending ? connectAttempt.started : Date.now();
+  }
+  const view = connectionPresentation(state, {error: connectionError, offline: dashboardOffline,
+    stopping: stopWritePending, recording: playbackStartPending, awaitingConnection: pending,
+    since: connectionPhaseStarted});
+  const feedback = $("connection-feedback");
+  if (feedback) {
+    feedback.hidden = !view.visible;
+    feedback.classList.toggle("is-loading", view.kind === "loading");
+    feedback.classList.toggle("is-error", view.kind === "error");
+    feedback.classList.toggle("is-waiting", view.kind === "waiting");
+    setText($("connection-feedback-text"), view.text);
+  }
+  $("connect-form").setAttribute("aria-busy", String(view.busy));
+  const submit = $("connect-submit") || $("connect-form").querySelector('button[type="submit"]');
+  if (submit) {
+    submit.disabled = view.busy || Boolean(matchRequestPromise) || stopWritePending;
+    setText(submit, playbackStartPending ? "Loading recording…" : stopWritePending ? "Stopping…" : view.busy ? "Connecting…" : "Connect live match");
+  }
+  $("stop").disabled = stopWritePending;
+  for (const id of ["playback", "playback-pilot", "playback-random"]) {
+    $(id).disabled = Boolean(matchRequestPromise) || playbackStartPending || stopWritePending || (id === "playback-random" && !randomRecordingsAvailable);
+  }
+  let mode = state?.mode === "recorded" ? "Recorded" : state?.mode === "live" ? "Live" : "Standby";
+  if (state?.mode === "recorded" && state.playback?.state === "paused") mode = "Paused replay";
+  if (state?.mode === "live" && state.stale) mode = "Live · stale";
+  setText($("compact-mode"), pending ? "Connecting" : mode);
+  if ($("compact-mode")) $("compact-mode").className = `compact-mode ${pending ? "is-waiting" : state?.mode === "recorded" ? "is-recorded" : state?.stale || view.kind === "waiting" ? "is-waiting" : view.kind === "error" ? "is-error" : state?.mode === "live" ? "is-live" : ""}`;
+  setText($("compact-match"), pending ? `Match ${connectAttempt.matchId}` : state?.match_id ? `Match ${state.match_id}` : "No match");
+  setText($("compact-clock"), pending ? "—:—" : clock(state?.snapshot?.observed_seconds));
+  setText($("compact-phase"), view.phase || (state?.playback?.state === "paused" ? "Paused" : statusNames[state?.status] || "Ready"));
+  syncReplayControls(state);
+}
+
+function syncReplayControls(state) {
+  const playback = state?.playback?.state;
+  const active = state?.mode === "recorded" && ["running", "paused"].includes(playback);
+  playbackAction = playback === "paused" ? "resume" : "pause";
+  const label = playbackWritePending ? "Updating replay…" : playback === "finished" ? "Replay finished" : playback === "stopped" ? "Replay stopped" : playback === "paused" ? "Resume replay" : "Pause replay";
+  const toggle = $("replay-toggle");
+  toggle.hidden = state?.mode !== "recorded";
+  const pending = playbackWritePending || stopWritePending || Boolean(matchRequestPromise) || playbackStartPending;
+  toggle.disabled = !active || pending;
+  setText(toggle, label);
+  const floating = $("floating-replay");
+  if (floating) {
+    floating.hidden = !active;
+    floating.disabled = pending;
+    floating.classList.toggle("is-paused", playback === "paused");
+    setText($("floating-replay-label"), label);
+    setText($("floating-replay-icon"), playback === "paused" ? "▶" : "Ⅱ");
+  }
+  const replayState = $("replay-state");
+  replayState.hidden = state?.mode !== "recorded";
+  setText(replayState, ({running: "Playing recorded observations", paused: "Replay paused — clock and observations are frozen", finished: "Playback finished", stopped: "Playback stopped"})[playback] || "Preparing replay");
+}
+
+function initializeUsability() {
+  const sidebar = $("controls-sidebar"), drawer = $("controls-drawer"), opener = $("controls-toggle");
+  const header = document.querySelector(".wiki-topbar");
+  const updateHeader = () => document.documentElement.style.setProperty("--topbar-height", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+  updateHeader();
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(updateHeader).observe(header);
+  window.addEventListener("resize", updateHeader);
+  if (sidebar && drawer && opener) {
+    const mobile = window.matchMedia("(max-width: 920px)");
+    const cleanup = () => {
+      document.body.classList.remove("drawer-open");
+      document.documentElement.classList.remove("drawer-open");
+      opener.setAttribute("aria-expanded", "false");
+    };
+    const layout = () => {
+      if (mobile.matches) {
+        if (sidebar.parentElement !== drawer) drawer.append(sidebar);
+      } else {
+        const focused = document.activeElement;
+        if (drawer.open) drawer.close();
+        cleanup();
+        if (sidebar.parentElement !== $("desk-top").parentElement) $("desk-top").before(sidebar);
+        if (sidebar.contains(focused)) focused.focus({preventScroll: true});
+      }
+      updateHeader();
+    };
+    opener.addEventListener("click", () => {
+      if (!mobile.matches || drawer.open) return;
+      drawer.showModal();
+      document.body.classList.add("drawer-open");
+      document.documentElement.classList.add("drawer-open");
+      opener.setAttribute("aria-expanded", "true");
+      $("controls-close").focus({preventScroll: true});
+    });
+    $("controls-close").addEventListener("click", () => drawer.close());
+    drawer.addEventListener("close", () => {
+      cleanup();
+      if (mobile.matches) opener.focus({preventScroll: true});
+    });
+    drawer.addEventListener("click", (event) => {
+      if (event.target !== drawer) return;
+      const r = drawer.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) drawer.close();
+    });
+    mobile.addEventListener("change", layout);
+    layout();
+  }
+  const top = $("back-to-top");
+  if (top) {
+    const showTop = () => { top.hidden = window.scrollY <= 300; };
+    window.addEventListener("scroll", showTop, {passive: true});
+    top.addEventListener("click", () => {
+      window.scrollTo({top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+      $("desk-top").focus({preventScroll: true});
+    });
+    showTop();
+  }
+  const notice = $("toast");
+  if (notice && typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => document.documentElement.style.setProperty("--toast-clearance", notice.hidden ? "0px" : `${Math.ceil(notice.getBoundingClientRect().height) + 16}px`)).observe(notice);
+  }
+}
 
 // Scoped role-editor and core-item state to preserve focus across 1.5s refreshes and prevent races.
 let activeMatchId = null;
@@ -328,6 +503,17 @@ function appendEvaluationDetails(advEl, evalSummary) {
 }
 
 function renderLiveV2Prediction(livePred, sourceQuality, state) {
+  const comparison = state?.demo_comparison;
+  const comparisonObservation = $("demo-comparison-observation");
+  if (comparisonObservation) {
+    const available = Boolean(comparison?.available);
+    $("demo-comparison-baseline").textContent = available ? percent(comparison.baseline_prob_coached_team) : "—";
+    $("demo-comparison-model").textContent = available ? percent(comparison.model_prob_coached_team) : "—";
+    $("demo-comparison-team").textContent = available ? `${teamName(comparison.coached_team)} win estimate` : "Coached team win estimate";
+    comparisonObservation.textContent = available
+      ? `Same observed time ${clock(comparison.observed_seconds)} · ${state?.mode === "recorded" ? "Recorded playback (not live)" : "Spectator broadcast (delayed)"}`
+      : comparison?.reason || "Waiting for the same verified observation for both estimates.";
+  }
   const card = $("live-v2-section");
   const badge = $("live-v2-badge");
   const headline = $("live-v2-headline");
@@ -1935,11 +2121,53 @@ function renderHistory(points) {
     clock(last);
 }
 
+function renderWinnerChecks(state) {
+  currentResultSession = state.session_id;
+  syncReplayControls(state);
+
+  const result = state.match_result || {};
+  const heading = $("match-result-winner");
+  heading.textContent = result.status === "verified"
+    ? `${teamName(result.winner_side)} won`
+    : !state.match_id ? "Awaiting a match"
+    : result.status === "unavailable" ? "Final winner unavailable"
+    : state.mode === "recorded" ? "Winner hidden until playback finishes"
+    : "Awaiting verified final result";
+  heading.className = result.status === "verified" ? "winner-confirmed" : "";
+  $("match-result-note").textContent = result.status === "verified"
+    ? `${state.mode === "recorded" ? "Saved completed-match result" : "Provider-confirmed final result"}. Checkpoint calls below are preserved from their observed times.`
+    : result.message || (state.mode === "recorded"
+      ? "The winner and correctness badges are revealed only at natural playback completion. Stopping early keeps the result hidden."
+      : "Feed loss or stopping collection does not establish the winner. Automatic checks run every minute for up to two hours; you can check again later.");
+  const check = $("check-result");
+  check.hidden = state.mode !== "live" || result.status === "verified";
+  check.disabled = resultWritePending || state.result_check?.busy || Date.now() / 1000 < (state.result_check?.next_check_at || 0);
+  check.textContent = resultWritePending || state.result_check?.busy ? "Checking result…" : "Check result";
+  const rows = $("winner-checks");
+  rows.replaceChildren();
+  const labels = { pending: "Waiting for checkpoint", not_captured: "Not captured", awaiting_result: result.status === "unavailable" ? "Result unavailable" : "Awaiting result", correct: "Correct", incorrect: "Incorrect" };
+  for (const item of state.prediction_checks || []) {
+    const row = document.createElement("tr");
+    row.append(text("th", clock(item.cutoff_seconds)),
+      text("td", item.predictor === "ict324" ? "ICT 324 checkpoint" : "Continuous · experimental"),
+      text("td", item.prediction ? sideLabel(predictedSide(item.prediction), "Unavailable") : "—"),
+      text("td", item.prediction ? clock(item.prediction.observed_seconds) : "—"));
+    const badge = text("span", labels[item.status] || "Unavailable", `winner-check-badge is-${item.status}`);
+    const cell = document.createElement("td");
+    cell.append(badge);
+    row.append(cell);
+    rows.append(row);
+  }
+}
+
 function render(state) {
+  latestState = state;
   applyTeamDisplay(state.team_display || state.coaching?.team_display);
+  renderWinnerChecks(state);
+  updateConnectionFeedback();
   $("status").textContent = statusNames[state.status] || state.status;
   $("status").className = "status " + state.status;
-  $("message").textContent = state.message;
+  setText($("message"), state.message);
   $("match-label").textContent = state.match_id ? `Match ${state.match_id}` : "No connection";
 
   const isHistorical = Boolean(state.coaching?.historical_only);
@@ -2195,59 +2423,161 @@ function renderLiveObjectives(objectives, objectiveAlerts, streamStatus) {
 }
 
 async function refresh() {
-  if (busy) return;
+  if (busy) { refreshQueued = true; return; }
   busy = true;
+  const version = matchActionVersion;
+  const requestedAt = Date.now();
   try {
     const r = await fetch("/api/state");
     if (!r.ok) throw new Error("Could not read predictor state");
     const state = await r.json();
+    if (version !== matchActionVersion) return;
+    dashboardOffline = false;
+    if (connectAttempt?.acknowledgedAt && requestedAt >= connectAttempt.acknowledgedAt) {
+      if (state.mode === "live" && state.match_id === connectAttempt.matchId && state.session_id !== connectAttempt.previousSession) {
+        connectAttempt.awaitingState = false;
+      } else {
+        connectAttempt = null;
+      }
+    }
     if (!controlsInitialized && state.match_id && document.activeElement !== $("match-id")) {
       $("match-id").value = String(state.match_id);
       controlsInitialized = true;
     }
     render(state);
   } catch {
+    if (version !== matchActionVersion) return;
+    dashboardOffline = true;
+    updateConnectionFeedback();
     $("status").textContent = "Dashboard offline";
     $("message").textContent =
       "The local coaching dashboard is not responding. Start it again to reconnect.";
   } finally {
     busy = false;
+    if (refreshQueued) {
+      refreshQueued = false;
+      void refresh();
+    }
   }
 }
 
 $("connect-form").addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (matchRequestPromise || stopWritePending || playbackStartPending) return;
+  if (latestState?.mode === "live" && ["connecting", "buffering", "reconnecting"].includes(latestState.status)) return;
+  const version = ++matchActionVersion;
+  const matchId = Number($("match-id").value);
+  connectionError = "";
+  dashboardOffline = false;
+  connectAttempt = {matchId, previousSession: latestState?.session_id, started: Date.now(), awaitingState: true};
+  updateConnectionFeedback();
+  const request = post("/api/connect", {match_id: matchId, broadcast_url: $("broadcast-url").value.trim()});
+  matchRequestPromise = request;
+  updateConnectionFeedback();
   try {
-    await post("/api/connect", {
-      match_id: Number($("match-id").value),
-      broadcast_url: $("broadcast-url").value.trim(),
-    });
-    await refresh();
+    await request;
+    if (version === matchActionVersion && connectAttempt) connectAttempt.acknowledgedAt = Date.now();
   } catch (error) {
-    toast(error.message);
+    if (version === matchActionVersion) {
+      connectAttempt = null;
+      connectionError = error.message;
+      toast(error.message);
+    }
+  } finally {
+    if (matchRequestPromise === request) matchRequestPromise = null;
+    updateConnectionFeedback();
+    if (version === matchActionVersion) await refresh();
   }
 });
 
 $("stop").addEventListener("click", async () => {
+  if (stopWritePending) return;
+  const version = ++matchActionVersion;
+  const pending = matchRequestPromise;
+  connectAttempt = null;
+  connectionError = "";
+  stopWritePending = true;
+  updateConnectionFeedback();
+  syncReplayControls(latestState);
   try {
+    // Cancel the actual server attempt even when its POST acknowledgement is slow.
+    if (pending) await pending.catch(() => {});
     await post("/api/stop");
-    await refresh();
   } catch (error) {
-    toast(error.message);
+    if (version === matchActionVersion) { connectionError = error.message; toast(error.message); }
+  } finally {
+    stopWritePending = false;
+    updateConnectionFeedback();
+    syncReplayControls(latestState);
+    if (version === matchActionVersion) await refresh();
   }
 });
 
 async function startPlayback(fixture) {
+  if (playbackStartPending || matchRequestPromise || stopWritePending) return;
+  const version = ++matchActionVersion;
+  connectAttempt = null;
+  connectionError = "";
+  dashboardOffline = false;
+  playbackStartPending = true;
+  const request = post("/api/playback", fixture ? {fixture} : {});
+  matchRequestPromise = request;
+  updateConnectionFeedback();
   try {
-    await post("/api/playback", fixture ? { fixture } : {});
-    await refresh();
+    await request;
+    controlsInitialized = false;
   } catch (error) {
-    toast(error.message);
+    if (version === matchActionVersion) { connectionError = error.message; toast(error.message); }
+  } finally {
+    if (matchRequestPromise === request) matchRequestPromise = null;
+    playbackStartPending = false;
+    updateConnectionFeedback();
+    if (version === matchActionVersion) await refresh();
   }
 }
 
 $("playback").addEventListener("click", () => startPlayback());
 $("playback-pilot")?.addEventListener("click", () => startPlayback("pilot"));
+$("playback-random").addEventListener("click", () => startPlayback("random"));
+
+async function toggleReplay() {
+  const session = currentResultSession;
+  if (playbackWritePending || !session || matchRequestPromise || stopWritePending) return;
+  const version = ++matchActionVersion;
+  const action = playbackAction;
+  playbackWritePending = true;
+  syncReplayControls(latestState);
+  try {
+    await post("/api/playback/control", { session_id: session, action });
+    if (version === matchActionVersion && latestState?.session_id === session && latestState.playback) {
+      latestState.playback.state = action === "pause" ? "paused" : "running";
+      updateConnectionFeedback();
+    }
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    playbackWritePending = false;
+    syncReplayControls(latestState);
+    await refresh();
+  }
+}
+$("replay-toggle").addEventListener("click", toggleReplay);
+$("floating-replay")?.addEventListener("click", toggleReplay);
+
+$("check-result").addEventListener("click", async () => {
+  const session = currentResultSession;
+  if (resultWritePending || !session) return;
+  resultWritePending = true;
+  $("check-result").disabled = true;
+  try {
+    await post("/api/result/check", { session_id: session });
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    resultWritePending = false;
+    await refresh();
+  }
+});
 
 $("focus-side").addEventListener("change", async (e) => {
   try {
@@ -2323,5 +2653,22 @@ fetch("/api/catalog")
   .catch(() => {});
 
 fetchItemCatalog();
+fetch("/api/recordings")
+  .then((response) => {
+    if (!response.ok) throw new Error("Recording library unavailable");
+    return response.json();
+  })
+  .then((library) => {
+    randomRecordingsAvailable = Boolean(library.available && library.count > 0);
+    $("playback-random").disabled = Boolean(matchRequestPromise) || stopWritePending || playbackStartPending || !randomRecordingsAvailable;
+    $("playback-random-hint").textContent = randomRecordingsAvailable
+      ? `${library.count} saved matches · shuffled without immediate repeats. Development recordings for demonstration, not an accuracy test. Winner stays hidden until playback ends.`
+      : library.message || "No eligible saved recordings are available. The two fixed demos still work.";
+  })
+  .catch(() => {
+    $("playback-random-hint").textContent = "Recording library unavailable. Restart the updated dashboard to enable random demos.";
+  });
+initializeUsability();
 refresh();
 setInterval(refresh, 1500);
+setInterval(updateConnectionFeedback, 1000);

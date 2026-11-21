@@ -1,0 +1,60 @@
+{
+  "rows": [
+    {
+      "feature_domain": "Match clock & cutoff timing",
+      "original_ict324_checkpoint": "Exact 9:00, 15:00, 20:00 snapshots (1,000 mixed-queue matches); growth lookback uses the latest valid earlier player observation within <=180s at 9:00/15:00 and <=300s at 20:00 (audited earlier snapshots at 6:00/12:00/15:00; no 17:00 requirement)",
+      "coarse_browser_bulk": "Actual coarse stat snapshots only (actual snapshots); 0 games have 17:00 (1020s); 9:00/15:00/20:00 exact on 1,180/1,200 common final games",
+      "cached_5s_demo_live_v2": "5-second bucketed demo ticks (500 ranked matches; pause-adjusted match time)",
+      "live_sse_telemetry": "Continuous server tick + CCitadelGameRulesProxy pause-corrected clock (broadcast-delayed)",
+      "cross_pipeline_compatibility": "Distinct timing grids; coarse bulk has 0 exact 17:00 frames and cannot support a hypothetical exact 17m->20m three-minute trend (kept distinct from the accepted ICT 324 benchmark's <=300s lookback window); never interpolate missing snapshots"
+    },
+    {
+      "feature_domain": "Team & player souls / economy",
+      "original_ict324_checkpoint": "Cumulative team souls, inter-team souls_difference, team soul spread, ranked player souls/shares, and per-player soul_growth_per_minute from the latest valid prior observation within <=180s (9m/15m) or <=300s (20m)",
+      "coarse_browser_bulk": "net_worth_a/b/diff, souls_std_a/b/diff, souls_growth_a/b/diff (computed from actual previous shared snapshot; interval retained)",
+      "cached_5s_demo_live_v2": "m_iGoldNetWorth per controller every 5s + 180s lookback growth",
+      "live_sse_telemetry": "CCitadelPlayerController m_PlayerDataGlobal__m_iGoldNetWorth (exact live parity)",
+      "cross_pipeline_compatibility": "Core economy has exact live parity, but growth intervals/units differ across pipelines and must be verified before transfer"
+    },
+    {
+      "feature_domain": "Kills, deaths, assists & death deltas",
+      "original_ict324_checkpoint": "Cumulative team K/D/A and inter-team differences (kills_difference, deaths_difference, assists_difference) at each cutoff; no temporal K/D/A deltas",
+      "coarse_browser_bulk": "Cumulative K/D/A + death_increase_since_previous_a/b/diff across actual interval (<=300s); NO remaining respawn or alive status",
+      "cached_5s_demo_live_v2": "Cumulative K/D/A + verified alive counts & remaining respawn timers from pawn/controller",
+      "live_sse_telemetry": "CCitadelPlayerController + CCitadelPlayerPawn verified alive status & remaining respawn",
+      "cross_pipeline_compatibility": "Bulk death-count increments != current remaining respawn or alive availability; never confuse inter-team differences with temporal deltas or fill missing live respawn/alive with zeros"
+    },
+    {
+      "feature_domain": "Guardians, Walkers & Base Guardians",
+      "original_ict324_checkpoint": "Separate objective-experiment follow-up (Guardians/Walkers at cutoffs; null gain on small cohort)",
+      "coarse_browser_bulk": "Cumulative guardian_lost, walker_lost, base_lost from post-match objective metadata timestamps",
+      "cached_5s_demo_live_v2": "Not included in frozen live-v2-20261119-ranked500 features",
+      "live_sse_telemetry": "Phase A 4th SSE stream: observed standing CNPC_TrooperBoss / Tier2 / BarrackBoss (36/36 & 12/12 lifecycle verified; completeness_verified=False, lost_counts=None)",
+      "cross_pipeline_compatibility": "Live stream reports observed standing only until full-map completeness on mid-match join is empirically proven"
+    },
+    {
+      "feature_domain": "Shrines & Patron phase (Stage 1 / Core)",
+      "original_ict324_checkpoint": "Not in primary 9/15/20 benchmark",
+      "coarse_browser_bulk": "Included in full objectives arm (shrine_lost, patron_lost, base_exposed)",
+      "cached_5s_demo_live_v2": "Unavailable",
+      "live_sse_telemetry": "Explicitly unavailable live (shrines_available=False, patron_phase_available=False; Tier3Core has m_iTeamNum=0, health=0)",
+      "cross_pipeline_compatibility": "NO live parity; offline browser objectives arm includes information unavailable live"
+    },
+    {
+      "feature_domain": "Item events / owned inventory / roles",
+      "original_ict324_checkpoint": "Not used",
+      "coarse_browser_bulk": "Unfiltered items.* arrays (purchases_last180 / sales_last180) can include ability records; unclassified item/ability activity, NOT owned slots or power spikes",
+      "cached_5s_demo_live_v2": "Controller owned upgrades verified in demo cohort; manual roles excluded from ML",
+      "live_sse_telemetry": "Controller owned upgrades when present; manual coach roles/item targets stay desk-only (never ML inputs)",
+      "cross_pipeline_compatibility": "Bulk raw item/ability events != owned inventory slots or confirmed power spikes"
+    },
+    {
+      "feature_domain": "Outcome availability & source amendment",
+      "original_ict324_checkpoint": "Static completed-match snapshot (1,000 games; chronological 639 fitting / 161 validation / 200 test)",
+      "coarse_browser_bulk": "Purged by provider-record created_at (operational ingestion marker; exact historical public API visibility unverified); Part 130 availability-amended replacement",
+      "cached_5s_demo_live_v2": "Chronological split of 500 ranked demo matches (400 dev / 100 final test)",
+      "live_sse_telemetry": "Real-time spectator broadcast (broadcast-delayed; 75s lag / 20s quiet gates on objectives)",
+      "cross_pipeline_compatibility": "Retrospective offline purging != verified historical live API accessibility"
+    }
+  ]
+}

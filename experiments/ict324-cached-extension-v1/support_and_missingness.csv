@@ -1,0 +1,15 @@
+cohort,observed_seconds,minute_label,games_with_exact_snapshot,total_cohort_games,missing_games,coverage_rate
+final_examined_1200_amended,360,6:00,1200,1200,0,1.0
+final_examined_1200_amended,540,9:00,1198,1200,2,0.998333
+final_examined_1200_amended,720,12:00,1194,1200,6,0.995
+final_examined_1200_amended,900,15:00,1189,1200,11,0.990833
+final_examined_1200_amended,1020,17:00,0,1200,1200,0.0
+final_examined_1200_amended,1200,20:00,1180,1200,20,0.983333
+final_examined_1200_amended,common_540_900_1200,9/15/20 common,1180,1200,20,0.983333
+development_oof_4000,360,6:00,4000,4000,0,1.0
+development_oof_4000,540,9:00,3995,4000,5,0.99875
+development_oof_4000,720,12:00,3984,4000,16,0.996
+development_oof_4000,900,15:00,3964,4000,36,0.991
+development_oof_4000,1020,17:00,0,4000,4000,0.0
+development_oof_4000,1200,20:00,3919,4000,81,0.97975
+development_oof_4000,common_540_900_1200,9/15/20 common,3919,4000,81,0.97975

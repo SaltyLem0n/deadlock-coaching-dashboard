@@ -2,9 +2,19 @@
 
 The project supports a competitive Deadlock coach or shot-caller reviewing how their team can recover from a soul deficit. The professor approved the esports topic and suggested an F1-style ML dashboard, as reported by the project owner.
 
-**Current status, checked 19 November 2026:** the integrated application includes live telemetry, item and respawn displays, 14 coaching roles, preserved checkpoint models and an experimental continuous winner model. The newer death × remaining-objectives experiment has collected data and frozen a protocol; no completed results were present at this check. See the [research and model status](research-and-model-status.md) for the evidence, separate datasets and limitations, and the [ICT 324 paper-review handoff](ict324-paper-review-handoff.md) before transferring findings into the research paper.
+**Current status, checked 20 November 2026:** the active local model remains experimental live-v2. The 8,000-game browser candidate has a completed availability-amended 1,200-game offline evaluation (Brier 0.182127 versus soul lead 0.187988; not activated) and a completed post hoc exact 9/15/20 cutoff extension (`ict324-cached-extension-v1`, common 1,180 final games all spanning zero; reconciled with late-game `30+m`/`40+m` objective gains). Phase A adds observed-standing objective telemetry, bounded real reconnect evidence, and visually verified desktop/mobile UI fixture states (losses, Shrines and Patron phase remain unknown/unavailable). The larger-evaluation protocol remains a draft awaiting review/authorization. A local class-demo comparison displays the frozen soul-lead baseline alongside live-v2. See [ICT 324 research extension](ict324-research-extension.md), [current research/model status](research-and-model-status.md), and [live objectives](live-objectives.md).
 
 ## Project pages
+
+- [Scrolling, floating replay controls and connection feedback](ui-usability.md) documents the 21 November usability update, including the mobile Controls drawer and verification evidence.
+
+- [Illustrated User Guide](user-guide.md) ([offline HTML](../docs/user-guide/index.html) · [printable PDF](../docs/user-guide/Deadlock%20Coaching%20Dashboard%20User%20Guide.pdf)) — step-by-step beginner guide covering startup, recorded/random playback, live connections, focus teams, predictions, roles/items, objectives, winner checks, troubleshooting, and the ICT 324 classroom demo.
+- [ICT 324 research extension & cross-course summary](ict324-research-extension.md) summarizes the cached 9/15/20 cutoff analysis, revised 6-page ICT 324 paper/supplement, extension notebooks, and local demo boundaries.
+- [Winner checks and replay controls](winner-results-and-replay.md) documents the 20 November UI update: actual winners, correctness of captured calls, and recorded Pause/Resume.
+
+- [Class demo: soul lead and live-v2](class-demo-comparison.md) explains the paired recorded/live display and its original held-out test scores.
+- [Live objectives: capabilities, evidence and next steps](live-objectives.md) explains the fourth stream, lifecycle audit, resolved review findings and remaining gates.
+- [Browser bulk data and completed offline evaluation](browser-bulk-workflow.md) separates historical acquisition from the now-examined final cohort.
 
 - [Current research, models and extra-data status](research-and-model-status.md) is the current evidence index; older experiment pages retain their historical scope.
 - [Is the 20-minute winner snapshot more accurate?](winner-snapshot-timing.md) checks one saved winner prediction per game/cutoff and distinguishes the continuous model from the original checkpoints.
@@ -32,6 +42,7 @@ The project supports a competitive Deadlock coach or shot-caller reviewing how t
 - Hidden King and The Archmother are display names for stable team identities. Coach focus, 14 nonexclusive role tags and item milestones drive explainable coaching; manual settings do not alter ML inputs or add probability bonuses.
 - Use only causally available observations. Unknown/stale required data suppresses a live estimate. Fixed-cutoff studies use match-level rows/splits; continuous studies contain correlated frames and report match-balanced metrics and match-cluster uncertainty.
 - The current continuous model remains experimental: its full calibrated model did not beat the soul-lead logistic baseline. Extra features and later observations do not automatically mean better generalization.
+- Verify live features first, then evaluate across more varied games/dates. Changed candidates require a new untouched holdout; Phase B training and activation remain separate decisions.
 - Keep new death/objective research versioned separately, verify live feature parity before activation, and preserve the original paper's benchmark. Use the existing Deadlock Wiki extraction for the theme and verify asset terms before public deployment.
 
 ## Course milestones

@@ -1,0 +1,35 @@
+{
+  "checked_at_utc": "2026-11-20T10:46:12.427172+00:00",
+  "scope": "documentation reconciliation only; no API/model/GUI/test execution",
+  "wiki_pages_updated": [
+    "wiki\\Home.md",
+    "wiki\\research-and-model-status.md",
+    "wiki\\live-coaching-integration.md",
+    "wiki\\items-respawn-and-timing.md",
+    "wiki\\development-log.md",
+    "wiki\\browser-bulk-workflow.md",
+    "wiki\\ict324-paper-review-handoff.md",
+    "wiki\\final-test-downloads-browser-bulk-v1.md",
+    "wiki\\live-objectives.md"
+  ],
+  "local_links_checked": 95,
+  "missing_local_links": [],
+  "protected_files_rehashed": 35,
+  "protected_files_changed": [],
+  "candidate_frozen_sources_and_22protected_artifacts_preserved": true,
+  "browser_final_metrics_checked_against_json": true,
+  "agy_ui_sync_protocol_work": "in progress, as reported by user; no completion assumed",
+  "research_sequence": "verify live source definitions, then larger evaluation; retraining needs new untouched final data",
+  "committed_or_pushed_by_this_update": false,
+  "file_hashes": {
+    "wiki\\Home.md": "7d0102839dd3e9af7952429ef77ca36168be1f3a906336a6ba41ec3863be6330",
+    "wiki\\research-and-model-status.md": "4d0de59e15bfb8611d11dea709532d7558973e5fabc7d14e190ac9e1ca6f6795",
+    "wiki\\live-coaching-integration.md": "fd58c5152a120b01a56c4bd582c80b925a5aa32fadb99528c466e062275b2df8",
+    "wiki\\items-respawn-and-timing.md": "9b2d3a358fb7920b0c1ecf8229e62bec061d31ad089e72618e46b0dd6f42ffbc",
+    "wiki\\development-log.md": "ae8b1ff20113dae565a08e4bd7aef3391f189df1700c6d696b0108d5258ae6af",
+    "wiki\\browser-bulk-workflow.md": "5881927b38830e3db52cdb0ef2ac6840345b2610cd0b534c766505829f49f9d3",
+    "wiki\\ict324-paper-review-handoff.md": "0922e0cc859f69de12eff5984f8465752962a450b81dd8b155c4a7dae41e504f",
+    "wiki\\final-test-downloads-browser-bulk-v1.md": "b7bddccbb5af316d18ba560e30b9c61235c811416fe50a0c0b7ff49f9481fc9e",
+    "wiki\\live-objectives.md": "920bb304e3a028630206cdaaca59d01b77af131290625bae087e14be6b213207"
+  }
+}

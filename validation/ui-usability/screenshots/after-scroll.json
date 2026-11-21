@@ -1,0 +1,12 @@
+{
+  "before": {
+    "main": 0,
+    "sidebar": 0
+  },
+  "after": {
+    "main": 0,
+    "sideContent": 1140,
+    "sideHeight": 607,
+    "sidebar": 533.0908813476562
+  }
+}

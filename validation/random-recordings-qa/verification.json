@@ -1,0 +1,49 @@
+{
+  "verified_at_utc": "2026-11-20T15:54:33.403096+00:00",
+  "client_date": "2026-11-20",
+  "dashboard_url": "http://127.0.0.1:8766/",
+  "library_count": 394,
+  "source": "existing_saved_development_matches_over_20_minutes",
+  "pool_winner_counts": {
+    "team_a": 199,
+    "team_b": 195
+  },
+  "final_test_overlap": 0,
+  "selection_uses_prediction_correctness": false,
+  "browser_selected_match_ids": [
+    139653219,
+    139618280
+  ],
+  "consecutive_browser_selections_different": true,
+  "pause_and_hidden_outcome_verified": true,
+  "keyboard_resume_verified": true,
+  "completed_random_match_id": 139618280,
+  "mobile_no_page_overflow": true,
+  "browser_console_errors": [],
+  "tests_passed": 180,
+  "new_library_tests": 7,
+  "additional_targeted_tests_passed": 25,
+  "test_log": "runtime/random-recordings-tests.log",
+  "protected_files_checked": 22,
+  "protected_files_changed": [],
+  "fixed_fixture_hashes": {
+    "examples/research-match.json": "bfe75242d8cbfbbf073d49466e70bd86f557c24b0bf529a76d3a3acb08c1ae65",
+    "live-v2/pilot-demo-match.json": "c05f1764f93a28442e441e425f4af9d97b459bb22acf20209d1a99058f2251b7"
+  },
+  "new_downloads_for_library": 0,
+  "model_training_or_final_test_evaluation": false,
+  "source_sha256": {
+    "deadlock_live/recorded_library.py": "151c50a38f8c71374246163a08c19a099e311bc01192519494185cd742a18f50",
+    "deadlock_live/match_results.py": "c38a75f923cd5cf6e55234946113e57dace3fbbe01ad63896e0f8a74d7bd8a6b",
+    "deadlock_live/runner.py": "63081239e3f8b8897ebc8e1fe97058245392fc56d28a4fa66ddd0836e0d3122a",
+    "deadlock_live/server.py": "1816a48312c1d05c1686415d926927c8d664fc4b22b51ba9d7df73e5f4484abe",
+    "web/index.html": "d5dc63c5d29def6ea869fc458f525aeabd89396bb65db92eb7c32edb694709a8",
+    "web/app.js": "595a64c8cc331d97bd34f994875d23bdfae9b47b7e60bd930ed728766c378be3",
+    "tests/test_recorded_library.py": "9204b553041b499db97b72a16f0fa4b7c7dc1324346d955d36bcbed37225c14f"
+  },
+  "screenshots": [
+    "validation\\random-recordings-qa\\screenshots\\random-finished.jpg",
+    "validation\\random-recordings-qa\\screenshots\\random-mobile.jpg",
+    "validation\\random-recordings-qa\\screenshots\\random-paused.jpg"
+  ]
+}

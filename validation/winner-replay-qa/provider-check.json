@@ -1,0 +1,19 @@
+{
+  "checked_match_id": 139032895,
+  "result": {
+    "status": "verified",
+    "winner_side": "team_a",
+    "source": "Provider completed-match SQL metadata",
+    "verified_at_utc": "2026-11-20T12:25:46.970535+00:00",
+    "metadata": {
+      "match_id": 139032895,
+      "start_time": "2026-11-17T08:59:08Z",
+      "duration_s": 2311,
+      "winning_team": "Team0",
+      "match_outcome": "TeamWin"
+    },
+    "source_sha256": "f80d42fdec996e88f0cced28df1585b966e7f9e10eb22da4f0d06283e821a9ee"
+  },
+  "bytes_consumed": 127,
+  "scope": "One bounded provider completed-match result lookup; no model inference or training"
+}

@@ -1,5 +1,37 @@
 # Development Log
 
+## 21 November 2026 — dashboard usability
+
+- Added independent desktop sidebar scrolling, an accessible mobile Controls drawer, bottom-right shared Pause/Resume and Back to top controls, a compact persistent match status, and immediate/staged live-connection feedback. Existing models, data and backend APIs remain unchanged.
+- AGY supplied HTML/CSS layout changes; Codex integrated JavaScript and reviewed the result. Corrected native backdrop scroll locking and accessible icon labels during browser checks.
+- Verified 185 application tests, 30 unchanged protected/backend artifact hashes, desktop/mobile/breakpoint behavior, fixed/random recorded playback, and offline connection success/error/slow/quota/reconnect scenarios. No game-provider requests or new research evaluation were needed. [Behavior and evidence](ui-usability.md)
+
+## 20 November 2026 (evening) — ICT 324 cached-only extension, 6-page paper, supplement, notebooks & local site
+
+- Completed cached-only post hoc evaluation (`experiments/ict324-cached-extension-v1/`, `analysis/ict324_cached_extension.py`, 4/4 unit tests): recounted `1,200` final games (`max_abs_brier_diff = 5.55e-17`) and analyzed exact 9:00/15:00/20:00 cutoffs (`1,180` common final games; `3,919` common dev OOF games; `0` games with `17:00`). All 3 exact cutoff whole-match 95% CIs span zero, reconciling ICT 324's null early/mid Guardian/Walker result with late-game `30+m`/`40+m` objective gains without implying causation.
+- Revised ICT 324's `Deadlock Final Research Paper.docx`/`.pdf` (exact 6 pages, LibreOffice rendered & all 6 pages visually inspected), created `Deadlock Research Extension Supplement.md`, `ICT336 Evidence Paper Review 2026-11-20.md` (preserving the 19 Nov review verbatim), and executed `Deadlock Research Extension Evidence.ipynb` (5/5 cells, 0 errors; original `Deadlock Data Mining Evidence.ipynb` byte-identical).
+- Appended Section 25 to `ICT336 Deadlock Code and Evidence.ipynb` (67 cells / 34 executed code cells / 0 errors / 22 protected artifacts unchanged), rebuilt the local ICT 324 static site (0 student IDs, 0 broken local links), added [ict324-research-extension.md](ict324-research-extension.md), and left all concurrent owner coaching UI edits untouched.
+
+## 20 November 2026 — winner verification and replay controls
+
+- Added **Play random recorded match** with 394 eligible locally saved development games, shuffled without immediate repeats and independent of model correctness. The final-test set is excluded; no new downloads or training are performed. The two fixed demos remain. [Random-library verification](../validation/random-recordings-qa/verification.json)
+
+- Added the actual-winner panel and Correct/Incorrect/Not captured checks for frozen ICT 324 and continuous 9/15/20-minute calls. Recorded outcomes are fixture-hash-bound and hidden until natural playback completion; live results require verified completed-match provider metadata.
+- Added server-side Pause/Resume across all recorded formats, cancellation on Stop/session replacement, bounded result polling, cooldown/combined-budget handling, and bounded retries for transient Windows save locks. Original models and prediction thresholds remain unchanged.
+- Verified 173 application tests, desktop/mobile rendering, keyboard resume, real completed-match metadata (127 bytes), and recorded result comparisons. [Behavior and evidence](winner-results-and-replay.md)
+- Updated app started on local port 8766. The older idle instance on 8765 was retained because automatic approval review blocked stopping it; no public deployment occurred.
+
+## 20 November 2026 — offline evaluation and live-objective wiki reconciliation
+
+- Updated the [current research/model status](research-and-model-status.md), [integration](live-coaching-integration.md), [items/respawn](items-respawn-and-timing.md), browser workflow and ICT324 paper handoff against saved evidence. Entries below remain dated history.
+- Documented the completed availability-amended browser evaluation: 1,200 games / eight dates, additive Brier 0.182127 versus soul lead 0.187988, with paired uncertainty and source limits. It remains offline/inactive. LDO-v1's review/protocol caveats remain attached to its point estimates.
+- Added [live-objectives capabilities/evidence](live-objectives.md): corrected lifecycle audit, real four-stream reconnect receipt and the three resolved Codex findings. Total losses, Shrines and Patron phase remain unknown/unavailable.
+- Notebook Sections 20–24 now cover LDO review, migration/shared data, browser development/final and Phase A. Latest saved receipt: 65 cells / 33 executed code cells / zero errors. AGY's 261-test report is distinct from Codex's 24 focused checks.
+- The user reports AGY is processing active/retained/urgent UI fixtures, intended-file synchronization and larger-evaluation protocol preparation. These remain in progress; Phase B training, activation and public hosting are not authorized by the documentation update.
+- Recorded the accepted sequence: verify live features first, then broaden evaluation across varied games/dates. A changed candidate needs newly frozen choices and untouched final data. Original ICT324 research and active model stay preserved.
+- This wiki update runs documentation/link and preservation checks only; no new network probe, model fitting/scoring or full regression.
+
+
 ## 19 November 2026 — current evidence index and research handoff
 
 - Added the [current research/model/data status](research-and-model-status.md) and [ICT 324 paper-review handoff](ict324-paper-review-handoff.md). The earlier entries below are dated history; they do not describe the latest application state.

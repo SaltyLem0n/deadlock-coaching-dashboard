@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "analysis_id": "ict324-cached-extension-v1",
+  "created_at_utc": "2026-11-20T13:26:00+00:00",
+  "status": "post_hoc_cached_extension_protocol",
+  "disclosure": {
+    "post_hoc_of_examined_cohort": true,
+    "preregistration_of_original_experiment": false,
+    "fresh_untouched_test": false,
+    "authorizes_downloads": false,
+    "authorizes_training_or_refit": false,
+    "authorizes_calibration_or_threshold_tuning": false,
+    "authorizes_model_selection_or_activation": false,
+    "phase_b_draft_unchanged": "experiments/phase-b-larger-eval/protocol-draft-v1.json"
+  },
+  "inputs": {
+    "candidate_version": "browser-bulk-v1-balanced8000",
+    "final_dataset_version": "bulk-final-balanced1200-amended-v1",
+    "development_dataset_version": "bulk-development-balanced8000-v1",
+    "shared_hashes": {
+      "final_predictions": "46a32470357c2de765eb281104d3a104766eed4ffe87de8394e4d5cd033006ed",
+      "final_manifest": "29c7840023368d6196e2d545ac6792e4af69b45a6465229cd4af4c8bd6f5a126",
+      "final_matches": "157ddcc88efe9454091ca42a9511528f66b7e90d9010bb6f2a33afd66c6e8ea3",
+      "dev_oof_predictions": "c018c7aafa29cc6e01acac57ab159db10055ffccb182daa39a76f775cc32c860",
+      "dev_manifest": "bf653a0ff265941c103049308e795a360148204f4f9cbf3739869f39f854abb5",
+      "dev_matches": "e8c8f085baa5125196779b122d8251bcff2ceb0fedd8ac94f2db0ce157a399f9",
+      "candidate_freeze": "79484b46a66e01b5f2a8b9261373c158fcf5459ae6259cde7d25f122cdf092d2",
+      "candidate_joblib": "d0333e049f0a77cbc3e6c1eacd3b3aefb722d773446afde82e6b8d5e02dd1508"
+    },
+    "repo_hashes": {
+      "dev_protocol": "f00640327b95aa8b30611db4fd818e884d98b9eebc74de29b0437c00474e9da5",
+      "final_eval": "40790e51df501c38f9681a5ea7c24e77f95845883281533189aa06cd97091146",
+      "numerical_review": "3a887737f80bdb41e0dafb720e64030292a522b222b9666e3ed397f8019b04b3",
+      "active_model": "e4ff2d579ce7009c69b11c8ab1c8635098b0ff34e7189690d0921cf0bea39177"
+    }
+  },
+  "inclusion_and_matching_rules": {
+    "unique_key": ["match_id", "observed_seconds"],
+    "constant_target_per_match": "team_a_win",
+    "probability_bounds": [0.0, 1.0],
+    "exact_cutoff_seconds": [540, 900, 1200],
+    "interpolation_allowed": false,
+    "backfill_allowed": false,
+    "lookahead_allowed": false,
+    "populations": [
+      "final_available_per_cutoff",
+      "final_common_intersection_9_15_20",
+      "development_oof_available_per_cutoff",
+      "development_oof_common_intersection_9_15_20"
+    ],
+    "development_oof_provenance_requirement": "Include development predictions ONLY if every match_id belongs strictly to expanding_folds validation_ids (zero training/in-sample rows) and matches exact out-of-fold lineage."
+  },
+  "arms": {
+    "primary_selected_arm_preserved": "p_additive_cal",
+    "primary_comparison_arms": [
+      "p_soul_lead",
+      "p_base_cal",
+      "p_death_cal",
+      "p_objectives_cal",
+      "p_additive_cal"
+    ],
+    "raw_sensitivity_arms": [
+      "p_base_raw",
+      "p_death_raw",
+      "p_objectives_raw",
+      "p_additive_raw"
+    ],
+    "secondary_optional_arms": [
+      "p_products_cal",
+      "p_transactions_cal"
+    ],
+    "soul_baseline_identity": {
+      "continuous_browser_p_soul_lead": "SoulLeadLogisticBaseline (1-feature logistic probability on net_worth_diff, fitted on fit partition)",
+      "original_ict324_hard_rule": "Deterministic sign rule (team_a_souls >= team_b_souls -> Team A) — distinct baseline, never merged with p_soul_lead"
+    }
+  },
+  "classification_threshold_rule": {
+    "threshold": 0.5,
+    "tie_rule": "p >= 0.5 predicts team_a_win = 1",
+    "optimization_allowed": false,
+    "original_ict324_thresholds_unchanged": true
+  },
+  "metrics": {
+    "all_time_and_band_recount": [
+      "match_balanced_brier",
+      "weighted_frame_accuracy"
+    ],
+    "per_cutoff_one_row_per_game": [
+      "brier",
+      "accuracy",
+      "tp",
+      "fp",
+      "tn",
+      "fn",
+      "f1",
+      "auroc_if_both_classes_present"
+    ]
+  },
+  "uncertainty_procedure": {
+    "label": "exploratory_post_hoc_multiple_comparisons_disclosed",
+    "seed": 336,
+    "replicates": 2000,
+    "common_cohort_joint_game_bootstrap": true,
+    "date_cluster_sensitivity_bootstrap": true,
+    "date_cluster_support_note": "Final cohort spans 8 UTC start dates; cluster intervals with 8 clusters are coarse sensitivity bounds, not asymptotic exact intervals.",
+    "paired_comparisons": [
+      ["p_additive_cal", "p_soul_lead"],
+      ["p_base_cal", "p_soul_lead"],
+      ["p_death_cal", "p_base_cal"],
+      ["p_objectives_cal", "p_base_cal"],
+      ["p_additive_cal", "p_base_cal"],
+      ["p_additive_cal", "p_objectives_cal"]
+    ]
+  }
+}

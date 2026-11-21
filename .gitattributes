@@ -5,6 +5,8 @@
 *.png -text
 *.jpg -text
 *.pdf -text
+# The guide verification receipt records this generated artifact's exact bytes.
+docs/user-guide/index.html -text
 *.joblib -text
 models/** -text
 model/** -text

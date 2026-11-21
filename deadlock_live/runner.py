@@ -1,8 +1,11 @@
 """Run, record, replay, and score live matches for the local dashboard."""
 import copy
+import hashlib
 import json
 import threading
 import time
+import uuid
+from itertools import groupby
 from pathlib import Path
 
 from .api import ApiError, DeadlockApi, PROJECT, QUERIES, build_stream_queries, utc_now
@@ -19,7 +22,11 @@ from .core_items import (
     sanitize_core_item_targets,
 )
 from .objectives_live import CombinedBudgetObjectiveStream, LiveObjectiveTracker
+from .demo_comparison import FrozenDemoComparison
 from .research import ResearchModels
+from .playback import PlaybackGate
+from .match_results import MatchResultClient, WinnerChecks, recorded_result
+from .recorded_library import RecordedMatchLibrary
 from .state import CAPTURE_SECONDS, CUTOFFS, MatchState, feature_row, validate_players
 from .teams import localize_comeback, localize_prediction, team_display_map
 from .v2.decoding import TIME_ORIGIN_MATCH_RELATIVE, TIME_ORIGIN_SERVER_ABSOLUTE
@@ -35,15 +42,28 @@ class ConflictError(ValueError):
 
 class MatchRunner:
     def __init__(self, models=None, api=None, sessions=None, comeback_model=None,
-                 item_catalog=None, live_runtime=None, objective_stream_factory=None):
+                 item_catalog=None, live_runtime=None, objective_stream_factory=None, result_client_factory=None):
         self.models = models or ResearchModels()
         self.comeback_model = comeback_model or ComebackModel()
         self.item_catalog = item_catalog or ItemCatalog()
         self.live_runtime = live_runtime or LiveRuntime()
         self.api = api or DeadlockApi()
         self.objective_stream_factory = objective_stream_factory
+        self.demo_comparison = FrozenDemoComparison()
         self.sessions = Path(sessions or PROJECT / 'sessions')
         self.lock = threading.RLock()
+        self.playback_gate = PlaybackGate(self.lock)
+        self.playback_state = None
+        self.session_id = None
+        self.winner_checks = WinnerChecks()
+        self.match_result = {'status': 'pending'}
+        self._recorded_result = None
+        self.result_client_factory = result_client_factory
+        self.result_client = None
+        self.result_cancel = threading.Event()
+        self.result_busy = False
+        self.result_next_check = 0
+        self.recorded_library = RecordedMatchLibrary()
         self.stop_event = threading.Event()
         self.threads = []
         self.state = None
@@ -89,6 +109,10 @@ class MatchRunner:
     def stop(self):
         self.stop_event.set()
         with self.lock:
+            self.result_cancel.set()
+            self.playback_gate.wake()
+            if self.playback_state in ('running', 'paused'):
+                self.playback_state = 'stopped'
             if self.status not in ('idle', 'ended'):
                 self.status = 'stopped'
                 self.message = 'Collection stopped. Saved checkpoints remain available.'
@@ -97,6 +121,16 @@ class MatchRunner:
         self.stop()
         with self.lock:
             self.stop_event = threading.Event()
+            self.session_id = uuid.uuid4().hex
+            self.playback_gate = PlaybackGate(self.lock)
+            self.playback_state = 'running' if mode == 'recorded' else None
+            self.winner_checks = WinnerChecks()
+            self.match_result = {'status': 'pending'}
+            self._recorded_result = None
+            self.result_cancel = threading.Event()
+            self.result_client = None
+            self.result_busy = False
+            self.result_next_check = 0
             self.live_runtime.reload_on_connect()
             self.state = MatchState(match_id)
             resolved_origin = time_origin or (
@@ -132,7 +166,7 @@ class MatchRunner:
             stamp = utc_now().replace(':', '').replace('.', '')
             self.session_folder = self.sessions / f'{match_id}-{mode}-{stamp}'
             self.session_folder.mkdir(parents=True, exist_ok=True)
-            self._save('session.json', {'match_id': match_id, 'mode': mode, 'started_at_utc': utc_now(),
+            self._save('session.json', {'session_id': self.session_id, 'match_id': match_id, 'mode': mode, 'started_at_utc': utc_now(),
                                         'research_hashes': self.models.manifest['source_hashes'], 'queries': QUERIES})
             return self.stop_event
 
@@ -181,7 +215,14 @@ class MatchRunner:
         path = self.session_folder / name
         temporary = path.with_suffix(path.suffix + '.tmp')
         temporary.write_text(json.dumps(data, indent=2, allow_nan=False) + '\n', encoding='utf-8')
-        temporary.replace(path)
+        for attempt in range(5):
+            try:
+                temporary.replace(path)
+                break
+            except PermissionError:
+                if attempt == 4:
+                    raise
+                time.sleep(.02 * (2 ** attempt))
 
     def _resolve_coached_side(self, players=None):
         if self.focus_side in ('team_a', 'team_b'):
@@ -223,7 +264,12 @@ class MatchRunner:
             coached_side,
             is_stale,
         )
+        observed = max((value for value in (
+            latest_sample.get('observed_seconds') if latest_sample else None,
+            self.state.latest.get('observed_seconds') if self.state and self.state.latest else None,
+        ) if value is not None), default=None)
         if not force and self.live_prediction is not None and eval_key == self._v2_last_eval_key:
+            self._capture_winner_call(self.live_prediction, observed)
             return
         self._v2_last_eval_key = eval_key
         prediction = self.live_runtime.predict(
@@ -236,6 +282,7 @@ class MatchRunner:
             stream_status=self.stream_status,
         )
         self.live_prediction = prediction
+        self._capture_winner_call(prediction, observed)
         if prediction.get('available') and prediction.get('observed_seconds') is not None:
             obs = prediction['observed_seconds']
             if not self.v2_score_history or self.v2_score_history[-1]['seconds'] != obs:
@@ -261,9 +308,17 @@ class MatchRunner:
                 'prediction': prediction,
             })
 
+    def _capture_winner_call(self, prediction, observed):
+        old_calls = dict(self.winner_checks.continuous)
+        self.winner_checks.observe(prediction, observed)
+        if self.winner_checks.continuous != old_calls:
+            self._save('winner-calls.json', self.winner_checks.continuous)
+
     def start_live(self, match_id, broadcast_url=None):
         stop = self._prepare(match_id, 'live', time_origin=TIME_ORIGIN_SERVER_ABSOLUTE)
         with self.lock:
+            if stop is not self.stop_event or stop.is_set():
+                return
             self._restore_checkpoints(match_id)
             self._score()
 
@@ -281,7 +336,7 @@ class MatchRunner:
                         return
                     queries, schema_info = build_stream_queries(schema_payload)
                     with self.lock:
-                        if stop is not self.stop_event:
+                        if stop is not self.stop_event or stop.is_set():
                             return
                         self.state.tick_rate = rate
                         if self.v2_tracker:
@@ -332,8 +387,100 @@ class MatchRunner:
                     return
 
         thread = threading.Thread(target=connect, daemon=True)
-        self.threads = [thread]
+        with self.lock:
+            if stop is not self.stop_event or stop.is_set():
+                return
+            self.threads = [thread]
+            thread.start()
+            if self.result_client_factory is not None or isinstance(self.api, DeadlockApi):
+                self._start_result_poll()
+
+    def playback_control(self, session_id, action):
+        with self.lock:
+            if not session_id or session_id != self.session_id:
+                raise ConflictError('This playback session has changed. Refresh the dashboard.')
+            if self.mode != 'recorded' or self.playback_state not in ('running', 'paused'):
+                raise ValueError('Only an active recorded replay can be paused or resumed.')
+            if action not in ('pause', 'resume'):
+                raise ValueError('Choose pause or resume.')
+            self.playback_gate.set_paused(action == 'pause')
+            self.playback_state = 'paused' if action == 'pause' else 'running'
+            self.message = ('Recorded playback paused. Resume to continue.' if action == 'pause'
+                            else 'Playing recorded observations (not a live broadcast).')
+
+    def _start_result_poll(self):
+        session_id, cancel = self.session_id, self.result_cancel
+
+        def poll():
+            deadline = time.monotonic() + 7200
+            while not cancel.is_set() and time.monotonic() < deadline:
+                try:
+                    self.check_result(session_id, automatic=True)
+                except (ValueError, OSError):
+                    pass
+                with self.lock:
+                    if self.session_id != session_id or self.match_result.get('status') == 'verified':
+                        return
+                    delay = max(60, self.result_next_check - time.time())
+                if cancel.wait(delay):
+                    return
+        thread = threading.Thread(target=poll, daemon=True)
+        self.threads.append(thread)
         thread.start()
+
+    def check_result(self, session_id, automatic=False):
+        with self.lock:
+            if not session_id or session_id != self.session_id:
+                raise ConflictError('This match session has changed. Refresh the dashboard.')
+            if self.mode != 'live':
+                raise ValueError('Recorded results are revealed only after playback finishes.')
+            if self.match_result.get('status') == 'verified':
+                return
+            if self.result_busy:
+                raise ValueError('A result check is already in progress.')
+            if time.time() < self.result_next_check:
+                raise ValueError('Please wait until the next permitted result check.')
+            if self.result_client is None:
+                self.result_client = (self.result_client_factory() if self.result_client_factory
+                                      else MatchResultClient(api_key=self.api.key))
+            client = self.result_client
+            match_id = self.state.match_id
+            cancel = self.result_cancel
+            self.result_busy = True
+            self.result_next_check = time.time() + 60
+        try:
+            result = client.lookup(match_id)
+            with self.lock:
+                if session_id != self.session_id or (automatic and cancel.is_set()):
+                    return
+                if result and result.get('status') == 'verified':
+                    self.match_result = result
+                    self.winner_checks.finish()
+                    self.stop_event.set()
+                    self.result_cancel.set()
+                    self.status = 'ended'
+                    self.message = 'Final match winner verified. Previously captured predictions are preserved.'
+                    self._save_winner_evaluation()
+                else:
+                    self.match_result = {'status': 'pending', 'message': 'Awaiting a verified final match result.'}
+        except Exception:
+            with self.lock:
+                if session_id == self.session_id and not (automatic and cancel.is_set()):
+                    self.match_result = {'status': 'pending', 'message': 'Result lookup unavailable; no winner verified.'}
+            raise ValueError('Result lookup unavailable; no winner verified.') from None
+        finally:
+            with self.lock:
+                if session_id == self.session_id:
+                    self.result_busy = False
+                    self.result_next_check = max(self.result_next_check, getattr(client, 'retry_at', 0))
+
+    def _save_winner_evaluation(self):
+        observed = self.state.latest.get('observed_seconds') if self.state and self.state.latest else None
+        self._save('winner-evaluation.json', {
+            'session_id': self.session_id, 'match_id': self.state.match_id,
+            'result': self.match_result,
+            'checks': self.winner_checks.rows(self.predictions, self.match_result, observed, terminal=True),
+        })
 
     def _restore_checkpoints(self, match_id):
         """Resume only captured same-match live frames from the same research bundle."""
@@ -398,7 +545,7 @@ class MatchRunner:
                     record['received_at_utc'] = utc_now()
                     handle.write(json.dumps(record) + '\n')
                     with self.lock:
-                        if stop is not self.stop_event:
+                        if stop is not self.stop_event or stop.is_set():
                             return
                         self.process_event(kind, record)
         except Exception as error:
@@ -721,11 +868,27 @@ class MatchRunner:
                 ],
             })
 
-    def start_recorded(self, fixture=None, delay=2):
+    def start_random_recorded(self):
+        with self.lock:
+            current = self.state.match_id if self.state else None
+        fixture = self.recorded_library.draw(exclude_match_id=current)
+        self.start_recorded(fixture=fixture, delay=.05, require_verified_result=True)
+
+    def start_recorded(self, fixture=None, delay=2, require_verified_result=False):
         fixture = Path(fixture or PROJECT / 'examples' / 'research-match.json')
-        replay = json.loads(fixture.read_bytes())
+        payload = fixture.read_bytes()
+        replay = json.loads(payload)
+        outcome = recorded_result(replay['match_id'], fixture, replay=replay,
+                                  fixture_sha256=hashlib.sha256(payload).hexdigest())
+        if require_verified_result and outcome is None:
+            raise ValueError('This saved recording does not have a verified result. Try another random match.')
         time_origin = replay.get('time_origin') or TIME_ORIGIN_MATCH_RELATIVE
         stop = self._prepare(replay['match_id'], 'recorded', time_origin=time_origin)
+        with self.lock:
+            if stop is not self.stop_event or stop.is_set():
+                return
+            gate = self.playback_gate
+            self._recorded_result = outcome
 
         def play():
             if 'clock_rows' in replay and 'controller_rows' in replay:
@@ -737,36 +900,31 @@ class MatchRunner:
                 for idx, row in enumerate(replay.get('controller_rows') or ()):
                     events.append((int(row.get('tick', 0)), 2, idx, 'players', row))
                 events.sort(key=lambda item: (item[0], item[1], item[2]))
-                last_tick = None
-                for tick, _pri, _idx, kind, row in events:
-                    if stop.is_set():
-                        return
-                    with self.lock:
-                        if stop is not self.stop_event:
+                for _tick, group in groupby(events, key=lambda item: item[0]):
+                    with gate.frame(stop) as active:
+                        if not active or stop is not self.stop_event:
                             return
-                        if last_tick is not None and tick > last_tick:
-                            self.state.commit()
-                            self._score()
-                        self.process_event(kind, {'event': 'message', 'data': row, 'received_at_utc': utc_now()})
-                        last_tick = tick
-                with self.lock:
-                    if stop is self.stop_event:
+                        self.state.commit()
+                        for _t, _pri, _idx, kind, row in group:
+                            self.process_event(kind, {'event': 'message', 'data': row, 'received_at_utc': utc_now()})
                         self.state.commit()
                         if self.v2_tracker:
-                            self.v2_tracker.flush()
+                            self.v2_tracker.commit_pending()
                         self._score()
-                        self.status = 'ended'
-                        self.message = 'Recorded playback finished. This was completed playback, not a live game.'
+                    if not gate.wait(stop, delay):
+                        return
+                self._finish_recorded(stop, gate)
                 return
 
             if 'samples' in replay:
-                self.process_event('clock', {'event': 'message', 'data': {'tick': 0, 'game_start_time': 0,
-                                                                          'total_paused_ticks': 0, 'paused': False}})
-                for sample in replay['samples']:
-                    if stop.is_set():
+                with gate.frame(stop) as active:
+                    if not active or stop is not self.stop_event:
                         return
-                    with self.lock:
-                        if stop is not self.stop_event:
+                    self.process_event('clock', {'event': 'message', 'data': {'tick': 0, 'game_start_time': 0,
+                                                                              'total_paused_ticks': 0, 'paused': False}})
+                for sample in replay['samples']:
+                    with gate.frame(stop) as active:
+                        if not active or stop is not self.stop_event:
                             return
                         obs = float(sample['observed_seconds'])
                         tick_rate = float(self.state.tick_rate or 64.0)
@@ -809,21 +967,19 @@ class MatchRunner:
                         self.status = 'recorded'
                         self.message = 'Playing a completed dense research match (playback, not live).'
                         self._score()
-                    if stop.wait(delay):
+                    if not gate.wait(stop, delay):
                         return
-                with self.lock:
-                    if stop is self.stop_event:
-                        self.status = 'ended'
-                        self.message = 'Recorded playback finished. This was completed playback, not a live game.'
+                self._finish_recorded(stop, gate)
                 return
 
-            self.process_event('clock', {'event': 'message', 'data': {'tick': 0, 'game_start_time': 0,
-                                                                      'total_paused_ticks': 0, 'paused': False}})
-            for frame in replay['snapshots']:
-                if stop.is_set():
+            with gate.frame(stop) as active:
+                if not active or stop is not self.stop_event:
                     return
-                with self.lock:
-                    if stop is not self.stop_event:
+                self.process_event('clock', {'event': 'message', 'data': {'tick': 0, 'game_start_time': 0,
+                                                                          'total_paused_ticks': 0, 'paused': False}})
+            for frame in replay['snapshots']:
+                with gate.frame(stop) as active:
+                    if not active or stop is not self.stop_event:
                         return
                     for offset in (0, 8):
                         tick = int(frame['observed_seconds'] * 64) + offset
@@ -833,16 +989,41 @@ class MatchRunner:
                             self.process_event('players', {'event': 'message', 'data': row, 'received_at_utc': utc_now()})
                         self.state.commit()
                     self._score()
-                if stop.wait(delay):
+                if not gate.wait(stop, delay):
                     return
-            with self.lock:
-                if stop is self.stop_event:
-                    self.status = 'ended'
-                    self.message = 'Recorded research match finished. This was playback, not a live game.'
+            self._finish_recorded(stop, gate)
 
-        thread = threading.Thread(target=play, daemon=True)
-        self.threads = [thread]
-        thread.start()
+        def guarded_play():
+            try:
+                play()
+            except Exception as error:
+                with self.lock:
+                    if stop is self.stop_event and not stop.is_set():
+                        self.status = 'error'
+                        self.playback_state = 'stopped'
+                        self.message = 'Recorded playback could not continue. Restart the replay to try again.'
+                        self.match_result = {'status': 'pending', 'message': 'Playback did not finish successfully; result remains hidden.'}
+                        self.errors.append({'at': utc_now(), 'message': f'Recorded playback failed: {type(error).__name__}'})
+                        stop.set()
+                        gate.wake()
+
+        thread = threading.Thread(target=guarded_play, daemon=True)
+        with self.lock:
+            if stop is not self.stop_event or stop.is_set():
+                return
+            self.threads = [thread]
+            thread.start()
+
+    def _finish_recorded(self, stop, gate):
+        with gate.frame(stop) as active:
+            if active and stop is self.stop_event:
+                self.playback_state = 'finished'
+                self.status = 'ended'
+                self.message = 'Recorded playback finished (not a live game).'
+                self.winner_checks.finish()
+                self.match_result = self._recorded_result or {
+                    'status': 'unavailable', 'message': 'No verified result label is available for this recording.'}
+                self._save_winner_evaluation()
 
     def snapshot(self):
         with self.lock:
@@ -943,6 +1124,14 @@ class MatchRunner:
             return {
                 'app_id': APP_ID,
                 'app_name': APP_NAME,
+                'session_id': self.session_id,
+                'playback': {'state': self.playback_state} if self.mode == 'recorded' else None,
+                'match_result': copy.deepcopy(self.match_result),
+                'result_check': {'busy': self.result_busy, 'next_check_at': self.result_next_check},
+                'prediction_checks': self.winner_checks.rows(
+                    self.predictions, self.match_result,
+                    latest.get('observed_seconds') if latest else None,
+                    terminal=self.status in ('ended', 'stopped', 'error')),
                 'project_root': str(PROJECT),
                 'status': self.status,
                 'mode': self.mode,
@@ -965,6 +1154,7 @@ class MatchRunner:
                 'errors': copy.deepcopy(self.errors[-5:]),
                 'model_verification': self.models.manifest['verification'],
                 'live_prediction': live_pred,
+                'demo_comparison': self.demo_comparison.snapshot(v2_sample, live_pred),
                 'v2_score_history': copy.deepcopy(self.v2_score_history),
                 'v2_source_quality': source_quality,
                 'cooldown': self.api.cooldown(),

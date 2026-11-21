@@ -1,0 +1,144 @@
+{
+  "verified_at_bangkok": "2026-11-21T00:18:00+07:00",
+  "walkthrough_window_bangkok": "2026-11-20T23:55:00+07:00 to 2026-11-21T00:02:10+07:00",
+  "scope": "Recorded-mode read-only walkthrough on isolated task-owned loopback instance (http://127.0.0.1:8795/, stopped after capture). No new downloads, live probes, retraining, activation, or UI edits.",
+  "owner_ports_untouched": [
+    8765,
+    8766
+  ],
+  "temporary_server_stopped": true,
+  "documented_app_source_sha256_before_and_after_identical": {
+    "web/index.html": "d5dc63c5d29def6ea869fc458f525aeabd89396bb65db92eb7c32edb694709a8",
+    "web/app.js": "595a64c8cc331d97bd34f994875d23bdfae9b47b7e60bd930ed728766c378be3",
+    "web/style.css": "08fee150c10bffef873f87d11262cd3dfd0935c495bf36572817910ccba1f68d",
+    "Start.ps1": "16f78df3ca228b7ffef3107ab379e2d1089307c05521f2dd52f2fbb5a5c4784d",
+    "Setup.ps1": "c5d28b00a0fba031e90afaacc7c01cc35d8ecd7f2e3a736695e577365a559bca",
+    "deadlock_live/server.py": "1816a48312c1d05c1686415d926927c8d664fc4b22b51ba9d7df73e5f4484abe",
+    "deadlock_live/runner.py": "63081239e3f8b8897ebc8e1fe97058245392fc56d28a4fa66ddd0836e0d3122a",
+    "deadlock_live/playback.py": "f32b3e6d0fcaa92030009606829b99fddfcaaea3c00ce3caf3a3a3a8c06f3c33",
+    "deadlock_live/match_results.py": "c38a75f923cd5cf6e55234946113e57dace3fbbe01ad63896e0f8a74d7bd8a6b",
+    "deadlock_live/demo_comparison.py": "35cd4f491f4f2e77a123e2f126415bae9cd80f7481827c2c13c0833d14d091c0",
+    "deadlock_live/coaching.py": "95d3576ab613f3c32bdb1428e35b76e39271a3c9cde2ae6bc8d52230e3f602e5",
+    "examples/recorded-results.json": "eb1165df884c530cb6f3f969c2e99f67e58400d1d01f6405806988cdaceb0425",
+    "examples/research-match.json": "bfe75242d8cbfbbf073d49466e70bd86f557c24b0bf529a76d3a3acb08c1ae65",
+    "live-v2/active-model.json": "e4ff2d579ce7009c69b11c8ab1c8635098b0ff34e7189690d0921cf0bea39177"
+  },
+  "active_model_verified": {
+    "version": "live-v2-20261119-ranked500",
+    "production_approved": false,
+    "activation_scope": "local_experimental_testing"
+  },
+  "recorded_fixtures_verified": {
+    "fixed_live_model_demo": {
+      "button": "Try recorded live-model demo",
+      "match_id": 139652900,
+      "paused_observation": "13:44 (Auto/Hidden King: Soul lead 38.1% vs Live-v2 42.4%; Flipped The Archmother: 61.9% vs 57.6%; Warden assigned Frontline role; 12:00 Comeback 18.5%)",
+      "completed_observation": "39:20 -> Hidden King won; all 6 captured calls (9:00/15:00/20:00 ICT 324 & Continuous) graded Incorrect",
+      "live_objectives_state": "Unavailable (legitimate in recorded playback; losses unknown, Shrines/Patron unavailable)"
+    },
+    "random_recorded_library": {
+      "button": "Play random recorded match",
+      "observed_library_count_on_2026_11_20": 394,
+      "sampled_match_id": 139624486,
+      "paused_observation": "27:32; Winner hidden until playback finishes; ICT 324 9/15/20 rows honestly Not captured; Continuous 8:57/14:57/19:57 rows Awaiting result"
+    }
+  },
+  "ui_walkthrough_checks": {
+    "console_errors": 0,
+    "page_errors": 0,
+    "desktop_1440x900_no_horizontal_overflow": true,
+    "mobile_390x844_no_horizontal_overflow": true,
+    "pause_resume_verified": true,
+    "focus_team_complement_verified": true,
+    "winner_hidden_until_completion_verified": true,
+    "role_tag_assignment_verified": "Warden -> Frontline"
+  },
+  "deliverables_sha256": {
+    "wiki/user-guide.md": {
+      "bytes": 36421,
+      "sha256": "eee3ddd7010698bac4f5c68fe75b6f63f680478fa7ebc59aa3473a6fbae262ab"
+    },
+    "docs/user-guide/index.html": {
+      "bytes": 56710,
+      "sha256": "d50368d4d9d255d26b15ef87b6bc22c95f1d2729fcf04cd73f9a9c060dd15317"
+    },
+    "docs/user-guide/Deadlock Coaching Dashboard User Guide.pdf": {
+      "bytes": 3152690,
+      "pages": 15,
+      "sha256": "d132e66031851da6fb70da685ef7544210e59267f8955b7ef1366d52af2fd210",
+      "all_pages_rendered_and_visually_inspected": true
+    },
+    "scripts/build_user_guide.py": {
+      "bytes": 19652,
+      "sha256": "e0598043cc3ca7f42077a5aee512050bb725f797b5a39778a9b803b527bd7ece"
+    }
+  },
+  "screenshots_provenance": {
+    "docs/user-guide/screenshots/01-standby-overview.png": {
+      "bytes": 299597,
+      "sha256": "ddfec6c01b2359e65f2b4ff9df4355639bca296d5bf0c7fd97ca6a1326837e90"
+    },
+    "docs/user-guide/screenshots/02-recorded-demo-paused.png": {
+      "bytes": 258824,
+      "sha256": "e18c48383d9f425c402370abe13e2fc9dd8de3f45c1e061f2ba503abb7db68f1"
+    },
+    "docs/user-guide/screenshots/03-focus-team-flipped.png": {
+      "bytes": 258843,
+      "sha256": "723843324ea4463fd502132be699a890c06bacfe6dfeb1e9bd35a8ced044998f"
+    },
+    "docs/user-guide/screenshots/04-scoreboard-and-checkpoints.png": {
+      "bytes": 215766,
+      "sha256": "58bb2b056ec39b8922f6195a4c178f33e2ea99378355ac14d6509d9019113443"
+    },
+    "docs/user-guide/screenshots/05-readiness-objectives-playbook.png": {
+      "bytes": 296251,
+      "sha256": "9968ac73765abf6b87f0b244f1ace8dc38abf6034051961c9e8e915adeb78aba"
+    },
+    "docs/user-guide/screenshots/06-roles-items-and-timeline.png": {
+      "bytes": 178662,
+      "sha256": "850d83cb122fb704094226a8a0e12a0138622b1f871bda510e646e0ecf171734"
+    },
+    "docs/user-guide/screenshots/07-completed-winner-reveal.png": {
+      "bytes": 307033,
+      "sha256": "3b18e454777e85da0297ccbada9f43e4d4da5a5e03da35d5ee3e607957b21912"
+    },
+    "docs/user-guide/screenshots/08-random-recorded-match.png": {
+      "bytes": 309636,
+      "sha256": "d2630c830b6026c7ecff98399655fb746a622f5b2f5d0e7b811bf4c7bea0014e"
+    },
+    "docs/user-guide/screenshots/09-mobile-390px.png": {
+      "bytes": 168389,
+      "sha256": "944b3723e9d8930f82495ddfef71363616799dba1b632a2abafc2ccdae9388c0"
+    }
+  },
+  "link_and_asset_checks": {
+    "markdown": {
+      "local_links_checked": 10,
+      "internal_anchors_checked": 13,
+      "images_checked": 9,
+      "broken_count": 0
+    },
+    "html": {
+      "local_links_checked": 11,
+      "internal_anchors_checked": 17,
+      "images_checked": 9,
+      "external_scripts_or_stylesheets": 0,
+      "broken_count": 0
+    }
+  },
+  "frozen_research_verification": {
+    "exact_predictions": 600,
+    "protected_artifacts_unchanged": 22,
+    "frozen_source_files_unchanged": 14,
+    "browser_candidate_unchanged": true,
+    "active_pointer_unchanged": true
+  },
+  "observed_discrepancies_recorded_without_editing_app": [
+    "At 1440x900 desktop width in 01-standby-overview.png, the Match ID input placeholder ('Enter the current match ID') visually clips slightly on the right edge as 'Enter the current match I' due to sidebar input width. Recorded as a minor UI follow-up note without modifying web/.",
+    "Earlier ICT 324 presentation-source/LOCAL_DEMO_RUNBOOK.md was captured prior to the owner's 22:46 addition of 'Play random recorded match' (394 saved development matches); this user guide documents the latest 22:46/22:51 UI revision."
+  ],
+  "remaining_unverified_live_only_behavior": [
+    "Fresh live spectator broadcast connection, provider Retry-After/429 handling, and live fourth objective SSE stream during an ongoing match were intentionally not probed under this documentation-only goal.",
+    "Live 'Check result' provider metadata verification for a newly completed live match was not triggered; documented from verified server/match_results source code and prior saved receipts."
+  ]
+}

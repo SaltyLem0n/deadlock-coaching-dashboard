@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ICT 336 Deadlock Coaching Dashboard — User Guide</title>
+  <style>
+    :root {
+      --bg: #f8f4ee;
+      --paper: #ffffff;
+      --ink: #1f1a16;
+      --muted: #5b4f45;
+      --border: #ddd3c5;
+      --accent: #1d6f4e;
+      --accent-soft: #eaf5ef;
+      --warn-bg: #fdf5e4;
+      --warn-border: #c58b2a;
+      --code-bg: #241c16;
+      --code-ink: #f7eddf;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 24px 16px 56px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.62;
+    }
+    .guide-shell {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 36px 44px 48px;
+      box-shadow: 0 6px 24px rgba(31, 26, 22, 0.06);
+      overflow-wrap: break-word;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #241c16;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .topbar-brand {
+      font-weight: 700;
+      color: #241c16;
+      letter-spacing: 0.02em;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill-link {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .pill-link:hover { background: var(--accent-soft); }
+    h1 {
+      font-family: Georgia, "Bookman Old Style", serif;
+      font-size: 28px;
+      line-height: 1.25;
+      margin: 0 0 14px;
+      color: #241c16;
+    }
+    h2 {
+      font-family: Georgia, "Bookman Old Style", serif;
+      font-size: 21px;
+      line-height: 1.3;
+      margin: 30px 0 12px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      color: #241c16;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 16.5px;
+      margin: 20px 0 8px;
+      color: #2c221b;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 12px; }
+    a { color: var(--accent); text-decoration: underline; }
+    a:hover { color: #124b34; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+    ul, ol { margin: 0 0 14px; padding-left: 24px; }
+    ol.toc-list { columns: 2; column-gap: 28px; }
+    ol.toc-list li { break-inside: avoid; page-break-inside: avoid; }
+    li { margin-bottom: 6px; }
+    li > p { margin-bottom: 6px; }
+    ul.checklist { list-style: none; padding-left: 4px; }
+    ul.checklist li { padding-left: 4px; }
+    .chk { font-size: 16px; color: var(--accent); margin-right: 4px; }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.9em;
+      background: #f1ebe2;
+      color: #241c16;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 12px 15px;
+      border-radius: 7px;
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+    blockquote.callout {
+      margin: 14px 0 18px;
+      padding: 12px 16px;
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 0 6px 6px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    blockquote.callout p:last-child { margin-bottom: 0; }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+      min-width: 520px;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #241c16;
+      color: #f7eddf;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #fbf8f4; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    figure.guide-figure {
+      margin: 16px 0 20px;
+      padding: 10px;
+      background: #241c16;
+      border: 1px solid #4a3c30;
+      border-radius: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    figure.guide-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    figure.guide-figure.is-mobile-shot {
+      max-width: 340px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    figure.guide-figure figcaption {
+      margin-top: 8px;
+      font-size: 12.8px;
+      line-height: 1.45;
+      color: #e9dccb;
+    }
+    figure.guide-figure figcaption code {
+      background: #3b3027;
+      color: #8de7b0;
+    }
+    .doc-footer {
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    @media (max-width: 640px) {
+      body { padding: 10px 8px 32px; font-size: 15px; }
+      .guide-shell { padding: 20px 16px 28px; border-radius: 6px; }
+      h1 { font-size: 23px; }
+      h2 { font-size: 18.5px; }
+      ol.toc-list { columns: 1; }
+      code { overflow-wrap: anywhere; }
+      table { font-size: 13px; }
+    }
+    @page {
+      size: A4 portrait;
+      margin: 14mm 13mm 15mm 13mm;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 10.2pt;
+        line-height: 1.46;
+      }
+      .guide-shell {
+        max-width: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+      .topbar-actions { display: none; }
+      h1 { font-size: 18pt; margin-bottom: 8pt; }
+      h2 { font-size: 13.5pt; margin: 16pt 0 6pt; }
+      h3 { font-size: 11.2pt; margin: 11pt 0 4pt; }
+      pre { font-size: 8.8pt; padding: 7pt 9pt; }
+      .table-wrap { overflow: visible; border-radius: 3px; }
+      table { min-width: 0; font-size: 8.6pt; }
+      th, td { padding: 5pt 6pt; }
+      figure.guide-figure {
+        padding: 6pt;
+        margin: 10pt 0 12pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      figure.guide-figure img { max-height: 92mm; width: auto; max-width: 100%; margin: 0 auto; }
+      figure.guide-figure.is-mobile-shot { max-width: 50mm; }
+      figure.guide-figure.is-mobile-shot img { max-height: 76mm; }
+      figure.guide-figure figcaption { font-size: 8.4pt; }
+      .doc-footer { margin-top: 10pt; padding-top: 6pt; font-size: 8.4pt; }
+      th, blockquote.callout, pre {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a { color: #16593e; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <article class="guide-shell">
+    <header class="topbar">
+      <span class="topbar-brand">ICT 336 · Deadlock Coaching Dashboard · Offline User Guide</span>
+      <nav class="topbar-actions" aria-label="Quick links">
+        <a class="pill-link" href="#5-minute-quick-start-no-live-match-required">Quick Start</a>
+        <a class="pill-link" href="#table-of-contents">Contents</a>
+        <a class="pill-link" href="#11-troubleshooting-guide">Troubleshooting</a>
+        <a class="pill-link" href="#12-ict-324-classroom-presentation-checklist">Class Demo</a>
+        <a class="pill-link" href="Deadlock%20Coaching%20Dashboard%20User%20Guide.pdf">Printable PDF</a>
+      </nav>
+    </header>
+    <h1 id="ict-336-deadlock-coaching-dashboard-user-guide">ICT 336 Deadlock Coaching Dashboard — User Guide</h1>
+<blockquote class="callout"><p><strong>App Title:</strong> ICT 336 · Predicting Comebacks in Ranked Deadlock (<code>Deadlock Coaching Dashboard · ICT 336</code>)<br /><strong>Access Mode:</strong> Local computer only (<code>http://127.0.0.1:8765/</code> by default — not a public website)<br /><strong>Model Status:</strong> Experimental local prototype (<code>live-v2-20261119-ranked500</code>, <code>production_approved: false</code>)<br /><strong>UI Verified Against:</strong> Local recorded walkthrough on <strong>20–21 November 2026 (Asia/Bangkok)</strong></p></blockquote>
+<hr />
+<h2 id="5-minute-quick-start-no-live-match-required">5-Minute Quick Start (No Live Match Required)</h2>
+<p>Want to try the dashboard right away without waiting for a live Deadlock game or downloading new data? Follow these six steps:</p>
+<ol>
+<li><p>Open PowerShell in the project folder:</p><pre><code class="lang-powershell">cd &quot;D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard&quot;</code></pre></li>
+<li><p>Start the local server (leave this PowerShell window open while using the desk):</p><pre><code class="lang-powershell">.\Start.ps1</code></pre>
+<p><em>(If port <code>8765</code> is busy, run <code>.\Start.ps1 -Port 8770</code> and open <code>http://127.0.0.1:8770/</code> instead.)</em></p></li>
+<li>Open <code>http://127.0.0.1:8765/</code> in your browser (or use the tab <code>Start.ps1</code> opens automatically).</li>
+<li>In the left <strong>Match connection</strong> panel, click <strong>Try recorded live-model demo</strong> (plays completed Match <code>139652900</code> offline).</li>
+<li>Watch the clock pass <code>12:00</code>, click <strong>Pause replay</strong>, and inspect <strong>Continuous Live v2 estimate (Primary)</strong> and <strong>Class demo: soul lead and live-v2</strong> side by side. Change <strong>Focus team for playbook</strong> to see the perspective flip.</li>
+<li>Click <strong>Resume replay</strong> and wait until the replay reaches <code>39:20</code> (<code>Replay finished</code>) to see <strong>Actual match winner</strong> reveal <code>Hidden King won</code> alongside all six captured checkpoint checks.</li>
+</ol>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol class="toc-list">
+<li><a href="#1-what-the-dashboard-does">What the Dashboard Does</a></li>
+<li><a href="#2-start-and-open-the-app">Start and Open the App</a></li>
+<li><a href="#3-five-minute-recorded-quick-start-step-by-step">Five-Minute Recorded Quick Start (Step by Step)</a></li>
+<li><a href="#4-all-three-recorded-playback-options">All Three Recorded Playback Options</a></li>
+<li><a href="#5-connect-a-live-match">Connect a Live Match</a></li>
+<li><a href="#6-team-selection-roles-and-coaching-playbook">Team Selection, Roles, and Coaching Playbook</a></li>
+<li><a href="#7-read-the-prediction-panels">Read the Prediction Panels</a></li>
+<li><a href="#8-understand-evaluation-labels-and-brier-scores">Understand Evaluation Labels and Brier Scores</a></li>
+<li><a href="#9-read-the-other-telemetry-panels">Read the Other Telemetry Panels</a></li>
+<li><a href="#10-actual-match-winner-and-captured-calls">Actual Match Winner and Captured Calls</a></li>
+<li><a href="#11-troubleshooting-guide">Troubleshooting Guide</a></li>
+<li><a href="#12-ict-324-classroom-presentation-checklist">ICT 324 Classroom Presentation Checklist</a></li>
+<li><a href="#13-appendix-optional-researcher-and-developer-notes">Appendix: Optional Researcher and Developer Notes</a></li>
+</ol>
+<hr />
+<h2 id="1-what-the-dashboard-does">1. What the Dashboard Does</h2>
+<p>The <strong>ICT 336 Deadlock Coaching Dashboard</strong> is a local desktop web application built for a Deadlock coach, shot-caller, or class presenter. It turns match telemetry into live or replayed win-estimate readouts, frozen historical checkpoint calls, team readiness summaries, and explainable comeback prompts.</p>
+<h3 id="key-terms-in-plain-english">Key Terms in Plain English</h3>
+<ul>
+<li><strong>Souls:</strong> Deadlock's in-game currency (recorded in the API as player net worth). Players spend souls on items and upgrades to grow stronger.</li>
+<li><strong>Local-only access:</strong> The dashboard runs on your own computer at <code>127.0.0.1</code> (<code>localhost</code>). No other computer on the internet can connect to it, and it is <strong>not</strong> deployed as a public service.</li>
+<li><strong>Delayed live spectator broadcast vs. recorded playback:</strong><ul>
+<li><strong>Live mode</strong> connects to a delayed Valve spectator broadcast for an ongoing match. Because broadcasts lag behind real-time gameplay, the displayed clock always shows the <strong>received broadcast time</strong>, not the exact instant inside the players' game client.</li>
+<li><strong>Recorded playback</strong> replays saved observations from completed matches already stored on your computer. It requires no live broadcast and makes zero new match downloads.</li>
+</ul></li>
+<li><strong>Local ICT 336 Coaching App vs. Public ICT 324 Research Website:</strong><ul>
+<li>This <strong>local ICT 336 app</strong> is the interactive coaching and live-prediction desk.</li>
+<li>The separate <strong>public ICT 324 research website</strong> (<code>https://saltylem0n.github.io/deadlock-early-game/</code>) is a static academic showcase hosting our ICT 324 research paper, slides, technical supplement, and anonymized reproducibility packages.</li>
+</ul></li>
+</ul>
+<figure class="guide-figure"><img src="screenshots/01-standby-overview.png" alt="Standby overview of the local ICT 336 Deadlock Coaching Dashboard showing navigation tabs, Match connection controls, Coach focus selector, and Actual match winner table." loading="eager" /><figcaption>Figure 1: Standby screen (<code>http://127.0.0.1:&lt;port&gt;/</code>) right after launch. Notice the three recorded playback buttons on the left, including <strong>Play random recorded match</strong> with its loaded local library count (<code>394 saved matches</code>, checked 20 November 2026).</figcaption></figure>
+<hr />
+<h2 id="2-start-and-open-the-app">2. Start and Open the App</h2>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Windows with PowerShell and the existing project virtual environment (<code>.venv</code>) already installed inside the canonical project folder.</li>
+<li><strong>Canonical project folder:</strong> <code>D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard</code></li>
+<li>Existing local shared models/data configured in <code>shared-config.json</code> (<code>D:\SCHOOL DOCs\Deadlock Shared</code>).</li>
+</ul>
+<h3 id="normal-everyday-startup">Normal Everyday Startup</h3>
+<ol>
+<li>Open a PowerShell terminal.</li>
+<li><p>Change into the canonical project folder:</p><pre><code class="lang-powershell">cd &quot;D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard&quot;</code></pre></li>
+<li><p>Launch the dashboard on the default port (<code>8765</code>):</p><pre><code class="lang-powershell">.\Start.ps1</code></pre></li>
+<li><p>Wait for the terminal to print:</p><pre><code class="lang-text">ICT 336 Deadlock Coaching Dashboard: http://127.0.0.1:8765/</code></pre></li>
+<li><strong>Keep that PowerShell window open</strong> the entire time you use the dashboard. Closing the terminal stops the local server (<code>Ctrl + C</code> stops it cleanly when you are finished).</li>
+</ol>
+<h3 id="when-port-8765-is-already-occupied">When Port <code>8765</code> Is Already Occupied</h3>
+<p><code>Start.ps1</code> automatically checks whether port <code>8765</code> is in use and <strong>refuses to kill existing processes</strong>. If another app or an earlier session already uses <code>8765</code> (or <code>8766</code>), launch a fresh instance on any free alternate port such as <code>8770</code>:</p>
+<pre><code class="lang-powershell">.\Start.ps1 -Port 8770</code></pre>
+<p>To start the server without automatically opening a browser tab (helpful when preparing a clean presentation window):</p>
+<pre><code class="lang-powershell">.\Start.ps1 -Port 8770 -NoOpen</code></pre>
+<p>Then open <code>http://127.0.0.1:8770/</code> manually in your browser.</p>
+<blockquote class="callout"><p><strong>Direct Python alternative</strong> (uses the exact same tested virtual environment):</p>
+<pre><code class="lang-powershell">.\.venv\Scripts\python.exe -m deadlock_live serve --port 8765</code></pre></blockquote>
+<h3 id="one-time-first-machine-setup-skip-during-normal-use">One-Time First-Machine Setup (Skip During Normal Use)</h3>
+<p>Only run <code>Setup.ps1</code> if <code>.venv</code> does not exist yet on a brand-new setup. By default, <code>.\Setup.ps1</code> creates <code>.venv</code>, installs <code>requirements.txt</code>, and verifies existing frozen bundles in place <strong>without</strong> overwriting frozen models or examples. Do <strong>not</strong> run <code>Setup.ps1</code> just to open the app for coaching or class presentations.</p>
+<hr />
+<h2 id="3-five-minute-recorded-quick-start-step-by-step">3. Five-Minute Recorded Quick Start (Step by Step)</h2>
+<p>This walkthrough uses the fixed <strong>Try recorded live-model demo</strong> fixture (completed Match <code>139652900</code>, <code>39:20</code> total duration) with zero live API calls.</p>
+<ol>
+<li><p><strong>Start playback:</strong> In the left <strong>Match connection</strong> panel, click <strong>Try recorded live-model demo</strong>.</p><ul>
+<li>The top-right status pill changes from <code>Ready</code> to <code>Recorded playback</code>.</li>
+<li>The Match ID box displays <code>139652900</code>, and the <strong>Observed match time</strong> clock begins advancing rapidly through saved frames.</li>
+</ul></li>
+<li><p><strong>Pause mid-match:</strong> Wait until the clock passes <code>12:00</code> (for example, <code>13:44</code>), then click <strong>Pause replay</strong>.</p><ul>
+<li>The button changes to <strong>Resume replay</strong>, and the status reads <code>Replay paused — clock and observations are frozen</code>.</li>
+</ul></li>
+<li><p><strong>Inspect both probability estimates at the same timestamp:</strong></p><ul>
+<li>Look at <strong>Continuous Live v2 estimate (Primary)</strong> (<code>Experimental</code> badge). In our verified capture paused at <code>13:44</code>, it shows <strong><code>Hidden King 42.4% · The Archmother 57.6%</code></strong> with the amber warning: <em>Experimental: held-out testing did not outperform the soul-lead baseline; use these estimates for testing.</em></li>
+<li>Directly below inside <strong>Class demo: soul lead and live-v2</strong> (<code>Same observed time 13:44 · Recorded playback (not live)</code>), compare:</li>
+<li><strong>Soul lead (logistic):</strong> <code>38.1%</code> (<code>Original test Brier ↓: 0.1733</code>)</li>
+<li><strong>Live-v2 (experimental):</strong> <code>42.4%</code> (<code>Original test Brier ↓: 0.2002</code>)</li>
+<li>Check the two historical cards directly beneath: <strong>Latest evaluated checkpoint · 9:00 (Random Forest)</strong> (<code>The Archmother favored</code>, observed <code>8:59</code>) and <strong>12:00 Comeback model (ICT 336)</strong> (<code>Hidden King: 18.5% comeback</code>, deficit <code>3,038</code> souls at <code>11:59</code>).</li>
+</ul></li>
+<li><p><strong>Flip the focus team:</strong> Under <strong>Coach focus</strong> → <strong>Focus team for playbook</strong>, switch from <code>Auto (trailing team on souls)</code> to <code>The Archmother (Team B)</code>.</p><ul>
+<li>Notice the continuous bar and <strong>Class demo: soul lead and live-v2</strong> immediately re-orient to <code>The Archmother</code> with exact complement probabilities (<code>Soul lead 61.9%</code>, <code>Live-v2 57.6%</code> at <code>13:44</code>).</li>
+<li>Switch <strong>Focus team for playbook</strong> back to <code>Auto (trailing team on souls)</code>.</li>
+</ul></li>
+<li><strong>Confirm no early winner spoiler:</strong> Scroll to <strong>Actual match winner</strong>. While playing or paused, it reads <strong><code>Winner hidden until playback finishes</code></strong>.</li>
+<li><p><strong>Resume to completion:</strong> Click <strong>Resume replay</strong> and let playback finish naturally at <code>39:20</code>.</p><ul>
+<li>The button changes to disabled <strong>Replay finished</strong> and the top-right status reads <code>Finished</code>.</li>
+<li><strong>Actual match winner</strong> now reveals <strong><code>Hidden King won</code></strong> and grades all six captured checkpoint rows (<code>9:00</code>, <code>15:00</code>, <code>20:00</code> for both ICT 324 and Continuous · experimental).</li>
+</ul></li>
+</ol>
+<figure class="guide-figure"><img src="screenshots/02-recorded-demo-paused.png" alt="Recorded live-model demo (Match 139652900) paused at 13:44 showing Continuous Live v2 estimate, amber experimental warning, Class demo soul-lead vs live-v2 table, 9:00 checkpoint card, and 12:00 comeback card." loading="eager" /><figcaption>Figure 2: <strong>Try recorded live-model demo</strong> paused at <code>13:44</code> (Match <code>139652900</code>, Auto focus on Hidden King). Both predictors in <strong>Class demo: soul lead and live-v2</strong> evaluate the exact same <code>13:44</code> observation (<code>38.1%</code> vs. <code>42.4%</code>).</figcaption></figure>
+<hr />
+<h2 id="4-all-three-recorded-playback-options">4. All Three Recorded Playback Options</h2>
+<p>The <strong>Match connection</strong> sidebar provides three distinct local playback buttons. None of them connects to a live broadcast or downloads new data.</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead><tr><th>Button Label</th><th>Fixture &amp; Cadence</th><th>Best Used For</th><th>Required Local Files</th><th>What Happens If Missing / Incomplete</th></tr></thead><tbody><tr><td><strong>Try recorded research match</strong></td><td>Fixed sparse ICT 324 research example (<code>examples/research-match.json</code>), ends at <code>20:00</code></td><td>Showing classic ICT 324 <code>9:00 / 15:00 / 20:00</code> checkpoint calls</td><td><code>examples/research-match.json</code> &amp; <code>examples/recorded-results.json</code></td><td>Continuous <code>live-v2</code> rows legitimately stay <strong><code>Not captured</code></strong> because this sparse example has no life/respawn/item feeds.</td></tr><tr><td><strong>Try recorded live-model demo</strong></td><td>Fixed dense completed ranked match (<code>live-v2/pilot-demo-match.json</code>, Match <code>139652900</code>, <code>39:20</code>)</td><td><strong>Quick Start &amp; Classroom Demo</strong> — exercises all panels (continuous, class demo, 9/15/20 checkpoints, 12:00 comeback, readiness, inventory)</td><td><code>live-v2/pilot-demo-match.json</code> &amp; <code>examples/recorded-results.json</code></td><td>Displays an error message if the pilot file is missing (<code>Pilot recorded demo match is not available yet.</code>).</td></tr><tr><td><strong>Play random recorded match</strong></td><td>Shuffled local development library (<code>live-v2/cohort-500/matches/</code>, <strong><code>394 saved matches</code></strong> lasting <code>&gt;20m</code> observed on 20 Nov 2026; excludes all 100 <code>live-v2</code> final-test IDs)</td><td>Exploring varied mid/late-game states without repeating the same single game</td><td>Local normalized development match JSON files</td><td>Button stays disabled with an unavailable hint if local library files are absent; fixed demos remain usable.</td></tr></tbody></table></div>
+<h3 id="important-rules-for-play-random-recorded-match">Important Rules for <strong>Play random recorded match</strong></h3>
+<ul>
+<li><strong>Development demonstration only — NOT an accuracy test:</strong> These recordings come from the local development cohort (excluding the 100 held-out final-test IDs). Do not treat a winning streak or losing streak across random replays as new model evaluation evidence.</li>
+<li><strong>No forced alternation:</strong> Shuffling avoids picking the exact match currently loaded when alternatives exist, but consecutive random draws can still share the same winning team or similar model outcomes.</li>
+<li><strong>Why some random matches show <code>Not captured</code> for ICT 324 checkpoints:</strong> Look at Figure 3 below (random Match <code>139624486</code>, paused at <code>27:32</code>). Its saved 5-second frames landed at <code>8:57</code>, <code>14:57</code>, and <code>19:57</code>—more than <code>1.0</code> second before the exact <code>9:00 / 15:00 / 20:00</code> ICT 324 cutoff window—so the three <strong>ICT 324 checkpoint</strong> rows honestly show <strong><code>Not captured</code></strong> while <strong>Continuous · experimental</strong> (which accepts fresh predictions within 5 seconds of each cutoff) captured all three calls (<code>Awaiting result</code>). <strong><code>Not captured</code> never counts as an incorrect prediction.</strong></li>
+<li><strong>Pause/Resume &amp; Hidden Winners:</strong> Works identically to the fixed demos—the winner stays hidden until natural completion, and stopping early keeps it hidden.</li>
+</ul>
+<figure class="guide-figure"><img src="screenshots/08-random-recorded-match.png" alt="Random recorded Match 139624486 paused at 27:32 showing Winner hidden until playback finishes, Not captured badges for ICT 324 checkpoints, and Awaiting result badges for Continuous experimental calls." loading="eager" /><figcaption>Figure 3: <strong>Play random recorded match</strong> running Match <code>139624486</code> paused at <code>27:32</code>. Outcome remains hidden until completion; ICT 324 checkpoints honestly show <code>Not captured</code> when no frame falls within 1.0s before the exact cutoff.</figcaption></figure>
+<hr />
+<h2 id="5-connect-a-live-match">5. Connect a Live Match</h2>
+<p>Use live mode only when you have a real, currently active Deadlock match with a public spectator broadcast available. <em>(Note: No live probe or provider lookup was executed while writing this guide; steps below are verified from <code>web/index.html</code>, <code>deadlock_live/server.py</code>, and existing live-mode documentation.)</em></p>
+<ol>
+<li>In the left <strong>Match connection</strong> panel, type the numeric match ID from Deadlock into the <strong>Match ID</strong> box (digits only).</li>
+<li><p><em>(Optional)</em> Open <strong>Connection options</strong> if you need either advanced setting:</p><ul>
+<li><strong>Existing broadcast URL:</strong> Paste a Valve broadcast URL if the match is already being spectated elsewhere.</li>
+<li><strong>Deadlock API key:</strong> Enter an optional API key and click <strong>Use key for this session</strong>. The key stays in server memory only—it is never written to disk or printed in logs.</li>
+</ul></li>
+<li><p>Click <strong>Connect live match</strong>.</p><ul>
+<li>The local server resolves one broadcast URL and subscribes to narrow player-controller, player-pawn, game-clock, and isolated objective streams (respecting provider <code>Retry-After</code> headers and the combined 20 GB local download cap).</li>
+</ul></li>
+<li><p>Monitor the <strong>Observed match time</strong> and freshness indicator in the header:</p><ul>
+<li><strong>Broadcast delay:</strong> Spectator streams always trail live in-game action. Read every estimate at the <strong>observed match time</strong> shown on screen.</li>
+<li><strong>Late joins &amp; missed checkpoints:</strong> If you connect after <code>9:00</code>, <code>12:00</code>, <code>15:00</code>, or <code>20:00</code>, earlier checkpoints cannot be backfilled from future data and will remain <strong><code>Not captured</code></strong> (or pending/unavailable).</li>
+<li><strong>Private or unavailable matches:</strong> Not every match (especially private lobbies or expired matches) publishes an accessible spectator broadcast. If no broadcast is available, the desk reports a notice rather than fabricating numbers.</li>
+</ul></li>
+<li>Click <strong>Stop collecting</strong> when you want to end live streaming cleanly. Remember that stopping or losing the stream <strong>never</strong> determines who won the match (see Section 10).</li>
+</ol>
+<hr />
+<h2 id="6-team-selection-roles-and-coaching-playbook">6. Team Selection, Roles, and Coaching Playbook</h2>
+<h3 id="stable-team-names-focus-orientation">Stable Team Names &amp; Focus Orientation</h3>
+<p>Deadlock displays teams as <strong>Hidden King</strong> (<code>team_a</code>, live team <code>2</code>, metadata <code>Team0</code>) and <strong>The Archmother</strong> (<code>team_b</code>, live team <code>3</code>, metadata <code>Team1</code>). Older ICT 324 papers called the same sides <em>Amber Hand</em> and <em>Sapphire Flame</em>—only the display names changed, never the underlying sides or scores.</p>
+<p>Under <strong>Coach focus</strong> → <strong>Focus team for playbook</strong>, choose one of three options:</p>
+<ul>
+<li><strong>Auto (trailing team on souls):</strong> Automatically focuses coaching prompts and probability bars on whichever team currently trails in total souls.</li>
+<li><strong>Hidden King (Team A):</strong> Locks the desk perspective to Hidden King.</li>
+<li><strong>The Archmother (Team B):</strong> Locks the desk perspective to The Archmother.</li>
+</ul>
+<p>Switching the focus team flips the top <strong>Continuous Live v2</strong> bar, the <strong>Class demo: soul lead and live-v2</strong> estimate column, the <strong>Team readiness summary</strong> (<code>Coached</code> vs. <code>Opponent</code>), and the <strong>Explainable comeback playbook</strong> cards to the selected team's viewpoint.</p>
+<figure class="guide-figure"><img src="screenshots/03-focus-team-flipped.png" alt="Focus team switched to The Archmother (Team B) while paused at 13:44, flipping Continuous Live v2 to 57.6% and Class demo Soul lead to 61.9% and Live-v2 to 57.6%." loading="eager" /><figcaption>Figure 4: Switching <strong>Focus team for playbook</strong> to <strong>The Archmother (Team B)</strong> at the exact same <code>13:44</code> paused timestamp cleanly flips both estimates to exact complements (<code>61.9%</code> vs. <code>57.6%</code>, compared to <code>38.1%</code> vs. <code>42.4%</code> for Hidden King in Figure 2).</figcaption></figure>
+<h3 id="hero-role-tags-core-item-milestones">Hero Role Tags &amp; Core-Item Milestones</h3>
+<p>Open <strong>Coach role assignments &amp; core-item milestones (14 searchable role tags)</strong> inside the playbook section:</p>
+<ol>
+<li>Find a hero on your coached team (every hero starts <strong><code>Unassigned</code></strong>).</li>
+<li>Click <strong>Edit roles</strong> to open the searchable list of 14 non-exclusive tags: <em>M1 Carry, Spirit Damage, Initiator, Support, Split Pusher, Frontline, Healer, Peel, Crowd Control, Assassin/Flanker, Poke, Wave Clear, Objective Damage,</em> and <em>Roamer</em>.</li>
+<li>Type to filter (for example, <code>front</code> or <code>heal</code>) and tick as many tags as fit that hero. Remove any tag by clicking its <strong><code>×</code></strong> button, or click <strong>Clear all roles</strong>.</li>
+<li><p><em>(Optional)</em> Click <strong>Add core-item milestone</strong> to track a target item with an optional <code>mm:ss</code> deadline:</p><ul>
+<li>A blank deadline means <strong>incomplete (never late)</strong>.</li>
+<li><strong>Saving unspent souls ≠ owned item:</strong> Having enough unspent currency does not mark an item owned until the hero actually purchases it.</li>
+<li>Targets match exact current item IDs; they do not guess component substitutions.</li>
+</ul></li>
+</ol>
+<blockquote class="callout"><p><strong>Critical rule:</strong> Manual role tags and core-item milestones customize the <strong>coaching playbook desk only</strong>. They are <strong>never</strong> fed into machine-learning models and <strong>never</strong> add or subtract manual win-probability bonuses. Dead heroes keep their role tags but receive no active playbook tasks until they respawn. Always confirm hero positions, lane waves, ability cooldowns, and enemy rotations in-game before calling any suggested play.</p></blockquote>
+<figure class="guide-figure"><img src="screenshots/06-roles-items-and-timeline.png" alt="Hero coaching card for Warden showing assigned Frontline role tag pill, Dead 16s status, observed inventory and unspent souls, searchable role editor, and Core-item milestones section." loading="eager" /><figcaption>Figure 5: Hero card for <strong>Warden</strong> (paused at <code>13:44</code>) with assigned <code>Frontline ×</code> pill, <code>Dead · 16s</code> badge, <code>Owned: 7 items (Nominal value: 8,800 souls)</code> separated from <code>Unspent (not owned): 1,419 souls</code>, searchable 14-role chooser, and <strong>Core-item milestones</strong>.</figcaption></figure>
+<hr />
+<h2 id="7-read-the-prediction-panels">7. Read the Prediction Panels</h2>
+<p>The dashboard intentionally keeps <strong>four different outputs</strong> separate because they answer different questions, use different features, and run on different schedules:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead><tr><th>Panel in UI</th><th>Target &amp; Who It Refers To</th><th>Timing</th><th>Important Interpretation Rule</th></tr></thead><tbody><tr><td><strong>Continuous Live v2 estimate (Primary)</strong></td><td>Eventual match winner for both teams (<code>Coached team % · Opponent %</code>)</td><td>Continuous (~5s cadence + semantic updates)</td><td><strong>Experimental (<code>production_approved: false</code>)</strong>. Uses 80 features (elapsed time, economy/KDA/growth, death/respawn, inventory/unspent). Suppressed whenever required live data is missing or stale—never invents a fallback <code>50%</code>.</td></tr><tr><td><strong>Class demo: soul lead and live-v2</strong></td><td>Same coached team's win estimate at the <strong>exact same observed timestamp</strong></td><td>Synchronized to Continuous Live v2</td><td>Compares the saved 1-feature <strong>Soul lead (logistic)</strong> baseline against <strong>Live-v2 (experimental)</strong> alongside their original 100-game test Brier scores (<code>0.1733</code> vs. <code>0.2002</code>). Both estimates withhold if data is stale/mismatched.</td></tr><tr><td><strong>Historical comparison · Latest checkpoint (ICT 324)</strong> &amp; <strong>Evaluated checkpoint predictions</strong></td><td>Eventual match winner (Team A / Hidden King reference)</td><td>Frozen snapshots at <code>9:00</code> (Random Forest, thr <code>0.45</code>), <code>15:00</code> (Logistic Regression, thr <code>0.50</code>), and <code>20:00</code> (Random Forest + growth, thr <code>0.50</code>)</td><td><strong>Uncalibrated model scores — NOT calibrated win probabilities.</strong> Always shown next to ICT 324's hard <strong>Soul-lead rule</strong>. Once captured at a cutoff, a call is permanently frozen.</td></tr><tr><td><strong>12:00 Comeback model (ICT 336)</strong></td><td><strong>Trailing team's recovery probability</strong> (different target from fixed-side winner!)</td><td>Evaluated once at <code>12:00</code> (requires complete <code>9:00</code> &amp; <code>12:00</code> frames within <code>1.0s</code> before each cutoff)</td><td>Scores only the team behind on souls at <code>12:00</code> using deficit and <code>9:00→12:00</code> change. Not graded inside the 6-row fixed-side winner table.</td></tr></tbody></table></div>
+<h3 id="advanced-experimental-preview-off-by-default">Advanced Experimental Preview (Off by Default)</h3>
+<p>At the bottom of the page sits a collapsed drawer: <strong>Advanced: Experimental rolling 15-minute score preview (off by default)</strong>. Turning on <strong>Show experimental estimate</strong> applies the ICT 324 15-minute Logistic Regression model to the current scoreboard outside <code>15:00</code>. Because timings outside <code>15:00</code> were never evaluated in the ICT 324 benchmark, leave this drawer off during standard coaching and classroom demos; it never supplies Continuous Live v2 numbers.</p>
+<hr />
+<h2 id="8-understand-evaluation-labels-and-brier-scores">8. Understand Evaluation Labels and Brier Scores</h2>
+<ul>
+<li><strong>This match's estimate vs. historical test Brier:</strong><ul>
+<li>The percentages inside <strong>Class demo: soul lead and live-v2</strong> (e.g., <code>38.1%</code> and <code>42.4%</code> at <code>13:44</code>) are forecasts for the <strong>single match currently on screen</strong>.</li>
+<li>The right column (<strong>Original test Brier ↓</strong>) shows <strong>historical probability error</strong> measured across the 100 held-out matches in the original <code>live-v2</code> evaluation.</li>
+</ul></li>
+<li><strong>What Brier score means:</strong> Brier score is <strong>mean squared probability error</strong>—<strong>lower is better</strong> (<code>0.000</code> is perfect; <code>0.250</code> equals an uninformative 50/50 coin flip).</li>
+<li><strong>Why the amber experimental warning appears:</strong> In <code>live-v2</code>'s original 100-game held-out test, <strong>Soul lead (logistic)</strong> achieved <strong><code>0.1733</code></strong> Brier while full calibrated <strong>Live-v2 (experimental)</strong> scored <strong><code>0.2002</code></strong> (worse probability error). Therefore, <code>live-v2</code> remains strictly experimental (<code>production_approved: false</code>).</li>
+<li><strong>One game never proves accuracy:</strong> Even if a model calls a single displayed match right—or gets all six checkpoint calls wrong, as happens in Match <code>139652900</code> (Figure 8)—a single game is an illustration of dashboard behavior, not a statistical benchmark.</li>
+<li><strong>Separate offline multi-date historical study (NOT active in this dashboard):</strong> Our companion ICT 324/336 offline browser-bulk study (<code>1,200</code> disjoint multi-date historical games) showed lower calibrated Brier (<code>0.1821</code> vs. <code>0.1880</code>), driven by late-game (<code>30+m</code> / <code>40+m</code>) objective state that includes Shrines and Patron progress currently unavailable in live streams. That offline model is <strong>not</strong> silently active here. See <a href="../../wiki/ict324-research-extension.md">ICT 324 research extension</a> for details.</li>
+</ul>
+<hr />
+<h2 id="9-read-the-other-telemetry-panels">9. Read the Other Telemetry Panels</h2>
+<h3 id="observed-scoreboard-evaluated-checkpoints">Observed Scoreboard &amp; Evaluated Checkpoints</h3>
+<p><strong>Observed scoreboard</strong> shows team total souls, cumulative match <code>K / D / A</code>, and all 12 heroes sorted by souls from complete 12-player frames. Directly below, <strong>Evaluated checkpoint predictions</strong> displays the three ICT 324 cards (<code>9:00</code>, <code>15:00</code>, <code>20:00</code>), clearly stating <code>Waiting for 15:00</code> or <code>Waiting for 20:00</code> until those timestamps arrive.</p>
+<figure class="guide-figure"><img src="screenshots/04-scoreboard-and-checkpoints.png" alt="Observed scoreboard for Match 139652900 paused at 13:44 showing Hidden King 69,267 souls vs The Archmother 73,719 souls and Evaluated checkpoint predictions with 9:00 captured." loading="eager" /><figcaption>Figure 6: <strong>Observed scoreboard</strong> and <strong>Evaluated checkpoint predictions</strong> paused at <code>13:44</code>. The <code>9:00</code> checkpoint is frozen from <code>8:59</code>; <code>15:00</code> and <code>20:00</code> wait until the clock reaches those cutoffs.</figcaption></figure>
+<h3 id="team-readiness-live-objectives-conditional-playbook-warnings">Team Readiness, Live Objectives &amp; Conditional Playbook Warnings</h3>
+<ul>
+<li><strong>Observed vs. Not observed scope boxes:</strong> Always remind yourself what the feed can see (souls, cumulative K/D/A, verified life/respawn, unordered owned items, unspent souls) vs. what the coach must confirm in-game (hero map positions, wave locations, cooldowns, rotations).</li>
+<li><strong>Team readiness summary</strong> (labelled <code>Recorded team readiness (last observed · not live)</code> during playback): Displays verified <strong><code>Alive</code></strong> count (<code>5/6</code>), <strong><code>Dead respawn total</code></strong> (<code>16s</code>), and <strong><code>Souls held by dead heroes</code></strong> (<code>10,219</code>). Dead heroes' souls are <strong>temporarily unavailable combat economy</strong>, not lost currency, and never apply a fixed percentage penalty. Missing telemetry stays <strong><code>Unavailable</code></strong> rather than showing <code>0</code>.</li>
+<li><strong>Owned items vs. unspent souls (in hero cards):</strong> Owned items show count, nominal catalog value, and tier counts (<code>T1</code>–<code>T4</code>), unordered (numbered slot positions are unavailable). Nominal item value or ownership is <strong>not</strong> proof of a guaranteed power spike, and unspent souls are savings, not owned combat stats.</li>
+<li><strong>Live objectives (observed standing):</strong><ul>
+<li>During <strong>recorded playback</strong>, this panel legitimately displays <strong><code>Unavailable</code></strong> because saved player replay fixtures do not contain live objective SSE rows (<code>Core player freshness and model predictions are unaffected</code>).</li>
+<li>During <strong>live matches</strong>, the isolated fourth objective stream reports <strong>observed standing</strong> Guardians, Walkers, Base Guardian statues, and Patron entity only. <strong>Total losses stay unknown</strong> (<code>Losses: unknown (completeness unverified)</code>) until full-map completeness is proven, and <strong>Shrines</strong> and <strong>Patron phase</strong> remain explicitly <strong><code>unavailable live</code></strong>.</li>
+<li><strong>Conditional coaching warnings:</strong> A structural warning (<code>Base defenses weakened</code>) appears only after a confirmed in-session Base Guardian destruction—it does <strong>not</strong> imply the Patron is vulnerable. Urgent defense advice is kept separate and fires only when objectives are tick-supported, player data is fresh and unpaused, an ally has <code>45s+</code> respawn left, and at least one verified enemy is alive.</li>
+</ul></li>
+<li><strong>Observed soul-gap timeline:</strong> Plots <code>Hidden King − The Archmother</code> soul difference over observed match time (at <code>13:44</code> in Match <code>139652900</code>: <code>69,267</code> vs. <code>73,719</code>, gap <code>-4,452</code>).</li>
+</ul>
+<figure class="guide-figure"><img src="screenshots/05-readiness-objectives-playbook.png" alt="Explainable comeback playbook, Recorded team readiness showing Warden dead 16s with 10,219 souls, Live objectives showing legitimate Unavailable state in recorded mode, and playbook call cards." loading="eager" /><figcaption>Figure 7: <strong>Explainable comeback playbook</strong> paused at <code>13:44</code> showing dead-hero banner (<code>Warden (16s respawn)</code>), <strong>Team readiness</strong>, legitimately <strong><code>Unavailable</code></strong> <strong>Live objectives</strong> in recorded mode, and Primary/Secondary/Conditional call cards.</figcaption></figure>
+<hr />
+<h2 id="10-actual-match-winner-and-captured-calls">10. Actual Match Winner and Captured Calls</h2>
+<p>The <strong>Actual match winner</strong> panel near the top of the desk separates <strong>what the models predicted</strong> from <strong>who actually won</strong>:</p>
+<ul>
+<li><strong>Six frozen calls compared:</strong> Both <strong>ICT 324 checkpoint</strong> and <strong>Continuous · experimental</strong> are tracked at <code>9:00</code>, <code>15:00</code>, and <code>20:00</code>. Each call is permanently frozen when the clock crosses its cutoff—later frames never overwrite it.</li>
+<li><strong>Result badge meanings:</strong><ul>
+<li><code>Waiting for checkpoint</code> — match clock has not reached this cutoff yet.</li>
+<li><code>Awaiting result</code> — prediction was captured, waiting for a verified final match winner.</li>
+<li><code>Not captured</code> — cutoff passed without complete/fresh required data (for example, late join, sparse research fixture lacking life/item feeds, or a 5s frame outside the 1.0s ICT 324 window). <strong>Not captured is never scored as <code>Incorrect</code>.</strong></li>
+<li><code>Correct</code> / <code>Incorrect</code> — graded only once a verified final winner is confirmed.</li>
+</ul></li>
+<li><strong>Recorded playback rules:</strong><ul>
+<li>The recorded winner stays <strong>hidden until natural playback completion</strong> (<code>Winner hidden until playback finishes</code>). There is no early spoiler button.</li>
+<li><strong>Pause replay</strong> / <strong>Resume replay</strong> freezes and resumes the clock without clearing captured calls or coaching roles.</li>
+<li><strong>Stop collecting</strong> ends playback early and keeps the winner hidden; clicking any playback button starts a fresh session.</li>
+</ul></li>
+<li><strong>Live match rules &amp; <code>Check result</code> button:</strong><ul>
+<li>Stopping or losing a live broadcast <strong>never</strong> establishes a winner.</li>
+<li>The local server checks provider completed-match metadata automatically every 60 seconds for up to two hours (bounded to 65,536 decoded bytes per request under the shared download cap).</li>
+<li>After automatic polling ends—or on a stopped live session—the <strong>Check result</strong> button lets you trigger a manual verification check, subject to provider cooldowns. Once a consistent completed <code>TeamWin</code> record is verified, live collection stops automatically while all captured calls remain visible.</li>
+</ul></li>
+</ul>
+<figure class="guide-figure"><img src="screenshots/07-completed-winner-reveal.png" alt="Completed recorded replay of Match 139652900 at 39:20 revealing Actual match winner: Hidden King won and grading all 6 frozen checkpoint calls as Incorrect." loading="eager" /><figcaption>Figure 8: Natural completion of Match <code>139652900</code> at <code>39:20</code> (<code>Replay finished</code>). <strong>Actual match winner</strong> reveals <code>Hidden King won</code>, transparently grading all six frozen early/mid-game calls (<code>The Archmother</code>) as <code>Incorrect</code>—illustrating a real comeback and why one game is not an accuracy metric.</figcaption></figure>
+<hr />
+<h2 id="11-troubleshooting-guide">11. Troubleshooting Guide</h2>
+<p>Always respect unknown states, provider cooldowns, and download budgets. <strong>Never</strong> bypass API rate limits, reset download ledgers, disable safety checks, delete evidence receipts, or fabricate missing inputs.</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead><tr><th>Symptom / Message</th><th>Likely Cause</th><th>Practical Next Step</th></tr></thead><tbody><tr><td><code>Port 8765 is already occupied…</code></td><td>An older predictor, another dashboard session, or another local service is listening on <code>8765</code>.</td><td>Open the existing URL only if <code>Start.ps1</code> confirms it is this integrated app, or launch a fresh instance on a free port: <code>.\Start.ps1 -Port 8770</code>. Do not kill unknown processes.</td></tr><tr><td><strong>Play random recorded match</strong> is disabled</td><td>Local development match files under <code>live-v2/cohort-500/matches/</code> are missing or unreadable.</td><td>Use <strong>Try recorded live-model demo</strong> or <strong>Try recorded research match</strong>; verify <code>shared-config.json</code> and local folder paths.</td></tr><tr><td><code>Pilot recorded demo match is not available yet.</code></td><td><code>live-v2/pilot-demo-match.json</code> is absent.</td><td>Use <strong>Try recorded research match</strong> or restore the local file from your project checkout (do not download new matches during a demo).</td></tr><tr><td>No live broadcast / <code>Connection failed</code></td><td>Match ID is invalid, already ended, private, or has no published spectator stream.</td><td>Double-check the numeric Match ID; if you already have a Valve spectator URL, paste it under <strong>Connection options → Existing broadcast URL</strong>. Otherwise use recorded playback.</td></tr><tr><td><code>Live continuous estimate unavailable</code> / stale banner</td><td>Missing required life/respawn/inventory fields, disconnected player controller, or paused/stale stream.</td><td>Wait for a complete fresh 12-player frame. The desk intentionally suppresses estimates rather than inventing <code>50%</code> or falling back to the 15-minute model.</td></tr><tr><td><code>Not captured</code> on 9:00 / 15:00 / 20:00 rows</td><td>Joined live match late, sparse fixture lacks life/item inputs, or recorded frame fell outside the <code>1.0s</code> ICT 324 window.</td><td>Expected behavior—<code>Not captured</code> is honest missingness, not an error or incorrect call.</td></tr><tr><td>Clock appears frozen</td><td>Replay is paused (<strong>Resume replay</strong> visible) or the live match itself is paused / stream quiet.</td><td>Click <strong>Resume replay</strong> in recorded mode; in live mode wait for unpaused ticks (stale predictions stay gated automatically).</td></tr><tr><td><strong>Live objectives</strong> shows <code>Unavailable</code></td><td>You are in recorded playback (no live objective SSE rows), or the live objective stream hit lag/error/50 MB session allowance.</td><td>Normal in recorded mode. In live mode, core player predictions stay unaffected; total losses and Shrines/Patron phase remain unknown/unavailable.</td></tr><tr><td>Winner stuck on <code>Awaiting result</code> / <code>Pending</code></td><td>Live match is still running, provider has not published final metadata yet, or the result provider returned a cooldown (<code>Retry-After</code> / HTTP 429).</td><td>Wait until after the displayed retry/cooldown window, then click <strong>Check result</strong> once the match finishes. Stopping collection never reveals a winner.</td></tr></tbody></table></div>
+<hr />
+<h2 id="12-ict-324-classroom-presentation-checklist">12. ICT 324 Classroom Presentation Checklist</h2>
+<p>Use this compact checklist for <strong>Slide 8 (<code>110 seconds</code>)</strong> of the ICT 324 presentation (see ICT 324's <code>presentation-source/SPEAKING_NOTES.md</code> and <code>presentation-source/LOCAL_DEMO_RUNBOOK.md</code> for full narration cues).</p>
+<h3 id="before-class">Before Class</h3>
+<ul class="checklist">
+<li><span class="chk" aria-hidden="true">&#9744;</span> Confirm your speaker assignment and rehearse once with a physical timer (the 10-minute slide budget includes the demo).</li>
+<li><span class="chk" aria-hidden="true">&#9744;</span> Launch a dedicated local dashboard port before your slot (<code>.\Start.ps1 -Port 8770 -NoOpen</code>) and open <code>http://127.0.0.1:8770/</code> in a clean browser window with no personal tabs or bookmarks visible.</li>
+<li><span class="chk" aria-hidden="true">&#9744;</span> Confirm <strong>Try recorded live-model demo</strong> loads cleanly offline—make <strong>zero</strong> live broadcast lookups during the talk.</li>
+<li><span class="chk" aria-hidden="true">&#9744;</span> Keep the slide deck's real-UI fallback captures ready (ICT 324 Slide 8 and Backup Slide B6) in case projector switching stalls.</li>
+</ul>
+<h3 id="live-classroom-walkthrough-90110s">Live Classroom Walkthrough (~90–110s)</h3>
+<ol>
+<li>Click <strong>Try recorded live-model demo</strong> (Match <code>139652900</code>, offline recorded fixture).</li>
+<li>Point out the amber <strong><code>Experimental</code></strong> warning (<code>production_approved: false</code>) and the <strong>Class demo: soul lead and live-v2</strong> table comparing both models at the <strong>exact same observed timestamp</strong> alongside their original 100-game test Brier scores (<code>0.1733</code> vs. <code>0.2002</code>).</li>
+<li>Click <strong>Pause replay</strong> past <code>12:00</code>, toggle <strong>Focus team for playbook</strong> to show exact complement orientation, and point out <strong>Actual match winner</strong> staying hidden (<code>Winner hidden until playback finishes</code>).</li>
+<li>State clearly that <strong>role tags and core-item milestones</strong> are coaching settings, not learned probability bonuses, and that <strong>Live objectives</strong> is legitimately <code>Unavailable</code> in recorded mode.</li>
+<li>Click <strong>Resume replay</strong> through <code>39:20</code> (<code>Replay finished</code>) to reveal <strong><code>Hidden King won</code></strong> and explain why one comeback match demonstrates <strong>application functionality</strong>, not statistical validation or production model approval.</li>
+</ol>
+<figure class="guide-figure is-mobile-shot"><img src="screenshots/09-mobile-390px.png" alt="Mobile 390x844 view of the local coaching dashboard showing zero horizontal page overflow and readable Match connection controls including Play random recorded match." loading="eager" /><figcaption>Figure 9: Narrow-screen (<code>390×844</code>) responsive check of the latest UI (20–21 November 2026) confirming zero page-level horizontal overflow and clear vertical stacking.</figcaption></figure>
+<hr />
+<h2 id="13-appendix-optional-researcher-and-developer-notes">13. Appendix: Optional Researcher and Developer Notes</h2>
+<p><em>(Skip this section during normal coaching or classroom operation.)</em></p>
+<ul>
+<li><strong>Active experimental model pointer:</strong> <code>live-v2/active-model.json</code> → <code>live-v2-20261119-ranked500</code> (<code>production_approved: false</code>, <code>activation_scope: &quot;local_experimental_testing&quot;</code>).</li>
+<li><strong>Local HTTP endpoints (same-origin loopback only, <code>127.0.0.1</code>):</strong><ul>
+<li><code>GET /api/state</code>, <code>GET /api/recordings</code>, <code>GET /api/catalog</code>, <code>GET /api/item-catalog</code></li>
+<li><code>POST /api/connect</code>, <code>POST /api/stop</code>, <code>POST /api/playback</code> (<code>fixture</code>: <code>&quot;research&quot;</code>, <code>&quot;pilot&quot;</code>, or <code>&quot;random&quot;</code>), <code>POST /api/playback/control</code> (<code>pause</code>/<code>resume</code>), <code>POST /api/result/check</code>, <code>POST /api/coaching</code>, <code>POST /api/experimental</code>, <code>POST /api/key</code></li>
+</ul></li>
+<li><strong>Combined download budget:</strong> Live result checks (max <code>65,536</code> decoded bytes/request) and live objective streams (default <code>50,000,000</code>-byte session allowance) coordinate with the durable combined 20 GB incoming-byte ledger.</li>
+<li><strong>Related documentation in this repo &amp; ICT 324:</strong><ul>
+<li><a href="../../wiki/Home.md">Project Wiki Home</a> · <a href="../../wiki/winner-results-and-replay.md">Winner checks and replay controls</a> · <a href="../../wiki/class-demo-comparison.md">Class demo comparison</a></li>
+<li><a href="../../wiki/live-objectives.md">Live objectives</a> · <a href="../../wiki/items-respawn-and-timing.md">Items, respawn and timing</a> · <a href="../../wiki/ict324-research-extension.md">ICT 324 research extension</a></li>
+<li>Printable HTML &amp; PDF copies of this guide: <a href="index.html">docs/user-guide/index.html</a> · <a href="Deadlock%20Coaching%20Dashboard%20User%20Guide.pdf">Deadlock Coaching Dashboard User Guide.pdf</a></li>
+<li>Verification receipt &amp; source hashes: <a href="verification.json">docs/user-guide/verification.json</a></li>
+</ul></li>
+</ul>
+    <footer class="doc-footer">
+      Local offline user guide for <strong>ICT 336 · Predicting Comebacks in Ranked Deadlock</strong>. Generated directly from <code>wiki/user-guide.md</code>. Model status: experimental (<code>production_approved: false</code>). <em>Deadlock</em> and related assets belong to Valve Corporation; independent academic project.
+    </footer>
+  </article>
+</body>
+</html>

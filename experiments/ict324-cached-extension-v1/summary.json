@@ -1,0 +1,2798 @@
+{
+  "schema_version": 1,
+  "analysis_id": "ict324-cached-extension-v1",
+  "generated_at_utc": "2026-11-20T13:31:06.921981+00:00",
+  "post_hoc_disclosure": "Post hoc cached-probability analysis of an already examined availability-amended final cohort (1,200 games) and strictly out-of-fold development validation folds (4,000 games). Zero new downloads, zero refits, zero recalibration, zero threshold tuning, zero arm re-selection.",
+  "lineage_verification": {
+    "input_hashes_verified": {
+      "final_predictions": "46a32470357c2de765eb281104d3a104766eed4ffe87de8394e4d5cd033006ed",
+      "final_manifest": "29c7840023368d6196e2d545ac6792e4af69b45a6465229cd4af4c8bd6f5a126",
+      "final_matches": "157ddcc88efe9454091ca42a9511528f66b7e90d9010bb6f2a33afd66c6e8ea3",
+      "dev_oof_predictions": "c018c7aafa29cc6e01acac57ab159db10055ffccb182daa39a76f775cc32c860",
+      "dev_manifest": "bf653a0ff265941c103049308e795a360148204f4f9cbf3739869f39f854abb5",
+      "dev_matches": "e8c8f085baa5125196779b122d8251bcff2ceb0fedd8ac94f2db0ce157a399f9",
+      "candidate_freeze": "79484b46a66e01b5f2a8b9261373c158fcf5459ae6259cde7d25f122cdf092d2",
+      "candidate_joblib": "d0333e049f0a77cbc3e6c1eacd3b3aefb722d773446afde82e6b8d5e02dd1508",
+      "dev_protocol": "f00640327b95aa8b30611db4fd818e884d98b9eebc74de29b0437c00474e9da5",
+      "final_eval": "40790e51df501c38f9681a5ea7c24e77f95845883281533189aa06cd97091146",
+      "numerical_review": "3a887737f80bdb41e0dafb720e64030292a522b222b9666e3ed397f8019b04b3",
+      "active_model": "e4ff2d579ce7009c69b11c8ab1c8635098b0ff34e7189690d0921cf0bea39177"
+    },
+    "dev_selected_games": 8000,
+    "dev_oof_validation_games": 4000,
+    "dev_oof_strictly_out_of_fold": true,
+    "final_selected_games": 1200,
+    "prior_acquired_excluded": 98684,
+    "dev_final_overlap": 0,
+    "final_prior_overlap": 0,
+    "main_partition_counts": {
+      "fit": 3626,
+      "tune": 981,
+      "calibrate": 1319
+    }
+  },
+  "soul_baseline_distinction": {
+    "continuous_browser_p_soul_lead": "SoulLeadLogisticBaseline (1-feature logistic probability on net_worth_diff, fitted on fit partition)",
+    "original_ict324_hard_rule": "Deterministic sign rule (team_a_souls >= team_b_souls -> Team A) \u2014 distinct baseline, never merged with p_soul_lead"
+  },
+  "all_time_and_band_recount": {
+    "max_abs_brier_diff_vs_saved": 5.551115123125783e-17,
+    "bands": {
+      "all": {
+        "games": 1200,
+        "frames": 10314,
+        "match_balanced_brier": {
+          "p_soul_lead": 0.18798806327406506,
+          "p_base_cal": 0.1854709808306454,
+          "p_death_cal": 0.18531842100863605,
+          "p_objectives_cal": 0.18223397720552464,
+          "p_additive_cal": 0.18212721548920124,
+          "p_base_raw": 0.18484633740161122,
+          "p_death_raw": 0.184692061428215,
+          "p_objectives_raw": 0.18162939426622016,
+          "p_additive_raw": 0.18154563520038575,
+          "p_products_cal": 0.18199091999695632,
+          "p_transactions_cal": 0.18203832441670614
+        },
+        "additive_minus_soul_lead": -0.005860847784863815,
+        "saved_paired_intervals": {
+          "match_ci95": [
+            -0.008107856538142609,
+            -0.0035854651032137474
+          ],
+          "start_day_cluster_ci95": [
+            -0.008182318896128126,
+            -0.0032686510006966402
+          ]
+        }
+      },
+      "0-20": {
+        "games": 1200,
+        "frames": 5981,
+        "match_balanced_brier": {
+          "p_soul_lead": 0.22416508676740704,
+          "p_base_cal": 0.22197982068207067,
+          "p_death_cal": 0.22195004111236794,
+          "p_objectives_cal": 0.22168735957599253,
+          "p_additive_cal": 0.2218743780350896,
+          "p_base_raw": 0.22142782111383308,
+          "p_death_raw": 0.22142052567307804,
+          "p_objectives_raw": 0.22113946011557792,
+          "p_additive_raw": 0.2213504717797057,
+          "p_products_cal": 0.2219659094575988,
+          "p_transactions_cal": 0.22194140822915254
+        },
+        "additive_minus_soul_lead": -0.0022907087323174313,
+        "saved_paired_intervals": {
+          "match_ci95": [
+            -0.005053831037785225,
+            0.0004978565779874077
+          ],
+          "start_day_cluster_ci95": [
+            -0.004793433164450883,
+            0.00040889583467970463
+          ]
+        }
+      },
+      "20-30": {
+        "games": 1180,
+        "frames": 2327,
+        "match_balanced_brier": {
+          "p_soul_lead": 0.15436579102358275,
+          "p_base_cal": 0.15469162899022426,
+          "p_death_cal": 0.15470243668971426,
+          "p_objectives_cal": 0.15152300068376426,
+          "p_additive_cal": 0.1514295711775793,
+          "p_base_raw": 0.15421889939897326,
+          "p_death_raw": 0.15425195778585143,
+          "p_objectives_raw": 0.15107362653429682,
+          "p_additive_raw": 0.1510286977622001,
+          "p_products_cal": 0.15103022552091175,
+          "p_transactions_cal": 0.15120694251407477
+        },
+        "additive_minus_soul_lead": -0.0029362198460034517,
+        "saved_paired_intervals": {
+          "match_ci95": [
+            -0.005601899794227222,
+            -0.0004012017544627412
+          ],
+          "start_day_cluster_ci95": [
+            -0.00536073155405785,
+            -0.0007256305377891602
+          ]
+        }
+      },
+      "30-40": {
+        "games": 956,
+        "frames": 1554,
+        "match_balanced_brier": {
+          "p_soul_lead": 0.11473428741903674,
+          "p_base_cal": 0.11486286514634157,
+          "p_death_cal": 0.11423331442226649,
+          "p_objectives_cal": 0.10343424603304953,
+          "p_additive_cal": 0.10254381292308828,
+          "p_base_raw": 0.11453229761432006,
+          "p_death_raw": 0.11387628016189999,
+          "p_objectives_raw": 0.10317499008158791,
+          "p_additive_raw": 0.1022572858932413,
+          "p_products_cal": 0.10191265920398561,
+          "p_transactions_cal": 0.10243250362808157
+        },
+        "additive_minus_soul_lead": -0.012190474495948456,
+        "saved_paired_intervals": {
+          "match_ci95": [
+            -0.01689169511935038,
+            -0.00790302673907755
+          ],
+          "start_day_cluster_ci95": [
+            -0.01762523115945222,
+            -0.007594296839185293
+          ]
+        }
+      },
+      "40+": {
+        "games": 291,
+        "frames": 452,
+        "match_balanced_brier": {
+          "p_soul_lead": 0.13732293219631134,
+          "p_base_cal": 0.13571315873182876,
+          "p_death_cal": 0.13426944012095499,
+          "p_objectives_cal": 0.11449610686122787,
+          "p_additive_cal": 0.11339965323503427,
+          "p_base_raw": 0.1347880319604059,
+          "p_death_raw": 0.13326366262474118,
+          "p_objectives_raw": 0.11390829902350831,
+          "p_additive_raw": 0.11281098010669276,
+          "p_products_cal": 0.11336043227358962,
+          "p_transactions_cal": 0.11161050357077551
+        },
+        "additive_minus_soul_lead": -0.023923278961277064,
+        "saved_paired_intervals": {
+          "match_ci95": [
+            -0.03915212855790168,
+            -0.00870551028691481
+          ],
+          "start_day_cluster_ci95": [
+            -0.03875460617582822,
+            -0.010960311816872027
+          ]
+        }
+      },
+      "30+": {
+        "games": 956,
+        "frames": 2006,
+        "match_balanced_brier": {
+          "p_soul_lead": 0.10272637591031136,
+          "p_base_cal": 0.1036621805774869,
+          "p_death_cal": 0.10287290379377395,
+          "p_objectives_cal": 0.09028042097261076,
+          "p_additive_cal": 0.0891909348534381,
+          "p_base_raw": 0.10304285616755508,
+          "p_death_raw": 0.10220122265826279,
+          "p_objectives_raw": 0.0897709176441558,
+          "p_additive_raw": 0.08867548608349467,
+          "p_products_cal": 0.0888235037665017,
+          "p_transactions_cal": 0.08883666465750534
+        },
+        "additive_minus_soul_lead": -0.013535441056873265,
+        "saved_paired_intervals": {
+          "match_ci95": [
+            -0.01846177801958278,
+            -0.009044629087343093
+          ],
+          "start_day_cluster_ci95": [
+            -0.018930708799265575,
+            -0.008823846929521133
+          ]
+        }
+      }
+    }
+  },
+  "final_cutoff_analysis": {
+    "cohort_label": "final_examined_1200_amended",
+    "total_games": 1200,
+    "total_frames": 10314,
+    "exact_17m_1020s_games": 0,
+    "available_counts": {
+      "540": 1198,
+      "900": 1189,
+      "1200": 1180
+    },
+    "common_intersection_games": 1180,
+    "observed_seconds_game_counts": {
+      "180": 1200,
+      "360": 1200,
+      "540": 1198,
+      "720": 1194,
+      "900": 1189,
+      "1200": 1180,
+      "1500": 1147,
+      "1800": 956,
+      "2100": 598,
+      "2400": 291,
+      "2700": 99,
+      "3000": 38,
+      "3300": 13,
+      "3600": 6,
+      "3900": 4,
+      "4200": 1
+    },
+    "available_per_cutoff": {
+      "540": {
+        "cutoff_seconds": 540,
+        "cutoff_label": "9:00",
+        "games": 1198,
+        "utc_start_dates": 8,
+        "team_a_win_rate": 0.508347245409015,
+        "primary_arms": {
+          "p_soul_lead": {
+            "games": 1198,
+            "brier": 0.22767961284519522,
+            "accuracy": 0.6360601001669449,
+            "tp": 388,
+            "fp": 215,
+            "tn": 374,
+            "fn": 221,
+            "f1": 0.6402640264026402,
+            "auroc": 0.6835052034981781,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_base_cal": {
+            "games": 1198,
+            "brier": 0.22427845292616921,
+            "accuracy": 0.6293823038397329,
+            "tp": 374,
+            "fp": 209,
+            "tn": 380,
+            "fn": 235,
+            "f1": 0.62751677852349,
+            "auroc": 0.6866317629446251,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_cal": {
+            "games": 1198,
+            "brier": 0.22415223151087443,
+            "accuracy": 0.6285475792988314,
+            "tp": 374,
+            "fp": 210,
+            "tn": 379,
+            "fn": 235,
+            "f1": 0.6269907795473596,
+            "auroc": 0.687261814157195,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_cal": {
+            "games": 1198,
+            "brier": 0.22335617018324683,
+            "accuracy": 0.6427378964941569,
+            "tp": 376,
+            "fp": 195,
+            "tn": 394,
+            "fn": 233,
+            "f1": 0.6372881355932203,
+            "auroc": 0.6894307515172804,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_cal": {
+            "games": 1198,
+            "brier": 0.22351939185994954,
+            "accuracy": 0.6444073455759599,
+            "tp": 374,
+            "fp": 191,
+            "tn": 398,
+            "fn": 235,
+            "f1": 0.637137989778535,
+            "auroc": 0.6891352407715619,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "raw_sensitivity_arms": {
+          "p_base_raw": {
+            "games": 1198,
+            "brier": 0.22374024717471203,
+            "accuracy": 0.6318864774624374,
+            "tp": 393,
+            "fp": 225,
+            "tn": 364,
+            "fn": 216,
+            "f1": 0.6405867970660146,
+            "auroc": 0.6866317629446251,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_raw": {
+            "games": 1198,
+            "brier": 0.22362757250032506,
+            "accuracy": 0.6327212020033389,
+            "tp": 394,
+            "fp": 225,
+            "tn": 364,
+            "fn": 215,
+            "f1": 0.6416938110749185,
+            "auroc": 0.687261814157195,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_raw": {
+            "games": 1198,
+            "brier": 0.22277527163937716,
+            "accuracy": 0.6494156928213689,
+            "tp": 397,
+            "fp": 208,
+            "tn": 381,
+            "fn": 212,
+            "f1": 0.6540362438220758,
+            "auroc": 0.6894307515172804,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_raw": {
+            "games": 1198,
+            "brier": 0.22299973766877912,
+            "accuracy": 0.6485809682804674,
+            "tp": 394,
+            "fp": 206,
+            "tn": 383,
+            "fn": 215,
+            "f1": 0.6517783291976841,
+            "auroc": 0.6891352407715619,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "secondary_optional_arms": {
+          "p_products_cal": {
+            "games": 1198,
+            "brier": 0.22366017161659502,
+            "accuracy": 0.6393989983305509,
+            "tp": 374,
+            "fp": 197,
+            "tn": 392,
+            "fn": 235,
+            "f1": 0.6338983050847458,
+            "auroc": 0.6882389511041229,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_transactions_cal": {
+            "games": 1198,
+            "brier": 0.22366701834937236,
+            "accuracy": 0.6427378964941569,
+            "tp": 381,
+            "fp": 200,
+            "tn": 389,
+            "fn": 228,
+            "f1": 0.6403361344537815,
+            "auroc": 0.6885093713148277,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        }
+      },
+      "900": {
+        "cutoff_seconds": 900,
+        "cutoff_label": "15:00",
+        "games": 1189,
+        "utc_start_dates": 8,
+        "team_a_win_rate": 0.5088309503784693,
+        "primary_arms": {
+          "p_soul_lead": {
+            "games": 1189,
+            "brier": 0.19742475931889178,
+            "accuracy": 0.6921783010933558,
+            "tp": 414,
+            "fp": 175,
+            "tn": 409,
+            "fn": 191,
+            "f1": 0.6934673366834171,
+            "auroc": 0.7684294690365674,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_base_cal": {
+            "games": 1189,
+            "brier": 0.19798305113076134,
+            "accuracy": 0.6963835155592936,
+            "tp": 403,
+            "fp": 159,
+            "tn": 425,
+            "fn": 202,
+            "f1": 0.6906598114824336,
+            "auroc": 0.7647387637269331,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_cal": {
+            "games": 1189,
+            "brier": 0.19770009094207952,
+            "accuracy": 0.6938603868797308,
+            "tp": 404,
+            "fp": 163,
+            "tn": 421,
+            "fn": 201,
+            "f1": 0.689419795221843,
+            "auroc": 0.7651944412996717,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_cal": {
+            "games": 1189,
+            "brier": 0.1969189038933798,
+            "accuracy": 0.7022708158116064,
+            "tp": 410,
+            "fp": 159,
+            "tn": 425,
+            "fn": 195,
+            "f1": 0.6984667802385008,
+            "auroc": 0.7663775048115024,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_cal": {
+            "games": 1189,
+            "brier": 0.19710836058738196,
+            "accuracy": 0.7005887300252313,
+            "tp": 406,
+            "fp": 157,
+            "tn": 427,
+            "fn": 199,
+            "f1": 0.6952054794520548,
+            "auroc": 0.7663661836295709,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "raw_sensitivity_arms": {
+          "p_base_raw": {
+            "games": 1189,
+            "brier": 0.19744641277024985,
+            "accuracy": 0.695542472666106,
+            "tp": 410,
+            "fp": 167,
+            "tn": 417,
+            "fn": 195,
+            "f1": 0.6937394247038917,
+            "auroc": 0.7647387637269331,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_raw": {
+            "games": 1189,
+            "brier": 0.1971748287503435,
+            "accuracy": 0.6938603868797308,
+            "tp": 411,
+            "fp": 170,
+            "tn": 414,
+            "fn": 194,
+            "f1": 0.6930860033726813,
+            "auroc": 0.7651944412996717,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_raw": {
+            "games": 1189,
+            "brier": 0.19640852218908603,
+            "accuracy": 0.7014297729184188,
+            "tp": 422,
+            "fp": 172,
+            "tn": 412,
+            "fn": 183,
+            "f1": 0.7039199332777314,
+            "auroc": 0.7663775048115024,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_raw": {
+            "games": 1189,
+            "brier": 0.19658453399961995,
+            "accuracy": 0.6997476871320437,
+            "tp": 416,
+            "fp": 168,
+            "tn": 416,
+            "fn": 189,
+            "f1": 0.6997476871320437,
+            "auroc": 0.7663661836295709,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "secondary_optional_arms": {
+          "p_products_cal": {
+            "games": 1189,
+            "brier": 0.1970554898831398,
+            "accuracy": 0.703111858704794,
+            "tp": 407,
+            "fp": 155,
+            "tn": 429,
+            "fn": 198,
+            "f1": 0.6975149957155099,
+            "auroc": 0.7666944979055813,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_transactions_cal": {
+            "games": 1189,
+            "brier": 0.19704581418094802,
+            "accuracy": 0.7022708158116064,
+            "tp": 410,
+            "fp": 159,
+            "tn": 425,
+            "fn": 195,
+            "f1": 0.6984667802385008,
+            "auroc": 0.7664609985282463,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        }
+      },
+      "1200": {
+        "cutoff_seconds": 1200,
+        "cutoff_label": "20:00",
+        "games": 1180,
+        "utc_start_dates": 8,
+        "team_a_win_rate": 0.5093220338983051,
+        "primary_arms": {
+          "p_soul_lead": {
+            "games": 1180,
+            "brier": 0.16938488678758845,
+            "accuracy": 0.7457627118644068,
+            "tp": 446,
+            "fp": 145,
+            "tn": 434,
+            "fn": 155,
+            "f1": 0.7483221476510067,
+            "auroc": 0.8291764732929287,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_base_cal": {
+            "games": 1180,
+            "brier": 0.16949812544074308,
+            "accuracy": 0.7483050847457627,
+            "tp": 444,
+            "fp": 140,
+            "tn": 439,
+            "fn": 157,
+            "f1": 0.7493670886075949,
+            "auroc": 0.8290988824038232,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_cal": {
+            "games": 1180,
+            "brier": 0.1700788422289943,
+            "accuracy": 0.7449152542372881,
+            "tp": 438,
+            "fp": 138,
+            "tn": 441,
+            "fn": 163,
+            "f1": 0.7442650807136788,
+            "auroc": 0.8274881530207283,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_cal": {
+            "games": 1180,
+            "brier": 0.16855004092966377,
+            "accuracy": 0.7491525423728813,
+            "tp": 442,
+            "fp": 137,
+            "tn": 442,
+            "fn": 159,
+            "f1": 0.7491525423728813,
+            "auroc": 0.8310961293641282,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_cal": {
+            "games": 1180,
+            "brier": 0.1684837862831196,
+            "accuracy": 0.7491525423728813,
+            "tp": 446,
+            "fp": 141,
+            "tn": 438,
+            "fn": 155,
+            "f1": 0.7508417508417509,
+            "auroc": 0.8308145031740422,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "raw_sensitivity_arms": {
+          "p_base_raw": {
+            "games": 1180,
+            "brier": 0.16897588753050324,
+            "accuracy": 0.7440677966101695,
+            "tp": 447,
+            "fp": 148,
+            "tn": 431,
+            "fn": 154,
+            "f1": 0.7474916387959866,
+            "auroc": 0.8290988824038232,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_raw": {
+            "games": 1180,
+            "brier": 0.16956106740392451,
+            "accuracy": 0.7398305084745763,
+            "tp": 446,
+            "fp": 152,
+            "tn": 427,
+            "fn": 155,
+            "f1": 0.74395329441201,
+            "auroc": 0.8274881530207283,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_raw": {
+            "games": 1180,
+            "brier": 0.1680901487386866,
+            "accuracy": 0.75,
+            "tp": 452,
+            "fp": 146,
+            "tn": 433,
+            "fn": 149,
+            "f1": 0.7539616346955796,
+            "auroc": 0.8310961293641282,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_raw": {
+            "games": 1180,
+            "brier": 0.16808212127099373,
+            "accuracy": 0.75,
+            "tp": 453,
+            "fp": 147,
+            "tn": 432,
+            "fn": 148,
+            "f1": 0.7543713572023314,
+            "auroc": 0.8308145031740422,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "secondary_optional_arms": {
+          "p_products_cal": {
+            "games": 1180,
+            "brier": 0.16817158341778046,
+            "accuracy": 0.7491525423728813,
+            "tp": 444,
+            "fp": 139,
+            "tn": 440,
+            "fn": 157,
+            "f1": 0.75,
+            "auroc": 0.8312053313562026,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_transactions_cal": {
+            "games": 1180,
+            "brier": 0.16823884581352472,
+            "accuracy": 0.7508474576271187,
+            "tp": 445,
+            "fp": 138,
+            "tn": 441,
+            "fn": 156,
+            "f1": 0.7516891891891891,
+            "auroc": 0.8308791622482966,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        }
+      }
+    },
+    "common_intersection": {
+      "540": {
+        "cutoff_seconds": 540,
+        "cutoff_label": "9:00",
+        "games": 1180,
+        "utc_start_dates": 8,
+        "team_a_win_rate": 0.5093220338983051,
+        "primary_arms": {
+          "p_soul_lead": {
+            "games": 1180,
+            "brier": 0.2289203028921361,
+            "accuracy": 0.6322033898305085,
+            "tp": 381,
+            "fp": 214,
+            "tn": 365,
+            "fn": 220,
+            "f1": 0.637123745819398,
+            "auroc": 0.6775495072978541,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_base_cal": {
+            "games": 1180,
+            "brier": 0.22592347244316408,
+            "accuracy": 0.6245762711864407,
+            "tp": 367,
+            "fp": 209,
+            "tn": 370,
+            "fn": 234,
+            "f1": 0.6236193712829227,
+            "auroc": 0.6808241301917645,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_cal": {
+            "games": 1180,
+            "brier": 0.2258142693475531,
+            "accuracy": 0.6237288135593221,
+            "tp": 367,
+            "fp": 210,
+            "tn": 369,
+            "fn": 234,
+            "f1": 0.6230899830220713,
+            "auroc": 0.6814391098313404,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_cal": {
+            "games": 1180,
+            "brier": 0.2252226080346096,
+            "accuracy": 0.6372881355932203,
+            "tp": 368,
+            "fp": 195,
+            "tn": 384,
+            "fn": 233,
+            "f1": 0.6323024054982818,
+            "auroc": 0.6828572988599887,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_cal": {
+            "games": 1180,
+            "brier": 0.22541528446597128,
+            "accuracy": 0.6389830508474577,
+            "tp": 366,
+            "fp": 191,
+            "tn": 388,
+            "fn": 235,
+            "f1": 0.6321243523316062,
+            "auroc": 0.6825311297520827,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "raw_sensitivity_arms": {
+          "p_base_raw": {
+            "games": 1180,
+            "brier": 0.2254184754541188,
+            "accuracy": 0.6279661016949153,
+            "tp": 386,
+            "fp": 224,
+            "tn": 355,
+            "fn": 215,
+            "f1": 0.6374896779521056,
+            "auroc": 0.6808241301917645,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_raw": {
+            "games": 1180,
+            "brier": 0.22532636487274327,
+            "accuracy": 0.6288135593220339,
+            "tp": 387,
+            "fp": 224,
+            "tn": 355,
+            "fn": 214,
+            "f1": 0.6386138613861386,
+            "auroc": 0.6814391098313404,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_raw": {
+            "games": 1180,
+            "brier": 0.22468646224399422,
+            "accuracy": 0.6440677966101694,
+            "tp": 389,
+            "fp": 208,
+            "tn": 371,
+            "fn": 212,
+            "f1": 0.6494156928213689,
+            "auroc": 0.6828572988599887,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_raw": {
+            "games": 1180,
+            "brier": 0.22493971813721952,
+            "accuracy": 0.6432203389830509,
+            "tp": 386,
+            "fp": 206,
+            "tn": 373,
+            "fn": 215,
+            "f1": 0.647108130762783,
+            "auroc": 0.6825311297520827,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "secondary_optional_arms": {
+          "p_products_cal": {
+            "games": 1180,
+            "brier": 0.22559262357196283,
+            "accuracy": 0.6338983050847458,
+            "tp": 366,
+            "fp": 197,
+            "tn": 382,
+            "fn": 235,
+            "f1": 0.6288659793814433,
+            "auroc": 0.6814635365927254,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_transactions_cal": {
+            "games": 1180,
+            "brier": 0.22549886914399025,
+            "accuracy": 0.6372881355932203,
+            "tp": 373,
+            "fp": 200,
+            "tn": 379,
+            "fn": 228,
+            "f1": 0.6354344122657581,
+            "auroc": 0.6821388647016056,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        }
+      },
+      "900": {
+        "cutoff_seconds": 900,
+        "cutoff_label": "15:00",
+        "games": 1180,
+        "utc_start_dates": 8,
+        "team_a_win_rate": 0.5093220338983051,
+        "primary_arms": {
+          "p_soul_lead": {
+            "games": 1180,
+            "brier": 0.19871899642793964,
+            "accuracy": 0.6898305084745763,
+            "tp": 410,
+            "fp": 175,
+            "tn": 404,
+            "fn": 191,
+            "f1": 0.6913996627318718,
+            "auroc": 0.7649671388215955,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_base_cal": {
+            "games": 1180,
+            "brier": 0.19934282240049078,
+            "accuracy": 0.6940677966101695,
+            "tp": 399,
+            "fp": 159,
+            "tn": 420,
+            "fn": 202,
+            "f1": 0.6885245901639344,
+            "auroc": 0.761331861980177,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_cal": {
+            "games": 1180,
+            "brier": 0.1990588648782168,
+            "accuracy": 0.6915254237288135,
+            "tp": 400,
+            "fp": 163,
+            "tn": 416,
+            "fn": 201,
+            "f1": 0.6872852233676976,
+            "auroc": 0.7617657962118404,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_cal": {
+            "games": 1180,
+            "brier": 0.1982861617527505,
+            "accuracy": 0.7,
+            "tp": 406,
+            "fp": 159,
+            "tn": 420,
+            "fn": 195,
+            "f1": 0.6963979416809606,
+            "auroc": 0.7629382807583216,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_cal": {
+            "games": 1180,
+            "brier": 0.1984765763766581,
+            "accuracy": 0.6983050847457627,
+            "tp": 402,
+            "fp": 157,
+            "tn": 422,
+            "fn": 199,
+            "f1": 0.6931034482758621,
+            "auroc": 0.7629411544949551,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "raw_sensitivity_arms": {
+          "p_base_raw": {
+            "games": 1180,
+            "brier": 0.19882070446580904,
+            "accuracy": 0.6932203389830508,
+            "tp": 406,
+            "fp": 167,
+            "tn": 412,
+            "fn": 195,
+            "f1": 0.6916524701873935,
+            "auroc": 0.761331861980177,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_raw": {
+            "games": 1180,
+            "brier": 0.1985498842249582,
+            "accuracy": 0.6915254237288135,
+            "tp": 407,
+            "fp": 170,
+            "tn": 409,
+            "fn": 194,
+            "f1": 0.6910016977928692,
+            "auroc": 0.7617657962118404,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_raw": {
+            "games": 1180,
+            "brier": 0.19778627633465756,
+            "accuracy": 0.6991525423728814,
+            "tp": 418,
+            "fp": 172,
+            "tn": 407,
+            "fn": 183,
+            "f1": 0.7019311502938707,
+            "auroc": 0.7629382807583216,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_raw": {
+            "games": 1180,
+            "brier": 0.19796204022658803,
+            "accuracy": 0.6974576271186441,
+            "tp": 412,
+            "fp": 168,
+            "tn": 411,
+            "fn": 189,
+            "f1": 0.6977138018628282,
+            "auroc": 0.7629411544949551,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "secondary_optional_arms": {
+          "p_products_cal": {
+            "games": 1180,
+            "brier": 0.1984198029940577,
+            "accuracy": 0.7008474576271186,
+            "tp": 403,
+            "fp": 155,
+            "tn": 424,
+            "fn": 198,
+            "f1": 0.6954270923209663,
+            "auroc": 0.7632773816810785,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_transactions_cal": {
+            "games": 1180,
+            "brier": 0.19841285924287808,
+            "accuracy": 0.7,
+            "tp": 406,
+            "fp": 159,
+            "tn": 420,
+            "fn": 195,
+            "f1": 0.6963979416809606,
+            "auroc": 0.7630230559890109,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        }
+      },
+      "1200": {
+        "cutoff_seconds": 1200,
+        "cutoff_label": "20:00",
+        "games": 1180,
+        "utc_start_dates": 8,
+        "team_a_win_rate": 0.5093220338983051,
+        "primary_arms": {
+          "p_soul_lead": {
+            "games": 1180,
+            "brier": 0.16938488678758845,
+            "accuracy": 0.7457627118644068,
+            "tp": 446,
+            "fp": 145,
+            "tn": 434,
+            "fn": 155,
+            "f1": 0.7483221476510067,
+            "auroc": 0.8291764732929287,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_base_cal": {
+            "games": 1180,
+            "brier": 0.16949812544074308,
+            "accuracy": 0.7483050847457627,
+            "tp": 444,
+            "fp": 140,
+            "tn": 439,
+            "fn": 157,
+            "f1": 0.7493670886075949,
+            "auroc": 0.8290988824038232,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_cal": {
+            "games": 1180,
+            "brier": 0.1700788422289943,
+            "accuracy": 0.7449152542372881,
+            "tp": 438,
+            "fp": 138,
+            "tn": 441,
+            "fn": 163,
+            "f1": 0.7442650807136788,
+            "auroc": 0.8274881530207283,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_cal": {
+            "games": 1180,
+            "brier": 0.16855004092966377,
+            "accuracy": 0.7491525423728813,
+            "tp": 442,
+            "fp": 137,
+            "tn": 442,
+            "fn": 159,
+            "f1": 0.7491525423728813,
+            "auroc": 0.8310961293641282,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_cal": {
+            "games": 1180,
+            "brier": 0.1684837862831196,
+            "accuracy": 0.7491525423728813,
+            "tp": 446,
+            "fp": 141,
+            "tn": 438,
+            "fn": 155,
+            "f1": 0.7508417508417509,
+            "auroc": 0.8308145031740422,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "raw_sensitivity_arms": {
+          "p_base_raw": {
+            "games": 1180,
+            "brier": 0.16897588753050324,
+            "accuracy": 0.7440677966101695,
+            "tp": 447,
+            "fp": 148,
+            "tn": 431,
+            "fn": 154,
+            "f1": 0.7474916387959866,
+            "auroc": 0.8290988824038232,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_raw": {
+            "games": 1180,
+            "brier": 0.16956106740392451,
+            "accuracy": 0.7398305084745763,
+            "tp": 446,
+            "fp": 152,
+            "tn": 427,
+            "fn": 155,
+            "f1": 0.74395329441201,
+            "auroc": 0.8274881530207283,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_raw": {
+            "games": 1180,
+            "brier": 0.1680901487386866,
+            "accuracy": 0.75,
+            "tp": 452,
+            "fp": 146,
+            "tn": 433,
+            "fn": 149,
+            "f1": 0.7539616346955796,
+            "auroc": 0.8310961293641282,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_raw": {
+            "games": 1180,
+            "brier": 0.16808212127099373,
+            "accuracy": 0.75,
+            "tp": 453,
+            "fp": 147,
+            "tn": 432,
+            "fn": 148,
+            "f1": 0.7543713572023314,
+            "auroc": 0.8308145031740422,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "secondary_optional_arms": {
+          "p_products_cal": {
+            "games": 1180,
+            "brier": 0.16817158341778046,
+            "accuracy": 0.7491525423728813,
+            "tp": 444,
+            "fp": 139,
+            "tn": 440,
+            "fn": 157,
+            "f1": 0.75,
+            "auroc": 0.8312053313562026,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_transactions_cal": {
+            "games": 1180,
+            "brier": 0.16823884581352472,
+            "accuracy": 0.7508474576271187,
+            "tp": 445,
+            "fp": 138,
+            "tn": 441,
+            "fn": 156,
+            "f1": 0.7516891891891891,
+            "auroc": 0.8308791622482966,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        }
+      }
+    },
+    "exploratory_paired_uncertainty_common": {
+      "seed": 336,
+      "replicates": 2000,
+      "common_games": 1180,
+      "utc_start_dates": 8,
+      "date_cluster_warning": "Small date-cluster support (8 UTC start dates); date-cluster intervals are coarse sensitivity bounds.",
+      "exploratory_note": "Exploratory post hoc paired bootstrap on examined predictions with multiple comparisons (6 arm pairs x 3 cutoffs = 18 intervals); not confirmatory proof.",
+      "by_cutoff": {
+        "540": {
+          "p_additive_cal_minus_p_soul_lead": {
+            "brier_delta": -0.003505018426164769,
+            "brier_match_ci95": [
+              -0.007496957803377047,
+              0.0002531122860528125
+            ],
+            "brier_date_cluster_ci95": [
+              -0.006052460253709425,
+              -0.0008790179524448932
+            ],
+            "accuracy_delta": 0.006779661016949152,
+            "accuracy_match_ci95": [
+              -0.009322033898305085,
+              0.022033898305084745
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.012733987907556912,
+              0.024493760851933926
+            ]
+          },
+          "p_base_cal_minus_p_soul_lead": {
+            "brier_delta": -0.0029968304489719367,
+            "brier_match_ci95": [
+              -0.006616314361251151,
+              0.00037856671138046836
+            ],
+            "brier_date_cluster_ci95": [
+              -0.005505019907949081,
+              0.000328853024393902
+            ],
+            "accuracy_delta": -0.007627118644067797,
+            "accuracy_match_ci95": [
+              -0.019491525423728815,
+              0.005084745762711864
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.019524617996604415,
+              0.002542372881355932
+            ]
+          },
+          "p_death_cal_minus_p_base_cal": {
+            "brier_delta": -0.00010920309561102497,
+            "brier_match_ci95": [
+              -0.0007139541721264424,
+              0.0004679783424196373
+            ],
+            "brier_date_cluster_ci95": [
+              -0.0006548491076932831,
+              0.000510239431857254
+            ],
+            "accuracy_delta": -0.000847457627118644,
+            "accuracy_match_ci95": [
+              -0.006779661016949152,
+              0.005084745762711864
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.005912287102190949,
+              0.004273504273504274
+            ]
+          },
+          "p_objectives_cal_minus_p_base_cal": {
+            "brier_delta": -0.0007008644085545343,
+            "brier_match_ci95": [
+              -0.0025744805699198224,
+              0.0010981860466434171
+            ],
+            "brier_date_cluster_ci95": [
+              -0.0033401087765606787,
+              0.002002123160051446
+            ],
+            "accuracy_delta": 0.012711864406779662,
+            "accuracy_match_ci95": [
+              0.0,
+              0.02457627118644068
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.002529510961214165,
+              0.026361105080330002
+            ]
+          },
+          "p_additive_cal_minus_p_base_cal": {
+            "brier_delta": -0.0005081879771928324,
+            "brier_match_ci95": [
+              -0.0023581455466487092,
+              0.0013755938008236217
+            ],
+            "brier_date_cluster_ci95": [
+              -0.002718432578865454,
+              0.0017465436957590154
+            ],
+            "accuracy_delta": 0.01440677966101695,
+            "accuracy_match_ci95": [
+              0.001694915254237288,
+              0.02711864406779661
+            ],
+            "accuracy_date_cluster_ci95": [
+              0.0,
+              0.028789771667216805
+            ]
+          },
+          "p_additive_cal_minus_p_objectives_cal": {
+            "brier_delta": 0.00019267643136170216,
+            "brier_match_ci95": [
+              -0.000648676654093376,
+              0.0010158040013732476
+            ],
+            "brier_date_cluster_ci95": [
+              -0.0005812808275165642,
+              0.0009746147215842513
+            ],
+            "accuracy_delta": 0.001694915254237288,
+            "accuracy_match_ci95": [
+              -0.005932203389830509,
+              0.009322033898305085
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.005952380952380952,
+              0.007601511988531219
+            ]
+          }
+        },
+        "900": {
+          "p_additive_cal_minus_p_soul_lead": {
+            "brier_delta": -0.0002424200512815467,
+            "brier_match_ci95": [
+              -0.003528817488046068,
+              0.002761261932620371
+            ],
+            "brier_date_cluster_ci95": [
+              -0.003595565185682834,
+              0.0034189517859620545
+            ],
+            "accuracy_delta": 0.00847457627118644,
+            "accuracy_match_ci95": [
+              -0.002542372881355932,
+              0.019491525423728815
+            ],
+            "accuracy_date_cluster_ci95": [
+              0.0008503220744542506,
+              0.014394580863674851
+            ]
+          },
+          "p_base_cal_minus_p_soul_lead": {
+            "brier_delta": 0.000623825972551131,
+            "brier_match_ci95": [
+              -0.002338913102665799,
+              0.003606413332330468
+            ],
+            "brier_date_cluster_ci95": [
+              -0.0026022995656879537,
+              0.004665631976688827
+            ],
+            "accuracy_delta": 0.00423728813559322,
+            "accuracy_match_ci95": [
+              -0.005084745762711864,
+              0.013559322033898305
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.001700752703125543,
+              0.009329940627650551
+            ]
+          },
+          "p_death_cal_minus_p_base_cal": {
+            "brier_delta": -0.00028395752227396143,
+            "brier_match_ci95": [
+              -0.0009339359186559564,
+              0.0003463403739303243
+            ],
+            "brier_date_cluster_ci95": [
+              -0.0009694026230782104,
+              0.0003806131615821911
+            ],
+            "accuracy_delta": -0.002542372881355932,
+            "accuracy_match_ci95": [
+              -0.007627118644067797,
+              0.002542372881355932
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.009329940627650551,
+              0.0034101324162251335
+            ]
+          },
+          "p_objectives_cal_minus_p_base_cal": {
+            "brier_delta": -0.0010566606477402764,
+            "brier_match_ci95": [
+              -0.0029231067999544603,
+              0.0007257319688014182
+            ],
+            "brier_date_cluster_ci95": [
+              -0.002038182118032264,
+              -4.963093980927612e-05
+            ],
+            "accuracy_delta": 0.005932203389830509,
+            "accuracy_match_ci95": [
+              -0.003389830508474576,
+              0.015254237288135594
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.002559726962457338,
+              0.01440677966101695
+            ]
+          },
+          "p_additive_cal_minus_p_base_cal": {
+            "brier_delta": -0.0008662460238326769,
+            "brier_match_ci95": [
+              -0.002810813777241331,
+              0.0009322941104620891
+            ],
+            "brier_date_cluster_ci95": [
+              -0.0019350663314808684,
+              0.00043782466076686035
+            ],
+            "accuracy_delta": 0.00423728813559322,
+            "accuracy_match_ci95": [
+              -0.005084745762711864,
+              0.013559322033898305
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.005932455181145866,
+              0.013524936601859678
+            ]
+          },
+          "p_additive_cal_minus_p_objectives_cal": {
+            "brier_delta": 0.00019041462390759938,
+            "brier_match_ci95": [
+              -0.0006092613400928531,
+              0.0009473955192328061
+            ],
+            "brier_date_cluster_ci95": [
+              -0.0006994419607959368,
+              0.0011293841092682672
+            ],
+            "accuracy_delta": -0.001694915254237288,
+            "accuracy_match_ci95": [
+              -0.00847457627118644,
+              0.005084745762711864
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.009290540540540541,
+              0.0051151986243377
+            ]
+          }
+        },
+        "1200": {
+          "p_additive_cal_minus_p_soul_lead": {
+            "brier_delta": -0.0009011005044688513,
+            "brier_match_ci95": [
+              -0.003497466784627227,
+              0.001513618814456993
+            ],
+            "brier_date_cluster_ci95": [
+              -0.003928736976206566,
+              0.0015498534236191516
+            ],
+            "accuracy_delta": 0.003389830508474576,
+            "accuracy_match_ci95": [
+              -0.007627118644067797,
+              0.013559322033898305
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.008446124431701355,
+              0.016792964037000188
+            ]
+          },
+          "p_base_cal_minus_p_soul_lead": {
+            "brier_delta": 0.00011323865315461896,
+            "brier_match_ci95": [
+              -0.0017338221730414168,
+              0.0020557579971476393
+            ],
+            "brier_date_cluster_ci95": [
+              -0.002288755902652309,
+              0.002110068949284834
+            ],
+            "accuracy_delta": 0.002542372881355932,
+            "accuracy_match_ci95": [
+              -0.00423728813559322,
+              0.009322033898305085
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.006802865827181937,
+              0.012711864406779662
+            ]
+          },
+          "p_death_cal_minus_p_base_cal": {
+            "brier_delta": 0.0005807167882511922,
+            "brier_match_ci95": [
+              -7.703589878213317e-05,
+              0.0012579732767765235
+            ],
+            "brier_date_cluster_ci95": [
+              -0.0001638073469165032,
+              0.001475584323239114
+            ],
+            "accuracy_delta": -0.003389830508474576,
+            "accuracy_match_ci95": [
+              -0.00847457627118644,
+              0.001694915254237288
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.008460415977168106,
+              0.0008489144655702896
+            ]
+          },
+          "p_objectives_cal_minus_p_base_cal": {
+            "brier_delta": -0.000948084511079296,
+            "brier_match_ci95": [
+              -0.003119638319652582,
+              0.0012162192685841178
+            ],
+            "brier_date_cluster_ci95": [
+              -0.00208174591851837,
+              0.00012063602028152501
+            ],
+            "accuracy_delta": 0.000847457627118644,
+            "accuracy_match_ci95": [
+              -0.00847457627118644,
+              0.010169491525423728
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.009306260575296108,
+              0.012777103656809733
+            ]
+          },
+          "p_additive_cal_minus_p_base_cal": {
+            "brier_delta": -0.0010143391576234698,
+            "brier_match_ci95": [
+              -0.0031470158150122803,
+              0.0010893804947028696
+            ],
+            "brier_date_cluster_ci95": [
+              -0.0022302049613505933,
+              0.00042979410566752497
+            ],
+            "accuracy_delta": 0.000847457627118644,
+            "accuracy_match_ci95": [
+              -0.009322033898305085,
+              0.011016949152542373
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.007698887938408896,
+              0.010186757215619695
+            ]
+          },
+          "p_additive_cal_minus_p_objectives_cal": {
+            "brier_delta": -6.625464654417385e-05,
+            "brier_match_ci95": [
+              -0.0007621663199480995,
+              0.0006922891948334124
+            ],
+            "brier_date_cluster_ci95": [
+              -0.0009318748199883015,
+              0.0008453322011270891
+            ],
+            "accuracy_delta": 0.0,
+            "accuracy_match_ci95": [
+              -0.006779661016949152,
+              0.006779661016949152
+            ],
+            "accuracy_date_cluster_ci95": [
+              -0.005957446808510639,
+              0.005922291184017673
+            ]
+          }
+        }
+      }
+    }
+  },
+  "development_oof_cutoff_analysis": {
+    "cohort_label": "development_oof_4000_five_expanding_folds",
+    "total_games": 4000,
+    "total_frames": 34548,
+    "exact_17m_1020s_games": 0,
+    "available_counts": {
+      "540": 3995,
+      "900": 3964,
+      "1200": 3919
+    },
+    "common_intersection_games": 3919,
+    "observed_seconds_game_counts": {
+      "180": 4000,
+      "360": 4000,
+      "540": 3995,
+      "720": 3984,
+      "900": 3964,
+      "1200": 3919,
+      "1500": 3774,
+      "1800": 3222,
+      "2100": 2081,
+      "2400": 997,
+      "2700": 404,
+      "3000": 148,
+      "3300": 48,
+      "3600": 9,
+      "3900": 2,
+      "4200": 1
+    },
+    "available_per_cutoff": {
+      "540": {
+        "cutoff_seconds": 540,
+        "cutoff_label": "9:00",
+        "games": 3995,
+        "utc_start_dates": 2,
+        "team_a_win_rate": 0.4881101376720901,
+        "primary_arms": {
+          "p_soul_lead": {
+            "games": 3995,
+            "brier": 0.22658560010196174,
+            "accuracy": 0.6312891113892365,
+            "tp": 1189,
+            "fp": 712,
+            "tn": 1333,
+            "fn": 761,
+            "f1": 0.6175019475460919,
+            "auroc": 0.6873369694689988,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_base_cal": {
+            "games": 3995,
+            "brier": 0.22606386704687764,
+            "accuracy": 0.6287859824780976,
+            "tp": 1216,
+            "fp": 749,
+            "tn": 1296,
+            "fn": 734,
+            "f1": 0.6212005108556833,
+            "auroc": 0.6790710300294652,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_cal": {
+            "games": 3995,
+            "brier": 0.22626024308305134,
+            "accuracy": 0.6270337922403004,
+            "tp": 1200,
+            "fp": 740,
+            "tn": 1305,
+            "fn": 750,
+            "f1": 0.6169665809768637,
+            "auroc": 0.678159989969281,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_cal": {
+            "games": 3995,
+            "brier": 0.225347971710254,
+            "accuracy": 0.6290362953692115,
+            "tp": 1203,
+            "fp": 735,
+            "tn": 1310,
+            "fn": 747,
+            "f1": 0.6188271604938271,
+            "auroc": 0.6818812613629239,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_cal": {
+            "games": 3995,
+            "brier": 0.22536568326053813,
+            "accuracy": 0.6280350438047559,
+            "tp": 1189,
+            "fp": 725,
+            "tn": 1320,
+            "fn": 761,
+            "f1": 0.615424430641822,
+            "auroc": 0.6809789981819322,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "raw_sensitivity_arms": {
+          "p_base_raw": {
+            "games": 3995,
+            "brier": 0.22548350781920673,
+            "accuracy": 0.6285356695869837,
+            "tp": 1204,
+            "fp": 738,
+            "tn": 1307,
+            "fn": 746,
+            "f1": 0.6187050359712231,
+            "auroc": 0.6806222807347502,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_raw": {
+            "games": 3995,
+            "brier": 0.22576225765178248,
+            "accuracy": 0.6267834793491864,
+            "tp": 1197,
+            "fp": 738,
+            "tn": 1307,
+            "fn": 753,
+            "f1": 0.6162162162162163,
+            "auroc": 0.6798301046956303,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_raw": {
+            "games": 3995,
+            "brier": 0.2248807407871414,
+            "accuracy": 0.6290362953692115,
+            "tp": 1210,
+            "fp": 742,
+            "tn": 1303,
+            "fn": 740,
+            "f1": 0.6201947719118401,
+            "auroc": 0.6830067080433828,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_raw": {
+            "games": 3995,
+            "brier": 0.22488357506961737,
+            "accuracy": 0.6282853566958698,
+            "tp": 1202,
+            "fp": 737,
+            "tn": 1308,
+            "fn": 748,
+            "f1": 0.6181537670352276,
+            "auroc": 0.6818892859381857,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "secondary_optional_arms": {
+          "p_products_cal": {
+            "games": 3995,
+            "brier": 0.22557633942118321,
+            "accuracy": 0.6290362953692115,
+            "tp": 1192,
+            "fp": 724,
+            "tn": 1321,
+            "fn": 758,
+            "f1": 0.6166580444904294,
+            "auroc": 0.6803170961068271,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_transactions_cal": {
+            "games": 3995,
+            "brier": 0.22622599143662897,
+            "accuracy": 0.6295369211514393,
+            "tp": 1197,
+            "fp": 727,
+            "tn": 1318,
+            "fn": 753,
+            "f1": 0.6179659266907589,
+            "auroc": 0.6780244498777506,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        }
+      },
+      "900": {
+        "cutoff_seconds": 900,
+        "cutoff_label": "15:00",
+        "games": 3964,
+        "utc_start_dates": 2,
+        "team_a_win_rate": 0.48940464177598386,
+        "primary_arms": {
+          "p_soul_lead": {
+            "games": 3964,
+            "brier": 0.20422554811029794,
+            "accuracy": 0.6760847628657921,
+            "tp": 1295,
+            "fp": 639,
+            "tn": 1385,
+            "fn": 645,
+            "f1": 0.6685596282911719,
+            "auroc": 0.7462872081414775,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_base_cal": {
+            "games": 3964,
+            "brier": 0.20522638628970805,
+            "accuracy": 0.6753279515640767,
+            "tp": 1283,
+            "fp": 630,
+            "tn": 1394,
+            "fn": 657,
+            "f1": 0.6659745652738126,
+            "auroc": 0.7443956032761501,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_cal": {
+            "games": 3964,
+            "brier": 0.20580519069991607,
+            "accuracy": 0.6743188698284561,
+            "tp": 1274,
+            "fp": 625,
+            "tn": 1399,
+            "fn": 666,
+            "f1": 0.6637145089867152,
+            "auroc": 0.7425621918422233,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_cal": {
+            "games": 3964,
+            "brier": 0.20425231942706762,
+            "accuracy": 0.6786074672048436,
+            "tp": 1319,
+            "fp": 653,
+            "tn": 1371,
+            "fn": 621,
+            "f1": 0.6743353783231084,
+            "auroc": 0.7466161219999186,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_cal": {
+            "games": 3964,
+            "brier": 0.20524814271949296,
+            "accuracy": 0.6745711402623612,
+            "tp": 1305,
+            "fp": 655,
+            "tn": 1369,
+            "fn": 635,
+            "f1": 0.6692307692307692,
+            "auroc": 0.7435291960392812,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "raw_sensitivity_arms": {
+          "p_base_raw": {
+            "games": 3964,
+            "brier": 0.20461951110388513,
+            "accuracy": 0.6745711402623612,
+            "tp": 1277,
+            "fp": 627,
+            "tn": 1397,
+            "fn": 663,
+            "f1": 0.6644120707596254,
+            "auroc": 0.7454326433315676,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_raw": {
+            "games": 3964,
+            "brier": 0.20522949868262752,
+            "accuracy": 0.6740665993945509,
+            "tp": 1267,
+            "fp": 619,
+            "tn": 1405,
+            "fn": 673,
+            "f1": 0.6623105070569786,
+            "auroc": 0.7437747035573122,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_raw": {
+            "games": 3964,
+            "brier": 0.20376875012327986,
+            "accuracy": 0.6765893037336024,
+            "tp": 1308,
+            "fp": 650,
+            "tn": 1374,
+            "fn": 632,
+            "f1": 0.6711133914828117,
+            "auroc": 0.747254849028157,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_raw": {
+            "games": 3964,
+            "brier": 0.20457522890273028,
+            "accuracy": 0.6753279515640767,
+            "tp": 1308,
+            "fp": 655,
+            "tn": 1369,
+            "fn": 632,
+            "f1": 0.6702536510376633,
+            "auroc": 0.7444783729269386,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "secondary_optional_arms": {
+          "p_products_cal": {
+            "games": 3964,
+            "brier": 0.20514709477786924,
+            "accuracy": 0.675832492431887,
+            "tp": 1304,
+            "fp": 649,
+            "tn": 1375,
+            "fn": 636,
+            "f1": 0.6699203698946827,
+            "auroc": 0.7438523796911292,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_transactions_cal": {
+            "games": 3964,
+            "brier": 0.2051741496949893,
+            "accuracy": 0.6720484359233098,
+            "tp": 1299,
+            "fp": 659,
+            "tn": 1365,
+            "fn": 641,
+            "f1": 0.6664956387891227,
+            "auroc": 0.7436241901308015,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        }
+      },
+      "1200": {
+        "cutoff_seconds": 1200,
+        "cutoff_label": "20:00",
+        "games": 3919,
+        "utc_start_dates": 2,
+        "team_a_win_rate": 0.488900229650421,
+        "primary_arms": {
+          "p_soul_lead": {
+            "games": 3919,
+            "brier": 0.18349953829535437,
+            "accuracy": 0.7134473079867313,
+            "tp": 1345,
+            "fp": 552,
+            "tn": 1451,
+            "fn": 571,
+            "f1": 0.7054812483608707,
+            "auroc": 0.7969844554671125,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_base_cal": {
+            "games": 3919,
+            "brier": 0.18602583621851845,
+            "accuracy": 0.712426639448839,
+            "tp": 1350,
+            "fp": 561,
+            "tn": 1442,
+            "fn": 566,
+            "f1": 0.7055134570159394,
+            "auroc": 0.7937088365364271,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_cal": {
+            "games": 3919,
+            "brier": 0.18613758059100027,
+            "accuracy": 0.7103853023730543,
+            "tp": 1348,
+            "fp": 567,
+            "tn": 1436,
+            "fn": 568,
+            "f1": 0.7037327068650483,
+            "auroc": 0.7927612756230998,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_cal": {
+            "games": 3919,
+            "brier": 0.18513216182069642,
+            "accuracy": 0.7131921408522582,
+            "tp": 1367,
+            "fp": 575,
+            "tn": 1428,
+            "fn": 549,
+            "f1": 0.7086573354069466,
+            "auroc": 0.7953444311611914,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_cal": {
+            "games": 3919,
+            "brier": 0.18504526293731913,
+            "accuracy": 0.7142128093901505,
+            "tp": 1361,
+            "fp": 565,
+            "tn": 1438,
+            "fn": 555,
+            "f1": 0.7084851639770953,
+            "auroc": 0.7960191758291582,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "raw_sensitivity_arms": {
+          "p_base_raw": {
+            "games": 3919,
+            "brier": 0.18549159286734168,
+            "accuracy": 0.7129369737177852,
+            "tp": 1341,
+            "fp": 550,
+            "tn": 1453,
+            "fn": 575,
+            "f1": 0.7044917257683215,
+            "auroc": 0.794521552743953,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_raw": {
+            "games": 3919,
+            "brier": 0.18574378212957166,
+            "accuracy": 0.7106404695075275,
+            "tp": 1345,
+            "fp": 563,
+            "tn": 1440,
+            "fn": 571,
+            "f1": 0.7034518828451883,
+            "auroc": 0.7936977623335352,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_raw": {
+            "games": 3919,
+            "brier": 0.18465939009893426,
+            "accuracy": 0.7101301352385813,
+            "tp": 1356,
+            "fp": 576,
+            "tn": 1427,
+            "fn": 560,
+            "f1": 0.7047817047817048,
+            "auroc": 0.7959526003270668,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_raw": {
+            "games": 3919,
+            "brier": 0.18427644163584164,
+            "accuracy": 0.7165093136004083,
+            "tp": 1362,
+            "fp": 557,
+            "tn": 1446,
+            "fn": 554,
+            "f1": 0.7102998696219035,
+            "auroc": 0.7964962785466894,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "secondary_optional_arms": {
+          "p_products_cal": {
+            "games": 3919,
+            "brier": 0.1851849458546508,
+            "accuracy": 0.7162541464659352,
+            "tp": 1365,
+            "fp": 561,
+            "tn": 1442,
+            "fn": 551,
+            "f1": 0.7105674128058302,
+            "auroc": 0.7959722733227924,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_transactions_cal": {
+            "games": 3919,
+            "brier": 0.18532343607184437,
+            "accuracy": 0.715488645062516,
+            "tp": 1360,
+            "fp": 559,
+            "tn": 1444,
+            "fn": 556,
+            "f1": 0.7092568448500652,
+            "auroc": 0.7955011637032968,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        }
+      }
+    },
+    "common_intersection": {
+      "540": {
+        "cutoff_seconds": 540,
+        "cutoff_label": "9:00",
+        "games": 3919,
+        "utc_start_dates": 2,
+        "team_a_win_rate": 0.488900229650421,
+        "primary_arms": {
+          "p_soul_lead": {
+            "games": 3919,
+            "brier": 0.22839004591988932,
+            "accuracy": 0.6251594794590457,
+            "tp": 1157,
+            "fp": 710,
+            "tn": 1293,
+            "fn": 759,
+            "f1": 0.6116838487972509,
+            "auroc": 0.6787614767827382,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_base_cal": {
+            "games": 3919,
+            "brier": 0.2286704731083072,
+            "accuracy": 0.6223526409798418,
+            "tp": 1183,
+            "fp": 747,
+            "tn": 1256,
+            "fn": 733,
+            "f1": 0.6151846073842954,
+            "auroc": 0.6704988185779786,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_cal": {
+            "games": 3919,
+            "brier": 0.22883133484897522,
+            "accuracy": 0.6205664710385302,
+            "tp": 1167,
+            "fp": 738,
+            "tn": 1265,
+            "fn": 749,
+            "f1": 0.6108348599842973,
+            "auroc": 0.669637897016688,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_cal": {
+            "games": 3919,
+            "brier": 0.22795614220942684,
+            "accuracy": 0.623118142383261,
+            "tp": 1171,
+            "fp": 732,
+            "tn": 1271,
+            "fn": 745,
+            "f1": 0.6132495417648599,
+            "auroc": 0.6734418205676871,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_cal": {
+            "games": 3919,
+            "brier": 0.22789056896275683,
+            "accuracy": 0.6220974738453687,
+            "tp": 1158,
+            "fp": 723,
+            "tn": 1280,
+            "fn": 758,
+            "f1": 0.6099552278114301,
+            "auroc": 0.6727234305118522,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "raw_sensitivity_arms": {
+          "p_base_raw": {
+            "games": 3919,
+            "brier": 0.22807787905969734,
+            "accuracy": 0.6223526409798418,
+            "tp": 1172,
+            "fp": 736,
+            "tn": 1267,
+            "fn": 744,
+            "f1": 0.6129707112970711,
+            "auroc": 0.6720346150919758,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_raw": {
+            "games": 3919,
+            "brier": 0.22835613508010535,
+            "accuracy": 0.6203113039040572,
+            "tp": 1164,
+            "fp": 736,
+            "tn": 1267,
+            "fn": 752,
+            "f1": 0.610062893081761,
+            "auroc": 0.6713222181341766,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_raw": {
+            "games": 3919,
+            "brier": 0.22745755234945614,
+            "accuracy": 0.6233733095177341,
+            "tp": 1179,
+            "fp": 739,
+            "tn": 1264,
+            "fn": 737,
+            "f1": 0.6150234741784038,
+            "auroc": 0.6745283952984927,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_raw": {
+            "games": 3919,
+            "brier": 0.22735419531369472,
+            "accuracy": 0.622862975248788,
+            "tp": 1172,
+            "fp": 734,
+            "tn": 1269,
+            "fn": 744,
+            "f1": 0.6132914704343275,
+            "auroc": 0.6736002468114113,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "secondary_optional_arms": {
+          "p_products_cal": {
+            "games": 3919,
+            "brier": 0.228125195797412,
+            "accuracy": 0.623118142383261,
+            "tp": 1161,
+            "fp": 722,
+            "tn": 1281,
+            "fn": 755,
+            "f1": 0.6112134772308502,
+            "auroc": 0.6719986565037621,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_transactions_cal": {
+            "games": 3919,
+            "brier": 0.22873672965152048,
+            "accuracy": 0.6238836437866803,
+            "tp": 1166,
+            "fp": 724,
+            "tn": 1279,
+            "fn": 750,
+            "f1": 0.6127167630057804,
+            "auroc": 0.6697795165289644,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        }
+      },
+      "900": {
+        "cutoff_seconds": 900,
+        "cutoff_label": "15:00",
+        "games": 3919,
+        "utc_start_dates": 2,
+        "team_a_win_rate": 0.488900229650421,
+        "primary_arms": {
+          "p_soul_lead": {
+            "games": 3919,
+            "brier": 0.20621057884562416,
+            "accuracy": 0.6723653993365655,
+            "tp": 1271,
+            "fp": 639,
+            "tn": 1364,
+            "fn": 645,
+            "f1": 0.6644014636696288,
+            "auroc": 0.7408624797667799,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_base_cal": {
+            "games": 3919,
+            "brier": 0.2073746512940672,
+            "accuracy": 0.6715998979331462,
+            "tp": 1259,
+            "fp": 630,
+            "tn": 1373,
+            "fn": 657,
+            "f1": 0.6617608409986859,
+            "auroc": 0.738913029203585,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_cal": {
+            "games": 3919,
+            "brier": 0.2079462092019716,
+            "accuracy": 0.6705792293952539,
+            "tp": 1250,
+            "fp": 625,
+            "tn": 1378,
+            "fn": 666,
+            "f1": 0.6594566077552098,
+            "auroc": 0.7370603802021394,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_cal": {
+            "games": 3919,
+            "brier": 0.20638638233611015,
+            "accuracy": 0.6749170706812962,
+            "tp": 1295,
+            "fp": 653,
+            "tn": 1350,
+            "fn": 621,
+            "f1": 0.6702898550724637,
+            "auroc": 0.7411937938603577,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_cal": {
+            "games": 3919,
+            "brier": 0.20736960864264534,
+            "accuracy": 0.670834396529727,
+            "tp": 1281,
+            "fp": 655,
+            "tn": 1348,
+            "fn": 635,
+            "f1": 0.6651090342679128,
+            "auroc": 0.7380779040207955,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "raw_sensitivity_arms": {
+          "p_base_raw": {
+            "games": 3919,
+            "brier": 0.20675482276646956,
+            "accuracy": 0.670834396529727,
+            "tp": 1253,
+            "fp": 627,
+            "tn": 1376,
+            "fn": 663,
+            "f1": 0.660168598524763,
+            "auroc": 0.7399599973734596,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_raw": {
+            "games": 3919,
+            "brier": 0.207368613127968,
+            "accuracy": 0.6703240622607808,
+            "tp": 1243,
+            "fp": 619,
+            "tn": 1384,
+            "fn": 673,
+            "f1": 0.6580201164637375,
+            "auroc": 0.7382842750488047,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_raw": {
+            "games": 3919,
+            "brier": 0.20588163461618986,
+            "accuracy": 0.6728757336055116,
+            "tp": 1284,
+            "fp": 650,
+            "tn": 1353,
+            "fn": 632,
+            "f1": 0.6670129870129871,
+            "auroc": 0.7418598094507508,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_raw": {
+            "games": 3919,
+            "brier": 0.20666425477870662,
+            "accuracy": 0.6715998979331462,
+            "tp": 1284,
+            "fp": 655,
+            "tn": 1348,
+            "fn": 632,
+            "f1": 0.666147859922179,
+            "auroc": 0.7390605115291572,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "secondary_optional_arms": {
+          "p_products_cal": {
+            "games": 3919,
+            "brier": 0.20726175499820665,
+            "accuracy": 0.6721102322020923,
+            "tp": 1280,
+            "fp": 649,
+            "tn": 1354,
+            "fn": 636,
+            "f1": 0.6657997399219766,
+            "auroc": 0.7384208134562249,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_transactions_cal": {
+            "games": 3919,
+            "brier": 0.20728775460966722,
+            "accuracy": 0.6682827251849962,
+            "tp": 1275,
+            "fp": 659,
+            "tn": 1344,
+            "fn": 641,
+            "f1": 0.6623376623376623,
+            "auroc": 0.738182652951679,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        }
+      },
+      "1200": {
+        "cutoff_seconds": 1200,
+        "cutoff_label": "20:00",
+        "games": 3919,
+        "utc_start_dates": 2,
+        "team_a_win_rate": 0.488900229650421,
+        "primary_arms": {
+          "p_soul_lead": {
+            "games": 3919,
+            "brier": 0.18349953829535437,
+            "accuracy": 0.7134473079867313,
+            "tp": 1345,
+            "fp": 552,
+            "tn": 1451,
+            "fn": 571,
+            "f1": 0.7054812483608707,
+            "auroc": 0.7969844554671125,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_base_cal": {
+            "games": 3919,
+            "brier": 0.18602583621851845,
+            "accuracy": 0.712426639448839,
+            "tp": 1350,
+            "fp": 561,
+            "tn": 1442,
+            "fn": 566,
+            "f1": 0.7055134570159394,
+            "auroc": 0.7937088365364271,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_cal": {
+            "games": 3919,
+            "brier": 0.18613758059100027,
+            "accuracy": 0.7103853023730543,
+            "tp": 1348,
+            "fp": 567,
+            "tn": 1436,
+            "fn": 568,
+            "f1": 0.7037327068650483,
+            "auroc": 0.7927612756230998,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_cal": {
+            "games": 3919,
+            "brier": 0.18513216182069642,
+            "accuracy": 0.7131921408522582,
+            "tp": 1367,
+            "fp": 575,
+            "tn": 1428,
+            "fn": 549,
+            "f1": 0.7086573354069466,
+            "auroc": 0.7953444311611914,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_cal": {
+            "games": 3919,
+            "brier": 0.18504526293731913,
+            "accuracy": 0.7142128093901505,
+            "tp": 1361,
+            "fp": 565,
+            "tn": 1438,
+            "fn": 555,
+            "f1": 0.7084851639770953,
+            "auroc": 0.7960191758291582,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "raw_sensitivity_arms": {
+          "p_base_raw": {
+            "games": 3919,
+            "brier": 0.18549159286734168,
+            "accuracy": 0.7129369737177852,
+            "tp": 1341,
+            "fp": 550,
+            "tn": 1453,
+            "fn": 575,
+            "f1": 0.7044917257683215,
+            "auroc": 0.794521552743953,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_death_raw": {
+            "games": 3919,
+            "brier": 0.18574378212957166,
+            "accuracy": 0.7106404695075275,
+            "tp": 1345,
+            "fp": 563,
+            "tn": 1440,
+            "fn": 571,
+            "f1": 0.7034518828451883,
+            "auroc": 0.7936977623335352,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_objectives_raw": {
+            "games": 3919,
+            "brier": 0.18465939009893426,
+            "accuracy": 0.7101301352385813,
+            "tp": 1356,
+            "fp": 576,
+            "tn": 1427,
+            "fn": 560,
+            "f1": 0.7047817047817048,
+            "auroc": 0.7959526003270668,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_additive_raw": {
+            "games": 3919,
+            "brier": 0.18427644163584164,
+            "accuracy": 0.7165093136004083,
+            "tp": 1362,
+            "fp": 557,
+            "tn": 1446,
+            "fn": 554,
+            "f1": 0.7102998696219035,
+            "auroc": 0.7964962785466894,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        },
+        "secondary_optional_arms": {
+          "p_products_cal": {
+            "games": 3919,
+            "brier": 0.1851849458546508,
+            "accuracy": 0.7162541464659352,
+            "tp": 1365,
+            "fp": 561,
+            "tn": 1442,
+            "fn": 551,
+            "f1": 0.7105674128058302,
+            "auroc": 0.7959722733227924,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          },
+          "p_transactions_cal": {
+            "games": 3919,
+            "brier": 0.18532343607184437,
+            "accuracy": 0.715488645062516,
+            "tp": 1360,
+            "fp": 559,
+            "tn": 1444,
+            "fn": 556,
+            "f1": 0.7092568448500652,
+            "auroc": 0.7955011637032968,
+            "threshold": 0.5,
+            "tie_rule": "p >= 0.5 -> team_a_win = 1"
+          }
+        }
+      }
+    },
+    "exploratory_paired_uncertainty_common": {
+      "seed": 336,
+      "replicates": 2000,
+      "common_games": 3919,
+      "utc_start_dates": 2,
+      "date_cluster_warning": "Date-cluster bootstrap omitted: only 2 UTC start dates (<5 clusters is degenerate).",
+      "exploratory_note": "Exploratory post hoc paired bootstrap on examined predictions with multiple comparisons (6 arm pairs x 3 cutoffs = 18 intervals); not confirmatory proof.",
+      "by_cutoff": {
+        "540": {
+          "p_additive_cal_minus_p_soul_lead": {
+            "brier_delta": -0.0004994769571325349,
+            "brier_match_ci95": [
+              -0.00285403399802241,
+              0.0019871318242495775
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": -0.0030620056136769582,
+            "accuracy_match_ci95": [
+              -0.012503189589180914,
+              0.0061240112273539165
+            ],
+            "accuracy_date_cluster_ci95": null
+          },
+          "p_base_cal_minus_p_soul_lead": {
+            "brier_delta": 0.0002804271884178594,
+            "brier_match_ci95": [
+              -0.0021398203338064675,
+              0.0026960372596807045
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": -0.0028068384792038787,
+            "accuracy_match_ci95": [
+              -0.009441183975503956,
+              0.003317172748150038
+            ],
+            "accuracy_date_cluster_ci95": null
+          },
+          "p_death_cal_minus_p_base_cal": {
+            "brier_delta": 0.00016086174066802864,
+            "brier_match_ci95": [
+              -0.0005798140662526076,
+              0.0009187481835735569
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": -0.001786169941311559,
+            "accuracy_match_ci95": [
+              -0.006889512630773156,
+              0.003572339882623118
+            ],
+            "accuracy_date_cluster_ci95": null
+          },
+          "p_objectives_cal_minus_p_base_cal": {
+            "brier_delta": -0.0007143308988803814,
+            "brier_match_ci95": [
+              -0.0022152291535022504,
+              0.000765113925474104
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": 0.0007655014034192396,
+            "accuracy_match_ci95": [
+              -0.007144679765246236,
+              0.008165348303138555
+            ],
+            "accuracy_date_cluster_ci95": null
+          },
+          "p_additive_cal_minus_p_base_cal": {
+            "brier_delta": -0.0007799041455503944,
+            "brier_match_ci95": [
+              -0.002747333788923078,
+              0.0010408775692016567
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": -0.00025516713447307985,
+            "accuracy_match_ci95": [
+              -0.009441183975503956,
+              0.008930849706557796
+            ],
+            "accuracy_date_cluster_ci95": null
+          },
+          "p_additive_cal_minus_p_objectives_cal": {
+            "brier_delta": -6.557324667001291e-05,
+            "brier_match_ci95": [
+              -0.0012792660646190855,
+              0.0011410217617312565
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": -0.0010206685378923194,
+            "accuracy_match_ci95": [
+              -0.008165348303138555,
+              0.005868844092880837
+            ],
+            "accuracy_date_cluster_ci95": null
+          }
+        },
+        "900": {
+          "p_additive_cal_minus_p_soul_lead": {
+            "brier_delta": 0.0011590297970211858,
+            "brier_match_ci95": [
+              -0.0009424236255888144,
+              0.0031698965262567137
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": -0.0015310028068384791,
+            "accuracy_match_ci95": [
+              -0.009696351109977035,
+              0.007144679765246236
+            ],
+            "accuracy_date_cluster_ci95": null
+          },
+          "p_base_cal_minus_p_soul_lead": {
+            "brier_delta": 0.0011640724484430892,
+            "brier_match_ci95": [
+              -0.0008338396008135201,
+              0.003137998018870584
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": -0.0007655014034192396,
+            "accuracy_match_ci95": [
+              -0.007144679765246236,
+              0.005868844092880837
+            ],
+            "accuracy_date_cluster_ci95": null
+          },
+          "p_death_cal_minus_p_base_cal": {
+            "brier_delta": 0.0005715579079043748,
+            "brier_match_ci95": [
+              -0.0001761046932348368,
+              0.001332011979038625
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": -0.0010206685378923194,
+            "accuracy_match_ci95": [
+              -0.0061240112273539165,
+              0.004082674151569278
+            ],
+            "accuracy_date_cluster_ci95": null
+          },
+          "p_objectives_cal_minus_p_base_cal": {
+            "brier_delta": -0.000988268957957132,
+            "brier_match_ci95": [
+              -0.0022940015402291656,
+              0.00037301666864977346
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": 0.003317172748150038,
+            "accuracy_match_ci95": [
+              -0.003572339882623118,
+              0.010461852513396274
+            ],
+            "accuracy_date_cluster_ci95": null
+          },
+          "p_additive_cal_minus_p_base_cal": {
+            "brier_delta": -5.042651421903757e-06,
+            "brier_match_ci95": [
+              -0.0019660750160984267,
+              0.0018803285109984167
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": -0.0007655014034192396,
+            "accuracy_match_ci95": [
+              -0.009441183975503956,
+              0.007916560347027268
+            ],
+            "accuracy_date_cluster_ci95": null
+          },
+          "p_additive_cal_minus_p_objectives_cal": {
+            "brier_delta": 0.000983226306535229,
+            "brier_match_ci95": [
+              -0.00030368692932891835,
+              0.0021878727807611805
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": -0.004082674151569278,
+            "accuracy_match_ci95": [
+              -0.010206685378923195,
+              0.002047716254146431
+            ],
+            "accuracy_date_cluster_ci95": null
+          }
+        },
+        "1200": {
+          "p_additive_cal_minus_p_soul_lead": {
+            "brier_delta": 0.001545724641964783,
+            "brier_match_ci95": [
+              -0.00042570776475414347,
+              0.0035369963914273998
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": 0.0007655014034192396,
+            "accuracy_match_ci95": [
+              -0.006634345496300076,
+              0.007916560347027268
+            ],
+            "accuracy_date_cluster_ci95": null
+          },
+          "p_base_cal_minus_p_soul_lead": {
+            "brier_delta": 0.002526297923164099,
+            "brier_match_ci95": [
+              0.0011613473476118834,
+              0.003770926081727175
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": -0.0010206685378923194,
+            "accuracy_match_ci95": [
+              -0.0051033426894615975,
+              0.003317172748150038
+            ],
+            "accuracy_date_cluster_ci95": null
+          },
+          "p_death_cal_minus_p_base_cal": {
+            "brier_delta": 0.00011174437248183752,
+            "brier_match_ci95": [
+              -0.0005431277869750732,
+              0.0007470173904731512
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": -0.002041337075784639,
+            "accuracy_match_ci95": [
+              -0.0061240112273539165,
+              0.002041337075784639
+            ],
+            "accuracy_date_cluster_ci95": null
+          },
+          "p_objectives_cal_minus_p_base_cal": {
+            "brier_delta": -0.0008936743978220492,
+            "brier_match_ci95": [
+              -0.0024272274330928508,
+              0.0006763193075869838
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": 0.0007655014034192396,
+            "accuracy_match_ci95": [
+              -0.0051033426894615975,
+              0.006634345496300076
+            ],
+            "accuracy_date_cluster_ci95": null
+          },
+          "p_additive_cal_minus_p_base_cal": {
+            "brier_delta": -0.000980573281199316,
+            "brier_match_ci95": [
+              -0.002818909780865296,
+              0.0009672977067039869
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": 0.001786169941311559,
+            "accuracy_match_ci95": [
+              -0.005620056136769584,
+              0.008930849706557796
+            ],
+            "accuracy_date_cluster_ci95": null
+          },
+          "p_additive_cal_minus_p_objectives_cal": {
+            "brier_delta": -8.689888337726707e-05,
+            "brier_match_ci95": [
+              -0.001168788408330247,
+              0.0010233696744781425
+            ],
+            "brier_date_cluster_ci95": null,
+            "accuracy_delta": 0.0010206685378923194,
+            "accuracy_match_ci95": [
+              -0.0045930084205154376,
+              0.006640724674661869
+            ],
+            "accuracy_date_cluster_ci95": null
+          }
+        }
+      }
+    }
+  },
+  "shared_artifacts_manifest_sha256": "647258a17dd253c572d0d3b3e55b8c48a13fd0bdece33cff16bbfead10ec20e8",
+  "figure_path_relative": "experiments/ict324-cached-extension-v1/plots/cached_extension_brier_and_cutoffs.png",
+  "figure_sha256": "272f8dad586ed3dda5eb731c4ae6abf578d4f727511e5c3d922d5403e8fef760"
+}

@@ -1,6 +1,6 @@
 # How items and respawn affect the prediction
 
-See the [current research status](research-and-model-status.md) for the newer death × objective-deficit experiment. Its collected data and frozen protocol are separate from the completed live-v2 ablations below; completed LDO results were not available at the 19 November check.
+See [current research status](research-and-model-status.md) for the completed LDO review and availability-amended browser-data evaluation. Their source capabilities, targets and cohorts stay separate from the active live-v2 ablations below.
 
 The **continuous live-v2 winner model** uses these features. The earlier 12-minute comeback model uses only soul deficit and its change; the original ICT 324 checkpoints retain their own economy/KDA inputs. The models answer different questions.
 
@@ -30,3 +30,11 @@ Death/respawn provided a small improvement in this experiment. The combined inve
 ## Additional 20-minute test
 
 The new [development-only checkpoint comparison](../experiments/comeback-20m/README.md) tested 9/12/15/20 minutes on the same eligible cached full histories. Twenty minutes performed best there, while the original released model remains unchanged. See notebook Section 19 for saved code/results. That economy-only timing comparison is separate from the item/respawn ablations above.
+
+## Later browser-data results and objective coaching
+
+The frozen 8,000-game browser candidate was evaluated once on 1,200 fresh games across eight UTC dates. Calibrated additive Brier is 0.182127 versus soul lead 0.187988. Objective-containing pipelines account for most incremental improvement; death changes, explicit products and raw item/ability-event counts did not establish an extra overall gain in their paired intervals. This is predictive association, not a causal respawn penalty or item effectiveness percentage.
+
+That browser source uses cumulative death-count changes over mixed-cadence snapshots. It does not establish current alive state or remaining respawn. Its raw item events may include abilities; current shop ownership, slots and component-adjusted power spikes are unverified. The primary additive model excludes the raw-item arm. It remains offline/inactive. [Model card](../experiments/browser-bulk/browser-bulk-v1-balanced8000/MODEL_CARD.md).
+
+Phase A combines independently verified live respawn telemetry with limited observed objective transitions for **rule-based coaching**. An urgent defense check requires current tick-supported base weakening, a 45s+ ally respawn, verified living enemy presence and fresh/unpaused player data. Unsupported or retained observations suppress urgency. Model probabilities are not manually reduced. [Live-objective capabilities](live-objectives.md) · [ICT 324 research extension & feature-capability matrix](ict324-research-extension.md).

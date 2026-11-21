@@ -51,3 +51,12 @@ Thumbs.db
 /research/buildlocker-wpa/WPA_METHODOLOGY_PAPER_PUBLIC.pdf
 /research/buildlocker-wpa/extracted-pages.json
 /research/buildlocker-wpa/extracted-text.txt
+# Local agent handoffs and full audit extracts; retain only the reproduction checker.
+/handoffs/*
+!/handoffs/ict324-extension-20261120/
+/handoffs/ict324-extension-20261120/*
+!/handoffs/ict324-extension-20261120/verify_frozen_research.py
+# Per-frame captures, temporary sessions and source backups are local evidence.
+/validation/**/*sessions*/
+/validation/**/*.before
+/validation/**/*.tmp

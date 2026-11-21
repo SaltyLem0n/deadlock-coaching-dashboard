@@ -1119,6 +1119,49 @@ print('Combined 20 GB incoming usage after validation:',
       f"{live_4stream['budget_after']['combined_incoming_bytes']:,} / 20,000,000,000 bytes")
 ''')
 
+md('''
+## 25. ICT 324 Cached-Only Research Extension (`ict324-cached-extension-v1`, 20 November 2026)
+
+This section records the **post hoc cached-probability extension analysis** (`experiments/ict324-cached-extension-v1/`) linking the frozen `browser-bulk-v1-balanced8000` predictions to ICT 324's exact `9:00`, `15:00`, and `20:00` cutoffs **with zero new downloads, zero refits, zero recalibration, and zero model activation**:
+
+- **Exact all-time & late-game recount (`1,200` availability-amended final games, max Brier diff `5.55e-17`):** `p_additive_cal` (`0.182127`) vs. `SoulLeadLogisticBaseline` (`0.187988`, distinct from ICT 324's hard sign rule), `delta = -0.005861` (match CI `[-0.008108, -0.003585]`, 8-day CI `[-0.008182, -0.003269]`), driven by `30+m` (`-0.013535`, `n=956`) and `40+m` (`-0.023923`, `n=291`).
+- **Post hoc exact 9/15/20 cutoffs (zero interpolation/backfill; fixed `0.5` threshold `p >= 0.5`; `0` games have `17:00`):**
+  - Common `1,180` final games (`1,198 / 1,189 / 1,180` available): `p_additive_cal - p_soul_lead` Brier deltas are `-0.003505` (`[-0.007497, +0.000253]`), `-0.000242` (`[-0.003529, +0.002761]`), and `-0.000901` (`[-0.003497, +0.001514]`) — all three whole-match 95% CIs span zero.
+  - Strictly out-of-fold development validation (`3,919` common games across 5 expanding folds; `3,995 / 3,964 / 3,919` available): `p_additive_cal` trails slightly at 15:00 (`+0.001159`) and 20:00 (`+0.001546`).
+- **Reconciliation & preserved boundaries:** Through 20 minutes, economy baselines remained competitive—while ICT 324's original 15-minute model kept a point lead (`68.0%` vs. `64.0%`), both the Guardian/Walker follow-up intervals and these post hoc 9/15/20 whole-match intervals on the 1,180 previously evaluated final-cohort games span zero (not proof of equivalence). Objective progression drives late-game (`30+m`/`40+m`) Brier improvements without implying causation. Separate `live-v2-20261119-ranked500` (`0.200224` vs. `0.173285`) and `LDO-v1` caveats remain intact; full offline objectives include Shrines/Patron unavailable live.
+
+[Extension protocol](experiments/ict324-cached-extension-v1/PROTOCOL.md) · [Results](experiments/ict324-cached-extension-v1/RESULTS.md) · [Feature capability matrix](experiments/ict324-cached-extension-v1/feature_capability_matrix.md).
+''')
+code('''
+ext_root = ROOT / 'experiments/ict324-cached-extension-v1'
+ext_summary = json.loads((ext_root / 'summary.json').read_text(encoding='utf-8'))
+ext_support = pd.read_csv(ext_root / 'support_and_missingness.csv')
+assert ext_summary['all_time_and_band_recount']['max_abs_brier_diff_vs_saved'] < 1e-12
+assert ext_summary['final_cutoff_analysis']['common_intersection_games'] == 1180
+assert ext_summary['final_cutoff_analysis']['exact_17m_1020s_games'] == 0
+assert ext_summary['development_oof_cutoff_analysis']['common_intersection_games'] == 3919
+assert ext_summary['lineage_verification']['dev_oof_strictly_out_of_fold'] is True
+
+fc_common = ext_summary['final_cutoff_analysis']['common_intersection']
+fc_boot = ext_summary['final_cutoff_analysis']['exploratory_paired_uncertainty_common']['by_cutoff']
+display(pd.DataFrame([
+    {
+        'cutoff': fc_common[ck]['cutoff_label'],
+        'games': fc_common[ck]['games'],
+        'soul_lead_brier': fc_common[ck]['primary_arms']['p_soul_lead']['brier'],
+        'base_brier': fc_common[ck]['primary_arms']['p_base_cal']['brier'],
+        'objectives_brier': fc_common[ck]['primary_arms']['p_objectives_cal']['brier'],
+        'additive_brier': fc_common[ck]['primary_arms']['p_additive_cal']['brier'],
+        'additive_acc': fc_common[ck]['primary_arms']['p_additive_cal']['accuracy'],
+        'add_minus_soul': fc_boot[ck]['p_additive_cal_minus_p_soul_lead']['brier_delta'],
+        'match_ci95': [round(x, 6) for x in fc_boot[ck]['p_additive_cal_minus_p_soul_lead']['brier_match_ci95']],
+    }
+    for ck in ('540', '900', '1200')
+]).round(6))
+display(Image(filename=str(ext_root / 'plots/cached_extension_brier_and_cutoffs.png'), width=1060))
+print('Cached extension summary verified cleanly; Shared manifest SHA256:', ext_summary['shared_artifacts_manifest_sha256'])
+''')
+
 code('''
 assert manifest['production_approved'] is False
 assert sha256(VERSION / manifest['bundle_file']) == manifest['bundle_sha256']

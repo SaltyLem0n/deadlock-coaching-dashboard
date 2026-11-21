@@ -1,0 +1,77 @@
+{
+  "verified_at_utc": "2026-11-20T12:37:24.704771+00:00",
+  "client_date": "2026-11-20",
+  "updated_dashboard": "http://127.0.0.1:8766/",
+  "old_dashboard_left_running": "http://127.0.0.1:8765/",
+  "old_restart_automatic_review": "Rejected: blocked by policy; old user-owned process was not stopped. Updated task-owned instance runs on 8766.",
+  "tests_passed": 173,
+  "new_winner_replay_tests": 18,
+  "test_log": "runtime/winner-replay-tests.log",
+  "protected_files_checked": 22,
+  "protected_files_changed": [],
+  "source_hashes": {
+    "deadlock_live/runner.py": "2f18b742710812c4840f129503efc6f9f4d6b1351511a9a3be643ceb1eecd49a",
+    "deadlock_live/server.py": "5d818fd49805bcdc6e64bda3f6f44e17700a5190632737ff2cf8ca635608c03e",
+    "deadlock_live/playback.py": "f32b3e6d0fcaa92030009606829b99fddfcaaea3c00ce3caf3a3a3a8c06f3c33",
+    "deadlock_live/match_results.py": "79cc3e528442cb6b95b46886452c08d999c4ad7ca1b55c965c5f34b9af5fbd8c",
+    "web/app.js": "ed489b8a1886210cfd9b9c4a7ef12d7f22fa773c1cc1c4076d16facadb88cd1b",
+    "web/index.html": "de137fdbb9b5589f0a83b97081cfde42093cedd29af6de55beaedd583bf07867",
+    "web/style.css": "08fee150c10bffef873f87d11262cd3dfd0935c495bf36572817910ccba1f68d",
+    "examples/recorded-results.json": "eb1165df884c530cb6f3f969c2e99f67e58400d1d01f6405806988cdaceb0425",
+    "tests/test_winner_replay.py": "17426e77b3d11455c108d68035573f877599d6eed84da2ef7453f9f367fb436f"
+  },
+  "browser_checks": {
+    "desktop_css_viewport": [
+      1440,
+      960
+    ],
+    "mobile_css_viewport": [
+      390,
+      844
+    ],
+    "pause_hides_winner": true,
+    "pause_freezes_clock": true,
+    "keyboard_resume": true,
+    "recorded_winner_revealed_at_completion": true,
+    "mobile_no_page_overflow": true,
+    "mobile_table_keyboard_scroll": true,
+    "console_errors": []
+  },
+  "screenshots": {
+    "finished-desktop.jpg": {
+      "sha256": "01f6119ca13841c1c3b2c6477c1fda065965972eb84678cc318230b39fc7eea4",
+      "pixels": [
+        1425,
+        950
+      ]
+    },
+    "finished-mobile.jpg": {
+      "sha256": "98be4bb502858f90b1615ff439d86baf869109d80aaf53f7cd0dcc61b7b9e53c",
+      "pixels": [
+        375,
+        812
+      ]
+    },
+    "paused-initial.jpg": {
+      "sha256": "29c5c79e2ab63a8c68024774e7dd8169630862ba2e8aef39c68908fc58b949cd",
+      "pixels": [
+        479,
+        576
+      ]
+    },
+    "paused-mobile.jpg": {
+      "sha256": "de00abd94066d4e1baec94259e18a882ad529cf17020595481bddb8b72c806bc",
+      "pixels": [
+        375,
+        812
+      ]
+    }
+  },
+  "provider_check": "provider-check.json",
+  "research_final_state": "research-final-state.json",
+  "dense_final_state": "dense-final-state.json",
+  "zero_delay_stress": "Initial Windows PermissionError resolved with bounded atomic-save retries; repeated full dense playback passed.",
+  "model_files_modified": false,
+  "new_training_or_final_test_evaluation": false,
+  "public_deployment": false
+}

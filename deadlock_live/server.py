@@ -133,6 +133,8 @@ def create_server(port=8765, runner=None):
             path = urlparse(self.path).path
             if path == '/api/state':
                 return self.send(200, runner.snapshot())
+            if path == '/api/recordings':
+                return self.send(200, runner.recorded_library.snapshot())
             if path == '/api/catalog':
                 catalog = PROJECT / 'models' / 'heroes.json'
                 return self.send(200, json.loads(catalog.read_bytes()) if catalog.exists() else {})
@@ -175,6 +177,10 @@ def create_server(port=8765, runner=None):
                     runner.start_live(match_id, body.get('broadcast_url') or None)
                 elif path == '/api/stop':
                     runner.stop()
+                elif path == '/api/playback/control':
+                    runner.playback_control(body.get('session_id'), body.get('action'))
+                elif path == '/api/result/check':
+                    runner.check_result(body.get('session_id'))
                 elif path == '/api/playback':
                     fixture_key = body.get('fixture')
                     if fixture_key in (None, 'research'):
@@ -184,6 +190,8 @@ def create_server(port=8765, runner=None):
                         if not pilot_path.is_file():
                             raise ValueError('Pilot recorded demo match is not available yet.')
                         runner.start_recorded(fixture=pilot_path, delay=0.05)
+                    elif fixture_key == 'random':
+                        runner.start_random_recorded()
                     else:
                         raise ValueError('Invalid recorded playback fixture selection.')
                 elif path == '/api/experimental':

@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-11-20T11:27:09.498489+00:00",
+  "owner": "Codex",
+  "scope": "Local class demonstration and read-only larger-protocol review",
+  "tests": "Ran 266 tests in 107.697s",
+  "javascript_syntax": "passed",
+  "git_diff_check": "passed",
+  "browser_check": {
+    "source": "Recorded pilot 139652900 through isolated local server",
+    "desktop": "passed",
+    "narrow_viewport": "390 x 844 passed",
+    "same_observed_time": "39:20",
+    "team_a_soul_lead_probability_display": "15.1%",
+    "team_a_live_v2_probability_display": "43.8%",
+    "new_live_broadcast_test": false
+  },
+  "frozen_sources_unchanged": 14,
+  "protected_artifacts_unchanged": 22,
+  "browser_candidate_hash_unchanged": true,
+  "ict324_exact_prediction_parity": 600,
+  "active_pointer_unchanged": true,
+  "production_approved": false,
+  "new_downloads": false,
+  "training_or_refit": false,
+  "larger_protocol_decision": "Revise before bounded acquisition; no acquisition started",
+  "review": "experiments/phase-b-larger-eval/CODEX_PROTOCOL_REVIEW.md"
+}
