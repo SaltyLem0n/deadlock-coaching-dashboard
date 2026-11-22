@@ -1,0 +1,620 @@
+{
+  "schema_version": "ict336-public-research-summary-1",
+  "project_title": "ICT 336 \u2014 Predicting Comebacks in Ranked Deadlock",
+  "verified_date_bangkok": "2026-11-22",
+  "application_boundary": "Static public showcase only; live prediction and coaching desk runs strictly locally on loopback (127.0.0.1:8765).",
+  "stable_teams": {
+    "team_a": {
+      "display_name": "Hidden King",
+      "live_team": 2,
+      "metadata_team": 0,
+      "legacy_alias": "Amber Hand"
+    },
+    "team_b": {
+      "display_name": "The Archmother",
+      "live_team": 3,
+      "metadata_team": 1,
+      "legacy_alias": "Sapphire Flame"
+    }
+  },
+  "active_local_model_pointer": {
+    "source_file": "live-v2/active-model.json",
+    "source_sha256": "e4ff2d579ce7009c69b11c8ab1c8635098b0ff34e7189690d0921cf0bea39177",
+    "active": true,
+    "version": "live-v2-20261119-ranked500",
+    "allow_experimental": true,
+    "production_approved": false,
+    "activation_scope": "local_experimental_testing"
+  },
+  "studies": {
+    "ict324_frozen_checkpoints_639fit": {
+      "source_file": "models/manifest.json",
+      "source_sha256": "1088f2c7ea0e56d3fa565e1a3a00578cbd9c60ba9de5fb676edce3a4eb78f4d4",
+      "target": "team_a_win (fixed-side eventual match winner)",
+      "cohort": {
+        "total_common_matches": 1000,
+        "fit": 639,
+        "validation": 161,
+        "test": 200
+      },
+      "calibrated": false,
+      "checkpoints": [
+        {
+          "minute": 9,
+          "model": "Random Forest",
+          "features": 38,
+          "threshold": 0.45,
+          "test_correct": 127,
+          "test_matches": 200,
+          "test_accuracy": 0.635,
+          "hard_soul_lead_accuracy": 0.62,
+          "bundle_sha256": "deb3ffd81f2c6f334c3302d632088fe82b48dc2a8641817af119dd98b9031515"
+        },
+        {
+          "minute": 15,
+          "model": "Logistic Regression",
+          "features": 12,
+          "threshold": 0.5,
+          "test_correct": 136,
+          "test_matches": 200,
+          "test_accuracy": 0.68,
+          "hard_soul_lead_accuracy": 0.64,
+          "bundle_sha256": "dde82c273c348e4e4e2eb7b566e46ccd12103e73ca0d446f50fc0e1923cbb221"
+        },
+        {
+          "minute": 20,
+          "model": "Random Forest",
+          "features": 50,
+          "threshold": 0.5,
+          "test_correct": 136,
+          "test_matches": 200,
+          "test_accuracy": 0.68,
+          "hard_soul_lead_accuracy": 0.725,
+          "bundle_sha256": "6fe9d96c8d0ce3b7b8eaa308a119fc240b6ce8e17f9dd3206112781fb3fa28c0"
+        }
+      ]
+    },
+    "ict324_expanded_main_study_5879fit": {
+      "public_site_url": "https://saltylem0n.github.io/deadlock-early-game/",
+      "revision_date": "2026-11-22",
+      "target": "team_a_win (fixed-side eventual match winner)",
+      "cohort": {
+        "selected_development_pool": 8000,
+        "eligible_development": 7840,
+        "fit": 5879,
+        "validation": 1961,
+        "previously_evaluated_cohort": 1176,
+        "additional_holdout_in_prior_acquired_ids": 1600,
+        "total_unique_eligible_matches": 10616,
+        "cleaned_common_cutoff_rows": 31848
+      },
+      "selected_models": {
+        "9m": {
+          "family": "Logistic Regression",
+          "features": 12,
+          "threshold": 0.55,
+          "val_acc": 0.6211,
+          "eval_1176_acc": 0.6148,
+          "hard_1176_acc": 0.631,
+          "holdout_1600_acc": 0.6338,
+          "hard_1600_acc": 0.6275
+        },
+        "15m": {
+          "family": "Logistic Regression",
+          "features": 50,
+          "threshold": 0.5,
+          "val_acc": 0.6639,
+          "eval_1176_acc": 0.6862,
+          "hard_1176_acc": 0.6888,
+          "holdout_1600_acc": 0.6912,
+          "hard_1600_acc": 0.6888
+        },
+        "20m": {
+          "family": "HistGradientBoosting",
+          "features": 12,
+          "threshold": 0.5,
+          "val_acc": 0.7119,
+          "eval_1176_acc": 0.7347,
+          "hard_1176_acc": 0.7449,
+          "holdout_1600_acc": 0.7262,
+          "hard_1600_acc": 0.7394
+        }
+      },
+      "conclusion": "All six paired 95% match-bootstrap intervals against the hard soul-lead rule across both evaluation cohorts include zero."
+    },
+    "ict336_comeback_12m_released": {
+      "source_files": [
+        "model/model_info.json",
+        "model/selection.json"
+      ],
+      "model_info_sha256": "4f6c3c8b78c9e25b876bd00482eae1b03d1009c0660d33335047075a204b803a",
+      "selection_sha256": "cabe9f8b7fdba257441014b22d6d98a67eefab6c6bc0d64af71e3a8213c0fc88",
+      "pipeline_sha256": "6c37df0413fcacb23a6ed2d451f9268cecba8a2e39c10600cb07ce28700784a1",
+      "checkpoint_seconds": 720,
+      "target": "trailing_team_won (team trailing on souls at 12:00 eventually won)",
+      "features": [
+        "soul_deficit",
+        "deficit_change_3min"
+      ],
+      "cohort": {
+        "development_matches": 400,
+        "validation_matches": 200,
+        "reserved_test_matches": 100,
+        "test_comebacks": 42
+      },
+      "validation_brier": {
+        "dummy_prior": 0.21693211217009956,
+        "logistic_regression_c10": 0.19351801597884558,
+        "random_forest": 0.20114738920741826,
+        "hist_gradient_boosting": 0.19839940154469926
+      },
+      "final_test": {
+        "model_brier": 0.21653322094781152,
+        "dummy_brier": 0.25082499999999996,
+        "relative_brier_reduction": 0.13671595356199917,
+        "required_relative_brier_reduction": 0.1,
+        "success_criterion_met": true,
+        "model_roc_auc": 0.7196223316912973,
+        "dummy_roc_auc": 0.5,
+        "threshold_050_confusion_matrix_tn_fp_fn_tp": [
+          52,
+          6,
+          31,
+          11
+        ],
+        "rank_badge_subgroups": {
+          "at_or_below_46": {
+            "matches": 44,
+            "brier": 0.2341051097807135
+          },
+          "above_46": {
+            "matches": 56,
+            "brier": 0.2027267368648172
+          }
+        }
+      }
+    },
+    "exploratory_comeback_timing_20m": {
+      "source_file": "experiments/comeback-20m/results.json",
+      "source_sha256": "7fb3b3a61a285a2e4190cb023b7e3d85da5b06c9993e3c99a140be955b78f14b",
+      "claim_scope": "Exploratory forward validation on a development cohort; not a final-test result",
+      "matched_development_matches": 365,
+      "out_of_fold_validation_matches": 183,
+      "trailing_side_changed_12m_to_20m_matches": 49,
+      "paired_20m_minus_12m_brier": -0.05198556484184484,
+      "paired_game_bootstrap_95ci": [
+        -0.08156451054352644,
+        -0.021841202559221774
+      ],
+      "cutoffs": {
+        "9m": {
+          "comebacks": 72,
+          "rate": 0.39344262295081966,
+          "dummy_brier": 0.24877019429523758,
+          "lr_deficit_trend_brier": 0.24704869303055418,
+          "auroc": 0.5768268268268268
+        },
+        "12m": {
+          "comebacks": 60,
+          "rate": 0.32786885245901637,
+          "dummy_brier": 0.2216927767033216,
+          "lr_deficit_trend_brier": 0.23326313782442035,
+          "auroc": 0.539159891598916
+        },
+        "15m": {
+          "comebacks": 53,
+          "rate": 0.2896174863387978,
+          "dummy_brier": 0.20844811440467123,
+          "lr_deficit_trend_brier": 0.19867582909272177,
+          "auroc": 0.6319303338171263
+        },
+        "20m": {
+          "comebacks": 51,
+          "rate": 0.2786885245901639,
+          "dummy_brier": 0.20174853753963481,
+          "lr_deficit_trend_brier": 0.18127757298257552,
+          "auroc": 0.7128639334521688
+        }
+      }
+    },
+    "continuous_live_v2_ranked500": {
+      "source_files": [
+        "live-v2/models/live-v2-20261119-ranked500/MODEL_CARD.md",
+        "live-v2/models/live-v2-20261119-ranked500/model_manifest.json",
+        "live-v2/audit/independent-real-model-verification.json"
+      ],
+      "model_card_sha256": "39cb283dd948f7f128d56ad224e8229d7b53e6779eded876d1e81f4dd5ab510a",
+      "model_manifest_sha256": "e6a816d2b5b49a676e879c1f5db8a3f4049642229f29cb273f2f48f66758530d",
+      "bundle_sha256": "69304d36a5615d3340e07c1e08b64f13421db07b868a18db23f146b516e443da",
+      "release_status": "evaluated_experimental",
+      "production_approved": false,
+      "target": "team_a_win (1 = Hidden King / Team0, 0 = The Archmother / Team1)",
+      "feature_count": 80,
+      "feature_groups": {
+        "time": 1,
+        "economy_kda_core": 50,
+        "death_respawn": 11,
+        "inventory_unspent": 18
+      },
+      "cohort": {
+        "unique_matches": 500,
+        "short_games_lt_20m": 7,
+        "raw_frames": 468344,
+        "excluded_stale_core_frames": 10039,
+        "retained_frames": 458305,
+        "splits": {
+          "fit": 300,
+          "tune": 50,
+          "calibrate": 50,
+          "test": 100
+        },
+        "test_frames": 91984,
+        "start_window_utc": [
+          "2026-11-18T11:04:48+00:00",
+          "2026-11-18T14:55:17+00:00"
+        ]
+      },
+      "test_metrics_match_balanced": {
+        "soul_lead_logistic": {
+          "brier": 0.17328469519816392,
+          "ci95": [
+            0.1574,
+            0.1912
+          ],
+          "row_weighted_brier": 0.17700719082697017,
+          "log_loss": 0.5064,
+          "auroc": 0.8179,
+          "frame_accuracy": 0.7232717021289318
+        },
+        "full_uncalibrated": {
+          "brier": 0.18246212644906618,
+          "ci95": [
+            0.1615,
+            0.2042
+          ],
+          "row_weighted_brier": 0.18871959776185637,
+          "log_loss": 0.5278,
+          "auroc": 0.7936,
+          "frame_accuracy": 0.6967386902066681
+        },
+        "without_inventory": {
+          "brier": 0.19979601950734127,
+          "ci95": [
+            0.1719,
+            0.2299
+          ],
+          "row_weighted_brier": 0.20210191165760696,
+          "log_loss": 0.5734,
+          "auroc": 0.7962,
+          "frame_accuracy": 0.6716421797584019
+        },
+        "full_calibrated": {
+          "brier": 0.200223516722519,
+          "ci95": [
+            0.17086958,
+            0.23112025
+          ],
+          "row_weighted_brier": 0.20269769691940628,
+          "log_loss": 0.5740610336307006,
+          "auroc": 0.7935759502706854,
+          "frame_accuracy": 0.6739771187886194
+        },
+        "without_death_respawn": {
+          "brier": 0.20106441895830926,
+          "ci95": [
+            0.1713,
+            0.2321
+          ],
+          "row_weighted_brier": 0.20354443189624785,
+          "log_loss": 0.5762,
+          "auroc": 0.7919,
+          "frame_accuracy": 0.6722120401078704
+        },
+        "class_prior": {
+          "brier": 0.25090000000000023,
+          "ci95": [
+            0.2449,
+            0.2569
+          ],
+          "row_weighted_brier": 0.2515444599060706,
+          "log_loss": 0.695,
+          "auroc": 0.5,
+          "frame_accuracy": 0.5
+        },
+        "soul_lead_sign": {
+          "brier": 0.27478891286682094,
+          "ci95": [
+            0.2333,
+            0.3191
+          ],
+          "row_weighted_brier": 0.2840792963993738,
+          "log_loss": 9.4294,
+          "auroc": 0.725,
+          "frame_accuracy": 0.7232717021289318
+        }
+      },
+      "paired_full_calibrated_minus_soul_lead_logistic": {
+        "brier_delta": 0.026938821524355082,
+        "match_bootstrap_95ci": [
+          0.00277227260487745,
+          0.054120418967764664
+        ]
+      }
+    },
+    "ldo_v1_late_game_death_objectives": {
+      "source_files": [
+        "experiments/late-game-death-objectives/ldo-v1/MODEL_CARD.md",
+        "experiments/late-game-death-objectives/ldo-v1/codex-review/REVIEW.md",
+        "experiments/late-game-death-objectives/ldo-v1/codex-review/audit.json"
+      ],
+      "model_card_sha256": "417a1e891e856b63e463cb0fdb743d49cecb45f10ac6a2450e1942ac6e584d7b",
+      "codex_review_sha256": "4d7746500c984390eabdcd607e7c8938b4b17ea3c40d9a49ca6b67ecb5fa4f93",
+      "codex_audit_sha256": "231288790ed902f717751708aa3bb4c2a79e8a0fa53f484a8b775b6c94286133",
+      "status": "research_only_offline_only",
+      "cohort": {
+        "unique_matches": 1018,
+        "calendar_days": 9,
+        "splits": {
+          "fit": 612,
+          "tune": 102,
+          "calibrate": 102,
+          "final_test": 202
+        },
+        "final_test_frames": 190332
+      },
+      "overall_brier_202_games": {
+        "class_prior": 0.24939,
+        "soul_lead_logistic": 0.19157118860816527,
+        "step1_base": 0.19522866722670534,
+        "step2_death": 0.1946003431316424,
+        "step3_objectives": 0.1939562733019561,
+        "step4_additive": 0.19221622665278162,
+        "step5_interactions": 0.1926529315693287,
+        "v2_full_80": 0.19198754686737218
+      },
+      "late_band_brier": {
+        "30_plus_m_166_games": {
+          "soul_lead_logistic": 0.11277,
+          "step1_base": 0.11679,
+          "step4_additive": 0.10182,
+          "step5_interactions": 0.10219
+        },
+        "40_plus_m_61_games": {
+          "soul_lead_logistic": 0.13263,
+          "step1_base": 0.13875,
+          "step4_additive": 0.09545,
+          "step5_interactions": 0.09593
+        }
+      },
+      "codex_paired_intervals_all_include_zero": {
+        "step4_minus_soul_lead_all_202g": {
+          "delta": 0.00065,
+          "ci95": [
+            -0.00649,
+            0.00843
+          ]
+        },
+        "step4_minus_soul_lead_30m_166g": {
+          "delta": -0.01096,
+          "ci95": [
+            -0.02783,
+            0.00702
+          ]
+        },
+        "step4_minus_soul_lead_40m_61g": {
+          "delta": -0.03719,
+          "ci95": [
+            -0.08631,
+            0.00795
+          ]
+        },
+        "step4_minus_step1_30m_166g": {
+          "delta": -0.01497,
+          "ci95": [
+            -0.03215,
+            0.00286
+          ]
+        },
+        "step5_minus_step4_all_202g": {
+          "delta": 0.00044,
+          "ci95": [
+            -9e-05,
+            0.00097
+          ]
+        }
+      },
+      "caveats": [
+        "All listed paired 95% match-bootstrap intervals include zero.",
+        "All 202 final matches started in a 52-minute window on 19 Nov 2026 (05:07:00-05:59:45 UTC).",
+        "Development 612/102/102 partitions were not purged by outcome availability (98 fit/tune and 81 tune/calibrate lower-bound overlaps).",
+        "Final metadata files were fetched before protocol freeze timestamp.",
+        "30+m state strata are heavily confounded by economy (both mean soul diff -17,815.9 vs neither +18,263.8).",
+        "Shrines (TitanShieldGenerator) are not exposed in live SSE; model remains offline-only."
+      ]
+    },
+    "browser_bulk_v1_balanced8000_and_cached_extension": {
+      "source_files": [
+        "experiments/browser-bulk/browser-bulk-v1-balanced8000/MODEL_CARD.md",
+        "experiments/browser-bulk/browser-bulk-v1-balanced8000/final-evaluation.json",
+        "experiments/ict324-cached-extension-v1/RESULTS.md",
+        "experiments/ict324-cached-extension-v1/summary.json"
+      ],
+      "model_card_sha256": "44aef8648ef0bb4d3a533907410e3df68cb19dd2d649baee1dfe71ab1ad06eb3",
+      "final_eval_sha256": "40790e51df501c38f9681a5ea7c24e77f95845883281533189aa06cd97091146",
+      "cached_extension_results_sha256": "7614872fbe4a9def17784e2d9e1cd65bcd0d9a82d4de8998cc0a711c15936124",
+      "cached_extension_summary_sha256": "7df6ecc0f8d64d332b0b04cedcb3b78c64a94ccc61c461901007241d54c17cd5",
+      "candidate_sha256": "d0333e049f0a77cbc3e6c1eacd3b3aefb722d773446afde82e6b8d5e02dd1508",
+      "predictions_sha256": "46a32470357c2de765eb281104d3a104766eed4ffe87de8394e4d5cd033006ed",
+      "status": "experimental_offline_only_not_activated_availability_amended",
+      "development_cohort": {
+        "games": 8000,
+        "snapshots": 69406,
+        "utc_dates": 4,
+        "purged_splits": {
+          "fit": 3626,
+          "tune": 981,
+          "calibrate": 1319
+        },
+        "oof_validation_games": 4000,
+        "oof_common_9_15_20_games": 3919
+      },
+      "final_cohort": {
+        "dataset_version": "bulk-final-balanced1200-amended-v1",
+        "games": 1200,
+        "utc_dates": 8,
+        "snapshots": 10314,
+        "common_9_15_20_games": 1180,
+        "part130_amendment_sha256": "645ea505d08efdfaa68336226fd5766a039e00dc9cbf64bf5696f0ae2261927e"
+      },
+      "overall_pipelines_1200g": {
+        "prior": {
+          "brier": 0.250244,
+          "weighted_frame_acc": 0.4917
+        },
+        "soul_lead_logistic": {
+          "brier": 0.187988,
+          "weighted_frame_acc": 0.712
+        },
+        "base": {
+          "brier": 0.185471,
+          "weighted_frame_acc": 0.7042
+        },
+        "plus_death": {
+          "brier": 0.185318,
+          "weighted_frame_acc": 0.7043
+        },
+        "plus_objectives": {
+          "brier": 0.182234,
+          "weighted_frame_acc": 0.7133
+        },
+        "additive_both": {
+          "brier": 0.182127,
+          "weighted_frame_acc": 0.713
+        },
+        "plus_products": {
+          "brier": 0.181991,
+          "weighted_frame_acc": 0.7113
+        },
+        "plus_raw_item_events": {
+          "brier": 0.182038,
+          "weighted_frame_acc": 0.7127
+        }
+      },
+      "time_bands": {
+        "all_1200g": {
+          "soul_lead": 0.187988,
+          "base": 0.185471,
+          "objectives": 0.182234,
+          "additive": 0.182127,
+          "delta": -0.005861,
+          "match_ci95": [
+            -0.008108,
+            -0.003585
+          ],
+          "day_ci95": [
+            -0.008182,
+            -0.003269
+          ]
+        },
+        "0_20m_1200g": {
+          "soul_lead": 0.224165,
+          "base": 0.22198,
+          "objectives": 0.221687,
+          "additive": 0.221874,
+          "delta": -0.002291,
+          "match_ci95": [
+            -0.005054,
+            0.000498
+          ]
+        },
+        "20_30m_1180g": {
+          "soul_lead": 0.154366,
+          "base": 0.154692,
+          "objectives": 0.151523,
+          "additive": 0.15143,
+          "delta": -0.002936,
+          "match_ci95": [
+            -0.005602,
+            -0.000401
+          ]
+        },
+        "30_40m_956g": {
+          "soul_lead": 0.114734,
+          "base": 0.114863,
+          "objectives": 0.103434,
+          "additive": 0.102544,
+          "delta": -0.01219,
+          "match_ci95": [
+            -0.016892,
+            -0.007903
+          ]
+        },
+        "40_plus_m_291g": {
+          "soul_lead": 0.137323,
+          "base": 0.135713,
+          "objectives": 0.114496,
+          "additive": 0.1134,
+          "delta": -0.023923,
+          "match_ci95": [
+            -0.039152,
+            -0.008706
+          ]
+        },
+        "30_plus_m_956g": {
+          "soul_lead": 0.102726,
+          "base": 0.103662,
+          "objectives": 0.09028,
+          "additive": 0.089191,
+          "delta": -0.013535,
+          "match_ci95": [
+            -0.018462,
+            -0.009045
+          ]
+        }
+      },
+      "post_hoc_exact_cutoffs_common_1180g": {
+        "9m": {
+          "soul_lead": 0.22892,
+          "base": 0.225923,
+          "objectives": 0.225223,
+          "additive": 0.225415,
+          "delta_vs_soul": -0.003505,
+          "match_ci95": [
+            -0.007497,
+            0.000253
+          ]
+        },
+        "15m": {
+          "soul_lead": 0.198719,
+          "base": 0.199343,
+          "objectives": 0.198286,
+          "additive": 0.198477,
+          "delta_vs_soul": -0.000242,
+          "match_ci95": [
+            -0.003529,
+            0.002761
+          ]
+        },
+        "20m": {
+          "soul_lead": 0.169385,
+          "base": 0.169498,
+          "objectives": 0.16855,
+          "additive": 0.168484,
+          "delta_vs_soul": -0.000901,
+          "match_ci95": [
+            -0.003497,
+            0.001514
+          ]
+        }
+      }
+    }
+  },
+  "budget_accounting": {
+    "hard_cap_bytes": 20000000000,
+    "api_ledger_downloaded_bytes": 840126053,
+    "browser_charged_or_reserved_bytes": 6506000000,
+    "combined_incoming_bytes": 7346126053,
+    "additional_workspace_bytes": 4841307357,
+    "basis": "decoded_payload_bytes_conservative"
+  }
+}

@@ -1,0 +1,76 @@
+<section aria-labelledby="project-title" class="home-section" id="home">
+  <div class="study-hero">
+    <div class="hero-copy">
+      <p class="course-label">ICT 336 · Applied machine learning</p>
+      <div class="mp-header-title">Deadlock Coaching</div>
+      <h1 id="project-title">Predicting Comebacks in Ranked Deadlock</h1>
+      <p>A local coaching dashboard for reading the match, comparing recovery estimates, and planning the next move.</p>
+      <div class="hero-links">
+        <a class="research-button hero-action" href="features.html">Explore the dashboard</a>
+        <a class="research-button" href="results.html">See the evidence</a>
+      </div>
+    </div>
+    <img alt="Deadlock City Never Sleeps artwork, reused from our ICT 324 site" class="hero-poster" src="assets/e48092267cb2-CityNeverSleepsSteam.png" width="800" height="450"/>
+  </div>
+  <p class="showcase-notice"><strong>About this website:</strong> Explore the project here. The prediction and coaching app runs locally on your computer. <a href="guide.html#local-install">Local setup guide</a></p>
+</section>
+
+<nav aria-label="Project showcase pages" class="district-nav">
+  <a class="district-link" href="features.html" id="nav-features"><img alt="" src="assets/a3eb16dffa36-280px-Item_Nav.png" width="280" height="140"/><span>Dashboard &amp; coaching</span></a>
+  <a class="district-link" href="results.html" id="nav-results"><img alt="" src="assets/f0110fb22ccb-280px-Map_Nav.png" width="280" height="140"/><span>Models &amp; results</span></a>
+  <a class="district-link" href="guide.html" id="nav-guide"><img alt="" src="assets/e50a5a985ad1-280px-Mechanics_Nav.png" width="280" height="140"/><span>Guide &amp; local setup</span></a>
+  <a class="district-link" href="about.html" id="nav-about"><img alt="" src="assets/f599b9664a6a-280px-Lore_Nav.png" width="280" height="140"/><span>About &amp; sources</span></a>
+</nav>
+
+<section aria-labelledby="demo-preview-heading" class="section" id="demo-preview">
+  <h2 id="demo-preview-heading">Inside the coaching dashboard</h2>
+  <p>Follow <strong>Hidden King</strong> or <strong>The Archmother</strong>, compare model estimates with the soul-lead baseline, and review the team's readiness before the next fight.</p>
+  <figure class="screenshot-figure">
+    <div class="screenshot-badge-bar">
+      <span class="fixture-badge">Recorded demonstration</span>
+      <span class="fixture-meta">Match 139652900 · Paused at 13:44</span>
+    </div>
+    <a href="files/screenshots/02-recorded-demo-paused.png" aria-label="Open the recorded dashboard screenshot at full size"><img alt="Recorded coaching dashboard with model comparison, team focus and checkpoint panels at 13:44" height="888" src="files/screenshots/02-recorded-demo-paused.png" width="1420" loading="lazy"/></a>
+    <figcaption>A saved match playing locally. This screenshot shows the reviewed guide version; newer local controls may differ. <a href="features.html#recorded-and-live">See the dashboard walkthrough</a>.</figcaption>
+  </figure>
+  <div class="card-grid three">
+    <div class="card">
+      <h3>Read the match</h3>
+      <p>See team economy, owned items, alive counts and verified remaining respawn time. Missing or stale required data pauses the estimate.</p>
+    </div>
+    <div class="card">
+      <h3>Plan with your team</h3>
+      <p>Choose a coaching focus, assign hero roles and track core-item targets. Coaching rules use these choices; the model score stays separate.</p>
+    </div>
+    <div class="card">
+      <h3>Compare the evidence</h3>
+      <p>Compare the experimental live model with a simple soul-lead baseline. Recorded playback lets you demonstrate the workflow using saved matches.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="research-heading" class="section" id="continuity-summary">
+  <h2 id="research-heading">What have we learned?</h2>
+  <p>Adding more match information does not guarantee better predictions. Our results include both improvements and unsuccessful comparisons.</p>
+  <div class="card-grid two">
+    <div class="card">
+      <h3>Experimental live model</h3>
+      <p>On its 100-match held-out evaluation, live-v2 scored <strong>0.2002 Brier</strong> versus <strong>0.1733</strong> for soul-lead logistic. Lower is better, so the simpler baseline performed better here.</p>
+    </div>
+    <div class="card">
+      <h3>Historical objectives study</h3>
+      <p>The separate browser-bulk candidate scored <strong>0.182127 Brier</strong> versus <strong>0.187988</strong> on 1,200 final games. It remains offline: some historical objective inputs are unavailable live.</p>
+    </div>
+  </div>
+  <p>These are separate studies with different cohorts. Neither result is a percentage accuracy score. <a href="results.html#model-status">Read the model status, uncertainty and full comparisons</a>.</p>
+</section>
+
+<section aria-labelledby="continuity-heading" class="section" id="overview">
+  <h2 id="continuity-heading">From ICT 324 research to ICT 336 coaching</h2>
+  <p><a href="https://saltylem0n.github.io/deadlock-early-game/" rel="noopener noreferrer" target="_blank">ICT 324 studied match-winner prediction at 9, 15 and 20 minutes</a>. ICT 336 builds on that work with a local dashboard, a separate 12-minute trailing-team comeback model, continuous spectator data and coaching tools.</p>
+  <p>The local continuous model remains experimental. The results page distinguishes the preserved checkpoints, comeback model and offline candidates.</p>
+  <div class="section-links">
+    <a class="research-button" href="guide.html">Try the local walkthrough</a>
+    <a class="research-button" href="about.html">Limitations &amp; sources</a>
+  </div>
+</section>

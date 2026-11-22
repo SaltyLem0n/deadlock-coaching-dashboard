@@ -1,0 +1,166 @@
+<section aria-label="Local setup and repository boundary" class="section article-body" id="local-install">
+  <h2 class="article-subheading">Access boundary, prerequisites &amp; local installation</h2>
+  <div class="showcase-notice" role="note">
+    <strong>Private Repository &amp; Local Artifact Requirement:</strong> The ICT 336 application source repository (<code>SaltyLem0n/deadlock-coaching-dashboard</code>) is currently <strong>private</strong>, and running the full coaching desk requires local access to both an authorized project checkout and the shared local artifact bundle (configured in <code>shared-config.json</code>). Raw telemetry archives, model binaries (<code>.joblib</code>), and Parquet shards are not distributed on this public showcase website.
+  </div>
+  <p>When run on an authorized machine, the application binds exclusively to the local loopback interface (<code>127.0.0.1</code>). It never exposes an external network listener or proxies live streams to the public internet.</p>
+
+  <div class="card-grid two">
+    <div class="card">
+      <span class="card-label">PREREQUISITES</span>
+      <h3>Environment &amp; frozen bundle layout</h3>
+      <ul>
+        <li><strong>Operating system &amp; shell:</strong> Windows with PowerShell (or compatible POSIX shell for direct Python invocation).</li>
+        <li><strong>Python runtime:</strong> Tested with <strong>Python 3.14</strong> inside the project's virtual environment (<code>.venv</code>), using Python 3.14's standard-library Zstandard decoder and pinned packages in <code>requirements.txt</code> / <code>model/requirements.txt</code> (<code>scikit-learn 1.9.1</code>, <code>pandas 3.1.1</code>, <code>numpy 2.5.4</code>, <code>scipy 1.18.1</code>, <code>joblib 1.6.0</code>).</li>
+        <li><strong>Frozen artifacts &amp; shared storage:</strong> <code>shared-config.json</code> points to the local shared artifact directory containing byte-verified frozen ICT 324 checkpoint models (<code>models/checkpoint-9.joblib</code>, <code>checkpoint-15.joblib</code>, <code>checkpoint-20.joblib</code>), the released ICT 336 12-minute comeback pipeline (<code>model/comeback_pipeline.joblib</code>), the experimental continuous bundle (<code>live-v2/models/live-v2-20261119-ranked500/model_bundle.joblib</code>), and local replay fixtures.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="card-label">EVERYDAY STARTUP COMMANDS</span>
+      <h3>Launch on loopback without killing existing listeners</h3>
+      <p>From the root of an authorized local ICT 336 checkout:</p>
+      <pre class="reproduce-commands"><code># Standard startup on default loopback port 8765:
+.\Start.ps1
+
+# If port 8765 is occupied, choose any free port (never kills unknown listeners):
+.\Start.ps1 -Port 8770
+
+# Start without auto-opening a browser tab:
+.\Start.ps1 -Port 8770 -NoOpen
+
+# Direct Python equivalent in the tested virtual environment:
+.\.venv\Scripts\python.exe -m deadlock_live serve --port 8765</code></pre>
+      <p class="caption">Once started, open the printed example loopback address <code>http://127.0.0.1:8765/</code> (or your chosen port) in a local browser. Keep the terminal window open while using the desk; press <code>Ctrl + C</code> to stop the local server cleanly.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="small-label">FIRST-TIME ENVIRONMENT CHECK &amp; DETERMINISTIC VERIFICATION</span>
+    <p>On a fresh authorized machine where <code>.venv</code> has not yet been created, running <code>.\Setup.ps1</code> creates the virtual environment, installs <code>requirements.txt</code>, and verifies existing frozen bundles in place without overwriting models or recorded examples. You do not need to run <code>Setup.ps1</code> for normal daily startup. To run the offline test suite and deterministic artifact checks:</p>
+    <pre class="reproduce-commands"><code>.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m deadlock_live verify-models
+.\.venv\Scripts\python.exe scripts\verify_research.py
+.\.venv\Scripts\python.exe -m deadlock_live.v2.training reproduce --dataset-dir live-v2\cohort-500\matches --semantics-manifest live-v2\audit\verified_semantics.json --version-dir live-v2\models\live-v2-20261119-ranked500
+.\.venv\Scripts\python.exe -m scripts.verify_actual_live_receipt</code></pre>
+  </div>
+</section>
+
+<section aria-labelledby="quick-start-heading" class="section article-body" id="quick-start">
+  <h2 class="article-subheading" id="quick-start-heading">5-minute recorded quick start (no live match required)</h2>
+  <p>This step-by-step walkthrough uses the built-in <strong>Try recorded live-model demo</strong> fixture (completed ranked Match <code>139652900</code>, total duration <code>39:20</code>) to exercise every panel offline with zero live API requests. Screenshots below reflect the reviewed 20–21 November 2026 guide revision; newer separate local UI controls may differ:</p>
+  <ol class="study-split">
+    <li><strong>1. Start recorded playback</strong><span>In the left <strong>Match connection</strong> panel, click <strong>Try recorded live-model demo</strong>. The top-right status pill changes from <code>Ready</code> to <code>Recorded playback</code>, the Match ID box shows <code>139652900</code>, and the <strong>Observed match time</strong> clock advances through saved 5-second frames.</span></li>
+    <li><strong>2. Pause after the 12:00 comeback cutoff</strong><span>Wait until the observed clock passes <code>12:00</code> (for example, <code>13:44</code>), then click <strong>Pause replay</strong> in the sidebar or the floating bottom-right control. The status banner reads <code>Replay paused — clock and observations are frozen</code>.</span></li>
+    <li><strong>3. Compare continuous Live-v2 against the soul-lead baseline at the same timestamp</strong><span>In <strong>Continuous Live v2 estimate (Primary)</strong> (badged <code>Experimental</code>), inspect the win estimate (at <code>13:44</code>: <code>Hidden King 42.4% · The Archmother 57.6%</code>) and its amber warning banner. Directly below in <strong>Class demo: soul lead and live-v2</strong>, compare <strong>Soul lead (logistic)</strong> (<code>38.1%</code>, original 100-game test Brier <code>0.1733</code>) with <strong>Live-v2 (experimental)</strong> (<code>42.4%</code>, test Brier <code>0.2002</code>), alongside the frozen <strong>9:00 Random Forest checkpoint</strong> (<code>The Archmother favored</code>, observed <code>8:59</code>) and the <strong>12:00 Comeback model (ICT 336)</strong> (<code>Hidden King: 18.5% comeback</code>, deficit <code>3,038</code> souls at <code>11:59</code>).</span></li>
+    <li><strong>4. Flip the focus team perspective</strong><span>Under <strong>Coach focus → Focus team for playbook</strong>, switch from <code>Auto (trailing team on souls)</code> to <code>The Archmother (Team B)</code>. Both predictors immediately flip to exact complements (<code>Soul lead 61.9%</code>, <code>Live-v2 57.6%</code> at <code>13:44</code>). Switch back to <code>Auto (trailing team on souls)</code>.</span></li>
+    <li><strong>5. Inspect readiness, roles, and hidden winner</strong><span>Verify that <strong>Actual match winner</strong> reads <code>Winner hidden until playback finishes</code>, check <strong>Team readiness</strong> (<code>Alive: 5/6</code>, <code>Dead respawn total: 16s</code>, <code>Souls held by dead heroes: 10,219</code>), and open <i>Warden</i>'s hero card to assign or filter the 14 role tags and optional core-item milestones.</span></li>
+    <li><strong>6. Resume playback to natural completion at 39:20</strong><span>Click <strong>Resume replay</strong> and let the match reach <code>39:20</code> (<code>Replay finished</code>). <strong>Actual match winner</strong> now reveals <code>Hidden King won</code> and grades all six frozen <code>9:00 / 15:00 / 20:00</code> checkpoint calls.</span></li>
+  </ol>
+
+  <div class="screenshot-grid">
+    <figure class="screenshot-figure">
+      <div class="screenshot-badge-bar">
+        <span class="fixture-badge">RANDOM RECORDED MATCH · PAUSED AT 27:32</span>
+        <span class="fixture-meta">Development Match 139624486 · Honest "Not captured" ICT 324 cutoff window check</span>
+      </div>
+      <img alt="Random recorded development Match 139624486 paused at 27:32 showing Winner hidden until playback finishes, Not captured badges for ICT 324 9:00/15:00/20:00 checkpoints, and Awaiting result badges for Continuous experimental calls." height="888" loading="lazy" src="files/screenshots/08-random-recorded-match.png" width="1420"/>
+      <figcaption><strong>Figure 1 — Random recorded match (<code>139624486</code> paused at 27:32):</strong> Because this recording's 5-second frames landed at <code>8:57</code>, <code>14:57</code>, and <code>19:57</code> (more than 1.0s before the exact ICT 324 cutoffs), the three ICT 324 rows honestly report <code>Not captured</code> while Continuous experimental (which accepts fresh frames within 5s) captured all three calls. <code>Not captured</code> is never scored as <code>Incorrect</code>.</figcaption>
+    </figure>
+    <figure class="screenshot-figure">
+      <div class="screenshot-badge-bar">
+        <span class="fixture-badge">MOBILE 390×844 · RESPONSIVE STACKING</span>
+        <span class="fixture-meta">Narrow-screen verification with zero horizontal overflow</span>
+      </div>
+      <img alt="Mobile 390x844 responsive view of the local coaching dashboard showing zero horizontal page overflow and readable Match connection controls." height="844" loading="lazy" src="files/screenshots/09-mobile-390px.png" width="390"/>
+      <figcaption><strong>Figure 2 — Narrow-screen (<code>390×844</code>) responsive layout:</strong> All cards, tables, and playback controls stack cleanly on mobile screens without horizontal page overflow.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section aria-labelledby="panels-guide-heading" class="section article-body" id="panels-guide">
+  <h2 class="article-subheading" id="panels-guide-heading">How to read the four prediction outputs &amp; Brier scores</h2>
+  <p>The dashboard keeps its four model outputs visually separated because they predict different targets, run on different schedules, and carry different validation statuses:</p>
+  <div aria-label="Guide to reading the four prediction panels" class="table-wrap" role="region" tabindex="0">
+    <table>
+      <caption>Interpretation rules for the four prediction panels in the local dashboard</caption>
+      <thead>
+        <tr>
+          <th scope="col">Dashboard panel</th>
+          <th scope="col">Target &amp; orientation</th>
+          <th scope="col">Evaluation schedule</th>
+          <th scope="col">Key interpretation rule</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Continuous Live v2 estimate (Primary)</th>
+          <td>Eventual match winner for both teams (<code>Coached team % · Opponent %</code>)</td>
+          <td>Continuous (~5s cadence + semantic transitions)</td>
+          <td><strong>Experimental (<code>production_approved: false</code>)</strong>. Uses 80 causal features. Suppressed whenever required 12-player data is missing, paused, or stale.</td>
+        </tr>
+        <tr>
+          <th scope="row">Class demo: soul lead and live-v2</th>
+          <td>Coached team's win estimate at the <strong>exact same observed timestamp</strong></td>
+          <td>Synchronized with Continuous Live v2</td>
+          <td>Compares 1-feature <strong>Soul lead (logistic)</strong> against <strong>Live-v2 (experimental)</strong> alongside their original 100-game test Brier scores (<code>0.1733</code> vs. <code>0.2002</code>; lower is better).</td>
+        </tr>
+        <tr>
+          <th scope="row">Evaluated checkpoint predictions (ICT 324)</th>
+          <td>Eventual match winner (Hidden King / Team A reference)</td>
+          <td>Frozen snapshots at <code>9:00</code> (RF, thr <code>0.45</code>), <code>15:00</code> (LR, thr <code>0.50</code>), and <code>20:00</code> (RF+growth, thr <code>0.50</code>)</td>
+          <td><strong>Uncalibrated model scores — not calibrated win probabilities.</strong> Displayed beside ICT 324's hard soul-leader sign rule. Once captured at a cutoff, a call is permanently frozen.</td>
+        </tr>
+        <tr>
+          <th scope="row">12:00 Comeback model (ICT 336)</th>
+          <td><strong>Trailing team's recovery probability</strong> (<code>trailing_team_won</code>)</td>
+          <td>Evaluated once at <code>12:00</code> (requires valid <code>9:00</code> &amp; <code>12:00</code> observations within <code>1.0s</code> before each cutoff)</td>
+          <td>Scores only the team behind on souls at <code>12:00</code> using deficit and <code>9:00→12:00</code> trend. Not graded in the 6-row fixed-side winner table because its target is trailing-team recovery.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="troubleshooting-heading" class="section article-body" id="troubleshooting">
+  <h2 class="article-subheading" id="troubleshooting-heading">Practical troubleshooting &amp; safety rules</h2>
+  <p>When operating the local dashboard, always respect unknown states, provider cooldowns, and the 20 GB download budget. Never bypass API rate limits, reset download ledgers, disable safety checks, or fabricate missing inputs:</p>
+  <div aria-label="Troubleshooting guide for local operation" class="table-wrap" role="region" tabindex="0">
+    <table>
+      <caption>Common local dashboard messages, causes, and recommended actions</caption>
+      <thead>
+        <tr>
+          <th scope="col">Observed symptom or banner</th>
+          <th scope="col">Underlying cause</th>
+          <th scope="col">Recommended action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><code>Port 8765 is already occupied…</code></th>
+          <td>An existing dashboard instance or another local process is already listening on port <code>8765</code>.</td>
+          <td>Launch on a free port such as <code>.\Start.ps1 -Port 8770</code>. <code>Start.ps1</code> intentionally refuses to terminate unknown processes.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>Live continuous estimate unavailable</code> / stale banner</th>
+          <td>Missing required life/respawn/inventory fields, disconnected player controller, or paused/stale stream.</td>
+          <td>Wait for a complete fresh 12-player frame. The desk suppresses estimates rather than inventing <code>50%</code> or falling back to the 15-minute model.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>Not captured</code> on 9:00 / 15:00 / 20:00 rows</th>
+          <td>Connected after the cutoff, sparse research fixture lacks life/item feeds, or 5s frame fell &gt;1.0s before the ICT 324 cutoff.</td>
+          <td>Expected honest missingness — <code>Not captured</code> is never scored as an <code>Incorrect</code> prediction.</td>
+        </tr>
+        <tr>
+          <th scope="row"><strong>Live objectives</strong> shows <code>Unavailable</code></th>
+          <td>Running recorded player playback (no live objective SSE rows) or the objective stream hit lag/error/50 MB session cap.</td>
+          <td>Normal in recorded mode. In live mode, core player predictions remain unaffected while total losses and Shrines/Patron phase stay unknown/unavailable.</td>
+        </tr>
+        <tr>
+          <th scope="row">Winner shows <code>Awaiting result</code> / <code>Pending</code></th>
+          <td>Live match is still underway, final metadata is not published yet, or provider returned an HTTP 429 / <code>Retry-After</code> cooldown.</td>
+          <td>Wait for the automatic 60-second metadata check (up to 2 hours) or click <strong>Check result</strong> after the displayed retry cooldown expires. Stopping collection never declares a winner.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

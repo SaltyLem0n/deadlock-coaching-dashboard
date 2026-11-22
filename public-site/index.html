@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- Generated from site-src/ by python site-src/build.py. -->
+<html class="client-js no-js" data-mode="dark" data-theme="brown" dir="ltr" lang="en" style="--fixed-width:min(1360px, 88vw)"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#241c16" name="theme-color"/><meta content="ICT 336 project showcase: Predicting Comebacks in Ranked Deadlock — explainable coaching desk, 12-minute comeback model, and continuous telemetry evaluation building on ICT 324 research." name="description"/><title>Predicting Comebacks in Ranked Deadlock | ICT 336 Project Showcase</title><link href="assets/c7142d967397-favicon.svg" rel="icon" type="image/svg+xml"/><link href="styles/01-vector.css" rel="stylesheet"/><link href="styles/02-gadgets.css" rel="stylesheet"/><link href="styles/03-site.css" rel="stylesheet"/><link href="styles/04-templates.css" rel="stylesheet"/><link href="styles/research.css?v=20261122-ict336-showcase" rel="stylesheet"/><script defer="" src="app.js?v=20261122-ict336-showcase"></script></head><body data-page="home" class="research-site skin-vector-legacy mediawiki ltr sitedir-ltr ns-0 ns-subject page-Main_Page skin-vector action-view"><a class="skip-link" href="#main">Skip to project content</a><div class="noprint" id="mw-page-base"></div><div class="noprint" id="mw-head-base"></div><div class="site-header" id="mw-head"><div class="mobile-bar"><a class="mobile-brand" href="index.html">Deadlock Coaching</a><button aria-controls="mw-panel" aria-expanded="false" aria-label="Project sections" class="menu-toggle" hidden="" type="button">☰ Sections</button></div>
+<nav aria-labelledby="p-personal-label" class="mw-portlet mw-portlet-personal vector-user-menu-legacy vector-menu" id="p-personal">
+<h3 class="vector-menu-heading" id="p-personal-label">
+<span class="vector-menu-heading-label">Personal tools</span>
+</h3>
+<div class="vector-menu-content">
+<ul class="vector-menu-content-list">
+<li id="pt-fixedwidth-toggle"><a aria-label="Switch to full-width layout" aria-pressed="false" class="is-fixed" href="#mw-head" role="button">Full width</a></li>
+<li><a href="https://saltylem0n.github.io/deadlock-early-game/" rel="noopener noreferrer" target="_blank">ICT 324 Research ↗</a></li></ul>
+</div>
+</nav>
+<div id="left-navigation">
+<nav aria-labelledby="p-associated-pages-label" class="mw-portlet mw-portlet-associated-pages vector-menu-tabs vector-menu-tabs-legacy vector-menu" id="p-associated-pages">
+<h3 class="vector-menu-heading" id="p-associated-pages-label">
+<span class="vector-menu-heading-label">associated-pages</span>
+</h3>
+<div class="vector-menu-content">
+<ul class="vector-menu-content-list"><li class="vector-tab-noicon mw-list-item"><a href="index.html"><span>Home</span></a></li><li class="vector-tab-noicon mw-list-item"><a href="features.html"><span>Features</span></a></li><li class="vector-tab-noicon mw-list-item"><a href="results.html"><span>Results</span></a></li><li class="vector-tab-noicon mw-list-item"><a href="guide.html"><span>Local Guide</span></a></li><li class="vector-tab-noicon mw-list-item"><a href="about.html"><span>About</span></a></li></ul>
+</div>
+</nav>
+</div>
+<div id="right-navigation">
+<nav aria-labelledby="p-views-label" class="mw-portlet mw-portlet-views vector-menu-tabs vector-menu-tabs-legacy vector-menu" id="p-views">
+<h3 class="vector-menu-heading" id="p-views-label">
+<span class="vector-menu-heading-label">Views</span>
+</h3>
+<div class="vector-menu-content">
+<ul class="vector-menu-content-list"><li class="mw-list-item"><a href="results.html#model-status"><span>Model status</span></a></li><li class="mw-list-item"><a href="about.html#attribution"><span>Attribution</span></a></li></ul>
+</div>
+</nav>
+<div id="p-search"><form action="about.html#references" method="get" id="project-search" role="search"><label class="sr-only" for="project-search-input">Search project references</label><input autocomplete="off" id="project-search-input" name="q" placeholder="Search project references" type="search"/><button aria-label="Find references" type="submit">⌕</button></form></div>
+</div>
+</div><div class="vector-legacy-sidebar" id="mw-panel"><div id="p-logo" role="banner"><a aria-label="Deadlock Coaching home" class="project-wordmark" href="index.html"><span>Deadlock</span><strong>Coaching</strong><small>ICT336 · COMEBACKS &amp; LIVE DESK</small></a></div>
+<a class="source-button" href="https://saltylem0n.github.io/deadlock-early-game/" rel="noopener noreferrer" target="_blank">ICT 324 Research Site ↗</a>
+<nav aria-labelledby="project-nav-label" class="mw-portlet vector-menu-portal portal vector-menu" id="p-project"><h2 class="vector-menu-heading" id="project-nav-label">Project showcase</h2><div class="vector-menu-content"><ul class="vector-menu-content-list" id="site-nav">
+<li><a href="index.html" aria-current="page">Home</a></li>
+<li><a href="features.html">Dashboard &amp; coaching</a></li>
+<li><a href="results.html">Models &amp; results</a></li>
+<li><a href="guide.html">Guide &amp; local setup</a></li>
+<li><a href="about.html">About, limits &amp; sources</a></li>
+</ul>
+<div class="sidebar-panel">
+<p><strong>Project information here.</strong> Run the prediction and coaching app locally using the setup guide.</p>
+<a href="guide.html#local-install">Local setup guide →</a>
+</div>
+</div></nav>
+</div><div class="mw-body" id="content"><div class="vector-body" id="bodyContent"><div class="mw-body-content" id="mw-content-text"><div class="mw-parser-output"><main id="main" tabindex="-1">
+<section aria-labelledby="project-title" class="home-section" id="home">
+  <div class="study-hero">
+    <div class="hero-copy">
+      <p class="course-label">ICT 336 · Applied machine learning</p>
+      <div class="mp-header-title">Deadlock Coaching</div>
+      <h1 id="project-title">Predicting Comebacks in Ranked Deadlock</h1>
+      <p>A local coaching dashboard for reading the match, comparing recovery estimates, and planning the next move.</p>
+      <div class="hero-links">
+        <a class="research-button hero-action" href="features.html">Explore the dashboard</a>
+        <a class="research-button" href="results.html">See the evidence</a>
+      </div>
+    </div>
+    <img alt="Deadlock City Never Sleeps artwork, reused from our ICT 324 site" class="hero-poster" src="assets/e48092267cb2-CityNeverSleepsSteam.png" width="800" height="450"/>
+  </div>
+  <p class="showcase-notice"><strong>About this website:</strong> Explore the project here. The prediction and coaching app runs locally on your computer. <a href="guide.html#local-install">Local setup guide</a></p>
+</section>
+
+<nav aria-label="Project showcase pages" class="district-nav">
+  <a class="district-link" href="features.html" id="nav-features"><img alt="" src="assets/a3eb16dffa36-280px-Item_Nav.png" width="280" height="140"/><span>Dashboard &amp; coaching</span></a>
+  <a class="district-link" href="results.html" id="nav-results"><img alt="" src="assets/f0110fb22ccb-280px-Map_Nav.png" width="280" height="140"/><span>Models &amp; results</span></a>
+  <a class="district-link" href="guide.html" id="nav-guide"><img alt="" src="assets/e50a5a985ad1-280px-Mechanics_Nav.png" width="280" height="140"/><span>Guide &amp; local setup</span></a>
+  <a class="district-link" href="about.html" id="nav-about"><img alt="" src="assets/f599b9664a6a-280px-Lore_Nav.png" width="280" height="140"/><span>About &amp; sources</span></a>
+</nav>
+
+<section aria-labelledby="demo-preview-heading" class="section" id="demo-preview">
+  <h2 id="demo-preview-heading">Inside the coaching dashboard</h2>
+  <p>Follow <strong>Hidden King</strong> or <strong>The Archmother</strong>, compare model estimates with the soul-lead baseline, and review the team's readiness before the next fight.</p>
+  <figure class="screenshot-figure">
+    <div class="screenshot-badge-bar">
+      <span class="fixture-badge">Recorded demonstration</span>
+      <span class="fixture-meta">Match 139652900 · Paused at 13:44</span>
+    </div>
+    <a href="files/screenshots/02-recorded-demo-paused.png" aria-label="Open the recorded dashboard screenshot at full size"><img alt="Recorded coaching dashboard with model comparison, team focus and checkpoint panels at 13:44" height="888" src="files/screenshots/02-recorded-demo-paused.png" width="1420" loading="lazy"/></a>
+    <figcaption>A saved match playing locally. This screenshot shows the reviewed guide version; newer local controls may differ. <a href="features.html#recorded-and-live">See the dashboard walkthrough</a>.</figcaption>
+  </figure>
+  <div class="card-grid three">
+    <div class="card">
+      <h3>Read the match</h3>
+      <p>See team economy, owned items, alive counts and verified remaining respawn time. Missing or stale required data pauses the estimate.</p>
+    </div>
+    <div class="card">
+      <h3>Plan with your team</h3>
+      <p>Choose a coaching focus, assign hero roles and track core-item targets. Coaching rules use these choices; the model score stays separate.</p>
+    </div>
+    <div class="card">
+      <h3>Compare the evidence</h3>
+      <p>Compare the experimental live model with a simple soul-lead baseline. Recorded playback lets you demonstrate the workflow using saved matches.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="research-heading" class="section" id="continuity-summary">
+  <h2 id="research-heading">What have we learned?</h2>
+  <p>Adding more match information does not guarantee better predictions. Our results include both improvements and unsuccessful comparisons.</p>
+  <div class="card-grid two">
+    <div class="card">
+      <h3>Experimental live model</h3>
+      <p>On its 100-match held-out evaluation, live-v2 scored <strong>0.2002 Brier</strong> versus <strong>0.1733</strong> for soul-lead logistic. Lower is better, so the simpler baseline performed better here.</p>
+    </div>
+    <div class="card">
+      <h3>Historical objectives study</h3>
+      <p>The separate browser-bulk candidate scored <strong>0.182127 Brier</strong> versus <strong>0.187988</strong> on 1,200 final games. It remains offline: some historical objective inputs are unavailable live.</p>
+    </div>
+  </div>
+  <p>These are separate studies with different cohorts. Neither result is a percentage accuracy score. <a href="results.html#model-status">Read the model status, uncertainty and full comparisons</a>.</p>
+</section>
+
+<section aria-labelledby="continuity-heading" class="section" id="overview">
+  <h2 id="continuity-heading">From ICT 324 research to ICT 336 coaching</h2>
+  <p><a href="https://saltylem0n.github.io/deadlock-early-game/" rel="noopener noreferrer" target="_blank">ICT 324 studied match-winner prediction at 9, 15 and 20 minutes</a>. ICT 336 builds on that work with a local dashboard, a separate 12-minute trailing-team comeback model, continuous spectator data and coaching tools.</p>
+  <p>The local continuous model remains experimental. The results page distinguishes the preserved checkpoints, comeback model and offline candidates.</p>
+  <div class="section-links">
+    <a class="research-button" href="guide.html">Try the local walkthrough</a>
+    <a class="research-button" href="about.html">Limitations &amp; sources</a>
+  </div>
+</section>
+</main></div></div></div></div><footer class="mw-footer" id="footer">
+<ul id="footer-info">
+<li id="footer-info-lastmod">ICT 336 project showcase verified <time datetime="2026-11-22">22 November 2026</time> · Asia/Bangkok. Static showcase only; the prediction &amp; coaching dashboard runs locally on loopback.</li>
+<li id="footer-info-copyright">Independent ICT 336 &amp; ICT 324 academic project. Not the Deadlock Wiki and not affiliated with or endorsed by Valve Corporation. Visual theme adapted from <a href="https://deadlock.wiki/" rel="noopener noreferrer" target="_blank">The Deadlock Wiki</a> (captured 27 October 2026, rev. 194398). Wiki text is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>, excluding non-text media and game content. Do not treat CC BY-SA 4.0 as a blanket license for images, fonts or trademarks: <i>Deadlock</i> game media and trademarks belong to <a href="https://www.valvesoftware.com/" rel="noopener noreferrer" target="_blank">Valve Corporation</a> and their respective rights holders, and fonts retain their original ownership and source notices. See <a href="about.html#attribution">asset attribution and provenance</a> (<a href="ATTRIBUTION.md">ATTRIBUTION.md</a> · <a href="files/asset-reuse-manifest.json">reuse manifest</a>).</li>
+</ul>
+<ul id="footer-places"><li><a href="https://saltylem0n.github.io/deadlock-early-game/" rel="noopener noreferrer" target="_blank">ICT 324 Research Site</a></li><li><a href="about.html#attribution">Attribution &amp; Notices</a></li><li><a href="files/ict336-research-summary.json">Verified Metrics JSON</a></li><li><a href="#main">Back to top</a></li></ul>
+<ul class="noprint" id="footer-icons">
+<li id="footer-copyrightico"><a class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank"><img alt="Creative Commons Attribution-ShareAlike 4.0 (applies to adapted wiki text only; excludes game media and fonts)" height="31" loading="lazy" src="assets/f52669e22abe-cc-by-sa.png" width="88"/></a></li>
+</ul>
+</footer></body></html>

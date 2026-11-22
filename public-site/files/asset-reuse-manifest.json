@@ -1,0 +1,1012 @@
+{
+  "schema_version": "ict336-asset-reuse-manifest-1",
+  "generated_by": "python site-src/build.py",
+  "theme_source": "https://deadlock.wiki/",
+  "theme_captured_at_utc": "2026-10-27T07:17:01.983553+00:00",
+  "theme_source_revision": 194398,
+  "license_notice": "Deadlock Wiki text is available under CC BY-SA 4.0, excluding non-text media and game content. Do not treat CC BY-SA 4.0 as a blanket license for images, fonts, or trademarks. Deadlock game content and trademarks belong to Valve Corporation; fonts retain their original ownership and source notices.",
+  "total_copied_entries": 122,
+  "total_copied_bytes": 7955611,
+  "entries": [
+    {
+      "category": "stylesheet",
+      "original_relative_path": "ict324/styles/01-vector.css",
+      "upstream_source": "https://deadlock.wiki/load.php?lang=en&modules=ext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector",
+      "destination_path": "styles/01-vector.css",
+      "bytes": 94944,
+      "sha256": "ecdd2424ee2da2cf584f3dbd527ff3efb8146b041080cb5d770b547a8da84e1a",
+      "byte_identical_to_ict324": true
+    },
+    {
+      "category": "stylesheet",
+      "original_relative_path": "ict324/styles/02-gadgets.css",
+      "upstream_source": "https://deadlock.wiki/load.php?lang=en&modules=ext.gadget.DLPlateStyling%2CbrownTheme%2Cfeedback-styles%2CfixedWidth%2CiconSelector-styles%2CrecentChanges%2Csidebar-toc-styles%2Csound-styles&only=styles&skin=vector",
+      "destination_path": "styles/02-gadgets.css",
+      "bytes": 29507,
+      "sha256": "8813d0d1ce6e0db857ba67aa05c0805c367cbf3fe9df9b6f33d3708ba4478f48",
+      "byte_identical_to_ict324": true
+    },
+    {
+      "category": "stylesheet",
+      "original_relative_path": "ict324/styles/03-site.css",
+      "upstream_source": "https://deadlock.wiki/load.php?lang=en&modules=site.styles&only=styles&skin=vector",
+      "destination_path": "styles/03-site.css",
+      "bytes": 44763,
+      "sha256": "42e25535901aa1ca2662b816f41998ceb948077da204775f53eb7bff3d5979de",
+      "byte_identical_to_ict324": true
+    },
+    {
+      "category": "stylesheet",
+      "original_relative_path": "ict324/styles/04-templates.css",
+      "upstream_source": "Adapted ICT 324 / ICT 336 project stylesheet",
+      "destination_path": "styles/04-templates.css",
+      "bytes": 14720,
+      "sha256": "ca1c6ec81e82a6ec3108aa64889d3953e76ee63c937e187250e6383e1ab067fb",
+      "byte_identical_to_ict324": true
+    },
+    {
+      "category": "stylesheet",
+      "original_relative_path": "ict324/styles/research.css",
+      "upstream_source": "Adapted ICT 324 / ICT 336 project stylesheet",
+      "destination_path": "styles/research.css",
+      "bytes": 34758,
+      "sha256": "2cfa658a7905da23bed8ef808804be3545e61e0bbd6de94cc4f304b9dd025875",
+      "byte_identical_to_ict324": false
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/058e2ba650c8-Inter-Italic-latin.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/Inter-Italic-latin.woff2",
+      "destination_path": "assets/058e2ba650c8-Inter-Italic-latin.woff2",
+      "bytes": 79716,
+      "sha256": "c58f9d530baa7e96355f444502eca739d5eefa0f328f3d635b73648373214629"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/0629cfa4d99b-Ivy.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Ivy.png",
+      "destination_path": "assets/0629cfa4d99b-Ivy.png",
+      "bytes": 22470,
+      "sha256": "6d775a05a97193b3c54985b5313b812ab00508642e9ef466a74cc67957c3cd68"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/07a8ca86092e-Seven.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Seven.png",
+      "destination_path": "assets/07a8ca86092e-Seven.png",
+      "bytes": 18388,
+      "sha256": "6c5129bade3071e32d19761d4aaecceee950950f760b4d3899f3534641af3e8f"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/0c8861416395-Nurse_Harrow.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Nurse_Harrow.png",
+      "destination_path": "assets/0c8861416395-Nurse_Harrow.png",
+      "bytes": 24808,
+      "sha256": "fba04e62f595d42b21fe9e5814e531d2f10248fe9277ca1b64a14013e3e4d9b1"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/0e59d6bf6f03-Lady_Geist.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Lady_Geist.png",
+      "destination_path": "assets/0e59d6bf6f03-Lady_Geist.png",
+      "bytes": 24877,
+      "sha256": "d1d0da597331bd63f4c1fad8488ffec731859f0c6c0210e1d2ce8e623fd4d94b"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/0f26f0c35483-Card_backer.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Card_backer.png",
+      "destination_path": "assets/0f26f0c35483-Card_backer.png",
+      "bytes": 1704,
+      "sha256": "0b3764bbcd3db0e659c09e8efcf26e3b980aa389654dfc6560f38ea4aa82a558"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/1734ad9c3365-Baba.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Baba.png",
+      "destination_path": "assets/1734ad9c3365-Baba.png",
+      "bytes": 23533,
+      "sha256": "f0a7f1e115d669b1f983bc572845b5bd208112210315de3d77790688b02700f7"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/193172778564-ForevsDemo-Medium.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/ForevsDemo-Medium.woff2",
+      "destination_path": "assets/193172778564-ForevsDemo-Medium.woff2",
+      "bytes": 8788,
+      "sha256": "a34333dd9ee9552630a8ec70637d1449b56c5084d94fca91505ff2c67df8923d"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/1aacf4ee581f-ValvePulp-Bold.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/ValvePulp-Bold.woff2",
+      "destination_path": "assets/1aacf4ee581f-ValvePulp-Bold.woff2",
+      "bytes": 49104,
+      "sha256": "ac23344ed4bd3ca0d9f0bae984d19fb140e969170ce79b95c45fdbbe87dfcdf0"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/1b57005fd5c8-Viscous.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Viscous.png",
+      "destination_path": "assets/1b57005fd5c8-Viscous.png",
+      "bytes": 17456,
+      "sha256": "3ab8b2ef42934bbf42ee2a3a2d62e5a28b17768563d6990db0d11aa8008cad70"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/215bbd26cb8d-unwatch-icon-hl.svg",
+      "upstream_source": "https://deadlock.wiki/skins/Vector/resources/skins.vector.styles.legacy/images/unwatch-icon-hl.svg?72bac",
+      "destination_path": "assets/215bbd26cb8d-unwatch-icon-hl.svg",
+      "bytes": 523,
+      "sha256": "f87a93a308a7c95b70dbdce50734dfefd678c028ef2abb8cd22dbfca6c744d80"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/2461c263de80-Sinclair.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Sinclair.png",
+      "destination_path": "assets/2461c263de80-Sinclair.png",
+      "bytes": 17568,
+      "sha256": "0b8d956aead21233d14589406979d2d60f82d823695e4e506d806aca1731986f"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/24e735af34e8-user-avatar.svg",
+      "upstream_source": "https://deadlock.wiki/skins/Vector/resources/skins.vector.styles.legacy/images/user-avatar.svg?943a0",
+      "destination_path": "assets/24e735af34e8-user-avatar.svg",
+      "bytes": 253,
+      "sha256": "7407b58f99baf2fd87c34a5fca1ca4e13a1a3dfe343e3eca3c63f974807eca68"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/26951e59e696-Venator.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Venator.png",
+      "destination_path": "assets/26951e59e696-Venator.png",
+      "bytes": 23849,
+      "sha256": "725710935886b626f1ac1497a87670b0cf000669858feb295d746f7240888897"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/2a0c0695736c-Herolabs_icon_backer.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Herolabs_icon_backer.png",
+      "destination_path": "assets/2a0c0695736c-Herolabs_icon_backer.png",
+      "bytes": 2129,
+      "sha256": "c3e285a8fb97ff6593e0face51445b97829f843e6b476b2a38cc6e5485a967bb"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/32b7164dace6-Vindicta.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Vindicta.png",
+      "destination_path": "assets/32b7164dace6-Vindicta.png",
+      "bytes": 36593,
+      "sha256": "0b1f73b478223cb3d9a9203eb3012e4c8314fde9d8c693449405753bfb31a408"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/351dbe499564-Paige.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Paige.png",
+      "destination_path": "assets/351dbe499564-Paige.png",
+      "bytes": 23922,
+      "sha256": "4f75d1e5dcf8208b39ac84a1d53e4777bf6ec391b24477d86496944e1570738b"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/3630d78c34e3-Rem.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Rem.png",
+      "destination_path": "assets/3630d78c34e3-Rem.png",
+      "bytes": 19950,
+      "sha256": "749bc551e7e870b4c64a9a2d988f742861cb50edcde1578c2b8909e605081cff"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/3767b5d0404c-Inter-latin.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/Inter-latin.woff2",
+      "destination_path": "assets/3767b5d0404c-Inter-latin.woff2",
+      "bytes": 72920,
+      "sha256": "2c295d99e26dcf357d4d01bcf270fd6924b600c9a13dd8c363ef114f4c6976fa"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/3ab3fbce38f1-The_Doorman.png",
+      "upstream_source": "https://cdn.deadlock.wiki/The_Doorman.png",
+      "destination_path": "assets/3ab3fbce38f1-The_Doorman.png",
+      "bytes": 20821,
+      "sha256": "07bf3bd91b1d75bb10e2aa60e46f355d59f25ca0044bbe3e8f966d978de48785"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/3ad524194689-Shiv.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Shiv.png",
+      "destination_path": "assets/3ad524194689-Shiv.png",
+      "bytes": 22288,
+      "sha256": "e6b73f8e0dc0df552ca8a95fc20e14453a5f976cd99f31a3c9221f1dd847712f"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/3bc2be36f06d-Warden.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Warden.png",
+      "destination_path": "assets/3bc2be36f06d-Warden.png",
+      "bytes": 20555,
+      "sha256": "ccafec8c5c56093ede6ec595771ed9e468183fe148ce54a7a46fc2bf308cde53"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/3cadd2ac2f56-watch-icon-hl.svg",
+      "upstream_source": "https://deadlock.wiki/skins/Vector/resources/skins.vector.styles.legacy/images/watch-icon-hl.svg?9bf90",
+      "destination_path": "assets/3cadd2ac2f56-watch-icon-hl.svg",
+      "bytes": 264,
+      "sha256": "04a57971450721f4be1e9a7b48ae3cc46f0abb733601fdd778b28b954b4c7868"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/3da610903447-watch-icon.svg",
+      "upstream_source": "https://deadlock.wiki/skins/Vector/resources/skins.vector.styles.legacy/images/watch-icon.svg?6ab6f",
+      "destination_path": "assets/3da610903447-watch-icon.svg",
+      "bytes": 252,
+      "sha256": "ee9e07a7d98e7d6f2313ffc9e444a66b330a203060e2b4c5018f3db33ed789a5"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/3f05b457799b-unwatch-icon.svg",
+      "upstream_source": "https://deadlock.wiki/skins/Vector/resources/skins.vector.styles.legacy/images/unwatch-icon.svg?75797",
+      "destination_path": "assets/3f05b457799b-unwatch-icon.svg",
+      "bytes": 505,
+      "sha256": "c39d035e0eaf30ddd811215b6bc023bc91defc8f0fb16fb4dbe65ef731ac8309"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/3f6e31e5c2d8-RetailDemo-Semibold.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/RetailDemo-Semibold.woff2",
+      "destination_path": "assets/3f6e31e5c2d8-RetailDemo-Semibold.woff2",
+      "bytes": 5896,
+      "sha256": "342a98b49eb3ce6051f8fa3a0c2ee3f22b8c1ebe9203f839a1f26b2ca8c0c950"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/42c533aec307-Rem_helper.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Rem_helper.png",
+      "destination_path": "assets/42c533aec307-Rem_helper.png",
+      "bytes": 123335,
+      "sha256": "162436f6b8dab3c576e7fc20177e81f7e7de826b929ffdd870cf5c00ffadd8d0"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/48e8d01d58d9-link-external-small-ltr-progressive.svg",
+      "upstream_source": "https://deadlock.wiki/skins/Vector/resources/skins.vector.styles.legacy/images/link-external-small-ltr-progressive.svg?fb64d",
+      "destination_path": "assets/48e8d01d58d9-link-external-small-ltr-progressive.svg",
+      "bytes": 298,
+      "sha256": "b324430a72a978ffc29853c1dbb95679833c58b30e5b5d10e5063f96f98c5ba2"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/493dcc1401ed-logo_1x.png",
+      "upstream_source": "https://deadlock.wiki/resources/assets/logos/logo_1x.png?2d64a",
+      "destination_path": "assets/493dcc1401ed-logo_1x.png",
+      "bytes": 18910,
+      "sha256": "a3635d3119f7a75a34e1bf8d0d17b1e1426e9626f1a9c5848bbe55dc31ddf8ec"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/4e54216b61c8-load.php",
+      "upstream_source": "https://deadlock.wiki/load.php?format=original&image=fullScreen&variant=invert&modules=oojs-ui.styles.icons-media&skin=vector",
+      "destination_path": "assets/4e54216b61c8-load.php",
+      "bytes": 260,
+      "sha256": "e71bf11dbea5fa06e2cec8bec47d99c7127e67108f0ec15fb4f98f7e2c4e0edf"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/52b0e786a159-Wraith.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Wraith.png",
+      "destination_path": "assets/52b0e786a159-Wraith.png",
+      "bytes": 22265,
+      "sha256": "0710f75f9e586461de1c943221d2fba1c559c8665ec82f8ed5d6d358b7d3def0"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/5382536a28d6-Apollo.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Apollo.png",
+      "destination_path": "assets/5382536a28d6-Apollo.png",
+      "bytes": 18502,
+      "sha256": "4db232527000224f6ad00ae1e9c87556a37beec335d55dbf42fcd2b8bd57578c"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/5784c878e50f-Wiki.svg",
+      "upstream_source": "https://cdn.deadlock.wiki/Wiki.svg",
+      "destination_path": "assets/5784c878e50f-Wiki.svg",
+      "bytes": 48544,
+      "sha256": "f4c880d2613d2801958ad69fb6a4f3ce6a9300c2c37904695b262da4b0ea2281"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/5a9802756b46-Haze.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Haze.png",
+      "destination_path": "assets/5a9802756b46-Haze.png",
+      "bytes": 9719,
+      "sha256": "f13e364dcec715e688e571b924a3f85fabe787558b096c8f0449ff676dc09d09"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/5ade680afe0b-magnify-clip-ltr.svg",
+      "upstream_source": "https://deadlock.wiki/resources/src/mediawiki.skinning/images/magnify-clip-ltr.svg?8330e",
+      "destination_path": "assets/5ade680afe0b-magnify-clip-ltr.svg",
+      "bytes": 305,
+      "sha256": "78f5ef3e585b3073c58b955ace7c662e51ee29bb2ff4ef4b0769bc46e8d7110c"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/6050b9703743-Paradox.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Paradox.png",
+      "destination_path": "assets/6050b9703743-Paradox.png",
+      "bytes": 18441,
+      "sha256": "9cca9bddc78e413b37167d8dcb801c286ff6575330f0597b1c07f61f24cb4180"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/6218d2ff309c-Main_header.jpeg",
+      "upstream_source": "https://cdn.deadlock.wiki/Main_header.jpeg",
+      "destination_path": "assets/6218d2ff309c-Main_header.jpeg",
+      "bytes": 132369,
+      "sha256": "900c2aaf8801d9d680bc47b044f587d10eda4ca6c09b7e07fa855d246b382cb5"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/65945e9983eb-Retaildemo-regular.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/Retaildemo-regular.woff2",
+      "destination_path": "assets/65945e9983eb-Retaildemo-regular.woff2",
+      "bytes": 4048,
+      "sha256": "3a3a0247063e9e005744aa80b25604e896722d3a850dff36a04201cab0fbc607"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/65f6d775df8e-Bebop.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Bebop.png",
+      "destination_path": "assets/65f6d775df8e-Bebop.png",
+      "bytes": 19803,
+      "sha256": "5568bac32e4abc5413635b0f4fc2779db1ee6450da25f1e74c5ebc0f20b4465d"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/667bcdf962fe-ValveOccult-SemiBold.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/ValveOccult-SemiBold.woff2",
+      "destination_path": "assets/667bcdf962fe-ValveOccult-SemiBold.woff2",
+      "bytes": 55920,
+      "sha256": "f73b5543aa5b5e14e6123f6e98627e15b618646fe4fd2f5cd7f7daa12f063ae7"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/67b14e0f616c-Yamato.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Yamato.png",
+      "destination_path": "assets/67b14e0f616c-Yamato.png",
+      "bytes": 17570,
+      "sha256": "8a055d21d15436851a07286567bf240f83685632205aa9655663b7fbfdec7f60"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/69d0f8b07402-Deadman_Danny.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Deadman_Danny.png",
+      "destination_path": "assets/69d0f8b07402-Deadman_Danny.png",
+      "bytes": 22237,
+      "sha256": "9fc686bd8f76654449ad1be97098f07c5d58a10cdf6e39ea8dbc1eae085f7d14"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/6c64349e303e-Wiki2.svg",
+      "upstream_source": "https://cdn.deadlock.wiki/Wiki2.svg",
+      "destination_path": "assets/6c64349e303e-Wiki2.svg",
+      "bytes": 48546,
+      "sha256": "5c026aac48cab806cd12f7d09abc766a44a6d4fa8af0c6bcd9008af2c6bf8986"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/70eef5d93e4b-Infernus.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Infernus.png",
+      "destination_path": "assets/70eef5d93e4b-Infernus.png",
+      "bytes": 21738,
+      "sha256": "65ad19b3512ee60f6cf91c04f05b74031e79af5bb870bcae6b9eb5ae5a6a04fb"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/760c2c030e27-magnify-clip-rtl.svg",
+      "upstream_source": "https://deadlock.wiki/resources/src/mediawiki.skinning/images/magnify-clip-rtl.svg?38fd5",
+      "destination_path": "assets/760c2c030e27-magnify-clip-rtl.svg",
+      "bytes": 305,
+      "sha256": "d4325f0834c822c64efacd2b1ec096331587a6ecba5913776cbf5c600b83747f"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/79c28d523164-Movement_header.jpg",
+      "upstream_source": "https://cdn.deadlock.wiki/Movement_header.jpg",
+      "destination_path": "assets/79c28d523164-Movement_header.jpg",
+      "bytes": 131956,
+      "sha256": "fbf9e2a900cec97ae383fe6e1782188972503300c5d1ad1e10561975c93c6835"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/7d95f687d84c-Holliday.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Holliday.png",
+      "destination_path": "assets/7d95f687d84c-Holliday.png",
+      "bytes": 21148,
+      "sha256": "5cee9a05097df64327891d67db5a9bfd433f7b38d751a1ce2dca19900d61c7bc"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/8247194dd688-Billy.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Billy.png",
+      "destination_path": "assets/8247194dd688-Billy.png",
+      "bytes": 24451,
+      "sha256": "2b272036224b5c3a50d950dd22b13d4088971ef32d3b4aa7a670da96ff049c8c"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/865dbbe8ae92-Mirage.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Mirage.png",
+      "destination_path": "assets/865dbbe8ae92-Mirage.png",
+      "bytes": 20546,
+      "sha256": "c5182eea55f5be0a3c7ae6c33eb07100aeb8b8e69495d0fc7d2d7744af86b67c"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/8ef1609291a4-Abrams.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Abrams.png",
+      "destination_path": "assets/8ef1609291a4-Abrams.png",
+      "bytes": 19506,
+      "sha256": "ef57ed1bc25bdd8ec61891c9c4739de4ba513d256d3ec8934751888d896f4ab2"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/90d57c1dc3ad-Celeste.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Celeste.png",
+      "destination_path": "assets/90d57c1dc3ad-Celeste.png",
+      "bytes": 22752,
+      "sha256": "26d9c6f0832dee71b4589c4664326cd4445b3f1653a1e2d75d10d26180c0e9da"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/94ab3c2727ff-Radiance-SemiBoldItalic.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/Radiance-SemiBoldItalic.woff2",
+      "destination_path": "assets/94ab3c2727ff-Radiance-SemiBoldItalic.woff2",
+      "bytes": 46668,
+      "sha256": "508e0711dfc506b7522e2416387d34078bf338147099233ada621ed3343f1801"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/9b64f1729205-Grey_Talon.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Grey_Talon.png",
+      "destination_path": "assets/9b64f1729205-Grey_Talon.png",
+      "bytes": 22974,
+      "sha256": "84cd6c05e0f0b9a119f0b31ac1619276048822dcc0186ed099ad67c0df4dd751"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/9d9308cb9c0e-search.svg",
+      "upstream_source": "https://deadlock.wiki/skins/Vector/resources/skins.vector.styles.legacy/images/search.svg?a45d6",
+      "destination_path": "assets/9d9308cb9c0e-search.svg",
+      "bytes": 250,
+      "sha256": "c0ae4f598074ae9b13c00020c4f6a8929a4c8069f629087b659d74e79526c25d"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/9e7bc6eec86a-Broadway_01.jpg",
+      "upstream_source": "https://cdn.deadlock.wiki/Broadway_01.jpg",
+      "destination_path": "assets/9e7bc6eec86a-Broadway_01.jpg",
+      "bytes": 227750,
+      "sha256": "3e72d5e69b9190ea2af3862d73bc71de1453fdc504cd449a9c69bcabb51a9b75"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/a0c2ed7f2068-Drifter.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Drifter.png",
+      "destination_path": "assets/a0c2ed7f2068-Drifter.png",
+      "bytes": 18393,
+      "sha256": "c7ad5207af68d12410f0c86dd5cc32865d08c84a1b2d01196cbc19e123309d8e"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/a1a38c024c08-Card_border.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Card_border.png",
+      "destination_path": "assets/a1a38c024c08-Card_border.png",
+      "bytes": 2292,
+      "sha256": "d7e4987a709bdc26773a9b01b63c890a1d97d560737350ac3e560f24d0dc4ceb"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/a3b0e453094d-Graves.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Graves.png",
+      "destination_path": "assets/a3b0e453094d-Graves.png",
+      "bytes": 22713,
+      "sha256": "56dc4e1bb0ca3e5aa40bb4c9007b289b5fb5bcecb761fb2b1880763e83e21d4d"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/a3eb16dffa36-280px-Item_Nav.png",
+      "upstream_source": "https://cdn.deadlock.wiki/thumb/Item_Nav.png/280px-Item_Nav.png",
+      "destination_path": "assets/a3eb16dffa36-280px-Item_Nav.png",
+      "bytes": 67052,
+      "sha256": "69b95b3bbd470f2a1e31a73cf12e03bebc69ec93dfa0d4c292db8c50cd8df2ae"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/a485b0051748-Rat_King.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Rat_King.png",
+      "destination_path": "assets/a485b0051748-Rat_King.png",
+      "bytes": 24451,
+      "sha256": "203cb48ec24a82999ce1e3f254c99ab73defcb73b892872cc6707fbb0bd7a262"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/a61820b89343-bullet-icon.svg",
+      "upstream_source": "https://deadlock.wiki/skins/Vector/resources/skins.vector.styles.legacy/images/bullet-icon.svg?d4515",
+      "destination_path": "assets/a61820b89343-bullet-icon.svg",
+      "bytes": 159,
+      "sha256": "6b2ae95e88a82be06108353d7174b1f9c18dd629e3aba1d149afcb39795335a4"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/a8022a4abf7d-Open_Sans.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/Open_Sans.woff2",
+      "destination_path": "assets/a8022a4abf7d-Open_Sans.woff2",
+      "bytes": 279080,
+      "sha256": "856a76296cae40bcac8d12b4bc57986beff469ef619aefba4ec002abb4e3714a"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/aa9d1c291611-Radiance-SemiBold.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/Radiance-SemiBold.woff2",
+      "destination_path": "assets/aa9d1c291611-Radiance-SemiBold.woff2",
+      "bytes": 42084,
+      "sha256": "0e9994765f4b38084b2dc62ed7702f0033232b26da9b78322117d270f6d95a04"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/abffca113992-Violet.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Violet.png",
+      "destination_path": "assets/abffca113992-Violet.png",
+      "bytes": 23963,
+      "sha256": "5cd723ebf601d1b9433c09568728277edfc2dcee600e6600e2c0272f6c6fac15"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/ac86897d91ab-logo_2x.png",
+      "upstream_source": "https://deadlock.wiki/resources/assets/logos/logo_2x.png?1d708",
+      "destination_path": "assets/ac86897d91ab-logo_2x.png",
+      "bytes": 41969,
+      "sha256": "b71369d0109da7b2f42387cae20365e4d10b9b3f30def46599340567bd55f75d"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/ad2907897b65-Kelvin.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Kelvin.png",
+      "destination_path": "assets/ad2907897b65-Kelvin.png",
+      "bytes": 25752,
+      "sha256": "bc15c3f2888862b7191be2427b49c6d1036bedbf5301084b73979a446b676789"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/adeef71d248e-Retaildemo-bold.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/Retaildemo-bold.woff2",
+      "destination_path": "assets/adeef71d248e-Retaildemo-bold.woff2",
+      "bytes": 3952,
+      "sha256": "e9bcc0197dac6f3bd3f8095b60e71ea1f3e04b0b0710146aa85faf597d421f3f"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/af2e776013df-Radiance-BoldItalic.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/Radiance-BoldItalic.woff2",
+      "destination_path": "assets/af2e776013df-Radiance-BoldItalic.woff2",
+      "bytes": 46656,
+      "sha256": "357477842f0a164c7bbdf9de88123857d1b7b1905924bb82a55e7ef6252ca8cd"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/b0b97ec79d5d-Poweredby-mediawiki-white.svg",
+      "upstream_source": "https://cdn.deadlock.wiki/Poweredby-mediawiki-white.svg",
+      "destination_path": "assets/b0b97ec79d5d-Poweredby-mediawiki-white.svg",
+      "bytes": 15337,
+      "sha256": "606f1cb01ef8d3c2b1abbc41d4f4e31cccbb7dec86b8be9af5330c4f59853b6f"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/b1c97c7971ce-Vyper.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Vyper.png",
+      "destination_path": "assets/b1c97c7971ce-Vyper.png",
+      "bytes": 17496,
+      "sha256": "68a70f7afbd60ee2cdb38e27a8bf55fb4c623dfe983282871926d4203e1cd92c"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/b2aae0b5367b-Reaver-Regular.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/Reaver-Regular.woff2",
+      "destination_path": "assets/b2aae0b5367b-Reaver-Regular.woff2",
+      "bytes": 53356,
+      "sha256": "ef7a16531a885a3336bc84cdd690426265ca219fb4561042d9bd24af02e88415"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/c38b9028b812-unwatch-temp-icon.svg",
+      "upstream_source": "https://deadlock.wiki/skins/Vector/resources/skins.vector.styles.legacy/images/unwatch-temp-icon.svg?6e0c5",
+      "destination_path": "assets/c38b9028b812-unwatch-temp-icon.svg",
+      "bytes": 674,
+      "sha256": "5ead3b167231d6f875a772be29fa41ccfdadd68fa5991b0aeec0cc191d80a71e"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/c4604bb48665-Calico.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Calico.png",
+      "destination_path": "assets/c4604bb48665-Calico.png",
+      "bytes": 16606,
+      "sha256": "6d3803c10687f0fea07f4fe2e38bc068fbe4cd4b091bf7ce8f94a69d57698382"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/c7142d967397-favicon.svg",
+      "upstream_source": "https://deadlock.wiki/resources/assets/logos/favicon.svg",
+      "destination_path": "assets/c7142d967397-favicon.svg",
+      "bytes": 6563,
+      "sha256": "c8156aaa7e3ec96ff22826ac6dfb702a3039c4fa946b94a495ef065709ed5a16"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/ca6817ad3cdc-Silver.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Silver.png",
+      "destination_path": "assets/ca6817ad3cdc-Silver.png",
+      "bytes": 26719,
+      "sha256": "85e0cd95d3f744062817258d4e96a686f9361c2acc1eac11d42d2450deef6ab7"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/d2f5863b6253-wordmark.svg",
+      "upstream_source": "https://deadlock.wiki/resources/assets/logos/wordmark.svg",
+      "destination_path": "assets/d2f5863b6253-wordmark.svg",
+      "bytes": 18329,
+      "sha256": "c3c636ab912b70e96976bae9e86b11e705e9a5bbf98965a41bffe4d48ad7cc76"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/d52b5edac463-Mo___Krill.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Mo_%26_Krill.png",
+      "destination_path": "assets/d52b5edac463-Mo___Krill.png",
+      "bytes": 23720,
+      "sha256": "2cab502d2d3f99e6d467d68871525a9c02ca9415738ad6936bc05f7785c7c827"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/dbded929a898-Victor.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Victor.png",
+      "destination_path": "assets/dbded929a898-Victor.png",
+      "bytes": 19515,
+      "sha256": "ecff21d3a5ed6b183066504e035c52d3a7dcabb6a66e0f642a672786b7939b58"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/dc418e16aa9d-Discord-Symbol-White.svg",
+      "upstream_source": "https://cdn.deadlock.wiki/Discord-Symbol-White.svg",
+      "destination_path": "assets/dc418e16aa9d-Discord-Symbol-White.svg",
+      "bytes": 1237,
+      "sha256": "de4cc484cdc0e3a8f3a58a84b0c80c5ac8acefeebf730930545ff3b279b5d0a3"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/dc631a21b35e-Solomon.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Solomon.png",
+      "destination_path": "assets/dc631a21b35e-Solomon.png",
+      "bytes": 22607,
+      "sha256": "b4781037b891eb8e388a4d8177b9903f3decc883b19bfaa393f2077993b8c106"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/dc93f4d24dae-Infobox_Item_BG.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Infobox_Item_BG.png",
+      "destination_path": "assets/dc93f4d24dae-Infobox_Item_BG.png",
+      "bytes": 904509,
+      "sha256": "639e42e2851a5b67f69fba87e5219f614c3d77d5852618a9d1c42cfcfc911d92"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/dcc10e2d312c-Lash.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Lash.png",
+      "destination_path": "assets/dcc10e2d312c-Lash.png",
+      "bytes": 22084,
+      "sha256": "9b54a516dbfb71294c60f0a6f0959445725e9eec1d5b38fa857f0344df97a991"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/dcf61767c1a3-Pocket.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Pocket.png",
+      "destination_path": "assets/dcf61767c1a3-Pocket.png",
+      "bytes": 22634,
+      "sha256": "d49e5b7364714a41500d70e884f520ebadaa4a6247b11267850e9e6b5f263433"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/defbf3fc2a50-RetailDemo-Medium.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/RetailDemo-Medium.woff2",
+      "destination_path": "assets/defbf3fc2a50-RetailDemo-Medium.woff2",
+      "bytes": 5888,
+      "sha256": "7cee331d5e1593b02129251f6a661020bc6e4eefb41961ae5e985cb970085290"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/e47d6a14edbd-unwatch-temp-icon-hl.svg",
+      "upstream_source": "https://deadlock.wiki/skins/Vector/resources/skins.vector.styles.legacy/images/unwatch-temp-icon-hl.svg?9a8e5",
+      "destination_path": "assets/e47d6a14edbd-unwatch-temp-icon-hl.svg",
+      "bytes": 686,
+      "sha256": "be449554ce3d136790f4d0693dafdcec1e24d39d02b9e11b6f355ccf207e3322"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/e48092267cb2-CityNeverSleepsSteam.png",
+      "upstream_source": "https://cdn.deadlock.wiki/CityNeverSleepsSteam.png",
+      "destination_path": "assets/e48092267cb2-CityNeverSleepsSteam.png",
+      "bytes": 454413,
+      "sha256": "e4d0f4259caf963b286559b254764ac0aeaadfaefdbd51cf5c4c263a0dc0e0ff"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/e4f4b7f9cdb4-Dynamo.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Dynamo.png",
+      "destination_path": "assets/e4f4b7f9cdb4-Dynamo.png",
+      "bytes": 19724,
+      "sha256": "b0e13e54e2973f140ab8d2d53b1e45ac9a3c5112ac0fd00a1b55d937a17cbdc0"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/e50a5a985ad1-280px-Mechanics_Nav.png",
+      "upstream_source": "https://cdn.deadlock.wiki/thumb/Mechanics_Nav.png/280px-Mechanics_Nav.png",
+      "destination_path": "assets/e50a5a985ad1-280px-Mechanics_Nav.png",
+      "bytes": 87796,
+      "sha256": "1deaf4414cd41548ee7907407cd7d166c08d3a84733c326c90749ea552b47039"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/e59c8b083690-Exo-Bold.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/Exo-Bold.woff2",
+      "destination_path": "assets/e59c8b083690-Exo-Bold.woff2",
+      "bytes": 33152,
+      "sha256": "70c8f279976de22caa1ea66af4cff46ac3f40bfb29cc48bd3a5e46314f0abdde"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/f0110fb22ccb-280px-Map_Nav.png",
+      "upstream_source": "https://cdn.deadlock.wiki/thumb/Map_Nav.png/280px-Map_Nav.png",
+      "destination_path": "assets/f0110fb22ccb-280px-Map_Nav.png",
+      "bytes": 65734,
+      "sha256": "7d3f3eba44d2664136f3354579dfad517805733ab79916dd5b682a1820064f16"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/f3511f90bd05-Mina.png",
+      "upstream_source": "https://cdn.deadlock.wiki/Mina.png",
+      "destination_path": "assets/f3511f90bd05-Mina.png",
+      "bytes": 20666,
+      "sha256": "f33600c44afbaf27fd2ecd2b7f4c54037347f7c6e7658c6e8ccc5bec795de554"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/f3b05e49989e-arrow-down.svg",
+      "upstream_source": "https://deadlock.wiki/skins/Vector/resources/skins.vector.styles.legacy/images/arrow-down.svg?f88ee",
+      "destination_path": "assets/f3b05e49989e-arrow-down.svg",
+      "bytes": 220,
+      "sha256": "4ba7cca33f4c3079aed44613246e43c5fac1f2bde1260ef67338b6013351c977"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/f4d8fe49bbad-Open_Sans_Italic.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/Open_Sans_Italic.woff2",
+      "destination_path": "assets/f4d8fe49bbad-Open_Sans_Italic.woff2",
+      "bytes": 312408,
+      "sha256": "ee0eb242742cbbc50c6df313f7599feb7e4aa3ece5964948b2da006e20aea36a"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/f52669e22abe-cc-by-sa.png",
+      "upstream_source": "https://deadlock.wiki/resources/assets/licenses/cc-by-sa.png",
+      "destination_path": "assets/f52669e22abe-cc-by-sa.png",
+      "bytes": 1377,
+      "sha256": "db7a96c486bfa58eca4a4b31a8333d8059509e247eec0a9e065347af93c62ec7"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/f599b9664a6a-280px-Lore_Nav.png",
+      "upstream_source": "https://cdn.deadlock.wiki/thumb/Lore_Nav.png/280px-Lore_Nav.png",
+      "destination_path": "assets/f599b9664a6a-280px-Lore_Nav.png",
+      "bytes": 67201,
+      "sha256": "9816d20261cd8174ed52228b88133ea713aab19f78dd48a1622250a4358b52d0"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/f64ada8d19b8-McGinnis.png",
+      "upstream_source": "https://cdn.deadlock.wiki/McGinnis.png",
+      "destination_path": "assets/f64ada8d19b8-McGinnis.png",
+      "bytes": 22410,
+      "sha256": "886d4dd1362c1975dbdc986f50ec61af47654477a17f8b87d1da2e79a0d427d0"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/fa444f96683f-Radiance-Bold.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/Radiance-Bold.woff2",
+      "destination_path": "assets/fa444f96683f-Radiance-Bold.woff2",
+      "bytes": 42276,
+      "sha256": "677a9ac21f1f2b84005f75fdae5f3e474d7ca2b161613fc1d421aa0ffea52afa"
+    },
+    {
+      "category": "theme_asset",
+      "original_relative_path": "ict324/assets/fc2bdc313cc0-Reaver-SemiBold.woff2",
+      "upstream_source": "https://cdn.deadlock.wiki/Reaver-SemiBold.woff2",
+      "destination_path": "assets/fc2bdc313cc0-Reaver-SemiBold.woff2",
+      "bytes": 55080,
+      "sha256": "54cbe7c4c2ac0e9c1999ca34ecaec01f13d902b0d8bf30d39a54ea013d99e6db"
+    },
+    {
+      "category": "dashboard_screenshot",
+      "original_relative_path": "ict336/docs/user-guide/screenshots/01-standby-overview.png",
+      "upstream_source": "Local ICT 336 recorded-playback / synthetic UI fixture verification capture (privacy-safe)",
+      "description": "Standby desk overview (recorded walkthrough, 20-21 Nov 2026)",
+      "destination_path": "files/screenshots/01-standby-overview.png",
+      "bytes": 299597,
+      "sha256": "ddfec6c01b2359e65f2b4ff9df4355639bca296d5bf0c7fd97ca6a1326837e90"
+    },
+    {
+      "category": "dashboard_screenshot",
+      "original_relative_path": "ict336/docs/user-guide/screenshots/02-recorded-demo-paused.png",
+      "upstream_source": "Local ICT 336 recorded-playback / synthetic UI fixture verification capture (privacy-safe)",
+      "description": "Recorded live-model demo (Match 139652900) paused at 13:44",
+      "destination_path": "files/screenshots/02-recorded-demo-paused.png",
+      "bytes": 258824,
+      "sha256": "e18c48383d9f425c402370abe13e2fc9dd8de3f45c1e061f2ba503abb7db68f1"
+    },
+    {
+      "category": "dashboard_screenshot",
+      "original_relative_path": "ict336/docs/user-guide/screenshots/03-focus-team-flipped.png",
+      "upstream_source": "Local ICT 336 recorded-playback / synthetic UI fixture verification capture (privacy-safe)",
+      "description": "Recorded demo paused at 13:44 with Coach focus switched to The Archmother",
+      "destination_path": "files/screenshots/03-focus-team-flipped.png",
+      "bytes": 258843,
+      "sha256": "723843324ea4463fd502132be699a890c06bacfe6dfeb1e9bd35a8ced044998f"
+    },
+    {
+      "category": "dashboard_screenshot",
+      "original_relative_path": "ict336/docs/user-guide/screenshots/04-scoreboard-and-checkpoints.png",
+      "upstream_source": "Local ICT 336 recorded-playback / synthetic UI fixture verification capture (privacy-safe)",
+      "description": "Observed scoreboard and evaluated checkpoint cards at 13:44",
+      "destination_path": "files/screenshots/04-scoreboard-and-checkpoints.png",
+      "bytes": 215766,
+      "sha256": "58bb2b056ec39b8922f6195a4c178f33e2ea99378355ac14d6509d9019113443"
+    },
+    {
+      "category": "dashboard_screenshot",
+      "original_relative_path": "ict336/docs/user-guide/screenshots/05-readiness-objectives-playbook.png",
+      "upstream_source": "Local ICT 336 recorded-playback / synthetic UI fixture verification capture (privacy-safe)",
+      "description": "Explainable comeback playbook, team readiness, and unavailable recorded objectives at 13:44",
+      "destination_path": "files/screenshots/05-readiness-objectives-playbook.png",
+      "bytes": 296251,
+      "sha256": "9968ac73765abf6b87f0b244f1ace8dc38abf6034051961c9e8e915adeb78aba"
+    },
+    {
+      "category": "dashboard_screenshot",
+      "original_relative_path": "ict336/docs/user-guide/screenshots/06-roles-items-and-timeline.png",
+      "upstream_source": "Local ICT 336 recorded-playback / synthetic UI fixture verification capture (privacy-safe)",
+      "description": "Hero role editor (14 searchable tags), unordered inventory, and core-item milestones for Warden",
+      "destination_path": "files/screenshots/06-roles-items-and-timeline.png",
+      "bytes": 178662,
+      "sha256": "850d83cb122fb704094226a8a0e12a0138622b1f871bda510e646e0ecf171734"
+    },
+    {
+      "category": "dashboard_screenshot",
+      "original_relative_path": "ict336/docs/user-guide/screenshots/07-completed-winner-reveal.png",
+      "upstream_source": "Local ICT 336 recorded-playback / synthetic UI fixture verification capture (privacy-safe)",
+      "description": "Natural playback completion at 39:20 revealing Actual match winner (Hidden King won)",
+      "destination_path": "files/screenshots/07-completed-winner-reveal.png",
+      "bytes": 307033,
+      "sha256": "3b18e454777e85da0297ccbada9f43e4d4da5a5e03da35d5ee3e607957b21912"
+    },
+    {
+      "category": "dashboard_screenshot",
+      "original_relative_path": "ict336/docs/user-guide/screenshots/08-random-recorded-match.png",
+      "upstream_source": "Local ICT 336 recorded-playback / synthetic UI fixture verification capture (privacy-safe)",
+      "description": "Random recorded development Match 139624486 paused at 27:32 showing honest Not captured ICT 324 cutoffs",
+      "destination_path": "files/screenshots/08-random-recorded-match.png",
+      "bytes": 309636,
+      "sha256": "d2630c830b6026c7ecff98399655fb746a622f5b2f5d0e7b811bf4c7bea0014e"
+    },
+    {
+      "category": "dashboard_screenshot",
+      "original_relative_path": "ict336/docs/user-guide/screenshots/09-mobile-390px.png",
+      "upstream_source": "Local ICT 336 recorded-playback / synthetic UI fixture verification capture (privacy-safe)",
+      "description": "Mobile 390x844 responsive layout check with zero horizontal overflow",
+      "destination_path": "files/screenshots/09-mobile-390px.png",
+      "bytes": 168389,
+      "sha256": "944b3723e9d8930f82495ddfef71363616799dba1b632a2abafc2ccdae9388c0"
+    },
+    {
+      "category": "dashboard_screenshot",
+      "original_relative_path": "ict336/validation/ui-usability/screenshots/desktop-controls-overview.jpg",
+      "upstream_source": "Local ICT 336 recorded-playback / synthetic UI fixture verification capture (privacy-safe)",
+      "description": "Desktop independent sidebar scroll, sticky status header, and floating replay control (21 Nov 2026)",
+      "destination_path": "files/screenshots/desktop-controls-overview.jpg",
+      "bytes": 163249,
+      "sha256": "594a215cc3689ee892e4f987faa16df4ba365aaa2c2dd459b0d20f08e8d7e3eb"
+    },
+    {
+      "category": "dashboard_screenshot",
+      "original_relative_path": "ict336/validation/ui-usability/screenshots/mobile-controls-drawer.jpg",
+      "upstream_source": "Local ICT 336 recorded-playback / synthetic UI fixture verification capture (privacy-safe)",
+      "description": "Mobile 390x844 Controls drawer with internal scrolling and background lock (21 Nov 2026)",
+      "destination_path": "files/screenshots/mobile-controls-drawer.jpg",
+      "bytes": 45801,
+      "sha256": "a2acdb6d845ebb04bb6fef9fd864c6e7f8e3d07e5b93c4e15706380113968ff5"
+    },
+    {
+      "category": "dashboard_screenshot",
+      "original_relative_path": "ict336/validation/ui-usability/screenshots/floating-replay-mobile.jpg",
+      "upstream_source": "Local ICT 336 recorded-playback / synthetic UI fixture verification capture (privacy-safe)",
+      "description": "Mobile 390x844 persistent status bar and floating Resume replay button (21 Nov 2026)",
+      "destination_path": "files/screenshots/floating-replay-mobile.jpg",
+      "bytes": 50149,
+      "sha256": "69af8036f537d5a27259e1282e1acd9ce0d9cac365a100dd1bd5450f9244943a"
+    },
+    {
+      "category": "dashboard_screenshot",
+      "original_relative_path": "ict336/validation/ui-usability/screenshots/connection-loading-offline.jpg",
+      "upstream_source": "Local ICT 336 recorded-playback / synthetic UI fixture verification capture (privacy-safe)",
+      "description": "Offline synthetic UI fixture 1002 showing connection loading state and active Stop collecting control",
+      "destination_path": "files/screenshots/connection-loading-offline.jpg",
+      "bytes": 112242,
+      "sha256": "54cf6835a3e30d526a0ddd05bb04ba18e683b32f9d1202de5a68fea748bc3966"
+    },
+    {
+      "category": "research_chart",
+      "original_relative_path": "ict336/validation/notebook/figures/final-test-brier.png",
+      "upstream_source": "Saved ICT 336 deterministic evaluation / evidence notebook plot",
+      "description": "Continuous live-v2-20261119-ranked500 100-match held-out match-balanced frame Brier comparison",
+      "destination_path": "files/figures/final-test-brier.png",
+      "bytes": 53415,
+      "sha256": "b5f6b29c62f62acb24357ab99e62839a568dcb10e5d6344e50905f81e6bd0996"
+    },
+    {
+      "category": "research_chart",
+      "original_relative_path": "ict336/validation/notebook/figures/time-bands-and-coverage.png",
+      "upstream_source": "Saved ICT 336 deterministic evaluation / evidence notebook plot",
+      "description": "Continuous live-v2-20261119-ranked500 Brier and unique test-match coverage by time band",
+      "destination_path": "files/figures/time-bands-and-coverage.png",
+      "bytes": 80064,
+      "sha256": "d5ea8e3ac363f942c33b6533569928f427dc6845ff1ac8d1fff9c734bc312830"
+    },
+    {
+      "category": "research_chart",
+      "original_relative_path": "ict336/validation/notebook/figures/exploratory-comeback-20m.png",
+      "upstream_source": "Saved ICT 336 deterministic evaluation / evidence notebook plot",
+      "description": "Exploratory 9/12/15/20-minute comeback timing comparison on 183 out-of-fold development games",
+      "destination_path": "files/figures/exploratory-comeback-20m.png",
+      "bytes": 71063,
+      "sha256": "1baf3004a6a7b84760813e11a2ab45fa8b35f3e6eeb1c07e56d89cb3ef937137"
+    },
+    {
+      "category": "research_chart",
+      "original_relative_path": "ict336/validation/notebook/figures/ldo-v1-overall-brier.png",
+      "upstream_source": "Saved ICT 336 deterministic evaluation / evidence notebook plot",
+      "description": "LDO-v1 overall match-balanced Brier across 202 designated final matches (190,332 frames)",
+      "destination_path": "files/figures/ldo-v1-overall-brier.png",
+      "bytes": 44906,
+      "sha256": "e2a5d0317a2acfb208e0264f0f981b77278bc87f0208fbde972dcd4ecea92007"
+    },
+    {
+      "category": "research_chart",
+      "original_relative_path": "ict336/validation/notebook/figures/ldo-v1-paired-uncertainty.png",
+      "upstream_source": "Saved ICT 336 deterministic evaluation / evidence notebook plot",
+      "description": "LDO-v1 independent Codex review paired 95% match-bootstrap intervals (all spanning zero)",
+      "destination_path": "files/figures/ldo-v1-paired-uncertainty.png",
+      "bytes": 68854,
+      "sha256": "8bf50ff9ed3ffedd5525fd61096db4b4792dbd439272cd1dd80e5e95cdae805d"
+    },
+    {
+      "category": "research_chart",
+      "original_relative_path": "ict336/experiments/ict324-cached-extension-v1/plots/cached_extension_brier_and_cutoffs.png",
+      "upstream_source": "Saved ICT 336 deterministic evaluation / evidence notebook plot",
+      "description": "Browser-bulk 1,200-game multi-date final Brier by time band and post hoc exact 9/15/20m cutoff deltas",
+      "destination_path": "files/figures/cached-extension-brier-and-cutoffs.png",
+      "bytes": 134994,
+      "sha256": "272f8dad586ed3dda5eb731c4ae6abf578d4f727511e5c3d922d5403e8fef760"
+    }
+  ]
+}

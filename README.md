@@ -22,6 +22,10 @@ A standalone HTML reading copy is generated locally at `validation/notebook/ICT3
 
 Read the illustrated beginner guide in [Markdown](wiki/user-guide.md), [offline HTML](docs/user-guide/index.html), or [printable PDF](docs/user-guide/Deadlock%20Coaching%20Dashboard%20User%20Guide.pdf). Its [verification receipt](docs/user-guide/verification.json) identifies the recorded UI revision. The subsequent desktop scrolling, mobile Controls drawer and floating replay controls are documented in [dashboard usability](wiki/ui-usability.md).
 
+## Static project showcase (`public-site/`)
+
+Explore the [ICT 336 project showcase](https://saltylem0n.github.io/deadlock-coaching-dashboard/), a static information website reusing the ICT 324 visual theme. Its isolated publishable files are in [public-site/](public-site/index.html). Source templates, portable release checks, and local preview instructions are in [site-src/README.md](site-src/README.md). The live prediction and coaching application remains local on loopback (`127.0.0.1`).
+
 ## Run locally
 
 From `D:\SCHOOL DOCs\ICT 336\Final Projects\Deadlock Coaching Dashboard`:

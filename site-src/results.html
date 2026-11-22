@@ -1,0 +1,552 @@
+<section aria-label="Models and research results" class="section article-body" id="model-status">
+  <h2 class="article-subheading">Model &amp; study status table (verified <time datetime="2026-11-22">22 November 2026</time>)</h2>
+  <p>Across ICT 324 and ICT 336, each model study uses its own target definition, data cadence, chronological split, and evaluation metric. <strong>They must never be pooled or ranked head-to-head across incompatible cohorts.</strong> In particular, fixed-cutoff match-level classification accuracy (higher is better, <code>↑</code>) is distinct from match-balanced frame Brier score (mean squared probability error where each match receives equal total weight <code>1 / n_frames_in_match</code>; <strong>lower is better, <code>↓</code></strong>; <code>0.000</code> is perfect and <code>0.250</code> equals a 50/50 coin flip).</p>
+
+  <div aria-label="Master model and study status table" class="table-wrap" role="region" tabindex="0">
+    <table>
+      <caption>Comprehensive overview of ICT 324 &amp; ICT 336 models, baselines, cohorts, metrics, and activation status</caption>
+      <thead>
+        <tr>
+          <th scope="col">Model / study &amp; version</th>
+          <th scope="col">Purpose &amp; cadence</th>
+          <th scope="col">Feature scope</th>
+          <th scope="col">Prediction target</th>
+          <th scope="col">Cohort &amp; chronological split</th>
+          <th scope="col">Primary metric &amp; verified result</th>
+          <th scope="col">Activation status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">ICT 324 frozen checkpoints<small>639-fit reference bundles (<code>models/checkpoint-9/15/20.joblib</code>)</small></th>
+          <td>Fixed-cutoff early/mid-game winner reference calls at <code>9:00</code>, <code>15:00</code>, <code>20:00</code></td>
+          <td>9m: Team+Player (38) · 15m: Team-only (12) · 20m: All+Growth (50)</td>
+          <td>Fixed-side winner (<code>team_a_win</code>: Hidden King = 1)</td>
+          <td><code>1,000</code> common games (&gt;20m): <code>639</code> fit / <code>161</code> val / <code>200</code> test (17 Nov 2026)</td>
+          <td><strong>Match accuracy ↑</strong> (200 test):<br/>9m RF (thr 0.45): <strong>63.5%</strong> (127/200) vs 62.0% hard rule<br/>15m LR (thr 0.50): <strong>68.0%</strong> (136/200) vs 64.0%<br/>20m RF (thr 0.50): <strong>68.0%</strong> (136/200) vs 72.5%</td>
+          <td><span class="status-pill status-released">Frozen in local desk</span><small>Historical comparison (uncalibrated scores)</small></td>
+        </tr>
+        <tr>
+          <th scope="row">ICT 324 expanded main study<small>22 Nov 2026 reporting-scope revision</small></th>
+          <td>Large-scale multi-date evaluation at <code>9:00</code>, <code>15:00</code>, <code>20:00</code></td>
+          <td>9m: LR Team (12, thr 0.55) · 15m: LR All (50, thr 0.50) · 20m: HGB Team (12, thr 0.50)</td>
+          <td>Fixed-side winner (<code>team_a_win</code>: Hidden King = 1)</td>
+          <td><code>10,616</code> eligible games: <code>5,879</code> fit / <code>1,961</code> val / <code>1,176</code> prev. eval. / <code>1,600*</code> holdout</td>
+          <td><strong>Match accuracy ↑</strong>:<br/>1,176: <strong>61.48% / 68.62% / 73.47%</strong> (vs 63.10% / 68.88% / 74.49% hard rule)<br/>1,600*: <strong>63.38% / 69.12% / 72.62%</strong> (vs 62.75% / 68.88% / 73.94%); all 6 paired 95% CIs span 0</td>
+          <td><span class="status-pill status-implemented">Published on ICT 324 site</span><small>Provenance &amp; examined-cohort caveats disclosed</small></td>
+        </tr>
+        <tr class="primary-row">
+          <th scope="row">ICT 336 12:00 comeback model<small><code>model/comeback_pipeline.joblib</code> (LR <code>C=10</code>)</small></th>
+          <td>Single 12:00 snapshot recovery probability for the trailing side</td>
+          <td>2 features: 12:00 <code>soul_deficit</code> + 9:00→12:00 <code>deficit_change_3min</code></td>
+          <td><strong>Trailing-team recovery</strong> (<code>trailing_team_won</code> at 12:00 = 1)</td>
+          <td><code>500</code> ranked games: <code>400</code> dev (5×40-game folds) / <code>100</code> reserved final test (42 comebacks)</td>
+          <td><strong>Match Brier ↓</strong> (100 final test):<br/>Model: <strong>0.2165</strong> vs Dummy prior (33.5%): <strong>0.2508</strong><br/>(<strong>13.7% relative Brier reduction</strong>, meeting 10% target; ROC-AUC <strong>0.720</strong> vs 0.500)</td>
+          <td><span class="status-pill status-released">Released in local desk</span><small>Predeclared success criterion met</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Exploratory comeback timing<small><code>experiments/comeback-20m</code></small></th>
+          <td>Development comparison of <code>9:00</code>, <code>12:00</code>, <code>15:00</code>, <code>20:00</code> comeback cutoffs</td>
+          <td>2 features per cutoff: current <code>soul_deficit</code> + prior 3-min deficit change</td>
+          <td>Trailing-team recovery at each respective cutoff (target side can switch!)</td>
+          <td><code>365</code> matched dev games (&gt;20m) / <code>183</code> out-of-fold forward validation games (no final test)</td>
+          <td><strong>OOF Validation Brier ↓</strong> (183 games):<br/>9m: 0.2470 (dummy 0.2488) · 12m: 0.2333 (dummy 0.2217)<br/>15m: 0.1987 (dummy 0.2084) · 20m: <strong>0.1813</strong> (dummy 0.2017; trailing side switched in 49/183 games)</td>
+          <td><span class="status-pill status-offline">Exploratory dev only</span><small>Does not replace released 12:00 model</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Continuous Live-v2<small><code>live-v2-20261119-ranked500</code> (LR <code>C=0.1</code> + sigmoid cal)</small></th>
+          <td>Continuous ~5-second + semantic-transition match-winner probability</td>
+          <td>80 causal features: time (1), economy/KDA/rank/growth (50), death/respawn (11), inventory/unspent (18)</td>
+          <td>Fixed-side winner (<code>team_a_win</code>: Hidden King = 1)</td>
+          <td><code>500</code> ranked games (18 Nov 2026; 458,305 retained frames): <code>300</code> fit / <code>50</code> tune / <code>50</code> cal / <code>100</code> test (<code>91,984</code> test frames)</td>
+          <td><strong>Match-balanced frame Brier ↓</strong> (100 test games):<br/>Full calibrated: <strong>0.2002</strong> [0.1709, 0.2311] (raw <strong>0.1825</strong>; without inventory <strong>0.1998</strong>)<br/><strong>Lost to Soul-lead logistic baseline: 0.1733</strong> [0.1574, 0.1912] (paired Δ <strong>+0.0269</strong> [+0.0028, +0.0541])</td>
+          <td><span class="status-pill status-experimental">Active locally · Experimental</span><small><code>production_approved: false</code></small></td>
+        </tr>
+        <tr>
+          <th scope="row">Soul-lead baselines<small>Hard sign rule vs. 1-feature logistic</small></th>
+          <td>Transparent economy-only reference benchmarks across studies</td>
+          <td>1 feature: team soul difference (<code>souls_difference</code> / <code>net_worth_diff</code>)</td>
+          <td>Fixed-side winner (<code>team_a_win</code>: Hidden King = 1)</td>
+          <td>Evaluated on the exact same test partition within each study (never cross-compared across cohorts)</td>
+          <td><strong>Hard sign rule</strong> (ICT 324 200-test accuracy ↑): 62.0% / 64.0% / 72.5% (frame Brier ↓ on live-v2: 0.2748)<br/><strong>Soul-lead logistic</strong> (match-bal Brier ↓): <strong>0.1733</strong> (live-v2 100g) · <strong>0.19157</strong> (LDO 202g) · <strong>0.187988</strong> (bulk 1,200g)</td>
+          <td><span class="status-pill status-released">Active reference baseline</span><small>Shown side by side in Class Demo card</small></td>
+        </tr>
+        <tr>
+          <th scope="row">LDO-v1 death &amp; objectives<small><code>experiments/late-game-death-objectives/ldo-v1</code></small></th>
+          <td>5-step controlled feature ladder testing late-game respawn &amp; objective state</td>
+          <td>Time + Econ/KDA + Respawn (&gt;=45/60s) + As-of Objectives (including Shrines) + Respawn×Obj products (no items)</td>
+          <td>Fixed-side winner (<code>team_a_win</code>: Hidden King = 1)</td>
+          <td><code>1,018</code> ranked games (9 UTC days): <code>612</code> fit / <code>102</code> tune / <code>102</code> cal / <code>202</code> final test (19 Nov 52m window; <code>190,332</code> frames)</td>
+          <td><strong>Match-balanced frame Brier ↓</strong> (202 final games):<br/>All times: Step 4 Additive <strong>0.19222</strong> vs Soul lead <strong>0.19157</strong> (Δ +0.00065 [−0.00649, +0.00843])<br/>30+m (166g): <strong>0.10182</strong> vs 0.11277 (Δ −0.01096 [−0.02783, +0.00702]) · 40+m (61g): <strong>0.09545</strong> vs 0.13263 (<strong>all paired 95% CIs include 0</strong>)</td>
+          <td><span class="status-pill status-offline">Exploratory · Offline only</span><small>Not activated; Shrines unavailable live; protocol caveats</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Browser-bulk multi-date candidate<small><code>browser-bulk-v1-balanced8000</code> + <code>ict324-cached-extension-v1</code></small></th>
+          <td>Multi-date coarse-snapshot evaluation + post hoc exact 9/15/20m cutoff check</td>
+          <td>Coarse metadata snapshots (180/300s): Econ/KDA + snapshot death increments + full objective losses (including Shrines)</td>
+          <td>Fixed-side winner (<code>team_a_win</code>: Hidden King = 1)</td>
+          <td><code>8,000</code> dev games (4 UTC dates; purged <code>3,626/981/1,319</code>) / <code>1,200</code> availability-amended final games (8 UTC dates, <code>10,314</code> rows; <code>1,180</code> common 9/15/20m)</td>
+          <td><strong>Match-balanced frame Brier ↓</strong> (1,200 final games):<br/>All times: Additive <strong>0.182127</strong> vs Soul lead <strong>0.187988</strong> (Δ <strong>−0.005861</strong>, match CI [−0.008108, −0.003585])<br/>30+m (956g): <strong>0.089191</strong> vs 0.102726 · 40+m (291g): <strong>0.113400</strong> vs 0.137323<br/>Post hoc 9/15/20m (1,180g): <strong>all 3 paired 95% CIs span 0</strong></td>
+          <td><span class="status-pill status-offline">Offline candidate · Not activated</span><small>Uses Shrine/Patron data unavailable live; Part 130 amended</small></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cutoff-controls" role="group" aria-label="Explore individual study findings">
+    <button aria-controls="study-explorer-card" aria-pressed="true" class="cutoff-button" data-study="live-v2" type="button">Continuous Live-v2 (500g)</button>
+    <button aria-controls="study-explorer-card" aria-pressed="false" class="cutoff-button" data-study="comeback-12m" type="button">12:00 Comeback (500g)</button>
+    <button aria-controls="study-explorer-card" aria-pressed="false" class="cutoff-button" data-study="browser-bulk" type="button">Browser-Bulk (8,000 dev / 1,200 final)</button>
+    <button aria-controls="study-explorer-card" aria-pressed="false" class="cutoff-button" data-study="ldo-v1" type="button">LDO-v1 Ladder (1,018g)</button>
+    <button aria-controls="study-explorer-card" aria-pressed="false" class="cutoff-button" data-study="ict324" type="button">ICT 324 Checkpoints</button>
+  </div>
+  <div aria-live="polite" class="card" id="study-explorer-card">
+    <h3 id="study-explorer-title">Continuous Live-v2 (<code>live-v2-20261119-ranked500</code>): Honest negative held-out comparison</h3>
+    <p id="study-explorer-body">On 100 held-out ranked matches (91,984 five-second frames), the 80-feature calibrated Logistic Regression model scored 0.200224 match-balanced Brier (95% CI [0.170870, 0.231120]), worse than the 1-feature soul-lead logistic baseline's 0.173285 (95% CI [0.1574, 0.1912]; paired difference +0.026939, 95% CI [+0.002772, +0.054120]). Sigmoid calibration worsened raw Brier (0.182462 → 0.200224), and removing inventory/unspent features slightly improved Brier (0.199796). The model stays explicitly marked experimental (production_approved: false) with an amber warning in the local UI.</p>
+  </div>
+
+  <p class="section-links">
+    <a download="" href="files/ict336-research-summary.json">Verified metrics &amp; hashes (JSON)</a>
+    <a download="" href="files/ict336-model-comparison.csv">Model comparison table (CSV)</a>
+    <a download="" href="files/ict336-study-notes.md">Methodology &amp; provenance notes (Markdown)</a>
+  </p>
+</section>
+
+<section aria-labelledby="comeback-12m-heading" class="section article-body" id="comeback-12m">
+  <h2 class="article-subheading" id="comeback-12m-heading">1. ICT 336 12-minute trailing-team comeback model &amp; exploratory timing study</h2>
+  <p><strong>Different target from fixed-side winner prediction:</strong> Fixed-cutoff winner models predict whether a fixed side (<strong>Hidden King</strong> / Team A) wins the match. By contrast, the released ICT 336 comeback model (<code>model/comeback_pipeline.joblib</code>, verified in <code>model/model_info.json</code> and <code>model/selection.json</code>) conditions strictly on <strong>whichever team is trailing in total souls at 12:00</strong> and predicts <code>trailing_team_won</code> using two causal features measured from that trailing team's perspective: its 12:00 soul deficit (<code>soul_deficit</code>) and how its deficit changed from 9:00 to 12:00 (<code>deficit_change_3min</code>).</p>
+  <p>We compared three classifier families against a constant dummy prior across five chronological 40-match validation folds (<code>400</code> development matches total, <code>200</code> validation matches across 2–6 November 2026 Asia/Bangkok) and refitted the winning Logistic Regression pipeline (<code>C = 10.0</code>) on all 400 development matches before evaluating once on <code>100</code> newer reserved final-test matches (<code>42</code> comebacks, <code>58</code> losses):</p>
+
+  <div class="card-grid two">
+    <div aria-label="12-minute comeback model validation and test results" class="table-wrap" role="region" tabindex="0">
+      <table>
+        <caption>5-fold chronological validation selection (400 dev matches) and 100-match reserved final test</caption>
+        <thead>
+          <tr>
+            <th scope="col">Candidate / partition</th>
+            <th scope="col">Settings tried</th>
+            <th scope="col">5-fold val Brier ↓</th>
+            <th scope="col">100-match final Brier ↓</th>
+            <th scope="col">Final ROC-AUC ↑</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Dummy class prior (33.5% dev comeback rate)</th>
+            <td>1</td>
+            <td>0.2169</td>
+            <td>0.250825</td>
+            <td>0.5000</td>
+          </tr>
+          <tr class="primary-row">
+            <th scope="row">Logistic Regression (<code>C=10.0</code>) ★ Selected</th>
+            <td>4</td>
+            <td><strong>0.1935</strong></td>
+            <td><strong>0.216533</strong></td>
+            <td><strong>0.7196</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">Histogram Gradient Boosting</th>
+            <td>16</td>
+            <td>0.1984</td>
+            <td>— (not selected)</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row">Random Forest</th>
+            <td>9</td>
+            <td>0.2011</td>
+            <td>— (not selected)</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <span class="card-label">FINAL TEST &amp; SUBGROUP DETAILS</span>
+      <h3>Why probabilities matter more than a 0.50 cutoff</h3>
+      <ul>
+        <li><strong>Predeclared success criterion met:</strong> The final test Brier reduction from <code>0.2508</code> to <code>0.2165</code> is a <strong>13.67% relative reduction</strong>, exceeding the 10% threshold frozen in <code>model/selection.json</code> before test evaluation.</li>
+        <li><strong>Classification threshold vs. continuous readout:</strong> At a hard <code>0.50</code> threshold, the classifier flagged 17 comebacks (<code>11</code> true positives, <code>6</code> false positives, <code>52</code> true negatives, <code>31</code> false negatives out of 42 actual comebacks). Because comebacks are minority events, the dashboard displays the continuous probability rather than hiding comebacks below 50%.</li>
+        <li><strong>Rank-badge subgroup check (predeclared median = 46):</strong> On the 100 test matches, matches at or below badge 46 (<code>n = 44</code>) had Brier <strong>0.2341</strong>, while matches above badge 46 (<code>n = 56</code>) had Brier <strong>0.2027</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="article-subheading">Separate exploratory 9 / 12 / 15 / 20-minute comeback timing check (development-only)</h3>
+  <p>In a separate exploratory study (<code>experiments/comeback-20m/results.json</code>), we checked whether predicting trailing-team recovery later in the match lowers Brier error on <code>365</code> matched development games lasting beyond 20 minutes (<code>183</code> out-of-fold forward-validation games; zero final-test games touched). While the 2-feature Logistic Regression Brier dropped from <strong>0.2470</strong> at 9:00 and <strong>0.2333</strong> at 12:00 to <strong>0.1987</strong> at 15:00 and <strong>0.1813</strong> at 20:00 (paired 20m−12m difference <code>−0.0520</code>, 95% match-bootstrap CI <code>[−0.0816, −0.0218]</code>; 10.15% relative Brier improvement over the 20m dummy prior of <code>0.2017</code>), <strong>this does not establish 20:00 as a replacement for the released 12:00 model</strong>: the comeback base rate drops from <code>39.3%</code> (72/183 at 9m) and <code>32.8%</code> (60/183 at 12m) to <code>27.9%</code> (51/183 at 20m), the identity of the trailing team itself switched between 12:00 and 20:00 in <strong>49 of 183 games (26.8%)</strong>, and a 20-minute call gives a coach 8 fewer minutes to intervene.</p>
+  <figure class="accuracy-chart">
+    <img alt="Two-panel chart showing exploratory out-of-fold validation Brier scores at 9, 12, 15, and 20 minutes versus each cutoff's own class-prior dummy baseline across 183 forward-validation games, and relative Brier skill over each cutoff's own dummy." height="420" loading="lazy" src="files/figures/exploratory-comeback-20m.png" width="1180"/>
+    <figcaption><strong>Figure 1 — Exploratory comeback timing comparison (<code>experiments/comeback-20m</code>, 183 out-of-fold development games):</strong> Lower Brier at 20:00 reflects both lower comeback prevalence (<code>27.9%</code> vs. <code>32.8%</code> at 12:00) and a changing target team (<code>49/183</code> trailing-side switches). The released 12:00 model remains unchanged.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="live-v2-heading" class="section article-body" id="live-v2">
+  <h2 class="article-subheading" id="live-v2-heading">2. Experimental continuous model (<code>live-v2-20261119-ranked500</code>): methods &amp; negative held-out findings</h2>
+  <p>To test whether fine-grained 5-second telemetry improves continuous match-winner estimation during live broadcasts, we extracted <code>500</code> unique completed Ranked/Normal <code>TeamWin</code> match histories from 18 November 2026 (<code>11:04:48–14:55:17 UTC</code>), retaining short games (<code>7</code> games &lt;20m, <code>493</code> games &ge;20m; <code>93</code> acquisition failures disclosed). From <code>468,344</code> raw 5-second and semantic-transition frames, a label-independent rule excluded <code>10,039</code> mandatory stale-core disconnected frames, leaving <code>458,305</code> causal frames split chronologically by match into <strong>300 fitting</strong> (<code>272,891</code> rows), <strong>50 tuning</strong>, <strong>50 sigmoid-calibration</strong>, and <strong>100 held-out final-test matches</strong> (<code>91,984</code> test frames).</p>
+  <p>The model uses <strong>80 causal features</strong> across four required groups — elapsed time (<code>1</code>), economy/KDA/rank shares/growth (<code>50</code>), verified alive/dead counts, remaining respawn seconds, and souls held by dead heroes (<code>11</code>), and unordered owned item count, nominal catalog value, tier counts <code>T1</code>–<code>T4</code>, and unspent souls (<code>18</code>). Tuning Brier selected Logistic Regression (<code>lr_c_0.1</code>) over two stronger regularization settings and two Histogram Gradient Boosting candidates. Final evaluation ran exactly once (deterministic reproduction matches all <code>91,984</code> saved probabilities with maximum absolute difference <code>0.0</code>):</p>
+
+  <figure class="accuracy-chart">
+    <img alt="Horizontal bar chart of 100-match held-out match-balanced frame Brier scores for live-v2-20261119-ranked500: Soul-lead logistic 0.1733, Full uncalibrated 0.1825, Without inventory/unspent 0.1998, Full calibrated 0.2002, Without death/respawn 0.2011, Class prior 0.2509, and Soul-lead sign 0.2748." height="520" loading="lazy" src="files/figures/final-test-brier.png" width="1120"/>
+    <figcaption><strong>Figure 2 — Held-out final test comparison (<code>live-v2-20261119-ranked500</code>, 100 test matches / 91,984 frames):</strong> Lower match-balanced Brier is better. The 1-feature <strong>soul-lead logistic baseline (<code>0.1733</code>) outperformed the full 80-feature calibrated model (<code>0.2002</code>)</strong> and the uncalibrated model (<code>0.1825</code>).</figcaption>
+  </figure>
+
+  <div aria-label="Continuous live-v2 final test results and ablations" class="table-wrap" role="region" tabindex="0">
+    <table>
+      <caption>Final held-out test metrics on 100 ranked matches (91,984 frames; match-balanced primary weight = <code>1 / n_frames_in_match</code>)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Model / baseline / ablation</th>
+          <th scope="col">Match-balanced Brier ↓ (95% match CI)</th>
+          <th scope="col">Row-weighted Brier ↓</th>
+          <th scope="col">Match-bal LogLoss ↓</th>
+          <th scope="col">Match-bal AUROC ↑</th>
+          <th scope="col">Match-bal frame acc ↑</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="primary-row">
+          <th scope="row">Baseline: Soul lead (logistic, 1 feature, tie=0.5)</th>
+          <td><strong>0.173285</strong> [0.1574, 0.1912]</td>
+          <td><strong>0.177007</strong></td>
+          <td><strong>0.5064</strong></td>
+          <td><strong>0.8179</strong></td>
+          <td><strong>72.33%</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Full uncalibrated (<code>lr_c_0.1</code>, 80 features)</th>
+          <td>0.182462 [0.1615, 0.2042]</td>
+          <td>0.188720</td>
+          <td>0.5278</td>
+          <td>0.7936</td>
+          <td>69.67%</td>
+        </tr>
+        <tr>
+          <th scope="row">Ablation: Without inventory/unspent (62 features)</th>
+          <td>0.199796 [0.1719, 0.2299]</td>
+          <td>0.202102</td>
+          <td>0.5734</td>
+          <td>0.7962</td>
+          <td>67.16%</td>
+        </tr>
+        <tr>
+          <th scope="row">Full calibrated (<code>lr_c_0.1</code> + sigmoid, 80 features)</th>
+          <td><strong>0.200224</strong> [0.1709, 0.2311]</td>
+          <td>0.202698</td>
+          <td>0.5741</td>
+          <td>0.7936</td>
+          <td>67.40%</td>
+        </tr>
+        <tr>
+          <th scope="row">Ablation: Without death/respawn (69 features)</th>
+          <td>0.201064 [0.1713, 0.2321]</td>
+          <td>0.203544</td>
+          <td>0.5762</td>
+          <td>0.7919</td>
+          <td>67.22%</td>
+        </tr>
+        <tr>
+          <th scope="row">Baseline: Class prior (0.47 fit prior)</th>
+          <td>0.250900 [0.2449, 0.2569]</td>
+          <td>0.251544</td>
+          <td>0.6950</td>
+          <td>0.5000</td>
+          <td>50.00%</td>
+        </tr>
+        <tr>
+          <th scope="row">Baseline: Soul lead (hard sign rule, tie=0.5)</th>
+          <td>0.274789 [0.2333, 0.3191]</td>
+          <td>0.284079</td>
+          <td>9.4294</td>
+          <td>0.7250</td>
+          <td>72.33%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="accuracy-chart">
+    <img alt="Two-panel chart showing live-v2-20261119-ranked500 test Brier across time bands (0-9m, 9-15m, 15-20m, 20-30m, 30+m) for Full calibrated versus Soul-lead logistic, alongside unique test match coverage per time band (100, 99, 98, 98, 84 matches)." height="420" loading="lazy" src="files/figures/time-bands-and-coverage.png" width="1180"/>
+    <figcaption><strong>Figure 3 — Performance and match coverage by time band (<code>live-v2-20261119-ranked500</code>):</strong> The 1-feature soul-lead logistic baseline achieved lower Brier error across early and mid-game bands, converging only after 30 minutes (<code>84</code> surviving test games).</figcaption>
+  </figure>
+
+  <details class="comparison">
+    <summary>Continuous Live-v2 time-band breakdown &amp; scientific caveats (100 test matches)</summary>
+    <div aria-label="Continuous live-v2 time-band metrics" class="table-wrap" role="region" tabindex="0">
+      <table>
+        <caption>Full calibrated model performance and null rates by match time band (<code>live-v2/models/live-v2-20261119-ranked500/MODEL_CARD.md</code>)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Time band (minutes)</th>
+            <th scope="col">Unique test matches</th>
+            <th scope="col">Frames</th>
+            <th scope="col">Full calibrated Match-Bal Brier ↓ (95% CI)</th>
+            <th scope="col">Row-weighted Brier ↓</th>
+            <th scope="col">Match-Bal AUROC ↑</th>
+            <th scope="col">Death/respawn null rate</th>
+            <th scope="col">Inventory null rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>0–9m</code></th><td>100</td><td>22,160</td><td>0.2799 [0.2443, 0.3168]</td><td>0.2778</td><td>0.5491</td><td>0.0002</td><td>0.0000</td></tr>
+          <tr><th scope="row"><code>9–15m</code></th><td>99</td><td>16,135</td><td>0.2444 [0.2078, 0.2851]</td><td>0.2486</td><td>0.6717</td><td>0.0004</td><td>0.0000</td></tr>
+          <tr><th scope="row"><code>15–20m</code></th><td>98</td><td>13,047</td><td>0.2071 [0.1662, 0.2474]</td><td>0.2099</td><td>0.7771</td><td>0.0002</td><td>0.0000</td></tr>
+          <tr><th scope="row"><code>20–30m</code></th><td>98</td><td>24,316</td><td>0.1528 [0.1175, 0.1888]</td><td>0.1564</td><td>0.8755</td><td>0.0005</td><td>0.0000</td></tr>
+          <tr><th scope="row"><code>30+m</code></th><td>84</td><td>16,326</td><td>0.0832 [0.0545, 0.1146]</td><td>0.1185</td><td>0.9632</td><td>0.0003</td><td>0.0000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Key methodological takeaways:</strong> (1) The <code>67.40%</code> figure is <strong>match-balanced frame accuracy across 91,984 frames in 100 test matches</strong>, not 67 correct unique-match predictions. (2) Adding 79 features beyond soul difference did <strong>not</strong> improve generalization on this 300-fit cohort; the <code>without_inventory</code> ablation slightly beat the full model (<code>0.199796</code> vs. <code>0.200224</code>). (3) The 50-match calibration partition happened to have a <code>64%</code> Team A win rate compared to <code>50%</code> in the 100-match test set, which is consistent with sigmoid calibration worsening raw Brier (<code>0.182462 → 0.200224</code>) without establishing that shift as the sole cause. In accordance with our frozen protocol, we performed <strong>zero test-driven recalibration, zero switch to uncalibrated outputs, and zero production promotion</strong>.</p>
+  </details>
+</section>
+
+<section aria-labelledby="ldo-v1-heading" class="section article-body" id="ldo-v1">
+  <h2 class="article-subheading" id="ldo-v1-heading">3. LDO-v1 (<code>ldo-v1</code>): Late-game death, respawn &amp; defensive-objective interactions</h2>
+  <p><code>LDO-v1</code> (<code>experiments/late-game-death-objectives/ldo-v1/</code>) investigated whether combining verified player respawn timers with as-of objective destruction histories (Guardians, Walkers, Base Guardians, Shrines, and Patron phases) improves late-game prediction across <code>1,018</code> completed ranked matches spanning 9 UTC calendar days (<code>2026-11-11</code> to <code>2026-11-19</code>; <code>500</code> reused from <code>live-v2/cohort-500</code> in development, <code>316</code> newly collected development matches, and <code>202</code> designated final-test matches with <code>190,332</code> frames and zero ID overlap against all <code>1,800</code> prior project match IDs). All five feature-ladder steps hold inventory features out to isolate death and objective signals.</p>
+
+  <div class="screenshot-grid">
+    <figure class="accuracy-chart">
+      <img alt="Bar chart of LDO-v1 overall match-balanced Brier across 202 final matches (190,332 frames): Soul lead 0.19157, Step 1 Base 0.19523, Step 2 +Death 0.19460, Step 3 +Objectives 0.19396, Step 4 Death + obj 0.19222, Step 5 +Products 0.19265, and v2 80 features 0.19199." height="420" loading="lazy" src="files/figures/ldo-v1-overall-brier.png" width="1080"/>
+      <figcaption><strong>Figure 4 — LDO-v1 overall Brier on 202 final matches (<code>190,332</code> frames):</strong> Across all observed timestamps (<code>0–40+m</code>), neither additive death+objectives (<code>0.19222</code>) nor explicit product terms (<code>0.19265</code>) beat the 1-feature soul-lead logistic baseline (<code>0.19157</code>).</figcaption>
+    </figure>
+    <figure class="accuracy-chart">
+      <img alt="Two-panel forest plot from the independent Codex review of LDO-v1 showing paired 95% match-bootstrap intervals for Death + objectives minus soul lead and Explicit products minus death + objectives across All times (202 games), 30+m (166 games), and 40+m (61 games). Every confidence interval crosses the zero vertical dashed line." height="420" loading="lazy" src="files/figures/ldo-v1-paired-uncertainty.png" width="1180"/>
+      <figcaption><strong>Figure 5 — Independent Codex review paired 95% match-bootstrap intervals (<code>codex-review/REVIEW.md</code>):</strong> Although late-game point estimates at <code>30+m</code> (<code>-0.01096</code>) and <code>40+m</code> (<code>-0.03719</code>) favor Step 4 Additive, <strong>every listed paired 95% confidence interval spans zero</strong>.</figcaption>
+    </figure>
+  </div>
+
+  <div aria-label="LDO-v1 feature ladder and paired confidence intervals" class="table-wrap" role="region" tabindex="0">
+    <table>
+      <caption>LDO-v1 5-step controlled feature ladder and independent Codex-recounted paired 95% match-bootstrap intervals (<code>B=1,000, seed=42</code>)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Model / ladder step (selected candidate)</th>
+          <th scope="col">All times Brier ↓ (<code>n=202g</code>, <code>190,332f</code>)</th>
+          <th scope="col">All times AUROC ↑</th>
+          <th scope="col"><code>30+m</code> Brier ↓ (<code>n=166g</code>)</th>
+          <th scope="col"><code>40+m</code> Brier ↓ (<code>n=61g</code>)</th>
+          <th scope="col">Paired comparison &amp; 95% match-bootstrap CI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Baseline: Class prior</th>
+          <td>0.24939</td>
+          <td>0.5000</td>
+          <td>—</td>
+          <td>—</td>
+          <td>Constant prior reference</td>
+        </tr>
+        <tr class="primary-row">
+          <th scope="row">Baseline: Soul lead (logistic, 1 feature)</th>
+          <td><strong>0.19157</strong></td>
+          <td>0.7779</td>
+          <td>0.11277</td>
+          <td>0.13263</td>
+          <td>Best overall calibrated Brier across <code>0–40+m</code></td>
+        </tr>
+        <tr>
+          <th scope="row">Step 1: Base — Time + Econ/KDA (<code>lr_c_1.0</code>)</th>
+          <td>0.19523 (raw 0.19304)</td>
+          <td>0.7719</td>
+          <td>0.11679</td>
+          <td>0.13875</td>
+          <td>Step 4 − Step 1 at <code>30+m</code>: −0.01497 [−0.03215, +0.00286] (spans 0)</td>
+        </tr>
+        <tr>
+          <th scope="row">Step 2: + Death/respawn &amp; &ge;45/60s (<code>lr_c_10.0</code>)</th>
+          <td>0.19460 (raw 0.19244)</td>
+          <td>0.7732</td>
+          <td>0.11270</td>
+          <td>0.12974</td>
+          <td>Incremental death-only step without objectives</td>
+        </tr>
+        <tr>
+          <th scope="row">Step 3: + As-of Objectives incl. Shrines (<code>hgb_leaves_15</code>)</th>
+          <td>0.19396 (raw 0.19309)</td>
+          <td>0.7755</td>
+          <td>0.10667</td>
+          <td>0.10433</td>
+          <td>Incremental objectives-only step (switches selected family to HGB)</td>
+        </tr>
+        <tr>
+          <th scope="row">Step 4: Additive — + Death + Objectives (<code>hgb_leaves_15</code>)</th>
+          <td>0.19222 (raw 0.19132)</td>
+          <td><strong>0.7790</strong></td>
+          <td><strong>0.10182</strong></td>
+          <td><strong>0.09545</strong></td>
+          <td>Step 4 − Soul lead: All <strong>+0.00065 [−0.00649, +0.00843]</strong> · 30+m <strong>−0.01096 [−0.02783, +0.00702]</strong> · 40+m <strong>−0.03719 [−0.08631, +0.00795]</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Step 5: + Explicit Respawn×Obj products (<code>hgb_leaves_15</code>)</th>
+          <td>0.19265 (raw 0.19180)</td>
+          <td>0.7780</td>
+          <td>0.10219</td>
+          <td>0.09593</td>
+          <td>Step 5 − Step 4 (All): <strong>+0.00044 [−0.00009, +0.00097]</strong> (explicit products add no gain over HGB)</td>
+        </tr>
+        <tr>
+          <th scope="row">Reference: <code>v2_full_80</code> (80-feature LR <code>C=0.1</code>)</th>
+          <td>0.19199 (raw 0.19055)</td>
+          <td>0.7781</td>
+          <td>0.10920</td>
+          <td>0.12040</td>
+          <td>Separate 80-feature reference refitted on the 612-match LDO split</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <span class="small-label">REQUIRED CODEX REVIEW CAVEATS &amp; NON-CAUSAL INTERPRETATION (19 NOVEMBER 2026)</span>
+    <ul>
+      <li><strong>Favorable late-game point estimates, not an established improvement:</strong> While Step 4 lowers point-estimate Brier at <code>30+m</code> (<code>0.10182</code> vs. <code>0.11277</code>) and <code>40+m</code> (<code>0.09545</code> vs. <code>0.13263</code>), <strong>every paired 95% match-bootstrap interval includes zero</strong>. Moreover, all 202 final-test matches started within a single <strong>52-minute window on 19 November 2026 (<code>05:07:00–05:59:45 UTC</code>)</strong>, so match resampling cannot establish multi-day or cross-patch robustness.</li>
+      <li><strong>Temporal purging &amp; freeze-order caveats:</strong> The main 612/102/102 development split sorted by start time without purging ongoing matches by outcome availability (at least <code>98</code> fit matches ended at/after the first tune start, and <code>81</code> tune matches ended at/after the first calibrate start; <code>0</code> overlapped the calibrate/final boundary). Additionally, final-test metadata files were fetched on disk before the protocol file was written, so strict post-freeze outcome blinding was not established.</li>
+      <li><strong>Severe economic confounding prevents causal death-penalty claims:</strong> In the <code>30+m</code> descriptive stratification (<code>&ge;45s</code> dead timer), frames with both a long respawn and an objective deficit had a <code>31.09%</code> Team A win rate alongside a mean <strong>−17,815.9 soul deficit</strong>, whereas <code>neither</code> had a <code>71.59%</code> win rate with a <strong>+18,263.8 soul lead</strong>. These are confounded observational associations, not an isolated causal effect of a death timer.</li>
+      <li><strong>Strictly offline-only:</strong> Live SSE capability audits confirm that Shrines (<code>TitanShieldGenerator1/2</code>) and Patron vulnerability phases are not exposed in the live fourth stream, so <code>LDO-v1</code> cannot run live.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="browser-bulk-heading" class="section article-body" id="browser-bulk">
+  <h2 class="article-subheading" id="browser-bulk-heading">4. Multi-date browser-bulk candidate (<code>browser-bulk-v1-balanced8000</code>) &amp; post hoc cutoff extension (<code>ict324-cached-extension-v1</code>)</h2>
+  <p>To evaluate multi-factor models across multiple weeks and calendar dates without fabricated 5-second interpolation, we built <code>bulk-development-balanced8000-v1</code> from four provider data-lake shards (<strong>8,000 complete ranked games / 69,406 actual coarse snapshots</strong> at 180s/300s cadence across 4 UTC dates spanning 21.96 days: 27 Sep, 6 Oct, 13 Oct, and 19 Oct 2026). After purging partitions by maximum provider-record <code>created_at</code> markers, development split into <strong>3,626 fitting</strong>, <strong>981 tuning</strong>, and <strong>1,319 calibration matches</strong> (plus 5 expanding out-of-fold validation folds covering <code>4,000</code> development games).</p>
+  <p><strong>Availability-amended final evaluation disclosure:</strong> After candidate freeze and before final scoring, original Part <code>130</code> (<code>20261117T233400Z-050697fed1f1-0.parquet</code>) became unavailable on the provider and was replaced under an explicit pre-scoring amendment (<code>final-source-availability-amendment-v1.json</code>) by rebuilt suffix-0 shard <code>20261119T203300Z-48bfa20500e9-0.parquet</code>. No byte or row equivalence to original Part 130 is claimed. All seven other primary shards, the 24 Oct–4 Nov 2026 date window, the 98,684-ID exclusion union, deterministic 150/day sampling, and frozen model weights remained unchanged, yielding <strong>1,200 final games across 8 UTC start dates (10,314 actual snapshots)</strong>.</p>
+
+  <figure class="accuracy-chart">
+    <img alt="Two-panel chart from ict324-cached-extension-v1: Panel A shows match-balanced calibrated Brier on the 1,200 availability-amended final games across All, 0-20m, 20-30m, 30-40m, 40+m, and 30+m bands for Soul-lead logistic, Base, and Additive (+death+obj). Panel B shows post hoc paired Brier deltas with 95% match bootstrap CIs at exact 9:00, 15:00, and 20:00 cutoffs on the 1,180 common final games, where all intervals span zero." height="480" loading="lazy" src="files/figures/cached-extension-brier-and-cutoffs.png" width="1220"/>
+    <figcaption><strong>Figure 6 — Multi-date final evaluation (<code>n=1,200</code> games) and post hoc exact 9/15/20-minute cutoffs (<code>n=1,180</code> common games):</strong> Across all timestamps, the additive pipeline reduces Brier by <code>−0.005861</code>, with the largest reductions concentrated in <code>30+m</code> (<code>−0.013535</code>) and <code>40+m</code> (<code>−0.023923</code>) observations using historical objective features. At exact 9:00, 15:00, and 20:00 cutoffs, all paired 95% CIs vs. soul-lead logistic include zero.</figcaption>
+  </figure>
+
+  <div aria-label="Browser-bulk final evaluation across time bands and pipelines" class="table-wrap" role="region" tabindex="0">
+    <table>
+      <caption>Availability-amended final cohort (1,200 games / 8 UTC dates / 10,314 snapshots) and post hoc exact 9/15/20m common intersection (1,180 games)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Population / time band</th>
+          <th scope="col">Games (frames)</th>
+          <th scope="col">Soul-lead logistic Brier ↓</th>
+          <th scope="col">Base (Econ+KDA) Brier ↓</th>
+          <th scope="col">+Death Δ Brier ↓</th>
+          <th scope="col">+Objectives Brier ↓</th>
+          <th scope="col">Additive (Both) Brier ↓</th>
+          <th scope="col">Additive − Soul lead (95% match CI · 95% day CI)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="primary-row">
+          <th scope="row">All observed times (primary)</th>
+          <td>1,200 (10,314)</td>
+          <td>0.187988</td>
+          <td>0.185471</td>
+          <td>0.185318</td>
+          <td>0.182234</td>
+          <td><strong>0.182127</strong></td>
+          <td><strong>−0.005861</strong> ([−0.008108, −0.003585] · [−0.008182, −0.003269])</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>0–20m</code> band</th>
+          <td>1,200 (5,981)</td>
+          <td>0.224165</td>
+          <td>0.221980</td>
+          <td>0.221950</td>
+          <td>0.221687</td>
+          <td>0.221874</td>
+          <td>−0.002291 ([−0.005054, +0.000498] · [−0.004793, +0.000409])</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>20–30m</code> band</th>
+          <td>1,180 (2,327)</td>
+          <td>0.154366</td>
+          <td>0.154692</td>
+          <td>0.154702</td>
+          <td>0.151523</td>
+          <td>0.151430</td>
+          <td>−0.002936 ([−0.005602, −0.000401] · [−0.005361, −0.000726])</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>30–40m</code> band</th>
+          <td>956 (1,554)</td>
+          <td>0.114734</td>
+          <td>0.114863</td>
+          <td>0.114233</td>
+          <td>0.103434</td>
+          <td><strong>0.102544</strong></td>
+          <td><strong>−0.012190</strong> ([−0.016892, −0.007903] · [−0.017625, −0.007594])</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>40+m</code> band</th>
+          <td>291 (452)</td>
+          <td>0.137323</td>
+          <td>0.135713</td>
+          <td>0.134269</td>
+          <td>0.114496</td>
+          <td><strong>0.113400</strong></td>
+          <td><strong>−0.023923</strong> ([−0.039152, −0.008706] · [−0.038755, −0.010960])</td>
+        </tr>
+        <tr class="primary-row">
+          <th scope="row"><code>30+m</code> combined band</th>
+          <td>956 (2,006)</td>
+          <td>0.102726</td>
+          <td>0.103662</td>
+          <td>0.102873</td>
+          <td>0.090280</td>
+          <td><strong>0.089191</strong></td>
+          <td><strong>−0.013535</strong> ([−0.018462, −0.009045] · [−0.018931, −0.008824])</td>
+        </tr>
+        <tr>
+          <th scope="row">Post hoc exact <code>9:00</code> cutoff</th>
+          <td>1,180 (1,180)</td>
+          <td>0.228920 (63.22%)</td>
+          <td>0.225923 (62.46%)</td>
+          <td>0.225814 (62.37%)</td>
+          <td>0.225223 (63.73%)</td>
+          <td>0.225415 (63.90%)</td>
+          <td>−0.003505 (match CI [−0.007497, +0.000253] — spans 0)</td>
+        </tr>
+        <tr>
+          <th scope="row">Post hoc exact <code>15:00</code> cutoff</th>
+          <td>1,180 (1,180)</td>
+          <td>0.198719 (68.98%)</td>
+          <td>0.199343 (69.41%)</td>
+          <td>0.199059 (69.15%)</td>
+          <td>0.198286 (70.00%)</td>
+          <td>0.198477 (69.83%)</td>
+          <td>−0.000242 (match CI [−0.003529, +0.002761] — spans 0)</td>
+        </tr>
+        <tr>
+          <th scope="row">Post hoc exact <code>20:00</code> cutoff</th>
+          <td>1,180 (1,180)</td>
+          <td>0.169385 (74.58%)</td>
+          <td>0.169498 (74.83%)</td>
+          <td>0.170079 (74.49%)</td>
+          <td>0.168550 (74.92%)</td>
+          <td>0.168484 (74.92%)</td>
+          <td>−0.000901 (match CI [−0.003497, +0.001514] — spans 0)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-grid two">
+    <div class="card">
+      <span class="card-label">WHERE HISTORICAL GAINS OCCURRED</span>
+      <h3>Objectives after 30 minutes, not deaths or raw item events</h3>
+      <ul>
+        <li><strong>Objectives account for most incremental skill:</strong> Comparing <code>+Objectives</code> (<code>0.182234</code> overall; <code>0.090280</code> at <code>30+m</code>) against <code>Base</code> (<code>0.185471</code> overall; <code>0.103662</code> at <code>30+m</code>) shows that historical objective destruction features account for almost the entire improvement over economy alone on this cohort.</li>
+        <li><strong>Null incremental effect of coarse death counts &amp; extra arms:</strong> Adding snapshot death-count increments alone (<code>+Death</code> <code>0.185318</code>), explicit product columns (<code>+Products</code> <code>0.181991</code>), or unclassified raw item/ability transaction counts (<code>+Raw item events</code> <code>0.182038</code>) produced negligible changes whose paired intervals against the simpler arm span zero.</li>
+        <li><strong>Early/mid-game consistency with ICT 324:</strong> At exact 9:00, 15:00, and 20:00 cutoffs (and on the <code>3,919</code> common out-of-fold development games where additive Brier slightly trailed soul-lead logistic by <code>+0.001159</code> at 15:00 and <code>+0.001546</code> at 20:00), simple soul-lead baselines remain highly competitive through 20 minutes.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="card-label">WHY IT IS NOT ACTIVATED LIVE</span>
+      <h3>Four hard barriers preventing live promotion</h3>
+      <ul>
+        <li><strong>1. Missing live Shrine &amp; Patron-phase telemetry:</strong> The historical objective features include Shrine and Patron-phase destruction timestamps that are unavailable in the verified live objective SSE contract (<code>shrines_available: false</code>, <code>patron_phase_available: false</code>), and live SSE only verifies observed standing structures (<code>completeness_verified: false</code>).</li>
+        <li><strong>2. Coarse cadence &amp; zero 17:00 snapshots:</strong> Bulk metadata snapshots arrive at 180s/300s intervals (<code>0</code> of <code>8,000</code> development games and <code>0</code> of <code>1,200</code> final games have an exact <code>17:00</code> snapshot or live remaining respawn timers).</li>
+        <li><strong>3. Purge proxy vs. real-time visibility:</strong> Provider <code>created_at</code> is an operational database record marker (including reprocessed records), not a verified proof of historical real-time API publication latency.</li>
+        <li><strong>4. Examined final cohort:</strong> Because the 1,200-match final cohort has now been evaluated (and reused in post hoc cutoff checks), any future live-compatible candidate must be evaluated on a newly collected, untouched holdout.</li>
+      </ul>
+    </div>
+  </div>
+</section>

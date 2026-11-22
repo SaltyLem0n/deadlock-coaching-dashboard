@@ -18,3 +18,5 @@ deadlock_live/v2/decoding.py -text
 examples/research-match.json -text
 # Bulk protocols hash these exact dependency bytes on disk.
 requirements-bulk.txt -text
+# Preserve exact reviewed static artifact bytes in the Pages release.
+public-site/** -text

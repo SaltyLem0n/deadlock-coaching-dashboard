@@ -6,6 +6,7 @@ The project supports a competitive Deadlock coach or shot-caller reviewing how t
 
 ## Project pages
 
+- [Public project showcase](https://saltylem0n.github.io/deadlock-coaching-dashboard/) ([local files](../public-site/index.html) · [build & preview guide](../site-src/README.md)) — research, features and recorded screenshots using the ICT 324 theme; the prediction/coaching app remains local.
 - [Scrolling, floating replay controls and connection feedback](ui-usability.md) documents the 21 November usability update, including the mobile Controls drawer and verification evidence.
 
 - [Illustrated User Guide](user-guide.md) ([offline HTML](../docs/user-guide/index.html) · [printable PDF](../docs/user-guide/Deadlock%20Coaching%20Dashboard%20User%20Guide.pdf)) — step-by-step beginner guide covering startup, recorded/random playback, live connections, focus teams, predictions, roles/items, objectives, winner checks, troubleshooting, and the ICT 324 classroom demo.

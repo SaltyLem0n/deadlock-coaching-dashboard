@@ -1,0 +1,549 @@
+/* Project adaptations. The four extracted stylesheets remain unchanged. */
+/* Pin the wiki's brown hues so the extracted relative colors retain their tint. */
+:root[data-theme="brown"] {
+  color-scheme: dark;
+  --base: oklch(from #241c16 l c 58.7);
+  --background-color-base: #241c16;
+}
+html { scroll-behavior: auto; scroll-padding-top: 22px; }
+body.research-site {
+  min-width: 0;
+  isolation: isolate;
+  --color-subtle: oklch(from var(--color-base) l c h / .75);
+  --city-shade: rgb(19 13 11 / .30);
+  --panel-edge: #806446;
+}
+body.research-site::before {
+  position: fixed;
+  inset: -8vh -5vw;
+  background: linear-gradient(var(--city-shade), var(--city-shade)), var(--background-image) center / cover no-repeat;
+  transform: translate3d(var(--city-x, 0), var(--city-y, 0), 0);
+}
+body.research-site::after { content: none; }
+.research-site #content { min-width: 0; padding: 23px 14px; background: transparent; border-color: transparent; }
+.research-site #bodyContent { font: 16px/1.65 Inter, sans-serif; }
+.research-site main { min-width: 0; }
+.research-site main p { max-width: 70ch; margin: 0 0 1em; }
+.research-site main p:last-child { margin-bottom: 0; }
+.research-site main h1, .research-site main h2, .research-site main h3 {
+  font-family: "Valve Occult", "Retail Demo", "Open Sans", sans-serif;
+  color: var(--color-emphasized); line-height: 1.25;
+}
+.research-site main h1 { font-size: 26px; display: block; margin: 20px 0; padding: 0; border: 0; }
+.research-site main h2 { font-size: 30px; margin: 0 0 .45em; padding: 0; border: 0; }
+.research-site main h3 { font-size: 21px; margin: 0 0 12px; padding: 0; }
+.research-site a { overflow-wrap: anywhere; }
+.research-site a:hover { text-decoration: underline; }
+.research-site :focus-visible { outline: 2px solid var(--accent) !important; outline-offset: 3px; box-shadow: none !important; }
+.research-site [hidden] { display: none !important; }
+.sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.skip-link:focus { position: fixed; z-index: 100; top: 8px; left: 8px; background: var(--background-color-base-3); color: var(--accent); padding: 12px; }
+.research-site button, .research-site input { font: inherit; }
+.research-site button, .research-site [role="button"] { cursor: pointer; }
+.research-site button { border: 1px solid var(--border-color-base); border-radius: 4px; background: var(--background-color-base-3); color: var(--color-base); }
+.research-site button:hover { background: var(--background-color-base-4); }
+.research-site button:active { transform: translateY(1px); }
+.mobile-bar, .menu-toggle { display: none; }
+.research-site #pt-fixedwidth-toggle a {
+  display: inline-flex; align-items: center; width: auto; height: auto; min-height: 24px;
+  padding: 0 4px; mask: none !important; background: none !important; opacity: 1;
+  font-family: Inter, sans-serif; font-size: 12px;
+}
+.research-site #pt-fixedwidth-toggle a::before { content: none; }
+.research-site #p-search { margin-right: 0; }
+.research-site #right-navigation { display: flex; align-items: flex-end; }
+#project-search { display: flex; align-items: center; width: 240px; height: 32px; border: 1px solid var(--border-color-subtle); background: var(--background-color-base-subtle); }
+#project-search input { width: 100%; min-width: 0; border: 0; background: transparent; color: var(--color-base); padding: 6px 9px; font-size: 12px; }
+#project-search button { border: 0; background: transparent; font-size: 24px; line-height: 1; padding: 0 8px; height: 30px; }
+.research-site #p-logo { height: 145px; margin-bottom: 12px; }
+.research-site #p-logo .project-wordmark { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--color-emphasized) !important; text-decoration: none !important; }
+.project-wordmark span { font: 34px/1 "Valve Occult", "Retail Demo", sans-serif; }
+.project-wordmark strong { font: 30px/1.15 "Valve Occult", "Retail Demo", sans-serif; }
+.project-wordmark small { font: 8px/1.5 Inter, sans-serif; letter-spacing: .09em; margin-top: 9px; }
+.source-button { display: block; padding: 7px 5px; margin-bottom: 10px; text-align: center; border: 1px solid var(--border-color-base); border-radius: 4px; background: var(--background-color-base-3); font: 600 12px/1.4 Inter, sans-serif; }
+.research-site #mw-panel h2 { font: 700 14px/1.3 Inter, sans-serif; color: var(--color-base); border: 0; margin: 0 0 5px; padding: 4px; background: var(--background-color-base-subtle); }
+.research-site #mw-panel .vector-menu-heading { display: block; }
+.research-site #mw-panel .vector-menu-content { padding-top: 4px; }
+.research-site #site-nav { padding: 0; margin: 0; list-style: none; }
+.research-site #site-nav a { display: block; padding: 5px 4px; font-size: 13px; line-height: 1.4; }
+.research-site #site-nav a[aria-current="page"] { background: var(--background-color-base-3); color: var(--accent); font-weight: 700; }
+@media (width > 800px) {
+  body.research-site { position: relative; height: auto; min-height: 100vh; }
+  .research-site #mw-panel { bottom: 0; }
+  .research-site #p-project {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+}
+.sidebar-panel { border: 1px solid var(--background-color-base-border); background: var(--background-color-base); padding: 5px; margin-top: 10px; font: 12px/1.5 Inter, sans-serif; }
+.sidebar-panel p { margin: 7px 4px; }
+.sidebar-panel > a { display: inline-block; margin: 0 4px 5px; }
+.research-site .mp-container { max-width: 1250px; margin: 0 auto; }
+.mp-header-container { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.mp-header-left { flex: 1 1 360px; min-width: 0; }
+.mp-header-right { flex: 1 1 270px; min-width: 0; }
+.research-site .mp-header-title { font: 700 46px/1.1 "Valve Occult", "Retail Demo", "Open Sans", sans-serif; color: var(--color-emphasized); margin: 5px 0 12px; }
+.research-site .mp-header-text { line-height: 1.5; margin: 0; }
+.stage-badges { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 13px; }
+.research-site .research-stage { background: var(--background-color-base-5); color: var(--color-emphasized); font: 24px/1.2 "Valve Occult", sans-serif; padding: 5px 10px; min-width: 96px; text-align: center; }
+.study-status { color: var(--color-subtle); font-size: 12px; }
+.project-team { margin: 20px 0; }
+.research-site .project-team h2 { font-size: 22px; margin: 0 0 10px; }
+.research-site .team-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; list-style: none; margin: 0; padding: 0; }
+.team-list li { padding: 14px 16px; background: var(--background-color-base-3); border-radius: 4px; }
+.student-id { display: block; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); margin-bottom: 4px; }
+.top-content-container { display: flex; gap: 10px; align-items: stretch; }
+.top-left-container, .top-right-container { flex: 1; min-width: 0; }
+.research-nav-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
+.home-quick-links { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 5px; }
+.home-quick-links a { background: var(--background-color-base-3); border-radius: 4px; padding: 8px; font-size: 12px; font-weight: 600; text-align: center; }
+.research-nav-tile { background: var(--background-color-base-3); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; text-align: center; font-weight: 700; color: var(--accent); text-decoration: none !important; }
+.research-nav-tile > div { flex: 1; min-height: 84px; background: var(--background-color-base-5); display: grid; place-items: center; padding: 4px; }
+.research-nav-tile img { width: 100%; height: 95px; object-fit: contain; }
+.research-nav-tile > span { display: block; padding: 5px; line-height: 1.6; }
+.research-nav-tile:hover { background: var(--background-color-base-4); }
+.research-site .research-update-panel { display: block; height: auto; border-radius: 4px; background: var(--background-color-base-3); overflow: hidden; }
+.update-heading { background: var(--background-color-base-2); text-align: center; padding: 6px 10px; font-weight: 700; }
+.update-heading time { color: var(--accent); }
+.update-body { padding: 20px; }
+.research-site .update-body h2 { font-size: 25px; border-bottom: 1px solid var(--border-color-subtle); padding-bottom: 7px; margin-bottom: 16px; }
+.research-site .update-body h3 { font-size: 19px; margin: 16px 0 7px; }
+.update-body ul { padding-left: 20px; margin: 0; }
+.home-downloads { display: flex; align-items: flex-start; flex-direction: column; gap: 9px; margin-top: 20px; }
+.research-button, .small-button { display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; background: var(--background-color-base-4); border: 1px solid var(--border-color-base); color: var(--accent); border-radius: 4px; font-weight: 600; }
+.research-button:hover { background: var(--background-color-base-5); }
+.home-summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; margin-top: 10px; }
+.home-summary > div { padding: 15px; background: var(--background-color-base-3); border-radius: 4px; }
+.research-site .home-summary h2 { font-size: 20px; margin-bottom: 9px; }
+.research-site .home-summary p { font-size: 13px; line-height: 1.55; }
+.section:not(.home-section) {
+  border: 1px solid var(--panel-edge);
+  background: var(--background-color-base);
+  margin-top: clamp(22px, 5vh, 56px);
+  padding: clamp(16px, 3vw, 34px);
+  scroll-margin-top: 20px;
+}
+.section-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.section-index { color: var(--accent); background: var(--background-color-base-3); font: 24px/1 "Valve Occult", sans-serif; padding: 8px; border-radius: 4px; }
+.research-site .eyebrow { color: var(--color-subtle); font: 600 10px/1.5 Inter, sans-serif; letter-spacing: .07em; margin: 0 0 5px; }
+.section-intro { max-width: 1000px; font-size: 15px; }
+.card-grid { display: grid; gap: 10px; margin: 20px 0; }
+.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.two { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.card { padding: 20px; background: var(--background-color-base-3); border-radius: 4px; min-width: 0; }
+.highlight-card { background: var(--background-color-base-4); }
+.card-label, .small-label { display: block; font: 600 10px/1.6 Inter, sans-serif; letter-spacing: .04em; color: var(--color-subtle); margin-bottom: 12px; }
+.caption { font-size: 12px; color: var(--color-subtle); line-height: 1.7; margin-top: 15px !important; }
+.note { padding: 16px 20px; background: var(--background-color-base-2); border-left: 3px solid var(--border-color-base); border-radius: 4px; margin: 20px 0; }
+.note .small-label { margin-bottom: 8px; }
+.data-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.text-link { display: block; margin-top: 10px; }
+.data-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.data-facts > div { padding: 18px; background: var(--background-color-base-3); border-radius: 4px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+.data-facts > div:last-child { grid-column: 1 / -1; }
+.data-facts > div > span:last-child { font-size: 10px; color: var(--color-subtle); }
+.metric-number { font: 32px/1.1 "Valve Occult", sans-serif; white-space: nowrap; color: var(--color-emphasized); }
+.data-facts strong { font-size: 16px; }
+.pilot-panel { margin-top: 28px; }
+.pilot-chart { margin: 0; }
+.pilot-chart figcaption { font-weight: 700; color: var(--color-emphasized); }
+.pilot-bars { display: grid; gap: 12px; list-style: none; padding: 0; margin: 16px 0 0; }
+.pilot-bar-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font-size: 13px; }
+.pilot-bar-label strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pilot-bar-track { display: block; height: 8px; margin-top: 5px; background: var(--background-color-base-5); border-radius: 4px; }
+.pilot-bar-fill { display: block; width: var(--bar-size); height: 100%; border-radius: inherit; background: var(--accent); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border-color-subtle); border-radius: 4px; margin: 20px 0; }
+.table-wrap table { border-collapse: collapse; min-width: 650px; width: 100%; margin: 0; font-size: 13px; }
+.table-wrap caption { text-align: left; padding: 10px 14px; background: var(--background-color-base-3); font-size: 12px; font-weight: 600; }
+.table-wrap th, .table-wrap td { border: 1px solid var(--border-color-subtle); padding: 11px 14px; text-align: left; vertical-align: top; }
+.table-wrap th { background: var(--background-color-base-3); font-weight: 600; }
+.table-wrap td { background: var(--background-color-base-2); }
+.workflow { margin-top: 24px; }
+.workflow ol { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
+.workflow li { background: var(--background-color-base-3); padding: 14px; border-radius: 4px; font-size: 12px; }
+.workflow li > span { display: block; font: 22px "Valve Occult", sans-serif; color: var(--accent); margin-bottom: 7px; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border-color-subtle); padding-bottom: 12px; margin-bottom: 17px; }
+.panel-heading .small-label { margin: 0; }
+.panel-heading > span:last-child { font-size: 10px; color: var(--color-subtle); }
+.cutoff-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.cutoff-button { padding: 8px 17px; font-weight: 600 !important; }
+.research-site .cutoff-button[aria-pressed="true"] { color: var(--background-color-base); background: var(--accent); border-color: var(--accent); }
+.cutoff-explorer .caption { padding-top: 13px; border-top: 1px solid var(--border-color-subtle); }
+.requirement-note { font-size: 12px; border-left: 3px solid var(--accent); padding: 10px 15px; background: var(--background-color-base-2); }
+.feature-compare { display: flex; align-items: center; gap: 12px; font-size: 10px; justify-content: space-between; background: var(--background-color-base-2); padding: 10px; border-radius: 4px; margin-top: 16px; }
+.metric-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 20px 0 0; }
+.metric-list a { background: var(--background-color-base-3); border-radius: 4px; padding: 7px 12px; font-size: 11px; font-weight: 600; }
+.log-entry { display: grid; grid-template-columns: 105px 1fr; border-radius: 4px; overflow: hidden; background: var(--background-color-base-3); margin: 15px 0; }
+.log-date { padding: 18px; background: var(--background-color-base-2); font: 21px/1.25 "Valve Occult", sans-serif; }
+.log-date .small-label { font-size: 8px; margin-top: 12px; }
+.log-content { padding: 18px 20px; }
+.log-content dl { margin: 0; }
+.log-content dl > div { display: grid; grid-template-columns: 48px 1fr; gap: 10px; margin-top: 10px; }
+.log-content dt { font-size: 10px; font-weight: 600; color: var(--color-subtle); }
+.log-content dd { font-size: 13px; margin: 0; }
+.milestones { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 20px; }
+.milestones > div { background: var(--background-color-base-2); border-radius: 4px; padding: 15px; }
+.milestones > div > span { font-weight: 700; color: var(--accent); }
+.milestones p { font-size: 12px; margin-top: 8px !important; }
+.results-empty .small-label { color: var(--accent); }
+.file-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.file-card { display: flex; align-items: center; justify-content: space-between; gap: 15px; background: var(--background-color-base-3); padding: 18px; border-radius: 4px; text-decoration: none !important; }
+a.file-card:hover { background: var(--background-color-base-4); }
+.file-card strong { display: block; font-weight: 600; color: var(--color-emphasized); }
+.file-card small { display: block; margin-top: 5px; font-size: 11px; color: var(--color-subtle); }
+.file-state { font-size: 10px; white-space: nowrap; }
+.pending { color: var(--color-subtle); }
+.reference-panel { background: var(--background-color-base-3); border-radius: 4px; padding: 20px; margin: 25px 0 15px; }
+.reference-input { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.reference-input > span { display: none; }
+#reference-search { flex: 1; width: 100%; min-width: 0; border: 1px solid var(--border-color-base); border-radius: 4px; background: var(--background-color-base-2); color: var(--color-base); padding: 9px 10px; }
+.reset-filter { border: 0 !important; background: none !important; padding: 8px; text-decoration: underline; }
+.reference-panel p { font-size: 11px; color: var(--color-subtle); margin-bottom: 4px !important; }
+.references { list-style: none; padding: 0; margin: 0; }
+.references li { display: flex; gap: 15px; padding: 17px 3px; border-bottom: 1px solid var(--border-color-subtle); scroll-margin-top: 25px; }
+.ref-number { font-size: 11px; color: var(--color-subtle); padding-top: 2px; }
+.ref-topic { display: block; font-size: 9px; color: var(--color-subtle); margin-bottom: 4px; }
+.references li > div { min-width: 0; }
+.references li a { font-weight: 600; font-size: 13px; }
+.references li p { font-size: 12px; color: var(--color-subtle); margin-top: 5px !important; }
+.research-site #footer { font: 11px/1.6 Inter, sans-serif; background: var(--background-color-base); }
+.research-site #footer li { color: var(--color-subtle); }
+.study-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 2.3vw, 32px);
+  padding: clamp(17px, 3vw, 36px);
+  background: var(--background-color-base);
+  border: 1px solid var(--panel-edge);
+}
+.study-hero .mp-header-title { font-size: clamp(32px, 4.1vw, 58px); }
+.study-hero .course-label { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.study-hero #project-title { font: 600 19px/1.45 Inter, sans-serif; margin: 0 0 12px; max-width: 60ch; }
+.hero-poster { width: 100%; height: auto; display: block; border: 1px solid var(--panel-edge); }
+.hero-links, .section-links { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+.district-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: clamp(28px, 7vh, 64px) 0;
+}
+.district-link {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--background-color-base);
+  border: 1px solid var(--panel-edge);
+  text-align: center;
+}
+.district-link img { width: 100%; height: auto; align-self: center; }
+.district-link span {
+  background: var(--background-color-base-3);
+  padding: 8px 5px;
+  font: 22px/1.1 "Valve Occult", Inter, sans-serif;
+  color: var(--color-emphasized);
+}
+.district-link:hover, .district-link:focus-visible { border-color: var(--accent); }
+.district-link:hover span { color: var(--accent); }
+.page-masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, 30%);
+  align-items: center;
+  background: #241c16 url("../assets/6218d2ff309c-Main_header.jpeg") center / cover no-repeat;
+  border: 1px solid var(--panel-edge);
+  padding: 0 clamp(14px, 3vw, 34px);
+}
+.research-site .page-masthead h1 {
+  color: #f7eddf;
+  text-shadow: 0 2px 8px #160e09;
+  font-size: clamp(25px, 4vw, 56px);
+}
+.page-masthead img { display: block; width: 100%; max-width: 280px; height: auto; justify-self: end; }
+.page-masthead + .article-body { margin-top: clamp(26px, 6vh, 62px); }
+.research-site #references, .research-site #earlier-documents { margin-top: 24px; }
+.research-site main h2.article-subheading { font-size: 22px; }
+.research-site .hero-action { background: var(--accent); color: var(--background-color-base); border-color: var(--accent); }
+.research-site .hero-action:hover { text-decoration: underline; }
+.research-site .project-team h2 { margin-bottom: 10px; }
+.accuracy-chart { max-width: 740px; margin: 20px 0 0; }
+.accuracy-chart img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.accuracy-chart figcaption { font-size: 14px; margin: 7px 0; }
+.accuracy-table { max-width: 740px; }
+.accuracy-table table { min-width: 0; }
+.accuracy-table th, .accuracy-table td { padding: 9px 10px; }
+.accuracy-table td small { display: block; font-size: 13px; }
+#objective-followup td small { display: block; font-size: 12px; color: var(--color-subtle); }
+.comparison {
+  padding: 0 16px;
+  margin: 10px 0;
+  border: 1px solid var(--border-color-subtle);
+  background: var(--background-color-base-2);
+  border-radius: 4px;
+}
+.comparison summary { padding: 11px 0; color: var(--accent); font-weight: 700; cursor: pointer; }
+.comparison summary:hover { text-decoration: underline; }
+.comparison .table-wrap { margin: 0 0 16px; }
+.comparison table { min-width: 770px; }
+.table-wrap table { font-size: 14px; }
+.table-wrap th small { display: block; font-size: 12px; font-weight: 400; }
+.comparison .primary-row th { border-inline-start: 3px solid var(--accent); }
+.study-visuals { max-width: 940px; margin: 30px 0; }
+.study-chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 12px; }
+.study-chart, .score-panel {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--panel-edge);
+  border-radius: 4px;
+  background: var(--background-color-base-2);
+}
+.study-chart { display: flex; flex-direction: column; padding: clamp(12px, 2vw, 20px); }
+.study-chart figcaption {
+  font: 23px/1.25 "Valve Occult", Inter, sans-serif;
+  color: var(--color-emphasized);
+  margin-bottom: 7px;
+}
+.research-site main .study-chart p { font-size: 13px; color: var(--color-subtle); margin-bottom: 16px; }
+.research-site .study-bars { display: grid; gap: 12px; margin: auto 0 0; padding: 0; list-style: none; }
+.study-bar-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; font-size: 14px; }
+.study-bar-label strong, .score-matrix td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.study-bar-track { height: 9px; margin-top: 4px; background: var(--background-color-base-5); border-radius: 2px; }
+.study-bar-track span { display: block; height: 100%; width: var(--bar-size); border-radius: inherit; background: var(--accent); }
+.study-bar-axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--color-subtle); }
+.score-panel { padding: 0 clamp(7px, 2vw, 18px); margin-block: 6px; }
+.score-panel summary { padding: 9px 3px; cursor: pointer; font-weight: 700; color: var(--accent); }
+.score-panel summary:hover { text-decoration: underline; }
+.research-site .score-matrix { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px; font-size: clamp(12px, 1.4vw, 15px); }
+.score-matrix th, .score-matrix td { padding: 7px 4px; line-height: 1.35; text-align: center; }
+.score-matrix th:first-child { width: 43%; text-align: start; }
+.score-matrix thead th { white-space: nowrap; }
+.score-matrix td { color: #f7eddf; border-radius: 2px; }
+.score-level-0 { background: #49392f; }
+.score-level-1 { background: #534b30; }
+.score-level-2 { background: #3b5340; }
+.score-level-3 { background: #206149; }
+.score-matrix td.primary-score { outline: 1px solid var(--accent); outline-offset: -2px; font-weight: 700; }
+.research-site .score-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; margin: 8px 3px 12px; padding: 0; font-size: 12px; color: var(--color-subtle); }
+.score-legend li { display: flex; align-items: center; gap: 5px; }
+.score-legend li span { width: 11px; height: 11px; border: 1px solid var(--panel-edge); border-radius: 2px; }
+.study-counts {
+  max-width: 740px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0;
+}
+.study-counts > div { display: flex; flex-direction: column-reverse; padding: 13px; background: var(--background-color-base-3); border-radius: 4px; }
+.study-counts dt { font-weight: 500; font-size: 14px; }
+.study-counts dd { margin: 0 0 4px; font-size: 23px; font-weight: 700; color: var(--color-emphasized); }
+.research-questions, .study-split, .download-list { padding-inline-start: 22px; margin-inline: 0; }
+.study-split li { margin-bottom: 8px; }
+.study-split span { display: block; }
+.status-panel { max-width: 740px; }
+.reproduce-commands { max-width: 700px; overflow: auto; }
+.pilot-details .pilot-panel { margin: 10px 0 16px; }
+.research-site .references li a { font-size: 15px; }
+.research-site .references li p { font-size: 14px; }
+.no-js .cutoff-controls, .no-js #reference-filter, .no-js #project-search { display: none; }
+@media (max-width: 1100px) {
+  .research-site #p-search { width: 195px; }
+  #project-search { width: 195px; }
+  .research-site #p-views { display: none; }
+  .three { grid-template-columns: 1fr; }
+  .mp-header-left { flex-basis: 100%; }
+  .mp-header-right { flex-basis: 100%; }
+  .stage-badges { margin-bottom: 8px; }
+}
+@media (max-width: 800px) {
+  .research-site #mw-page-base, .research-site #mw-head-base { display: none; }
+  html { --fixed-width: 100% !important; scroll-padding-top: calc(var(--header-height, 140px) + 14px); }
+  body.research-site { width: 100%; max-width: 100%; padding: 0; }
+  .research-site #content { margin: 0 !important; padding: calc(var(--header-height, 140px) + 22px) 16px 22px; border: 0; width: 100%; box-sizing: border-box; }
+  .research-site #mw-head { position: fixed; top: 0; z-index: 40; width: 100%; height: auto; display: flex; flex-wrap: wrap; padding: 10px 14px; gap: 7px; background: var(--background-color-base); border-bottom: 1px solid var(--border-color-subtle); box-sizing: border-box; }
+  .research-site #mw-head { order: 0; }
+  .research-site { display: flex; flex-direction: column; }
+  .research-site #content { order: 1; }
+  .research-site #mw-panel { order: 2; }
+  .research-site #footer { order: 3; }
+  .mobile-bar { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; }
+  .mobile-brand { font: 25px/1.2 "Valve Occult", sans-serif; color: var(--color-emphasized) !important; text-decoration: none !important; }
+  .js .menu-toggle { display: inline-flex; align-items: center; padding: 8px 10px; font-size: 12px; min-height: 40px; }
+  .research-site #p-personal { position: static; margin: 0; width: auto; order: 2; flex: 1; }
+  .research-site #p-personal .vector-menu-content-list { display: flex; gap: 12px; flex-wrap: wrap; }
+  .research-site #p-personal li { margin: 0; }
+  .research-site #pt-fixedwidth-toggle { display: none; }
+  .research-site #left-navigation { float: none; margin: 0; order: 1; width: 100%; height: 32px; }
+  .research-site #p-associated-pages { height: 32px; }
+  .research-site #p-associated-pages li, .research-site #p-associated-pages a { height: 32px; line-height: 32px; }
+  .research-site #p-associated-pages a { padding: 0 12px; }
+  .research-site #right-navigation { float: none; margin: 0; order: 3; width: 100%; }
+  .research-site #p-search, #project-search { margin: 0; width: 100%; box-sizing: border-box; }
+  #project-search input { font-size: 16px; }
+  .research-site #mw-panel { display: none; position: fixed; top: var(--header-height, 170px); left: 0; width: 100%; padding: 14px 16px 20px; max-height: calc(100dvh - var(--header-height, 170px)); overflow-y: auto; box-sizing: border-box; z-index: 35; background: var(--background-color-base); border-bottom: 1px solid var(--border-color-base); }
+  .research-site.menu-open #mw-panel { display: block; }
+  .research-site #mw-panel #p-logo { display: none; }
+  .research-site #mw-panel .sidebar-panel { display: none; }
+  .research-site #site-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .research-site #site-nav a { padding: 10px; min-height: 42px; box-sizing: border-box; }
+  .source-button { padding: 10px; }
+  .research-site #footer { margin: 0; padding: 20px 16px; width: 100%; box-sizing: border-box; }
+  .top-content-container { flex-direction: column; }
+  .research-nav-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .research-nav-tile img { height: 90px; }
+  .home-summary, .data-layout, .two, .file-grid, .research-site .team-list { grid-template-columns: 1fr; }
+  .research-site .mp-header-title { font-size: 40px; }
+  .study-hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-poster { max-width: 520px; }
+  .district-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .study-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .research-site main h1 { font-size: 24px; }
+  .research-site main h2 { font-size: 25px; }
+  .section:not(.home-section) { scroll-margin-top: 10px; }
+  .references li { scroll-margin-top: 15px; }
+  .workflow ol { grid-template-columns: 1fr 1fr; }
+  .reference-input { flex-wrap: wrap; }
+  #reference-search { flex-basis: 100%; }
+  .references li { gap: 10px; }
+  .log-entry { grid-template-columns: 85px 1fr; }
+  .log-date { padding: 15px 12px; }
+  .log-content { padding: 15px; }
+  .log-content dl > div { grid-template-columns: 1fr; gap: 3px; }
+  .milestones { gap: 5px; }
+  .milestones > div { padding: 12px; }
+  .milestones p { font-size: 11px; }
+  .panel-heading { align-items: flex-start; flex-direction: column; }
+  .cutoff-button { padding: 9px 15px; min-height: 40px; }
+  .no-js .research-site #mw-panel { display: block; position: static; }
+  .research-site #left-navigation { display: none; }
+  .research-site #p-personal { order: 1; flex: 0 0 100%; height: auto; padding: 0; background: transparent; border: 0; }
+  .research-site #p-personal .vector-menu-heading { display: none; }
+  .research-site #p-personal .vector-menu-content { padding: 0; }
+  .research-site #p-personal .vector-menu-content-list { justify-content: flex-end; align-items: center; flex-wrap: nowrap; }
+  .research-site #right-navigation { order: 2; }
+}
+@media (max-width: 380px) {
+  .score-matrix th:first-child { width: 35%; }
+  .score-matrix th, .score-matrix td { padding-inline: 2px; }
+  .research-site #content { padding: calc(var(--header-height, 150px) + 20px) 12px 20px; }
+  .mobile-brand { font-size: 22px; white-space: nowrap; }
+  .js .menu-toggle { font-size: 0; min-width: 42px; padding: 8px; }
+  .cutoff-button { padding-inline: 8px; }
+  .menu-toggle::before { content: "☰"; font-size: 20px; }
+  .research-site main h1 { font-size: 22px; }
+  .card, .update-body, .reference-panel { padding: 16px; }
+  .stage-badges { gap: 6px; }
+  .research-site .research-stage { font-size: 20px; min-width: 0; padding: 5px 8px; }
+  .data-facts { grid-template-columns: 1fr; }
+  .data-facts > div:last-child { grid-column: auto; }
+  .log-entry { grid-template-columns: 1fr; }
+  .log-date { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .log-date br { display: none; }
+  .log-date .small-label { margin: 0; }
+  .milestones { grid-template-columns: 1fr; }
+  .milestones br { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .research-site *, .research-site *::before, .research-site *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  body.research-site::before { transform: none; }
+}
+@media print {
+  body.research-site::before { content: none; }
+  .research-site #mw-head, .research-site #mw-panel, .skip-link, .research-nav-grid, .reference-panel, .cutoff-controls { display: none !important; }
+  .research-site #content { margin: 0 !important; padding: 0; }
+  .research-site { display: block; background: white !important; color: black; }
+  .table-wrap { overflow: visible; }
+  .table-wrap table { min-width: 0; }
+  .card, .log-entry, .file-card { break-inside: avoid; }
+}
+/* ICT 336 showcase additions reusing ICT 324 brown/mint palette and typography */
+.showcase-notice {
+  margin: 14px 0 18px;
+  padding: 13px 16px;
+  background: var(--background-color-base-2);
+  border: 1px solid var(--panel-edge);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.showcase-notice strong { color: var(--accent); }
+.screenshot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+  align-items: start;
+}
+.screenshot-figure {
+  margin: 20px 0;
+  padding: clamp(12px, 2vw, 18px);
+  background: var(--background-color-base-2);
+  border: 1px solid var(--panel-edge);
+  border-radius: 4px;
+  min-width: 0;
+}
+.screenshot-grid .screenshot-figure { margin: 0; }
+.screenshot-badge-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color-subtle);
+}
+.fixture-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  background: var(--background-color-base-4);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  color: var(--accent);
+  font: 700 10px/1.4 Inter, sans-serif;
+  letter-spacing: 0.05em;
+}
+.fixture-meta {
+  font: 600 11px/1.4 Inter, sans-serif;
+  color: var(--color-subtle);
+}
+.screenshot-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 680px;
+  object-fit: contain;
+  background: #140f0c;
+  border: 1px solid var(--border-color-subtle);
+  border-radius: 3px;
+}
+.screenshot-figure figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-base);
+}
+.status-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font: 700 11px/1.35 Inter, sans-serif;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+.status-released { background: #1c4c38; color: #8ff0bd; border: 1px solid #3ca879; }
+.status-implemented { background: #264538; color: #b7f5d4; border: 1px solid #49896d; }
+.status-experimental { background: #4f3917; color: #ffd48a; border: 1px solid #b58331; }
+.status-offline { background: #3b312a; color: #e6d5c3; border: 1px solid #806446; }
+.status-gated, .status-proposed { background: #3c2d3d; color: #e6c5ea; border: 1px solid #7d5b80; }
+.status-unavailable { background: #4a2323; color: #f7b4b4; border: 1px solid #964747; }
+.card ul { padding-inline-start: 20px; margin: 0; }
+.card li { margin-bottom: 8px; font-size: 14px; line-height: 1.55; }
+.card li:last-child { margin-bottom: 0; }
+.note ul { padding-inline-start: 20px; margin: 8px 0 0; }
+.note li { margin-bottom: 7px; font-size: 13.5px; line-height: 1.55; }
+.workflow li > strong:first-of-type { display: block; margin-bottom: 4px; color: var(--color-emphasized); font-size: 13px; }
+@media (max-width: 800px) {
+  .screenshot-grid { grid-template-columns: 1fr; }
+}
