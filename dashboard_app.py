@@ -19,6 +19,9 @@ portable_candidate = ROOT / 'models' / 'browser-bulk-v1-balanced8000' / 'candida
 if portable_candidate.is_file() and 'DEADLOCK_SHARED_ROOT' not in os.environ:
     os.environ['DEADLOCK_SHARED_ROOT'] = str(ROOT)
 
+from deadlock_live.coaching import ComebackModel
+from deadlock_live.research import ResearchModels
+from deadlock_live.runner import MatchRunner
 from deadlock_live.server import create_server, inspect_occupied_port
 
 
@@ -31,8 +34,16 @@ def main():
         print(f"Invalid PORT environment variable: '{raw_port}', falling back to 8765", file=sys.stderr)
         port = 8765
 
+    # On Render / host-neutral environments, bind ResearchModels and ComebackModel directly
+    # to the repository's local models/ and model/ folders so shared-export directories on D:\
+    # are not required at boot.
+    runner = MatchRunner(
+        models=ResearchModels(ROOT / 'models'),
+        comeback_model=ComebackModel(ROOT / 'model'),
+    )
+
     try:
-        server = create_server(port=port, host=host, course_only=False, public_hosted=True)
+        server = create_server(port=port, runner=runner, host=host, course_only=False, public_hosted=True)
     except OSError as exc:
         if exc.errno in (errno.EADDRINUSE, 10048, 98):
             _kind, guidance = inspect_occupied_port(port)
