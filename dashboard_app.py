@@ -4,6 +4,7 @@ Runs the full coaching dashboard (/ and /coaching) with public_hosted=True harde
 (disabling /api/shutdown and /api/key so public visitors cannot terminate the server
 or overwrite keys), while preserving the live-model parity gate (production_approved=False).
 """
+import errno
 import os
 import signal
 import sys
@@ -32,10 +33,12 @@ def main():
 
     try:
         server = create_server(port=port, host=host, course_only=False, public_hosted=True)
-    except OSError:
-        _kind, guidance = inspect_occupied_port(port)
-        print(guidance, file=sys.stderr, flush=True)
-        return 1
+    except OSError as exc:
+        if exc.errno in (errno.EADDRINUSE, 10048, 98):
+            _kind, guidance = inspect_occupied_port(port)
+            print(guidance, file=sys.stderr, flush=True)
+            return 1
+        raise
 
     actual_port = server.server_address[1]
     url = f"http://{server.server_address[0]}:{actual_port}/"
