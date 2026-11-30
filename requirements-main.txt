@@ -1,0 +1,2 @@
+# Primary metadata model loading / historical demo (preserve frozen requirements).
+-r requirements-bulk.txt

@@ -55,7 +55,9 @@ def make_query(table, fields, sample_ticks=None):
 QUERIES = {'players': make_query('CCitadelPlayerController', PLAYER_FIELDS),
            'clock': make_query('CCitadelGameRulesProxy', CLOCK_FIELDS)}
 
-MAX_LIVE_STREAMS = 4
+# 4 core/objective streams (players, clock, pawn, objectives+POI) + 1 bounded optional low-volume
+# BossKilledEvent stream; well under the provider's verified OpenAPI default limit of 16 queries.
+MAX_LIVE_STREAMS = 5
 MAX_LIVE_SQL_BYTES = 8192
 
 _PAWN_LIVE_ALIASES = (
@@ -68,6 +70,7 @@ _PAWN_LIVE_ALIASES = (
     'pawn_controller_handle',
     'pawn_default_controller_handle',
     'pawn_original_controller_handle',
+    'pawn_deduced_lane',
 )
 
 _SEMANTIC_CHANGE_KEYS = (
@@ -90,7 +93,16 @@ _SEMANTIC_CHANGE_KEYS = (
 )
 
 
-def build_stream_queries(schema_payload=None, *, enable_pawn=True, enable_objectives=True, item_entity_fallback=False, schema_scope=None):
+def build_stream_queries(
+    schema_payload=None,
+    *,
+    enable_pawn=True,
+    enable_objectives=True,
+    enable_boss_events=True,
+    max_streams=MAX_LIVE_STREAMS,
+    item_entity_fallback=False,
+    schema_scope=None,
+):
     """Build narrow schema-verified live SSE SQL queries (zero joins, aggs, ORDER BY, or tick filters)."""
     if not schema_payload:
         return dict(QUERIES), {
@@ -100,6 +112,8 @@ def build_stream_queries(schema_payload=None, *, enable_pawn=True, enable_object
             'pawn_fields': [],
             'clock_extra_fields': [],
             'objectives_stream_enabled': False,
+            'boss_events_stream_enabled': False,
+            'boss_events_schema': {'supported': False, 'reason': 'Live schema unavailable.'},
             'item_entity_fallback_active': False,
             'schema_scope': schema_scope or 'fallback_core',
             'schema_match_id': None,
@@ -116,6 +130,8 @@ def build_stream_queries(schema_payload=None, *, enable_pawn=True, enable_object
             'pawn_fields': [],
             'clock_extra_fields': [],
             'objectives_stream_enabled': False,
+            'boss_events_stream_enabled': False,
+            'boss_events_schema': {'supported': False, 'reason': f'Live schema unreadable ({exc}).'},
             'item_entity_fallback_active': False,
             'schema_scope': schema_scope or 'fallback_core',
             'schema_match_id': None,
@@ -149,14 +165,31 @@ def build_stream_queries(schema_payload=None, *, enable_pawn=True, enable_object
             if pawn_fields:
                 queries['pawn'] = build_live_projection_sql(pawn_table.name, pawn_fields)
 
+    poi_tables_enabled = {'midboss': False, 'sinners': False, 'koth_spawner': False, 'koth_cashin': False}
     if enable_objectives:
-        from .objectives_live import build_live_objective_query
-        obj_sql = build_live_objective_query(schema_payload)
+        from .objectives_live import build_live_objective_and_poi_query
+        obj_sql, poi_tables_enabled = build_live_objective_and_poi_query(schema_payload)
         if obj_sql:
             queries['objectives'] = obj_sql
 
-    if len(queries) > MAX_LIVE_STREAMS:
-        raise ValueError(f'Too many live streams requested ({len(queries)} > {MAX_LIVE_STREAMS})')
+    stream_cap = max(2, min(int(max_streams), MAX_LIVE_STREAMS))
+    from .objective_events import build_boss_killed_event_query
+    boss_sql, boss_schema_info = build_boss_killed_event_query(schema_payload)
+    boss_events_skipped_reason = None
+    if not enable_boss_events:
+        if boss_sql:
+            boss_events_skipped_reason = 'Objective kill-event stream disabled by configuration (enable_boss_events=False).'
+    elif boss_sql:
+        if len(queries) < stream_cap:
+            queries['boss_events'] = boss_sql
+        else:
+            boss_events_skipped_reason = (
+                f'Concurrent stream cap ({stream_cap}) already reached by {list(queries.keys())}; '
+                'not evicting an existing stream for boss_events.'
+            )
+
+    if len(queries) > stream_cap:
+        raise ValueError(f'Too many live streams requested ({len(queries)} > {stream_cap})')
     for kind, sql in queries.items():
         if len(sql.encode('utf-8')) > MAX_LIVE_SQL_BYTES:
             raise ValueError(f'SQL projection for {kind} exceeds bounded size ({MAX_LIVE_SQL_BYTES} bytes)')
@@ -168,6 +201,10 @@ def build_stream_queries(schema_payload=None, *, enable_pawn=True, enable_object
         'pawn_fields': sorted(pawn_fields.keys()),
         'clock_extra_fields': sorted(clock_extra.keys()),
         'objectives_stream_enabled': 'objectives' in queries,
+        'poi_tables_enabled': dict(poi_tables_enabled),
+        'boss_events_stream_enabled': 'boss_events' in queries,
+        'boss_events_schema': dict(boss_schema_info),
+        'boss_events_skipped_reason': boss_events_skipped_reason,
         'item_entity_fallback_active': bool(item_entity_fallback and False),
         'schema_scope': schema_scope or 'verified_schema',
         'schema_match_id': catalog.metadata.get('match_id'),

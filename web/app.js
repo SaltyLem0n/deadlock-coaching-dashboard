@@ -73,7 +73,7 @@ function connectionPresentation(state, local, now = Date.now()) {
   if (status === "error") return {visible: true, busy: false, kind: "error", phase: "Connection error", text: state.message || "Connection failed. Check the match ID and try again."};
   if (status === "live" && state.stale) return {visible: true, busy: false, kind: "waiting", phase: "Stale telemetry", text: "The received feed is stale. Displayed observations are historical."};
   if (status === "live") return {visible: true, busy: false, kind: "ready", phase: "Receiving telemetry",
-    text: "Match telemetry received." + (!state.live_prediction?.available ? " The model is still gated; see its status below." : "")};
+    text: "Match telemetry received." + (!(state.primary_prediction || state.live_prediction)?.available ? " The model is still gated; see its status below." : "")};
   if (status === "stopped" || status === "ended") return {visible: true, busy: false, kind: "waiting", phase: status === "stopped" ? "Stopped" : "Finished", text: state.message || "Collection is no longer active."};
   return {visible: false, busy: false, kind: "ready", phase: "", text: ""};
 }
@@ -104,7 +104,7 @@ function updateConnectionFeedback() {
     setText(submit, playbackStartPending ? "Loading recording…" : stopWritePending ? "Stopping…" : view.busy ? "Connecting…" : "Connect live match");
   }
   $("stop").disabled = stopWritePending;
-  for (const id of ["playback", "playback-pilot", "playback-random"]) {
+  for (const id of ["playback", "playback-pilot", "playback-random", "playback-main-model"]) {
     $(id).disabled = Boolean(matchRequestPromise) || playbackStartPending || stopWritePending || (id === "playback-random" && !randomRecordingsAvailable);
   }
   let mode = state?.mode === "recorded" ? "Recorded" : state?.mode === "live" ? "Live" : "Standby";
@@ -205,12 +205,15 @@ function initializeUsability() {
 }
 
 // Scoped role-editor and core-item state to preserve focus across 1.5s refreshes and prevent races.
+let activeSessionId = null;
 let activeMatchId = null;
 let activeMode = null;
 let activeScopeKey = "";
 let lastServerRoleRevision = -1;
 let renderedRoleRosterKey = "";
 let coachingWriteQueue = Promise.resolve();
+let refreshSeq = 0;
+let lastAppliedRefreshSeq = 0;
 const roleRowMap = new Map();
 const confirmedRolesBySlot = new Map();
 const desiredRolesBySlot = new Map();
@@ -374,13 +377,21 @@ function teamRows(players, team, target) {
   const roster = players
     .filter((p) => p.team === team)
     .sort((a, b) => b.souls - a.souls || a.slot - b.slot);
+  const assets = globalThis.DeadlockDesk?.assets;
   for (let i = 0; i < 6; i++) {
     const tr = document.createElement("tr");
     const p = roster[i];
     if (!p) {
       for (let c = 0; c < 5; c++) tr.append(text("td", "—", "empty"));
     } else {
-      tr.append(text("td", catalog[p.hero_id] || `Hero ${p.hero_id}`));
+      const heroName = catalog[p.hero_id] || `Hero ${p.hero_id}`;
+      const heroCell = document.createElement("td");
+      heroCell.className = "scoreboard-hero-cell";
+      if (assets) {
+        heroCell.append(assets.buildHeroPortrait(p.hero_id, heroName, { size: "sm", decorative: true }));
+      }
+      heroCell.append(text("span", heroName, "scoreboard-hero-name"));
+      tr.append(heroCell);
       for (const field of ["souls", "kills", "deaths", "assists"]) {
         tr.append(text("td", number(p[field])));
       }
@@ -500,6 +511,39 @@ function appendEvaluationDetails(advEl, evalSummary) {
   for (const caveat of evalSummary.negative_results_and_caveats || []) {
     advEl.append(text("p", `Manifest caveat: ${caveat}`));
   }
+}
+
+function renderMainModel(state) {
+  const p = state.primary_prediction;
+  if (!$("main-model-section") || !p) return;
+  const available = p.available && !dashboardOffline;
+  setText($("main-model-badge"), available ? "Recorded estimate" : "Input gated");
+  setText($("main-model-headline"), available
+    ? `${teamName("team_a")} ${percent(p.prob_team_a)} · ${teamName("team_b")} ${percent(p.prob_team_b)}`
+    : dashboardOffline ? "Primary estimate unavailable · dashboard offline" : "Primary estimate unavailable · inputs unverified");
+  setText($("main-model-detail"), available
+    ? `Observed ${clock(p.observed_seconds)} · ${p.model_version} / ${p.arm} · ${p.feature_count} features · ${p.qualification}`
+    : p.reason);
+  $("main-model-scale").hidden = !available;
+  if (available) {
+    setText($("main-model-a"), `${teamName("team_a")} ${percent(p.prob_team_a)}`);
+    setText($("main-model-b"), `${teamName("team_b")} ${percent(p.prob_team_b)}`);
+    $("main-model-bar").style.width = percent(p.prob_team_a);
+  }
+  $("main-model-blockers").replaceChildren(...(p.live_blockers || []).map(item => text("li", item)));
+  if (p.live_input_status) {
+    const status = p.live_input_status;
+    $("main-model-blockers").append(text("li", status.core_projection_ready
+      ? `${status.core_feature_columns.length} economy/death features projected at actual ${clock(status.observed_seconds)}; ${status.objective_feature_columns_unverified.length} objective features remain unverified. ${status.reason}`
+      : status.reason));
+  }
+  $("main-model-history").replaceChildren(...(state.main_score_history || []).slice(-30).map(item =>
+    text("p", `${clock(item.seconds)} · ${teamName("team_a")} ${percent(item.prob_team_a)} · ${teamName("team_b")} ${percent(item.prob_team_b)}`)));
+  const aggregate = state.recording_format === "bulk_metadata";
+  for (const id of ["live-v2-section", "scoreboard-section", "checkpoints-section", "coaching-section", "timeline-section", "match-result-section", "historical-model-section"]) {
+    if ($(id)) $(id).hidden = aggregate;
+  }
+  if (aggregate) setText($("roster-count"), "Aggregate metadata · hero roster unavailable");
 }
 
 function renderLiveV2Prediction(livePred, sourceQuality, state) {
@@ -959,6 +1003,7 @@ function renderCoachingSummaryAndPlaybook(coaching) {
     else if (isConditional) cardClasses.push("conditional");
 
     const card = text("article", "", cardClasses.join(" "));
+    card.dataset.playId = play.id || "";
     const head = text("div", "", "play-head");
     head.append(text("span", play.eyebrow, "play-eyebrow"));
 
@@ -1116,6 +1161,7 @@ function handleRoleChange(slot, nextRoles) {
   syncSlotUI(slot, nextRoles, true);
 
   const reqScopeKey = activeScopeKey;
+  const reqSessionId = activeSessionId;
   const reqMatchId = activeMatchId;
   const reqMode = activeMode;
   const reqHeroId = entry.heroId;
@@ -1130,6 +1176,7 @@ function handleRoleChange(slot, nextRoles) {
         try {
           const payload = {
             roles: { [slot]: nextRoles },
+            session_id: reqSessionId || undefined,
             match_id: reqMatchId,
             mode: reqMode,
             hero_ids: reqHeroId != null ? { [slot]: reqHeroId } : undefined,
@@ -1153,6 +1200,10 @@ function handleRoleChange(slot, nextRoles) {
           if (result.coaching) {
             renderCoachingSummaryAndPlaybook(result.coaching);
           }
+          globalThis.DeadlockDesk?.windowSync.notifyStateChanged({
+            session_id: result.session_id || reqSessionId,
+            role_revision: result.role_revision,
+          });
         } catch (err) {
           if (activeScopeKey !== reqScopeKey) return;
           if (slotSeq.get(slot) !== seq) return;
@@ -1160,7 +1211,9 @@ function handleRoleChange(slot, nextRoles) {
           const fallback = confirmedRolesBySlot.get(slot) || [];
           desiredRolesBySlot.set(slot, [...fallback]);
           syncSlotUI(slot, fallback, false);
-          const errMsg = `Could not save role update: ${err.message}`;
+          const errMsg = err.conflict
+            ? `Could not save role update (conflict): ${err.message} Refreshed latest state.`
+            : `Could not save role update: ${err.message}`;
           setRoleEditorStatus(errMsg, true);
           toast(errMsg);
           refresh();
@@ -1282,11 +1335,24 @@ function syncCoreItemsUI(slot, coreEval, isSaving) {
       });
 
       li.append(main, removeBtn);
-      li._refs = { nameEl, badgeEl, staleEl, metaEl, savingEl, removeBtn };
+      const assets = globalThis.DeadlockDesk?.assets;
+      let iconSlot = null;
+      if (assets) {
+        iconSlot = text("div", "", "milestone-icon-slot");
+        li.prepend(iconSlot);
+      }
+      li._refs = { iconSlot, iconAssetVer: -1, nameEl, badgeEl, staleEl, metaEl, savingEl, removeBtn };
       entry.milestoneNodes.set(item.item_id, li);
     }
 
     const refs = li._refs;
+    const assets = globalThis.DeadlockDesk?.assets;
+    if (assets && refs.iconSlot && refs.iconAssetVer !== assets.version) {
+      refs.iconAssetVer = assets.version;
+      refs.iconSlot.replaceChildren(
+        assets.buildItemIcon(item.item_id, item.name, { size: "sm", slotType: item.slot_type, decorative: true }),
+      );
+    }
     const costLabel = item.cost != null ? ` · ${number(item.cost)} souls` : "";
     const tierLabel = item.item_tier != null ? `T${item.item_tier} · ` : "";
     const deadlineText = item.deadline_label ? `Target ${item.deadline_label}` : "No deadline (never late)";
@@ -1326,6 +1392,7 @@ function handleCoreItemsChange(slot, nextTargets) {
   syncCoreItemsUI(slot, previewCoreEval(slot, nextTargets), true);
 
   const reqScopeKey = activeScopeKey;
+  const reqSessionId = activeSessionId;
   const reqMatchId = activeMatchId;
   const reqMode = activeMode;
   const reqHeroId = entry.heroId;
@@ -1336,6 +1403,7 @@ function handleCoreItemsChange(slot, nextTargets) {
     try {
       const payload = {
         core_items: { [slot]: nextTargets },
+        session_id: reqSessionId || undefined,
         match_id: reqMatchId,
         mode: reqMode,
         hero_ids: reqHeroId != null ? { [slot]: reqHeroId } : undefined,
@@ -1364,6 +1432,10 @@ function handleCoreItemsChange(slot, nextTargets) {
       if (result.coaching) {
         renderCoachingSummaryAndPlaybook(result.coaching);
       }
+      globalThis.DeadlockDesk?.windowSync.notifyStateChanged({
+        session_id: result.session_id || reqSessionId,
+        role_revision: result.role_revision,
+      });
     } catch (err) {
       if (activeScopeKey !== reqScopeKey) return;
       if (coreSlotSeq.get(slot) !== seq) return;
@@ -1374,7 +1446,9 @@ function handleCoreItemsChange(slot, nextTargets) {
         fallback.map((t) => ({ ...t })),
       );
       syncCoreItemsUI(slot, entry.lastCoreEval || previewCoreEval(slot, fallback), false);
-      const errMsg = `Could not save core-item milestone: ${err.message}`;
+      const errMsg = err.conflict
+        ? `Could not save core-item milestone (conflict): ${err.message} Refreshed latest state.`
+        : `Could not save core-item milestone: ${err.message}`;
       setRoleEditorStatus(errMsg, true);
       toast(errMsg);
       refresh();
@@ -1629,32 +1703,46 @@ function syncInventoryUI(entry, member, coaching) {
     entry.invSummaryEl.textContent = "Owned items unavailable";
   }
 
+  const assets = globalThis.DeadlockDesk?.assets;
   const invSig = JSON.stringify({
     available: summary.available,
     availability: summary.availability,
     ids: summary.ownedIds,
     catAvailable: itemCatalog.available,
     catSize: itemCatalog.byId.size,
+    assetVer: assets?.version ?? 0,
   });
   if (invSig !== entry.renderedInvSig) {
     entry.renderedInvSig = invSig;
     if (summary.available && Array.isArray(summary.ownedIds) && summary.ownedIds.length > 0) {
       const frag = document.createDocumentFragment();
       for (const itemId of summary.ownedIds) {
-        const li = text("li", "", "inventory-item-chip");
+        const li = text("li", "", "inventory-item-chip has-item-icon");
         const cat = itemCatalog.byId.get(itemId);
+        if (assets) {
+          li.append(
+            assets.buildItemIcon(itemId, cat?.name || `Unknown item #${itemId}`, {
+              size: "xs",
+              slotType: cat?.slot_type,
+              unknown: !cat,
+              decorative: true,
+            }),
+          );
+        }
+        const labelWrap = text("span", "", "inventory-item-text");
         if (cat) {
-          li.append(text("span", cat.name, "inventory-item-name"));
+          labelWrap.append(text("span", cat.name, "inventory-item-name"));
           const metaParts = [];
           if (cat.item_tier != null) metaParts.push(`T${cat.item_tier}`);
           if (cat.cost != null) metaParts.push(`${number(cat.cost)} souls`);
           if (metaParts.length) {
-            li.append(text("small", metaParts.join(" · "), "inventory-item-meta"));
+            labelWrap.append(text("small", metaParts.join(" · "), "inventory-item-meta"));
           }
         } else {
-          li.append(text("span", `Unknown item #${itemId}`, "inventory-item-name is-unknown"));
-          li.append(text("small", "Catalog ID unverified", "inventory-item-meta"));
+          labelWrap.append(text("span", `Unknown item #${itemId}`, "inventory-item-name is-unknown"));
+          labelWrap.append(text("small", "Catalog ID unverified", "inventory-item-meta"));
         }
+        li.append(labelWrap);
         frag.append(li);
       }
       entry.invListEl.replaceChildren(frag);
@@ -1684,13 +1772,14 @@ function refreshAllInventoryDisplays() {
   }
 }
 
-function renderRoleEditor(coaching, matchId, mode, serverRevision) {
+function renderRoleEditor(coaching, matchId, mode, serverRevision, sessionId) {
   const roleRoster = $("role-roster");
   const roster = coaching.roster_roles || [];
   const available = coaching.available_roles || [];
-  const newScopeKey = `${matchId ?? ""}:${mode ?? ""}:${coaching.resolved_side ?? ""}`;
+  const newScopeKey = `${sessionId ?? ""}:${matchId ?? ""}:${mode ?? ""}:${coaching.resolved_side ?? ""}`;
 
   if (newScopeKey !== activeScopeKey) {
+    activeSessionId = sessionId ?? null;
     activeMatchId = matchId;
     activeMode = mode;
     activeScopeKey = newScopeKey;
@@ -1729,10 +1818,15 @@ function renderRoleEditor(coaching, matchId, mode, serverRevision) {
 
       const info = text("div", "", "role-hero-info");
       const head = text("div", "", "role-hero-head");
+      const portraitSlot = text("span", "", "role-hero-portrait");
+      const assets = globalThis.DeadlockDesk?.assets;
+      if (assets) {
+        portraitSlot.append(assets.buildHeroPortrait(member.hero_id, member.hero, { size: "sm" }));
+      }
       const heroEl = text("strong", member.hero);
       const stateEl = text("span", "Unassigned", "role-state-tag is-unassigned");
       const lifeEl = text("span", "Life telemetry N/A", "hero-life-tag is-unknown");
-      head.append(heroEl, stateEl, lifeEl);
+      head.append(portraitSlot, heroEl, stateEl, lifeEl);
       const statsEl = text("span", formatRoleStats(member, coaching.telemetry), "role-hero-stats");
       info.append(head, statsEl);
       row.append(info);
@@ -1862,6 +1956,8 @@ function renderRoleEditor(coaching, matchId, mode, serverRevision) {
       const entry = {
         slot,
         row,
+        portraitSlot,
+        portraitAssetVer: globalThis.DeadlockDesk?.assets?.version ?? 0,
         heroEl,
         stateEl,
         lifeEl,
@@ -2012,7 +2108,7 @@ function renderCoaching(coaching, state) {
     fetchItemCatalog();
   }
   renderCoachingSummaryAndPlaybook(coaching);
-  renderRoleEditor(coaching, state.match_id, state.mode, state.role_revision);
+  renderRoleEditor(coaching, state.match_id, state.mode, state.role_revision, state.session_id);
 }
 
 function renderSoulChart(points) {
@@ -2147,9 +2243,17 @@ function renderWinnerChecks(state) {
   rows.replaceChildren();
   const labels = { pending: "Waiting for checkpoint", not_captured: "Not captured", awaiting_result: result.status === "unavailable" ? "Result unavailable" : "Awaiting result", correct: "Correct", incorrect: "Incorrect" };
   for (const item of state.prediction_checks || []) {
+    const checkpointModel = state.model_verification?.find(model => model.minute * 60 === item.cutoff_seconds)?.model;
+    const liveModel = state.live_prediction || {};
+    const sameLiveVersion = !item.prediction?.model_version || item.prediction.model_version === liveModel.model_version;
+    const modelType = item.predictor === "ict324"
+      ? item.prediction?.model || checkpointModel
+      : item.prediction?.model_family || (sameLiveVersion ? liveModel.model_family : null);
+    const modelName = ({ logistic_regression: "Logistic Regression", random_forest: "Random Forest", hist_gradient_boosting: "Histogram Gradient Boosting" })[modelType] || modelType || "Model unavailable";
+    const predictorName = item.predictor === "ict324" ? "ICT 324 checkpoint" : "Continuous · experimental";
     const row = document.createElement("tr");
     row.append(text("th", clock(item.cutoff_seconds)),
-      text("td", item.predictor === "ict324" ? "ICT 324 checkpoint" : "Continuous · experimental"),
+      text("td", `${predictorName} (${modelName})`),
       text("td", item.prediction ? sideLabel(predictedSide(item.prediction), "Unavailable") : "—"),
       text("td", item.prediction ? clock(item.prediction.observed_seconds) : "—"));
     const badge = text("span", labels[item.status] || "Unavailable", `winner-check-badge is-${item.status}`);
@@ -2184,6 +2288,17 @@ function render(state) {
   const players = snap?.players || [];
   $("clock").textContent = clock(snap?.observed_seconds);
   $("roster-count").textContent = `${players.length} / 12 players`;
+  const compactStatus = $("compact-status");
+  if (compactStatus) {
+    compactStatus.dataset.sessionId = state.session_id || "";
+    compactStatus.dataset.roleRevision = String(state.role_revision ?? 0);
+  }
+  const shortSid = globalThis.DeadlockDesk
+    ? globalThis.DeadlockDesk.shortSessionId(state.session_id)
+    : state.session_id
+      ? String(state.session_id).slice(0, 8)
+      : "none";
+  setText($("compact-session"), `Session ${shortSid} · rev ${state.role_revision ?? 0}`);
   $("freshness").textContent =
     state.mode === "recorded"
       ? "Recorded playback data"
@@ -2245,9 +2360,23 @@ function render(state) {
   notice.className = "notice" + (noticeKind ? " " + noticeKind : "");
 
   renderLiveV2Prediction(state.live_prediction, state.v2_source_quality, state);
+  renderMainModel(state);
   renderActiveBanner(state.active_checkpoint, state.comeback_12m, snap?.observed_seconds);
   renderCheckpoints(state.checkpoints || [], state.active_checkpoint?.cutoff_seconds, snap?.observed_seconds);
   renderCoaching(state.coaching, state);
+  globalThis.DeadlockDesk?.renderMapOpportunities(
+    $("map-opportunities-panel"),
+    state.map_opportunities || null,
+    {
+      offline: dashboardOffline,
+      onSelectPlay: (playId) => globalThis.DeadlockDesk.highlightPlaybookCard(playId, $("playbook-cards")),
+    },
+  );
+  globalThis.DeadlockDesk?.renderStructureHealth(
+    $("structure-health-panel"),
+    state,
+    { offline: dashboardOffline },
+  );
   renderLiveObjectives(state.objectives, state.coaching?.objective_alerts, state.stream_status);
   renderSoulChart(state.soul_history || []);
 
@@ -2420,18 +2549,68 @@ function renderLiveObjectives(objectives, objectiveAlerts, streamStatus) {
       metricsEl.append(pill);
     }
   }
+
+  const inferredDetails = $("live-objectives-inferred-details");
+  const inferredBody = $("live-objectives-inferred-body");
+  if (inferredDetails && inferredBody) {
+    const tr = obj?.tower_reconstruction || null;
+    const trValid = Boolean(
+      tr &&
+      (tr.verification_state === "inferred_conditional" || tr.verification_state === "inferred_partial") &&
+      tr.inferred_view &&
+      tr.observed_tick != null
+    );
+    if (trValid) {
+      inferredDetails.hidden = false;
+      inferredBody.replaceChildren();
+      const boundLabel = tr.join_observed_seconds_bound != null ? clock(tr.join_observed_seconds_bound) : "join";
+      const partialNote =
+        tr.verification_state === "inferred_partial"
+          ? " Incomplete or partial slots were withheld as unknown."
+          : "";
+      inferredBody.append(
+        text(
+          "p",
+          `Conditional rule (${tr.rule_version}) — Normal 3-lane mode verified; pre-join destruction times remain unknown (bounded < ${boundLabel}).${partialNote} Legacy lost_counts stays unknown; Shrines and Patron Stage 1 remain unavailable; main ML model stays gated.`,
+          "poi-detail-note",
+        ),
+      );
+      for (const side of ["team_a", "team_b"]) {
+        const iv = tr.inferred_view[side];
+        if (!iv) continue;
+        const gTxt = iv.guardian_lost != null ? `${iv.guardian_lost}/3` : "unknown";
+        const wTxt = iv.walker_lost != null ? `${iv.walker_lost}/3` : "unknown";
+        const bTxt = iv.base_lost_paired != null ? `${iv.base_lost_paired}/3 lanes (${iv.base_guardian_statues_lost ?? "?"}/6 statues)` : "unknown";
+        inferredBody.append(
+          text(
+            "p",
+            `${teamName(side)} (inferred): Guardians lost ${gTxt} · Walkers lost ${wTxt} · Base Guardian lanes cleared ${bTxt} · Shrines unknown · Patron Stage 1 unknown.`,
+            "poi-detail-note",
+          ),
+        );
+      }
+    } else {
+      inferredDetails.hidden = true;
+      inferredBody.replaceChildren();
+    }
+  }
 }
 
+let isCourseOnly = false;
+
 async function refresh() {
+  if (isCourseOnly) return;
   if (busy) { refreshQueued = true; return; }
   busy = true;
+  const seq = ++refreshSeq;
   const version = matchActionVersion;
   const requestedAt = Date.now();
   try {
-    const r = await fetch("/api/state");
+    const r = await fetch("/api/state", { cache: "no-store" });
     if (!r.ok) throw new Error("Could not read predictor state");
     const state = await r.json();
-    if (version !== matchActionVersion) return;
+    if (version !== matchActionVersion || seq < lastAppliedRefreshSeq) return;
+    lastAppliedRefreshSeq = seq;
     dashboardOffline = false;
     if (connectAttempt?.acknowledgedAt && requestedAt >= connectAttempt.acknowledgedAt) {
       if (state.mode === "live" && state.match_id === connectAttempt.matchId && state.session_id !== connectAttempt.previousSession) {
@@ -2446,8 +2625,23 @@ async function refresh() {
     }
     render(state);
   } catch {
-    if (version !== matchActionVersion) return;
+    if (version !== matchActionVersion || seq < lastAppliedRefreshSeq) return;
+    lastAppliedRefreshSeq = seq;
     dashboardOffline = true;
+    if (latestState) renderMainModel(latestState);
+    globalThis.DeadlockDesk?.renderMapOpportunities(
+      $("map-opportunities-panel"),
+      latestState?.map_opportunities || null,
+      {
+        offline: true,
+        onSelectPlay: (playId) => globalThis.DeadlockDesk.highlightPlaybookCard(playId, $("playbook-cards")),
+      },
+    );
+    globalThis.DeadlockDesk?.renderStructureHealth(
+      $("structure-health-panel"),
+      latestState || null,
+      { offline: true },
+    );
     updateConnectionFeedback();
     $("status").textContent = "Dashboard offline";
     $("message").textContent =
@@ -2477,6 +2671,7 @@ $("connect-form").addEventListener("submit", async (e) => {
   try {
     await request;
     if (version === matchActionVersion && connectAttempt) connectAttempt.acknowledgedAt = Date.now();
+    globalThis.DeadlockDesk?.windowSync.notifyStateChanged({ action: "connect" });
   } catch (error) {
     if (version === matchActionVersion) {
       connectAttempt = null;
@@ -2503,6 +2698,7 @@ $("stop").addEventListener("click", async () => {
     // Cancel the actual server attempt even when its POST acknowledgement is slow.
     if (pending) await pending.catch(() => {});
     await post("/api/stop");
+    globalThis.DeadlockDesk?.windowSync.notifyStateChanged({ action: "stop" });
   } catch (error) {
     if (version === matchActionVersion) { connectionError = error.message; toast(error.message); }
   } finally {
@@ -2526,6 +2722,7 @@ async function startPlayback(fixture) {
   try {
     await request;
     controlsInitialized = false;
+    globalThis.DeadlockDesk?.windowSync.notifyStateChanged({ action: "playback" });
   } catch (error) {
     if (version === matchActionVersion) { connectionError = error.message; toast(error.message); }
   } finally {
@@ -2538,6 +2735,7 @@ async function startPlayback(fixture) {
 
 $("playback").addEventListener("click", () => startPlayback());
 $("playback-pilot")?.addEventListener("click", () => startPlayback("pilot"));
+$("playback-main-model")?.addEventListener("click", () => startPlayback("main-model"));
 $("playback-random").addEventListener("click", () => startPlayback("random"));
 
 async function toggleReplay() {
@@ -2553,6 +2751,7 @@ async function toggleReplay() {
       latestState.playback.state = action === "pause" ? "paused" : "running";
       updateConnectionFeedback();
     }
+    globalThis.DeadlockDesk?.windowSync.notifyStateChanged({ action: "replay" });
   } catch (error) {
     toast(error.message);
   } finally {
@@ -2579,13 +2778,56 @@ $("check-result").addEventListener("click", async () => {
   }
 });
 
-$("focus-side").addEventListener("change", async (e) => {
-  try {
-    await post("/api/coaching", { focus_side: e.target.value });
-    await refresh();
-  } catch (error) {
-    toast(error.message);
+$("focus-side").addEventListener("change", (e) => {
+  const nextFocus = e.target.value;
+  const reqScopeKey = activeScopeKey;
+  const reqSessionId = activeSessionId;
+  const reqMatchId = activeMatchId;
+  const reqMode = activeMode;
+  enqueueCoachingWrite(async () => {
+    try {
+      const payload = {
+        focus_side: nextFocus,
+        session_id: reqSessionId || undefined,
+        match_id: reqMatchId ?? undefined,
+        mode: reqMode ?? undefined,
+      };
+      if (lastServerRoleRevision >= 0) {
+        payload.expected_revision = lastServerRoleRevision;
+      }
+      const result = await post("/api/coaching", payload);
+      if (activeScopeKey === reqScopeKey && typeof result.role_revision === "number") {
+        lastServerRoleRevision = Math.max(lastServerRoleRevision, result.role_revision);
+      }
+      globalThis.DeadlockDesk?.windowSync.notifyStateChanged({
+        session_id: result.session_id || reqSessionId,
+        role_revision: result.role_revision,
+      });
+      await refresh();
+    } catch (error) {
+      toast(error.message);
+      await refresh();
+    }
+  });
+});
+
+function launchCoachingWindow() {
+  const fallback = $("popup-fallback-banner");
+  const sync = globalThis.DeadlockDesk?.windowSync;
+  if (sync) {
+    const outcome = sync.openCoachingWindow(fallback);
+    if (outcome.blocked) {
+      toast("Popup blocked — use the direct /coaching link shown in the banner.");
+    }
+    return;
   }
+  const win = window.open("/coaching", "deadlock_ict336_coaching_desk", "width=1680,height=980,resizable=yes,scrollbars=yes");
+  if (!win && fallback) fallback.hidden = false;
+}
+$("open-coaching-window").addEventListener("click", launchCoachingWindow);
+$("open-coaching-window-inline").addEventListener("click", launchCoachingWindow);
+$("popup-fallback-close").addEventListener("click", () => {
+  $("popup-fallback-banner").hidden = true;
 });
 
 $("experimental").addEventListener("change", async (e) => {
@@ -2668,7 +2910,72 @@ fetch("/api/recordings")
   .catch(() => {
     $("playback-random-hint").textContent = "Recording library unavailable. Restart the updated dashboard to enable random demos.";
   });
+if (globalThis.DeadlockDesk) {
+  globalThis.DeadlockDesk.assets.onChange(() => {
+    for (const entry of roleRowMap.values()) {
+      if (entry.portraitSlot && entry.portraitAssetVer !== globalThis.DeadlockDesk.assets.version) {
+        entry.portraitAssetVer = globalThis.DeadlockDesk.assets.version;
+        entry.portraitSlot.replaceChildren(
+          globalThis.DeadlockDesk.assets.buildHeroPortrait(entry.heroId, entry.heroName(), { size: "sm" }),
+        );
+      }
+    }
+    refreshAllInventoryDisplays();
+    if (latestState) {
+      const players = latestState.snapshot?.players || [];
+      totals(teamRows(players, 2, "amber-players"), "amber");
+      totals(teamRows(players, 3, "sapphire-players"), "sapphire");
+    }
+  });
+  void globalThis.DeadlockDesk.assets.load();
+  globalThis.DeadlockDesk.windowSync.subscribe(() => {
+    void refresh();
+  });
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") void refresh();
+});
+window.addEventListener("focus", () => {
+  void refresh();
+});
+window.addEventListener("online", () => {
+  void refresh();
+});
+
 initializeUsability();
-refresh();
-setInterval(refresh, 1500);
-setInterval(updateConnectionFeedback, 1000);
+if (typeof initCoursePredictor === "function") {
+  initCoursePredictor();
+}
+
+void (async function boot() {
+  try {
+    const r = await fetch("/api/health");
+    if (r.ok) {
+      const data = await r.json();
+      if (data.course_only) {
+        isCourseOnly = true;
+        document.body.classList.add("course-only-mode");
+        const connectForm = $("connect-form");
+        if (connectForm) connectForm.hidden = true;
+        const playCtrl = document.querySelector(".playback-grid");
+        if (playCtrl) playCtrl.hidden = true;
+        const coachingLinks = document.querySelectorAll('a[href^="/coaching"]');
+        coachingLinks.forEach((el) => { el.hidden = true; });
+        const noticeEl = $("notice");
+        if (noticeEl) {
+          noticeEl.hidden = false;
+          noticeEl.className = "notice";
+          noticeEl.textContent = "Course Predictor Mode: Stateless manual feature input with frozen model. Live match controls and coaching desk are disabled.";
+        }
+        return;
+      }
+    }
+  } catch {}
+  refresh();
+  setInterval(refresh, 1500);
+  setInterval(updateConnectionFeedback, 1000);
+})();
+
+// Shared interactive predictor form implementation is maintained in /course_predictor.js.
+

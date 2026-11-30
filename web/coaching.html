@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-theme="brown" data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#241c16" />
+    <meta
+      name="description"
+      content="ICT 336 Deadlock Dual-Screen Coaching Desk — both teams' heroes, observed items, life/respawn status, editable coaching roles, core-item milestones, and explainable playbook."
+    />
+    <title>Coaching Desk (Monitor 2) · Deadlock ICT 336</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/desk_shared.js" defer></script>
+    <script src="/coaching.js" defer></script>
+  </head>
+  <body class="coaching-desk-page">
+    <a class="skip-link" href="#coaching-desk-main">Skip to coaching desk</a>
+
+    <header class="wiki-topbar coaching-topbar">
+      <div class="coaching-topbar-inner">
+        <div class="coaching-topbar-left">
+          <a class="topbar-brand" href="/coaching">
+            <span class="brand-display">Deadlock</span>
+            <span class="brand-sub">Coaching Desk</span>
+          </a>
+          <a
+            id="back-to-dashboard"
+            class="btn-secondary desk-nav-link"
+            href="/"
+            title="Return to main live dashboard (predictions, soul chart, match connection, playback)"
+          >
+            Main dashboard
+          </a>
+        </div>
+
+        <div
+          id="desk-session-strip"
+          class="desk-session-strip"
+          role="group"
+          aria-label="Shared match session status"
+          data-session-id=""
+          data-role-revision="0"
+        >
+          <span id="desk-mode-badge" class="compact-mode">Standby</span>
+          <span id="desk-match-label" class="compact-match">No match</span>
+          <span id="desk-clock" class="compact-clock">—:—</span>
+          <span id="desk-freshness" class="desk-freshness" role="status" aria-live="polite">
+            Waiting for match
+          </span>
+          <span id="desk-session-id" class="desk-session-token" title="Server session identity">
+            Session none · rev 0
+          </span>
+        </div>
+
+        <div class="coaching-topbar-right">
+          <label class="desk-focus-label" for="desk-focus-side">Focus team</label>
+          <select id="desk-focus-side" class="desk-focus-select" aria-label="Focus team for playbook">
+            <option value="auto">Auto (trailing on souls)</option>
+            <option value="team_a">Hidden King (Team A)</option>
+            <option value="team_b">The Archmother (Team B)</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main id="coaching-desk-main" class="coaching-desk-main" tabindex="-1">
+      <div id="desk-notice" class="notice desk-notice" role="status" aria-live="polite" hidden></div>
+      <div id="desk-editor-status" class="role-editor-status desk-editor-status" role="status" aria-live="polite" hidden></div>
+
+      <section id="desk-standby" class="panel-section desk-standby" aria-labelledby="desk-standby-heading">
+        <h1 id="desk-standby-heading">Coaching desk ready — waiting for match session</h1>
+        <p id="desk-standby-copy">
+          This window shares the local server's active match session with the main dashboard. Connect a live match or start a recorded demonstration on the main dashboard; both teams' heroes, items, readiness, and playbook calls will appear here automatically.
+        </p>
+        <div class="desk-standby-actions">
+          <a class="btn-primary desk-nav-link" href="/">Open main dashboard</a>
+        </div>
+      </section>
+
+      <div id="desk-workspace" class="desk-workspace" hidden>
+        <section class="desk-teams-area" aria-label="Both teams heroes, items, roles, and milestones">
+          <div class="desk-teams-grid">
+            <article
+              id="desk-team-a"
+              class="desk-team-column team amber"
+              aria-labelledby="desk-team-a-name"
+            >
+              <header class="desk-team-header">
+                <div class="desk-team-title-row">
+                  <div>
+                    <div class="desk-team-name-wrap">
+                      <h2 id="desk-team-a-name">Hidden King</h2>
+                      <span class="desk-team-code">Team A · Live 2</span>
+                      <span id="desk-team-a-focus-tag" class="desk-focus-pill" hidden>Focused</span>
+                    </div>
+                    <p id="desk-team-a-combat" class="desk-team-combat">Kills — · Deaths — · Assists —</p>
+                  </div>
+                  <div class="team-souls-wrap">
+                    <strong id="desk-team-a-souls">—</strong>
+                    <span>total souls</span>
+                  </div>
+                </div>
+                <div id="desk-team-a-readiness" class="desk-team-readiness-strip"></div>
+              </header>
+              <div id="desk-team-a-roster" class="desk-roster-list" role="list" aria-label="Hidden King six-player roster"></div>
+            </article>
+
+            <article
+              id="desk-team-b"
+              class="desk-team-column team sapphire"
+              aria-labelledby="desk-team-b-name"
+            >
+              <header class="desk-team-header">
+                <div class="desk-team-title-row">
+                  <div>
+                    <div class="desk-team-name-wrap">
+                      <h2 id="desk-team-b-name">The Archmother</h2>
+                      <span class="desk-team-code">Team B · Live 3</span>
+                      <span id="desk-team-b-focus-tag" class="desk-focus-pill" hidden>Focused</span>
+                    </div>
+                    <p id="desk-team-b-combat" class="desk-team-combat">Kills — · Deaths — · Assists —</p>
+                  </div>
+                  <div class="team-souls-wrap">
+                    <strong id="desk-team-b-souls">—</strong>
+                    <span>total souls</span>
+                  </div>
+                </div>
+                <div id="desk-team-b-readiness" class="desk-team-readiness-strip"></div>
+              </header>
+              <div id="desk-team-b-roster" class="desk-roster-list" role="list" aria-label="The Archmother six-player roster"></div>
+            </article>
+          </div>
+        </section>
+
+        <aside class="desk-playbook-rail" aria-label="Team readiness and explainable playbook">
+          <section class="panel-section desk-playbook-section" aria-labelledby="desk-playbook-heading">
+            <div class="desk-rail-head">
+              <div>
+                <h2 id="desk-playbook-heading">Explainable playbook</h2>
+                <p id="desk-coaching-summary" class="desk-summary-text">
+                  Waiting for complete 12-player telemetry.
+                </p>
+              </div>
+              <span id="desk-focus-badge" class="focus-badge">Auto focus</span>
+            </div>
+
+            <div id="desk-feed-banner" class="feed-banner" role="status" hidden></div>
+            <div id="desk-dead-banner" class="dead-banner" role="status" hidden></div>
+            <div id="desk-obj-structural" class="dead-banner" role="status" hidden></div>
+            <div id="desk-obj-urgent" class="dead-banner has-dead" role="status" hidden></div>
+
+            <div id="desk-playbook-cards" class="desk-plays-stack"></div>
+
+            <section
+              id="desk-map-opportunities"
+              class="poi-panel desk-poi-panel"
+              aria-label="Map opportunities: Mid Boss, Unstable Rifts, and Sinner's Sacrifice"
+            ></section>
+
+            <section
+              id="desk-structure-health"
+              class="poi-panel desk-poi-panel structure-health-panel desk-structure-health"
+              aria-label="Per-structure live tower health and coach cues"
+            ></section>
+
+            <details class="desk-rail-details" id="desk-readiness-details" open>
+              <summary>Team readiness &amp; dead-hero economy</summary>
+              <div class="desk-rail-details-body">
+                <div class="inventory-head">
+                  <strong id="desk-readiness-heading" class="inventory-title">Team readiness summary</strong>
+                  <span id="desk-readiness-freshness" class="inventory-stale-tag" hidden>Last observed</span>
+                </div>
+                <p id="desk-readiness-note" class="inventory-note"></p>
+                <div class="desk-readiness-cards">
+                  <article class="scope-box">
+                    <div class="inventory-head">
+                      <strong id="desk-readiness-coached-title">Coached team</strong>
+                      <span id="desk-readiness-coached-badge" class="hero-life-tag is-unknown">Unavailable</span>
+                    </div>
+                    <div id="desk-readiness-coached-metrics" class="inventory-metrics"></div>
+                  </article>
+                  <article class="scope-box">
+                    <div class="inventory-head">
+                      <strong id="desk-readiness-opponent-title">Opponent</strong>
+                      <span id="desk-readiness-opponent-badge" class="hero-life-tag is-unknown">Unavailable</span>
+                    </div>
+                    <div id="desk-readiness-opponent-metrics" class="inventory-metrics"></div>
+                  </article>
+                </div>
+              </div>
+            </details>
+
+            <details class="desk-rail-details" id="desk-scope-details">
+              <summary>Observed scope &amp; telemetry caveats</summary>
+              <div class="desk-rail-details-body">
+                <div class="scope-box scope-observed">
+                  <strong>Observed in telemetry</strong>
+                  <p id="desk-scope-observed"></p>
+                </div>
+                <div class="scope-box scope-unobserved">
+                  <strong>Not observed (coach confirms in-game)</strong>
+                  <p id="desk-scope-unobserved"></p>
+                </div>
+                <p class="hint">
+                  Spectator broadcasts lag behind live gameplay; this window polls the shared local server session and does not claim frame-perfect sync. Roles and core-item milestones inform coaching rules only and never enter ML models.
+                </p>
+              </div>
+            </details>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="desk-footer coaching-desk-footer">
+      <p id="desk-footer-note">
+        Monitor 2 Coaching Desk · Observing shared local server session. Close this window anytime without stopping match collection on the main dashboard.
+      </p>
+      <p class="attribution-note">
+        ICT 336 Predicting Comebacks in Ranked Deadlock. <em>Deadlock</em> hero portraits, item icons, and game art belong to Valve Corporation and respective owners; cached locally for offline academic use.
+      </p>
+    </footer>
+
+    <div id="desk-toast" role="alert" hidden></div>
+  </body>
+</html>

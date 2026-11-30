@@ -20,6 +20,7 @@ from .teams import (
     opponent_side,
     team_display_map,
 )
+from .tower_health import TowerCueEngine
 
 PROJECT = Path(__file__).resolve().parents[1]
 
@@ -991,7 +992,8 @@ def _build_objective_coaching_alerts(
 def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=None, comeback_12m=None,
                           focus_side='auto', role_overrides=None, catalog=None,
                           mode=None, status='live', stale=False, role_scope=None, role_revision=0,
-                          core_item_targets=None, item_catalog=None, objectives=None):
+                          core_item_targets=None, item_catalog=None, objectives=None,
+                          tower_cue_engine=None, session_id=None):
     """Compute explainable coaching advice and role-tagged playbook calls from observed telemetry."""
     catalog = catalog or {}
     role_overrides = role_overrides or {}
@@ -1001,6 +1003,7 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
     is_playback = mode == 'recorded'
     available_roles = role_catalog()
     team_display = team_display_map()
+    cue_engine = tower_cue_engine if tower_cue_engine is not None else TowerCueEngine()
 
     if not snapshot or not snapshot.get('players'):
         wait_suppressed, _, _ = _suppression_details(mode, status, stale)
@@ -1024,6 +1027,7 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
             'comeback_12m': comeback_12m,
             'telemetry': None,
             'roster_roles': [],
+            'teams_roster': {'team_a': [], 'team_b': []},
             'dead_heroes': [],
             'disconnected_heroes': [],
             'core_economy_fresh': True,
@@ -1044,6 +1048,10 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
                 None, side_key=None, team_name='', opp_name='', dead_heroes=[],
                 team_alive_known=False, opp_alive_known=False, opp_alive_count=None,
                 suppressed=True, paused=False,
+            ),
+            'tower_cues': cue_engine.evaluate(
+                None, coached_side=None, team_names=TEAM_NAMES, mode=mode,
+                suppressed=True, paused=False, session_id=session_id,
             ),
             'plays': _default_playbook_cards(),
         }
@@ -1073,6 +1081,7 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
             'comeback_12m': comeback_12m,
             'telemetry': None,
             'roster_roles': [],
+            'teams_roster': {'team_a': [], 'team_b': []},
             'dead_heroes': [],
             'disconnected_heroes': [],
             'core_economy_fresh': True,
@@ -1093,6 +1102,10 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
                 None, side_key=None, team_name='', opp_name='', dead_heroes=[],
                 team_alive_known=False, opp_alive_known=False, opp_alive_count=None,
                 suppressed=True, paused=False,
+            ),
+            'tower_cues': cue_engine.evaluate(
+                None, coached_side=None, team_names=TEAM_NAMES, mode=mode,
+                suppressed=True, paused=False, session_id=session_id,
             ),
             'plays': _default_playbook_cards(),
         }
@@ -1175,51 +1188,61 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
     }
 
     # Roles start unassigned. No soul-rank inference and no silent fallback selection.
-    roster_roles_view = []
-    for rank, p in enumerate(team_roster, 1):
-        slot = p['slot']
-        raw_tags = role_overrides.get(slot, [])
-        tags = sorted({t for t in raw_tags if t in ROLE_TAGS}, key=ROLE_TAGS.index)
-        raw_alive = p.get('alive')
-        alive = raw_alive if isinstance(raw_alive, bool) else None
-        alive_status = 'alive' if alive is True else ('dead' if alive is False else 'unknown')
-        respawn_remaining_s = _valid_nonneg_number(p.get('respawn_remaining_s')) if alive is False else None
-        core_eval = evaluate_player_core_items(
-            p,
-            core_item_targets.get(slot, []),
-            current_obs,
-            freshness=freshness,
-            catalog=active_item_catalog,
-        )
-        inv_summary = _summarize_player_inventory(
-            p,
-            core_eval,
-            freshness=freshness,
-            catalog=active_item_catalog,
-        )
-        roster_roles_view.append({
-            'slot': slot,
-            'rank': rank,
-            'team': p['team'],
-            'hero_id': p['hero_id'],
-            'hero': _hero_name(p, catalog),
-            'souls': p['souls'],
-            'soul_share': round(p['souls'] / team_souls, 4) if team_souls else 0.0,
-            'soul_growth_per_min': growth_by_slot.get(slot),
-            'kills': p['kills'],
-            'deaths': p['deaths'],
-            'assists': p['assists'],
-            'alive': alive,
-            'alive_status': alive_status,
-            'respawn_remaining_s': respawn_remaining_s,
-            'controller_stale': bool(p.get('controller_stale') is True),
-            'connected_state': p.get('connected_state'),
-            'roles': tags,
-            'role_labels': [ROLE_LABELS[t] for t in tags],
-            'unassigned': len(tags) == 0,
-            'inventory': inv_summary,
-            'core_items': core_eval,
-        })
+    def _build_side_roster(roster, side_total_souls, side_id):
+        rows = []
+        for rank, p in enumerate(roster, 1):
+            slot = p['slot']
+            raw_tags = role_overrides.get(slot, [])
+            tags = sorted({t for t in raw_tags if t in ROLE_TAGS}, key=ROLE_TAGS.index)
+            raw_alive = p.get('alive')
+            alive = raw_alive if isinstance(raw_alive, bool) else None
+            alive_status = 'alive' if alive is True else ('dead' if alive is False else 'unknown')
+            respawn_remaining_s = _valid_nonneg_number(p.get('respawn_remaining_s')) if alive is False else None
+            core_eval = evaluate_player_core_items(
+                p,
+                core_item_targets.get(slot, []),
+                current_obs,
+                freshness=freshness,
+                catalog=active_item_catalog,
+            )
+            inv_summary = _summarize_player_inventory(
+                p,
+                core_eval,
+                freshness=freshness,
+                catalog=active_item_catalog,
+            )
+            rows.append({
+                'slot': slot,
+                'rank': rank,
+                'side': side_id,
+                'team': p['team'],
+                'hero_id': p['hero_id'],
+                'hero': _hero_name(p, catalog),
+                'souls': p['souls'],
+                'soul_share': round(p['souls'] / side_total_souls, 4) if side_total_souls else 0.0,
+                'soul_growth_per_min': growth_by_slot.get(slot),
+                'kills': p['kills'],
+                'deaths': p['deaths'],
+                'assists': p['assists'],
+                'alive': alive,
+                'alive_status': alive_status,
+                'respawn_remaining_s': respawn_remaining_s,
+                'controller_stale': bool(p.get('controller_stale') is True),
+                'connected_state': p.get('connected_state'),
+                'roles': tags,
+                'role_labels': [ROLE_LABELS[t] for t in tags],
+                'unassigned': len(tags) == 0,
+                'inventory': inv_summary,
+                'core_items': core_eval,
+            })
+        return rows
+
+    roster_roles_view = _build_side_roster(team_roster, team_souls, side_key)
+    opp_roster_view = _build_side_roster(opp_roster, opp_souls, opp_side_key)
+    teams_roster_view = {
+        side_key: roster_roles_view,
+        opp_side_key: opp_roster_view,
+    }
 
     dead_heroes = [
         {
@@ -1297,6 +1320,18 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
         suppressed=bool(suppressed),
         paused=bool(snapshot.get('paused') is True),
         snapshot_tick=snapshot.get('tick'),
+    )
+    tower_cues = cue_engine.evaluate(
+        objectives,
+        coached_side=side_key,
+        team_names=TEAM_NAMES,
+        team_readiness=team_readiness,
+        current_game_time_s=current_obs,
+        mode=mode,
+        suppressed=bool(suppressed),
+        paused=bool(snapshot.get('paused') is True),
+        snapshot_tick=snapshot.get('tick'),
+        session_id=session_id,
     )
 
     def players_for_role(tag):
@@ -1451,8 +1486,14 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
         'action': economy_action,
         'observed_evidence': economy_observed,
         'unobserved_conditions': economy_unobserved,
-        'why': f"{economy_observed} This is a telemetry prompt, not a guarantee of closing the gap.",
-        'abort': 'Abort if the coach sees a lane objective requiring immediate defense or multiple opponents collapsing on the lane.',
+        'why': f"{economy_observed} This is a heuristic telemetry prompt, not a guarantee of closing the gap.",
+        'abort': (
+            'Abort if the coach sees a lane objective requiring immediate defense, '
+            'multiple opponents collapsing on the farming lane, or carry falls under attack. '
+            'Coach Override: Reallocate farm to secondary scaler if M1 Carry is hard-countered or denied.'
+        ),
+        'strategy_type': 'heuristic_recommendation',
+        'causal_efficacy_proven': False,
     }
 
     # Play 2: Trade Map Pressure (Split Pusher leads; Objective Damage, Roamer, Wave Clear, cover roles assist)
@@ -1529,10 +1570,16 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
         'observed_evidence': split_observed,
         'unobserved_conditions': split_unobserved,
         'why': (
-            f"{split_observed} Trading side-lane pressure is a positional option when direct 6v6 "
-            f"contests appear unfavorable, though outcomes depend on unobserved map state."
+            f"{split_observed} Trading side-lane pressure is a positional heuristic when direct 6v6 "
+            f"contests appear unfavorable, though causal efficacy is not proven and depends on unobserved map state."
         ),
-        'abort': 'Abort if opponents disappear from the minimap, the pushing wave dies before objective range, or escape cooldowns are down.',
+        'abort': (
+            'Abort if opponents disappear from the minimap, the pushing wave dies before objective range, '
+            'escape cooldowns are down, or opponent initiates a 5v4 push on friendly base. '
+            'Coach Override: Recall split pusher immediately if base structures are threatened.'
+        ),
+        'strategy_type': 'heuristic_recommendation',
+        'causal_efficacy_proven': False,
     }
 
     # Play 3: Fight With an Advantage — ALWAYS conditional on coach-confirmed isolation & abilities.
@@ -1608,7 +1655,13 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
             f"Always conditional on coach-confirmed target isolation and available abilities; "
             f"numbers advantages can improve pick odds, without guaranteeing a deficit is offset. {fight_observed}"
         ),
-        'abort': f'Abort if {opp_name} reinforcements can arrive quickly, engage or burst cooldowns are unavailable, or the fight sits under an enemy objective.',
+        'abort': (
+            f'Abort if {opp_name} reinforcements can arrive quickly, engage or burst cooldowns are unavailable, '
+            f'the fight sits under an enemy objective, or the isolated target activates invulnerability. '
+            f'Coach Override: Disengage immediately if opponent counter-initiates or target pops defensive active.'
+        ),
+        'strategy_type': 'heuristic_recommendation',
+        'causal_efficacy_proven': False,
     }
 
     plays = [play_economy, play_split, play_fight]
@@ -1717,6 +1770,7 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
             'soul_spread': team_roster[0]['souls'] - team_roster[-1]['souls'],
         },
         'roster_roles': roster_roles_view,
+        'teams_roster': teams_roster_view,
         'dead_heroes': dead_heroes,
         'disconnected_heroes': disconnected_heroes,
         'core_economy_fresh': core_economy_fresh,
@@ -1730,6 +1784,7 @@ def build_coaching_advice(snapshot, earlier_snapshot=None, active_checkpoint=Non
         'role_scope': role_scope,
         'role_revision': role_revision,
         'objective_alerts': objective_alerts,
+        'tower_cues': tower_cues,
         'plays': plays,
     }
 
@@ -1749,7 +1804,13 @@ def _default_playbook_cards():
             'observed_evidence': 'Waiting for complete 12-player soul observations.',
             'unobserved_conditions': 'Not observed in feed: hero positions, lane wave locations, intended future item builds, cooldowns, and enemy rotations.',
             'why': 'Evaluated when the focus team trails by 2,500+ souls, the tagged M1 Carry trails the opposing farm leader by >1,000 souls, or the observed 3-minute soul gap drops by >1,200.',
-            'abort': 'Abort if the coach sees a lane objective requiring immediate defense or multiple opponents collapsing on the lane.',
+            'abort': (
+                'Abort if the coach sees a lane objective requiring immediate defense, '
+                'multiple opponents collapsing on the farming lane, or carry falls under attack. '
+                'Coach Override: Reallocate farm to secondary scaler if M1 Carry is hard-countered or denied.'
+            ),
+            'strategy_type': 'heuristic_recommendation',
+            'causal_efficacy_proven': False,
         },
         {
             'id': 'trade_map_pressure',
@@ -1764,7 +1825,13 @@ def _default_playbook_cards():
             'observed_evidence': 'Waiting for complete 12-player soul and cumulative K/D/A observations.',
             'unobserved_conditions': 'Not observed in feed: Guardian/Walker status, lane wave positions, enemy commitment, intended future items, and escape cooldowns.',
             'why': 'Evaluated only when economy recovery is not primary, the team trails by 1,500+ souls with unfavorable cumulative K/A or 3,500+ deficit, and a tagged Split Pusher has 6 or fewer deaths.',
-            'abort': 'Abort if opponents disappear from the minimap, the wave dies before objective range, or escape cooldowns are down.',
+            'abort': (
+                'Abort if opponents disappear from the minimap, the pushing wave dies before objective range, '
+                'escape cooldowns are down, or opponent initiates a 5v4 push on friendly base. '
+                'Coach Override: Recall split pusher immediately if base structures are threatened.'
+            ),
+            'strategy_type': 'heuristic_recommendation',
+            'causal_efficacy_proven': False,
         },
         {
             'id': 'fight_with_advantage',
@@ -1779,7 +1846,13 @@ def _default_playbook_cards():
             'observed_evidence': 'Waiting for complete 12-player soul and cumulative K/D/A observations.',
             'unobserved_conditions': 'Required coach confirmations (not observed in feed): target isolation, hero positions, ready abilities/ultimates, item timings, and enemy rotations.',
             'why': 'Always conditional because positions, target isolation, and cooldowns are not observed in the telemetry feed.',
-            'abort': 'Abort if reinforcements can arrive quickly, engage or burst cooldowns are down, or the fight sits under an enemy objective.',
+            'abort': (
+                'Abort if reinforcements can arrive quickly, engage or burst cooldowns are down, '
+                'the fight sits under an enemy objective, or target activates invulnerability. '
+                'Coach Override: Disengage immediately if opponent counter-initiates or target pops defensive active.'
+            ),
+            'strategy_type': 'heuristic_recommendation',
+            'causal_efficacy_proven': False,
         },
     ]
     for card in cards:

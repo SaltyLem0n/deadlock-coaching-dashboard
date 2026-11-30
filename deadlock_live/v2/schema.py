@@ -99,6 +99,7 @@ PAWN_CANDIDATE_FIELDS: dict[str, str] = {
     "pawn_original_controller_handle": "m_hOriginalController",
     "pawn_abilities": "m_CCitadelAbilityComponent__m_vecAbilities",
     "pawn_consumed_component_ids": "m_CCitadelAbilityComponent__m_vecConsumedComponents__m_unComponentID",
+    "pawn_deduced_lane": "m_nDeducedLane",
 }
 
 CONTROLLER_SCALAR_TRANSITION_ALIASES: tuple[str, ...] = (
@@ -136,6 +137,15 @@ CLOCK_CORE_FIELDS: dict[str, str] = {
 CLOCK_CANDIDATE_FIELDS: dict[str, str] = {
     "game_state": "m_pGameRules__m_eGameState",
     "game_end_time": "m_pGameRules__m_flGameEndTime",
+    "game_mode": "m_pGameRules__m_eGameMode",
+    "match_mode": "m_pGameRules__m_eMatchMode",
+    "midboss_kill_count": "m_pGameRules__m_iMidbossKillCount",
+    "next_midboss_spawn_time": "m_pGameRules__m_tNextMidBossSpawnTime",
+    "amber_rejuv_count": "m_pGameRules__m_iAmberRejuvCount",
+    "sapphire_rejuv_count": "m_pGameRules__m_iSapphireRejuvCount",
+    "koth_scoring_team": "m_pGameRules__m_nKothScoringTeam",
+    "koth_cashin_started": "m_pGameRules__m_timeKothCashInStarted",
+    "koth_give_up": "m_pGameRules__m_timeKothGiveUp",
 }
 
 IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")

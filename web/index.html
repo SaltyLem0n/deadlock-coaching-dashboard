@@ -10,6 +10,8 @@
     />
     <title>Deadlock Coaching Dashboard · ICT 336</title>
     <link rel="stylesheet" href="/style.css" />
+    <script src="/desk_shared.js" defer></script>
+    <script src="/course_predictor.js" defer></script>
     <script src="/app.js" defer></script>
   </head>
   <body>
@@ -33,12 +35,21 @@
         </a>
         <nav class="wiki-tabs" aria-label="Coaching desk sections">
           <a href="#desk-top" class="wiki-tab is-active">Overview</a>
+          <a href="#course-predictor-section" class="wiki-tab">Course Predictor</a>
           <a href="#scoreboard-section" class="wiki-tab">Scoreboard</a>
           <a href="#checkpoints-section" class="wiki-tab">Checkpoints</a>
           <a href="#coaching-section" class="wiki-tab">Playbook</a>
           <a href="#timeline-section" class="wiki-tab">Timeline</a>
         </nav>
         <div class="topbar-meta">
+          <button
+            id="open-coaching-window"
+            class="btn-coaching-window"
+            type="button"
+            title="Open the Monitor 2 coaching desk (/coaching) in a separate browser window"
+          >
+            Open coaching window
+          </button>
           <span class="course-tag">ICT 336 · Comeback Study</span>
           <span id="status" class="status">Ready</span>
         </div>
@@ -49,12 +60,30 @@
           class="compact-status"
           role="group"
           aria-label="Current match status"
+          data-session-id=""
+          data-role-revision="0"
         >
           <span id="compact-mode" class="compact-mode">Standby</span>
           <span id="compact-match" class="compact-match">No match</span>
           <span id="compact-clock" class="compact-clock">—:—</span>
           <span id="compact-phase" class="compact-phase" role="status" aria-live="polite">Waiting for match</span>
+          <span id="compact-session" class="compact-session-token" title="Shared server session identity">Session none · rev 0</span>
         </div>
+      </div>
+      <div
+        id="popup-fallback-banner"
+        class="popup-fallback-banner"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <span>
+          Your browser blocked opening a separate coaching window. Open it directly:
+          <a id="popup-fallback-newtab" href="/coaching" target="_blank" rel="noopener">Open /coaching in new tab</a>
+          ·
+          <a id="popup-fallback-sametab" href="/coaching">Open /coaching here</a>
+        </span>
+        <button id="popup-fallback-close" class="btn-link" type="button">Dismiss</button>
       </div>
     </header>
 
@@ -242,7 +271,7 @@
 
         <div id="notice" class="notice" role="status" hidden></div>
 
-        <section class="panel-section match-result-section" aria-labelledby="match-result-heading">
+        <section id="match-result-section" class="panel-section match-result-section" aria-labelledby="match-result-heading">
           <div class="section-heading">
             <div>
               <h2 id="match-result-heading">Actual match winner</h2>
@@ -260,13 +289,32 @@
           <p class="hint">Each call is frozen at its checkpoint. Not captured means missing or gated data, not an incorrect prediction. Continuous estimates remain experimental.</p>
         </section>
 
+        <section class="live-v2-card" id="main-model-section" aria-label="Primary continuous research model">
+          <div class="panel-top-row">
+            <span class="eyebrow-tag">Main continuous model · Larger historical study</span>
+            <span class="model-chip chip-unavailable" id="main-model-badge">Waiting</span>
+          </div>
+          <strong class="banner-value" id="main-model-headline">Waiting for a supported observation</strong>
+          <p class="banner-detail" id="main-model-detail"></p>
+          <p class="v2-experimental-warning">Experimental calibrated additive HGB · 8,000 development games · 1,200 final-evaluation games. Historical Brier 0.182127 versus soul-lead 0.187988. These are probability-error scores, not live accuracy.</p>
+          <button id="playback-main-model" class="btn-secondary" type="button">Play main model historical demo</button>
+          <p class="hint">Actual development-game metadata; coarse recorded observations, not a live broadcast. Pause/Resume uses the shared playback session.</p>
+          <p class="banner-detail" id="main-model-economy"></p>
+          <div id="main-model-scale" class="v2-scale" hidden>
+            <div class="v2-scale-labels"><span id="main-model-a"></span><span id="main-model-b"></span></div>
+            <div class="v2-scale-track"><i id="main-model-bar"></i></div>
+          </div>
+          <details><summary>Live input readiness</summary><ul id="main-model-blockers"></ul></details>
+          <details><summary>Recorded estimates over time</summary><div id="main-model-history"></div></details>
+        </section>
+
         <section
           class="live-v2-card"
           id="live-v2-section"
           aria-label="Continuous Live v2 win estimate"
         >
           <div class="panel-top-row">
-            <span class="eyebrow-tag">Continuous Live v2 estimate (Primary)</span>
+            <span class="eyebrow-tag">Earlier live-v2 model · Comparison</span>
             <span class="model-chip chip-unavailable" id="live-v2-badge">Pending training</span>
           </div>
           <strong class="banner-value" id="live-v2-headline"
@@ -314,7 +362,7 @@
 
         <section
           class="active-call-banner"
-          aria-label="Historical ICT 324 checkpoint comparison and 12-minute comeback model"
+          id="historical-model-section" aria-label="Historical ICT 324 checkpoint comparison and 12-minute comeback model"
         >
           <article class="banner-panel banner-main">
             <div class="panel-top-row">
@@ -343,6 +391,371 @@
               Requires complete 9:00 and 12:00 snapshots (within 1.0s before each cutoff) to score trailing-team recovery probability.
             </p>
           </article>
+        </section>
+
+        <!-- Course Predictor Section (Project Brief Mandatory Features) -->
+        <section
+          class="panel-section course-predictor-section"
+          id="course-predictor-section"
+          aria-labelledby="course-predictor-heading"
+        >
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow-tag">Manual match scenario</span>
+              <h2 id="course-predictor-heading">Interactive Match Outcome Predictor</h2>
+              <p>Predict match win probability using the frozen 42-feature continuous model (browser-bulk-v1-balanced8000). Features are processed in-memory only; no inputs are saved or logged.</p>
+            </div>
+            <div class="predictor-badges">
+              <span class="badge badge-privacy" title="Zero User Data Persistence">🔒 Zero Data Stored</span>
+              <span class="badge badge-model" title="Additive Calibrated HistGradientBoosting">Frozen 42-Feature Model</span>
+            </div>
+          </div>
+
+          <!-- Presets Bar -->
+          <div class="preset-card">
+            <div class="preset-header">
+              <span class="preset-title">Load Illustrative Scenario Preset:</span>
+              <span class="preset-hint">Preloads illustrative manual inputs for interface demonstration</span>
+            </div>
+            <div class="preset-buttons" role="group" aria-label="Preset demonstration scenarios">
+              <button type="button" class="btn-preset active" data-preset="balanced_midgame_12m">
+                <strong>Balanced Mid-Game (12:00)</strong>
+                <small>Tight soul lead (Amber +500), 1 Guardian down each</small>
+              </button>
+              <button type="button" class="btn-preset" data-preset="comeback_underdog_15m">
+                <strong>Comeback Underdog (15:00)</strong>
+                <small>Amber down 7k souls, 2 Guardians + 1 Walker lost vs 1 Guardian</small>
+              </button>
+              <button type="button" class="btn-preset" data-preset="snowball_lead_18m">
+                <strong>Dominant Snowball (18:00)</strong>
+                <small>Amber +17k souls; Sapphire lost 3 Guardians + 2 Walkers</small>
+              </button>
+              <button type="button" class="btn-preset" data-preset="early_first_snapshot_8m">
+                <strong>First Snapshot (8:00)</strong>
+                <small>Early game transition with structural missing lookbacks</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="predictor-grid">
+            <!-- Left Column: Input Form -->
+            <form id="course-predictor-form" class="predictor-form" novalidate>
+              <div class="form-header-bar">
+                <h3>Model Feature Inputs</h3>
+                <button type="button" id="predictor-reset-btn" class="btn-secondary btn-sm">Reset Inputs</button>
+              </div>
+
+              <!-- Match Timing & Context -->
+              <fieldset class="input-group">
+                <legend>1. Match Timing &amp; Perspective</legend>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="pred-elapsed">Elapsed Match Time (seconds)</label>
+                    <input type="number" id="pred-elapsed" name="elapsed_seconds" min="180" max="4200" step="1" value="720" required />
+                    <span class="field-hint" id="pred-elapsed-hint">720s = 12:00</span>
+                  </div>
+                  <div class="form-field">
+                    <label for="pred-coached-team">Focus Perspective</label>
+                    <select id="pred-coached-team" name="coached_team">
+                      <option value="team_a">Team A (Hidden King)</option>
+                      <option value="team_b">Team B (The Archmother)</option>
+                    </select>
+                    <span class="field-hint">Team evaluated in coaching cues</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Core Combat & Economy Stats -->
+              <fieldset class="input-group">
+                <legend>2. Team Economy &amp; Combat Stats</legend>
+                <div class="comparison-grid">
+                  <div class="side-col side-amber">
+                    <h4 class="side-title">Team A (Amber)</h4>
+                    <div class="form-field">
+                      <label for="pred-nw-a">Net Worth (Souls)</label>
+                      <input type="number" id="pred-nw-a" name="net_worth_a" min="0" max="500000" step="100" value="52000" required />
+                    </div>
+                    <div class="form-row mini-row">
+                      <div class="form-field">
+                        <label for="pred-kills-a">Kills</label>
+                        <input type="number" id="pred-kills-a" name="kills_a" min="0" max="200" step="1" value="14" required />
+                      </div>
+                      <div class="form-field">
+                        <label for="pred-deaths-a">Deaths</label>
+                        <input type="number" id="pred-deaths-a" name="deaths_a" min="0" max="200" step="1" value="13" required />
+                      </div>
+                      <div class="form-field">
+                        <label for="pred-assists-a">Assists</label>
+                        <input type="number" id="pred-assists-a" name="assists_a" min="0" max="400" step="1" value="22" required />
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="pred-std-a">Souls Std Dev (Spread)</label>
+                      <input type="number" id="pred-std-a" name="souls_std_a" min="0" max="100000" step="50" value="2500" required />
+                      <span class="field-hint">High std = farm concentrated on carry</span>
+                    </div>
+                  </div>
+
+                  <div class="side-col side-sapphire">
+                    <h4 class="side-title">Team B (Sapphire)</h4>
+                    <div class="form-field">
+                      <label for="pred-nw-b">Net Worth (Souls)</label>
+                      <input type="number" id="pred-nw-b" name="net_worth_b" min="0" max="500000" step="100" value="51500" required />
+                    </div>
+                    <div class="form-row mini-row">
+                      <div class="form-field">
+                        <label for="pred-kills-b">Kills</label>
+                        <input type="number" id="pred-kills-b" name="kills_b" min="0" max="200" step="1" value="13" required />
+                      </div>
+                      <div class="form-field">
+                        <label for="pred-deaths-b">Deaths</label>
+                        <input type="number" id="pred-deaths-b" name="deaths_b" min="0" max="200" step="1" value="14" required />
+                      </div>
+                      <div class="form-field">
+                        <label for="pred-assists-b">Assists</label>
+                        <input type="number" id="pred-assists-b" name="assists_b" min="0" max="400" step="1" value="20" required />
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="pred-std-b">Souls Std Dev (Spread)</label>
+                      <input type="number" id="pred-std-b" name="souls_std_b" min="0" max="100000" step="50" value="2400" required />
+                      <span class="field-hint">High std = farm concentrated on carry</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Derived Diff Indicators -->
+                <div class="derived-indicators-bar" id="pred-derived-bar">
+                  <span class="indicator-chip" id="diff-nw-chip">Net Worth: +500 (Amber lead)</span>
+                  <span class="indicator-chip" id="diff-kills-chip">Kills: +1</span>
+                  <span class="indicator-chip" id="diff-deaths-chip">Deaths: -1</span>
+                </div>
+              </fieldset>
+
+              <!-- Objectives Lost / Destroyed -->
+              <fieldset class="input-group">
+                <legend>3. Structural Objectives Lost (Destroyed Counts)</legend>
+                <p class="fieldset-desc">Current three-lane map hierarchy: Guardians (0-3) &rarr; Walkers (0-3) &rarr; Base Guardians (0-3) &rarr; Shrines (0-2) &rarr; Patron (0-1). Enter only counts you have actually verified.</p>
+                <div class="objectives-input-table-wrap">
+                  <table class="objectives-input-table">
+                    <thead>
+                      <tr>
+                        <th>Objective</th>
+                        <th>Team A Lost</th>
+                        <th>Team B Lost</th>
+                        <th>Max</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Guardians Lost</td>
+                        <td><input type="number" id="pred-guard-a" name="guardian_lost_a" min="0" max="3" value="1" aria-label="Team A Guardians Lost" /></td>
+                        <td><input type="number" id="pred-guard-b" name="guardian_lost_b" min="0" max="3" value="1" aria-label="Team B Guardians Lost" /></td>
+                        <td>3</td>
+                      </tr>
+                      <tr>
+                        <td>Walkers Lost</td>
+                        <td><input type="number" id="pred-walk-a" name="walker_lost_a" min="0" max="3" value="0" aria-label="Team A Walkers Lost" /></td>
+                        <td><input type="number" id="pred-walk-b" name="walker_lost_b" min="0" max="3" value="0" aria-label="Team B Walkers Lost" /></td>
+                        <td>3</td>
+                      </tr>
+                      <tr>
+                        <td>Base Guardians Lost</td>
+                        <td><input type="number" id="pred-base-a" name="base_lost_a" min="0" max="3" value="0" aria-label="Team A Base Guardians Lost" /></td>
+                        <td><input type="number" id="pred-base-b" name="base_lost_b" min="0" max="3" value="0" aria-label="Team B Base Guardians Lost" /></td>
+                        <td>3</td>
+                      </tr>
+                      <tr>
+                        <td>Shrines Lost</td>
+                        <td><input type="number" id="pred-shrine-a" name="shrine_lost_a" min="0" max="2" value="0" aria-label="Team A Shrines Lost" /></td>
+                        <td><input type="number" id="pred-shrine-b" name="shrine_lost_b" min="0" max="2" value="0" aria-label="Team B Shrines Lost" /></td>
+                        <td>2</td>
+                      </tr>
+                      <tr>
+                        <td>Patron Down (Phase 1)</td>
+                        <td><input type="number" id="pred-patron-a" name="patron_lost_a" min="0" max="1" value="0" aria-label="Team A Patron Lost" /></td>
+                        <td><input type="number" id="pred-patron-b" name="patron_lost_b" min="0" max="1" value="0" aria-label="Team B Patron Lost" /></td>
+                        <td>1</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </fieldset>
+
+              <!-- Lookback / Previous Snapshot -->
+              <fieldset class="input-group">
+                <legend>
+                  <label class="checkbox-inline">
+                    <input type="checkbox" id="pred-prev-avail" name="previous_snapshot_available" checked />
+                    <span>4. Include 180s Souls Growth (Previous Snapshot Available)</span>
+                  </label>
+                </legend>
+                <div id="growth-lookback-fields" class="lookback-fields">
+                  <div class="form-row">
+                    <div class="form-field">
+                      <label for="pred-growth-a">Team A Souls Growth (last 180s)</label>
+                      <input type="number" id="pred-growth-a" name="souls_growth_a" min="-50000" max="100000" step="100" value="6200" />
+                    </div>
+                    <div class="form-field">
+                      <label for="pred-growth-b">Team B Souls Growth (last 180s)</label>
+                      <input type="number" id="pred-growth-b" name="souls_growth_b" min="-50000" max="100000" step="100" value="6100" />
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Death History Observation -->
+              <fieldset class="input-group">
+                <legend>
+                  <label class="checkbox-inline">
+                    <input type="checkbox" id="pred-death-avail" name="death_history_available" checked />
+                    <span>5. Include Recent Death Observation History</span>
+                  </label>
+                </legend>
+                <div id="death-history-fields" class="lookback-fields">
+                  <div class="form-row">
+                    <div class="form-field">
+                      <label for="pred-interval">Death Observation Interval (seconds)</label>
+                      <input type="number" id="pred-interval" name="death_observation_interval_seconds" min="10" max="600" value="180" />
+                      <span class="field-hint">Observed interval (typically 180s or 300s)</span>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-field">
+                      <label for="pred-dinc-a">Team A Recent Deaths</label>
+                      <input type="number" id="pred-dinc-a" name="death_increase_since_previous_a" min="0" max="30" value="2" />
+                    </div>
+                    <div class="form-field">
+                      <label for="pred-dinc-b">Team B Recent Deaths</label>
+                      <input type="number" id="pred-dinc-b" name="death_increase_since_previous_b" min="0" max="30" value="2" />
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div id="predictor-form-error" class="predictor-error" role="alert" hidden></div>
+
+              <div class="form-actions">
+                <button type="submit" id="predictor-submit-btn" class="btn-primary btn-lg">
+                  Run Prediction (Frozen Model)
+                </button>
+              </div>
+            </form>
+
+            <!-- Right Column: Prediction Output, Decision Chart & Model Details -->
+            <div class="predictor-results-column">
+              <!-- Result Card -->
+              <div class="predictor-result-card" id="predictor-result-card">
+                <div class="result-header">
+                  <span class="result-label">Win Probability Estimate</span>
+                  <span class="result-badge" id="pred-status-badge">Ready</span>
+                </div>
+
+                <div class="probability-split-labels">
+                  <span class="meter-label meter-label-a"><span class="meter-name">Amber · Team A</span> <strong class="meter-pct" id="meter-pct-a">--</strong></span>
+                  <span class="meter-label meter-label-b"><span class="meter-name">Sapphire · Team B</span> <strong class="meter-pct" id="meter-pct-b">--</strong></span>
+                </div>
+                <div class="probability-split-meter" aria-hidden="true">
+                  <div class="meter-team-a" id="meter-team-a"></div>
+                  <div class="meter-team-b" id="meter-team-b"></div>
+                </div>
+
+                <div class="verdict-banner" id="pred-verdict-banner">
+                  <strong class="verdict-title" id="pred-verdict-title">Waiting for prediction</strong>
+                  <p class="verdict-desc" id="pred-verdict-desc">Load a scenario or enter verified values, then run the frozen model.</p>
+                </div>
+
+                <div class="coaching-takeaway" id="pred-coaching-takeaway">
+                  <span class="takeaway-tag">Illustrative heuristic for coach judgment (not a validated tactic)</span>
+                  <p id="pred-takeaway-text">A probability-band prompt appears here after a prediction. It is derived only from the predicted probability, not from observed Urn, Mid Boss or neutral-objective availability.</p>
+                </div>
+              </div>
+
+              <!-- Decision Helper Chart -->
+              <div class="decision-chart-card">
+                <div class="chart-header">
+                  <h4>Decision Comparison Chart</h4>
+                  <span class="chart-subtitle">P(Team A / Amber wins): frozen model vs serialized reference baselines</span>
+                </div>
+                <div class="chart-container">
+                  <div class="baseline-bars-group">
+                    <div class="bar-row">
+                      <span class="bar-label">Main Model (42-feat HGB)</span>
+                      <div class="bar-track">
+                        <div class="bar-fill bar-model" id="chart-bar-model">--</div>
+                      </div>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">Logistic Soul Lead</span>
+                      <div class="bar-track">
+                        <div class="bar-fill bar-soul" id="chart-bar-soul">--</div>
+                      </div>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">Dummy Class Prior</span>
+                      <div class="bar-track">
+                        <div class="bar-fill bar-dummy" id="chart-bar-dummy">--</div>
+                      </div>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">Even Chance Baseline</span>
+                      <div class="bar-track">
+                        <div class="bar-fill bar-chance">50.0%</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p class="chart-caption">Baselines are the fitted class-prior and soul-lead logistic models saved with the frozen candidate. Differences between bars are not causal effects.</p>
+              </div>
+
+              <!-- About the Model & Test Scores Panel -->
+              <div class="about-model-card">
+                <h4>About the Model &amp; Test Performance</h4>
+                <div class="metrics-grid">
+                  <div class="metric-box">
+                    <span class="metric-num" id="metric-brier">--</span>
+                    <span class="metric-label">Model Brier Score</span>
+                    <small>Lower is better (calibrated)</small>
+                  </div>
+                  <div class="metric-box">
+                    <span class="metric-num" id="metric-prior-brier">--</span>
+                    <span class="metric-label">Class-Prior Baseline Brier</span>
+                    <small>Class prior baseline</small>
+                  </div>
+                  <div class="metric-box">
+                    <span class="metric-num" id="metric-auroc">--</span>
+                    <span class="metric-label">Final-Cohort AUROC</span>
+                    <small>Discriminative power</small>
+                  </div>
+                  <div class="metric-box">
+                    <span class="metric-num" id="metric-accuracy">--</span>
+                    <span class="metric-label">Frame-Weighted Accuracy</span>
+                    <small>Secondary metric; Brier is primary</small>
+                  </div>
+                </div>
+                <ul class="model-meta-list">
+                  <li><strong>Pipeline:</strong> frozen fit-only preprocessing &rarr; HistGradientBoostingClassifier (additive arm, 42 features) &rarr; sigmoid calibration. The saved binary stores these fitted stages separately.</li>
+                  <li><strong>Dataset Provenance:</strong> public Normal-mode match metadata from the community Deadlock API: 8,000 development games (3,626 fit / 981 tune / 1,319 calibration after purging) and 1,200 final games; 79,720 snapshot rows in the shared CSV.</li>
+                  <li><strong>Validation:</strong> five nested expanding development folds for settings selection; the 1,200-game final cohort was scored with frozen settings (availability-amended historical evaluation, not live accuracy). <span id="metric-scope"></span></li>
+                </ul>
+              </div>
+
+              <!-- Data Source & Limitations Note -->
+              <div class="limitations-card">
+                <h4>Data Source &amp; Boundaries</h4>
+                <p><strong>Source:</strong> Community Deadlock API under documented student-use terms. The model uses aggregate team-level match metadata without player names or account IDs. Public match IDs can still be linked to public match pages, so this is not a claim of complete anonymity.</p>
+                <div class="callout callout-warning">
+                  <strong>Where Not to Trust the Model:</strong>
+                  <ul>
+                    <li><strong>Early Game (&lt; 10:00):</strong> High variance and lane rotations make early probabilities sensitive to transient creep waves.</li>
+                    <li><strong>Outside the data:</strong> the saved rows cover elapsed 3:00&ndash;70:00 on the current three-lane map; other modes, patches or very late states may behave differently.</li>
+                    <li><strong>Not live inference:</strong> manual inputs are user-specified scenarios. Live-feed use of this model stays gated until objective-history parity is verified. Predictions are associations, not proof that any action wins games.</li>
+                  </ul>
+                </div>
+                <p class="privacy-note">🔒 <strong>Privacy Statement:</strong> This web application processes inputs ephemerally in-memory. In compliance with the course project brief, <em>the website does not store what users type</em>.</p>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section
@@ -449,7 +862,17 @@
                 Connect a match or run recorded playback to review soul gaps, verified 3-minute trends, and role-assigned playbook prompts.
               </p>
             </div>
-            <span id="coaching-focus-badge" class="focus-badge">Auto focus</span>
+            <div class="coaching-heading-actions">
+              <button
+                id="open-coaching-window-inline"
+                class="btn-secondary btn-open-desk-inline"
+                type="button"
+                title="Open /coaching in a separate window for Monitor 2"
+              >
+                Open coaching window
+              </button>
+              <span id="coaching-focus-badge" class="focus-badge">Auto focus</span>
+            </div>
           </div>
 
           <div id="coaching-feed-banner" class="feed-banner" role="status" hidden></div>
@@ -562,9 +985,28 @@
                 </div>
               </article>
             </div>
+            <details id="live-objectives-inferred-details" class="poi-diagnostics" hidden>
+              <summary id="live-objectives-inferred-summary">
+                Conditional missing-at-join tower estimate (coaching context only; ML gated)
+              </summary>
+              <div id="live-objectives-inferred-body" class="poi-diagnostics-body"></div>
+            </details>
           </section>
 
-          <div id="playbook-cards" class="plays-grid"></div>
+          <div class="playbook-poi-layout">
+            <div id="playbook-cards" class="plays-grid"></div>
+            <section
+              id="map-opportunities-panel"
+              class="poi-panel main-poi-panel"
+              aria-label="Map opportunities: Mid Boss, Unstable Rifts, and Sinner's Sacrifice"
+            ></section>
+          </div>
+
+          <section
+            id="structure-health-panel"
+            class="poi-panel structure-health-panel"
+            aria-label="Per-structure live tower health and coach cues"
+          ></section>
 
           <details class="role-editor" id="role-editor-panel" open>
             <summary>

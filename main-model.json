@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "version": "browser-bulk-v1-balanced8000",
+  "arm": "additive",
+  "candidate_sha256": "d0333e049f0a77cbc3e6c1eacd3b3aefb722d773446afde82e6b8d5e02dd1508",
+  "main_research_model": true,
+  "primary_local_prediction": true,
+  "activation_scope": "verified_historical_metadata; live input parity gated",
+  "production_approved": false,
+  "legacy_comparison": "live-v2-20261119-ranked500"
+}

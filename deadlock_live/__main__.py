@@ -3,6 +3,7 @@ import json
 import time
 
 from .api import ApiError, DeadlockApi
+from .asset_prep import GameAssetPreparer
 from .coaching import ComebackModel
 from .research import DEFAULT_RESEARCH, ResearchModels, export_models
 from .runner import MatchRunner
@@ -24,6 +25,10 @@ def main():
     watch.add_argument('--experimental', action='store_true', help='Also score current stats with the 15-minute model; outside-cutoff results are experimental')
     watch.add_argument('--seconds', type=int, default=5400)
     commands.add_parser('verify-models', help='Show the model bundle integrity and research parity evidence')
+    prep = commands.add_parser('prepare-assets', help='Download and cache Deadlock hero portraits and shop-item icons locally')
+    prep.add_argument('--force', action='store_true', help='Re-download assets even if already cached')
+    prep.add_argument('--timeout', type=float, default=15.0, help='Per-request timeout in seconds')
+    prep.add_argument('--workers', type=int, default=6, help='Bounded concurrent download workers (1-8)')
     arguments = parser.parse_args()
     if arguments.command == 'export-models':
         manifest = export_models(arguments.research_path)
@@ -32,6 +37,10 @@ def main():
         models = ResearchModels()
         ComebackModel().verify()
         print(json.dumps(models.manifest['verification'], indent=2))
+    elif arguments.command == 'prepare-assets':
+        preparer = GameAssetPreparer(timeout=arguments.timeout, max_workers=arguments.workers)
+        manifest = preparer.run(force=arguments.force)
+        print(json.dumps(manifest['summary'], indent=2))
     elif arguments.command == 'serve':
         serve(arguments.port, arguments.match, arguments.open)
     elif arguments.command == 'watch':

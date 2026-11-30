@@ -1,0 +1,29 @@
+# Render Blueprint for ICT 336 Option A: Two Separate Services
+# Service 1 (Primary Grading Link): Stateless 42-feature Course Predictor (course_only=True)
+# Service 2 (Full Demo Link): Deadlock Coaching Dashboard (public_hosted=True)
+services:
+  - type: web
+    name: ict336-deadlock-predictor
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PYTHON_VERSION
+        value: 3.14.0
+
+  - type: web
+    name: ict336-deadlock-coaching-dashboard
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python dashboard_app.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PYTHON_VERSION
+        value: 3.14.0
