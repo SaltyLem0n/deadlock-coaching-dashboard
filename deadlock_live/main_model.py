@@ -43,7 +43,7 @@ class MainModelRuntime:
                            'class_prior_brier': metrics['p_class_prior']['brier'],
                            'auroc': metrics['p_additive_cal']['auroc'],
                            'log_loss': metrics['p_additive_cal']['log_loss'],
-                           'frame_weighted_accuracy': metrics['p_additive_cal']['accuracy'],
+                           'match_balanced_accuracy': metrics['p_additive_cal']['accuracy'],
                            'source_file': 'experiments/browser-bulk/' + VERSION + '/final-evaluation.json',
                            'scope': 'availability-amended historical evaluation; not live accuracy'}
 
@@ -161,34 +161,62 @@ class MainModelRuntime:
         return res
 
     def demo(self):
-        """Deterministic fitting-game demo; chosen by identity/duration, never score."""
+        """Deterministic fitting-game demo; chosen by identity/duration, never score.
+
+        Uses the local development parquet when available with duckdb, and falls back
+        to the hash-verified sanitized JSON fixture (Match 108000206) for hosted/portable
+        checkouts where bulky datasets and duckdb are intentionally excluded.
+        """
         self._load()
         folder = self.root / 'datasets' / DATASET
-        manifest = json.loads((folder / 'manifest.json').read_text())
-        for file, field in [('features.parquet', 'features_sha256'), ('matches.json', 'matches_sha256')]:
-            if digest(folder / file) != manifest[field]:
-                raise ValueError('Historical demo source hash mismatch: ' + file)
-        games = json.loads((folder / 'matches.json').read_text())
-        fitting = set(self.bundle['protocol']['main_partitions']['splits']['fit'])
-        game = min((g for g in games if g['match_id'] in fitting and g['duration_s'] >= 1800),
-                   key=lambda g: g['match_id'])
-        import duckdb
-        con = duckdb.connect()
-        try:
-            frame = con.execute('SELECT * FROM read_parquet(?) WHERE match_id=? ORDER BY observed_seconds',
-                                [str(folder / 'features.parquet'), game['match_id']]).df()
-        finally:
-            con.close()
-        rows = []
-        for record in frame.to_dict(orient='records'):
-            # Strip outcome and all later metadata before exposing inference rows.
-            row = {name: (None if record[name] is None or not math.isfinite(float(record[name]))
-                          else float(record[name])) for name in self.selected['columns']}
-            row['observed_seconds'] = float(record['observed_seconds'])
-            rows.append(row)
-        return {'match_id': game['match_id'], 'bulk_rows': rows,
-                'source': 'hash_verified_development_metadata', 'dataset': DATASET,
-                'source_features_sha256': manifest['features_sha256']}
+        has_local_dataset = (folder / 'manifest.json').is_file() and (folder / 'features.parquet').is_file()
+        if has_local_dataset:
+            try:
+                import duckdb
+            except ImportError:
+                duckdb = None
+        else:
+            duckdb = None
+
+        if has_local_dataset and duckdb is not None:
+            manifest = json.loads((folder / 'manifest.json').read_text())
+            for file, field in [('features.parquet', 'features_sha256'), ('matches.json', 'matches_sha256')]:
+                if digest(folder / file) != manifest[field]:
+                    raise ValueError('Historical demo source hash mismatch: ' + file)
+            games = json.loads((folder / 'matches.json').read_text())
+            fitting = set(self.bundle['protocol']['main_partitions']['splits']['fit'])
+            game = min((g for g in games if g['match_id'] in fitting and g['duration_s'] >= 1800),
+                       key=lambda g: g['match_id'])
+            con = duckdb.connect()
+            try:
+                frame = con.execute('SELECT * FROM read_parquet(?) WHERE match_id=? ORDER BY observed_seconds',
+                                    [str(folder / 'features.parquet'), game['match_id']]).df()
+            finally:
+                con.close()
+            rows = []
+            for record in frame.to_dict(orient='records'):
+                # Strip outcome and all later metadata before exposing inference rows.
+                row = {name: (None if record[name] is None or not math.isfinite(float(record[name]))
+                              else float(record[name])) for name in self.selected['columns']}
+                row['observed_seconds'] = float(record['observed_seconds'])
+                rows.append(row)
+            return {'match_id': game['match_id'], 'bulk_rows': rows,
+                    'source': 'hash_verified_development_metadata', 'dataset': DATASET,
+                    'source_features_sha256': manifest['features_sha256']}
+
+        # Hosted / portable fallback: hash-verified sanitized fixture for Match 108000206
+        fixture_dir = PROJECT / 'models' / VERSION
+        manifest_path = fixture_dir / 'demo-match-108000206.manifest.json'
+        fixture_path = fixture_dir / 'demo-match-108000206.json'
+        if not manifest_path.is_file() or not fixture_path.is_file():
+            raise FileNotFoundError('Historical demo dataset and sanitized fixture are both unavailable')
+        fmanifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+        if digest(fixture_path) != fmanifest.get('fixture_sha256'):
+            raise ValueError('Sanitized historical demo fixture hash mismatch')
+        demo_data = json.loads(fixture_path.read_text(encoding='utf-8'))
+        if demo_data.get('match_id') != fmanifest.get('match_id'):
+            raise ValueError('Sanitized historical demo fixture match_id mismatch')
+        return demo_data
 
 
 def build_manual_feature_row(payload: dict) -> dict:

@@ -1,0 +1,44 @@
+{
+  "match_id": 108000206,
+  "dataset": "bulk-development-balanced8000-v1",
+  "source": "hash_verified_development_metadata",
+  "source_features_sha256": "db925eb4042e3eea15177e4c4a9648a993a050640f7633f65b9710f524325dde",
+  "fixture_file": "demo-match-108000206.json",
+  "fixture_sha256": "b0f15ce4cfbae39369db40cd714fa93cdd9bc39dba8d96d0500e5d066f0153a3",
+  "row_count": 8,
+  "sanitized": "Outcomes, later metadata, and player identifiers excluded; exact 42 model features + observed_seconds retained.",
+  "verified_probabilities": [
+    {
+      "observed_seconds": 180.0,
+      "prob_team_a": 0.3947744393459708
+    },
+    {
+      "observed_seconds": 360.0,
+      "prob_team_a": 0.4865643445375944
+    },
+    {
+      "observed_seconds": 540.0,
+      "prob_team_a": 0.5407512450167073
+    },
+    {
+      "observed_seconds": 720.0,
+      "prob_team_a": 0.47637559449515815
+    },
+    {
+      "observed_seconds": 900.0,
+      "prob_team_a": 0.464034873821326
+    },
+    {
+      "observed_seconds": 1200.0,
+      "prob_team_a": 0.5222392527853583
+    },
+    {
+      "observed_seconds": 1500.0,
+      "prob_team_a": 0.76078582488774
+    },
+    {
+      "observed_seconds": 1800.0,
+      "prob_team_a": 0.980355319596631
+    }
+  ]
+}

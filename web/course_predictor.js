@@ -86,8 +86,11 @@
           if (typeof ev.brier === "number") setText("metric-brier", ev.brier.toFixed(4));
           if (typeof ev.class_prior_brier === "number") setText("metric-prior-brier", ev.class_prior_brier.toFixed(4));
           if (typeof ev.auroc === "number") setText("metric-auroc", ev.auroc.toFixed(4));
-          if (typeof ev.frame_weighted_accuracy === "number") {
-            setText("metric-accuracy", `${(ev.frame_weighted_accuracy * 100).toFixed(1)}%`);
+          const acc = typeof ev.match_balanced_accuracy === "number"
+            ? ev.match_balanced_accuracy
+            : ev.frame_weighted_accuracy;
+          if (typeof acc === "number") {
+            setText("metric-accuracy", `${(acc * 100).toFixed(1)}%`);
           }
           if (ev.games) setText("metric-scope", `Final cohort: ${ev.games} games.`);
         })
